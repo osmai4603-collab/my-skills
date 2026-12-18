@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-REPLACE-ME",
+  "plan_version": "0.1.0",
+  "title": "<plan-title>",
+  "status": "DRAFT",
+  "created_at": "<ISO-8601>",
+  "updated_at": "<ISO-8601>",
+  "sources": [],
+  "requirements": [],
+  "phases": [],
+  "tasks": [],
+  "schedule_waves": [],
+  "decisions": [],
+  "assumptions": [],
+  "open_questions": [],
+  "risks": [],
+  "change_log": []
+}

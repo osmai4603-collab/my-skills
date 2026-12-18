@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-DEMO",
+  "plan_version": "1.0.0",
+  "title": "Minimal valid plan fixture",
+  "status": "BASELINED",
+  "created_at": "2026-12-18T00:00:00Z",
+  "updated_at": "2026-12-18T00:00:00Z",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "USER_REQUEST",
+      "reference": "fixture:user-request",
+      "version_or_date": "2026-12-18",
+      "authority": "User-approved request",
+      "review_status": "REVIEWED",
+      "reviewed_locations": ["request"],
+      "limitations": []
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "parent_requirement_id": null,
+      "original_text": "The system shall provide a demo capability.",
+      "source_locator": "fixture:user-request#1",
+      "statement": "Provide a demo capability.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P1-01"],
+      "acceptance_criterion_ids": ["AC-001"],
+      "disposition_reason": null,
+      "approval_reference": null
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "title": "Foundation",
+      "objective": "Deliver the demo capability.",
+      "requirement_ids": ["REQ-001"],
+      "depends_on_phase_ids": [],
+      "task_ids": ["P1-01"],
+      "entry_criteria": ["Plan baseline approved"],
+      "exit_criteria": ["AC-001 verified"],
+      "approval_gate": "Phase owner accepts evidence"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "P1-01",
+      "phase_id": "P1",
+      "title": "Implement demo capability",
+      "problem": "The capability is not present.",
+      "objective": "Provide the capability as specified.",
+      "deliverables": ["Working demo capability"],
+      "scope": {"included": ["Demo capability"], "excluded": ["Production rollout"]},
+      "requirement_ids": ["REQ-001"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "A user can complete the demo flow successfully.",
+          "requirement_ids": ["REQ-001"],
+          "verification_method": "End-to-end test",
+          "expected_evidence": "Passing test output and test case reference"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "UNASSESSED",
+      "conflict_domains": ["API", "UI"],
+      "owned_paths": ["src/demo/"],
+      "owner_role": "Application engineer",
+      "effort": {"size": "S", "confidence": "MEDIUM", "basis": "Small isolated capability"},
+      "risk_ids": [],
+      "status": "NOT_STARTED"
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "task_ids": ["P1-01"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "Plan owner"
+    }
+  ],
+  "decisions": [],
+  "assumptions": [],
+  "open_questions": [],
+  "risks": [],
+  "change_log": []
+}

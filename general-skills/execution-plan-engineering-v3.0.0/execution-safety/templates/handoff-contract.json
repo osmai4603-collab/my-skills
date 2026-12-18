@@ -1,0 +1,75 @@
+{
+  "schema_version": "2.0.0",
+  "plan_id": "PLAN-<SLUG>",
+  "plan_version": "1.0.0",
+  "task_id": "P1-01",
+  "phase_id": "P1",
+  "requirement_ids": ["REQ-001"],
+  "acceptance_criterion_ids": ["AC-001"],
+  "wave_id": "WAVE-001",
+  "scope": {
+    "included": [],
+    "excluded": []
+  },
+  "dependencies_satisfied": true,
+  "parallelism": {
+    "planning_classification": "PARALLEL_CANDIDATE",
+    "actual_execution_gate": "NOT_RUN",
+    "ownership": [],
+    "concurrent_task_ids": [],
+    "constraints": []
+  },
+  "changed_files": [],
+  "preserved_preexisting_changes": [],
+  "gate_results": [
+    {
+      "gate_id": "G0",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_ref": null,
+      "limitations": []
+    }
+  ],
+  "risk": {
+    "score": null,
+    "level": "UNKNOWN",
+    "factors": {},
+    "mitigations": []
+  },
+  "evidence": [
+    {
+      "evidence_id": "E-001",
+      "acceptance_criterion_id": "AC-001",
+      "requirement_ids": ["REQ-001"],
+      "type": "test",
+      "source": "<command-or-path>",
+      "created_at": null,
+      "code_revision": null,
+      "status": "INCOMPLETE",
+      "result": "NOT_RUN",
+      "limitations": []
+    }
+  ],
+  "tests": [],
+  "independent_review": {
+    "required": false,
+    "decision_basis": "Risk-based; set true when the plan or policy requires independent review.",
+    "reviewer": null,
+    "result": "NOT_APPLICABLE",
+    "findings": []
+  },
+  "integration": {
+    "pre_merge": [],
+    "post_merge": []
+  },
+  "blockers": [],
+  "known_risks": [],
+  "next_step": "<next-safe-step>",
+  "commit": {
+    "id": null,
+    "reason_if_unavailable": null
+  }
+}
