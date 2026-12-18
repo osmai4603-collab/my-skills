@@ -20,7 +20,8 @@
 
 - [ ] Applicable metrics use documented formulas and raw numerator/denominator counts.
 - [ ] Unknown values are NOT MEASURED, not silently zero.
-- [ ] Internal links, anchors, inbound/outbound references, orphans, cycles, and high-fan-in items checked where feasible.
+- [ ] Internal links, anchors, inbound/outbound references, orphans, cycles, and high-fan-in items checked where
+  feasible.
 - [ ] Move/rename/merge/archive/delete impact checked against references and literal path mentions.
 - [ ] Limits of external-link checking disclosed.
 

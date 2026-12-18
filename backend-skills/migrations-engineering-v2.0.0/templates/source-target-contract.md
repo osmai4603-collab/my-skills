@@ -16,7 +16,8 @@
 
 ## Invariants and tolerances
 
-[Identity, relationships, ordering, totals, permissions, behavior, performance, consistency; approved tolerance and owner]
+[Identity, relationships, ordering, totals, permissions, behavior, performance, consistency; approved tolerance and
+owner]
 
 ## Compatibility and coexistence
 

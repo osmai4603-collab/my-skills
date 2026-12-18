@@ -8,8 +8,8 @@ Score each finding using the dimensions below. Keep confidence separate from sev
 
 | Score | Meaning |
 | --- :| --- |
-| 1 | Negligible: minor operator inconvenience; no meaningful service or data impact. |
-| 2 | Low: limited degradation or small, easily recoverable operational interruption. |
+| 1 | Negligible: minor operator inconvenience; no meaningful service/data impact. |
+| 2 | Low: limited degradation or small, easily recoverable interruption. |
 | 3 | Moderate: material degradation or outage for a component/user segment; recoverable with established procedures. |
 | 4 | High: major service interruption, significant data-processing disruption, or recovery beyond expected objectives. |
 | 5 | Critical: broad or prolonged loss of a critical service, irreversible/catastrophic data impact, or inability to restore a critical operation. |
@@ -48,12 +48,15 @@ Raise to at least P1 when credible evidence shows any of the following:
 - A routine release can cause an unrecoverable state transition with no tested recovery route.
 - A known recurring failure is not mitigated and continues to affect users or critical processing.
 
-P0 requires credible evidence of active or imminent catastrophic operational impact, or a critical failure already in progress. Do not assign P0 merely because a control is undocumented.
+P0 requires credible evidence of active or imminent catastrophic operational impact, or a critical failure already in
+progress. Do not assign P0 merely because a control is undocumented.
 
 ## Confidence (independent of priority)
 
-- **High:** direct, current evidence from the audited revision or authorized runtime checks; competing explanations considered.
-- **Medium:** credible configuration or documentation evidence, but behavior is not fully verified or scope is incomplete.
+- **High:** direct, current evidence from the audited revision or authorized runtime checks; competing explanations
+  considered.
+- **Medium:** credible configuration or documentation evidence, but behavior is not fully verified or scope is
+  incomplete.
 - **Low:** indirect evidence, ambiguous ownership, incomplete repository visibility, or unresolved assumptions.
 
 Low confidence does not automatically reduce potential impact. Label it clearly and recommend validation.
@@ -70,4 +73,5 @@ Describe rather than mechanically multiply:
 
 ## Required risk statement
 
-Write: `If [trigger/condition], then [failure mode] may cause [operational impact] affecting [scope], because [evidence-backed weakness].` Include impact, likelihood, score, priority, and confidence.
+Write: `If [trigger/condition], then [failure mode] may cause [operational impact] affecting [scope], because
+[evidence-backed weakness].` Include impact, likelihood, score, priority, and confidence.

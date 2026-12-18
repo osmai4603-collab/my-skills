@@ -5,19 +5,23 @@
 
 ## Scope
 
-This example helps review sales, ordering, fulfillment, returns, and customer-account workflows. It does not prescribe pricing, tax, credit, inventory, consumer-protection, or revenue-recognition policies.
+This example helps review sales, ordering, fulfillment, returns, and customer-account workflows. It does not prescribe
+pricing, tax, credit, inventory, consumer-protection, or revenue-recognition policies.
 
 ## Capability discovery prompts
 
 - Which channels can originate a quote, order, contract, or return?
 - Which actor owns each stage, and which roles may approve, amend, reject, or cancel it?
 - Are quotations, orders, shipments, invoices, receipts, and returns separate business records or states of one record?
-- Which capabilities are in scope: catalog, pricing, availability, order capture, fulfillment, billing, payment, returns, refunds, customer service, or reporting?
+- Which capabilities are in scope: catalog, pricing, availability, order capture, fulfillment, billing, payment,
+  returns, refunds, customer service, or reporting?
 - Which manual processes remain outside the system?
 
 ## Workflow and lifecycle prompts
 
-For each applicable workflow, identify submission, validation, confirmation, allocation, fulfillment, partial fulfillment, completion, cancellation, return, refund, dispute, and closure paths. Confirm which states and transitions are actually valid for the project.
+For each applicable workflow, identify submission, validation, confirmation, allocation, fulfillment, partial
+fulfillment, completion, cancellation, return, refund, dispute, and closure paths. Confirm which states and transitions
+are actually valid for the project.
 
 ## Policy-dependent questions
 
@@ -33,7 +37,9 @@ For each applicable workflow, identify submission, validation, confirmation, all
 
 ## Integration and output prompts
 
-Trace customer, product, price, inventory, shipping, payment, tax, invoicing, and analytics data where applicable. Check identifier mapping, duplicate messages, out-of-order updates, rejection handling, status reconciliation, and manual recovery ownership.
+Trace customer, product, price, inventory, shipping, payment, tax, invoicing, and analytics data where applicable. Check
+identifier mapping, duplicate messages, out-of-order updates, rejection handling, status reconciliation, and manual
+recovery ownership.
 
 ## Candidate scenarios
 

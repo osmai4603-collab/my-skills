@@ -1,6 +1,7 @@
 # النماذج المرجعية للتقارير (`Golden Report Examples — v2.9.2`)
 
-> تحتوي هذه الوثيقة على ثلاثة نماذج مرجعية مطابقة لهيكل التقرير ذي الأقسام الـ `12` وقواعد الأدلة في [SKILL.md](../SKILL.md)، وتُستخدم لاختبار المدقق الآلي `scripts/validate_report.py`.
+> تحتوي هذه الوثيقة على ثلاثة نماذج مرجعية مطابقة لهيكل التقرير ذي الأقسام الـ `12` وقواعد الأدلة في
+> [SKILL.md](../SKILL.md)، وتُستخدم لاختبار المدقق الآلي `scripts/validate_report.py`.
 
 ---
 
@@ -8,7 +9,9 @@
 
 ### 1. Executive Summary
 
-تم تنفيذ تدقيق سريع (`Quick Audit`) على شاشة تفاصيل الفاتورة (`InvoiceDetailScreen`) في بيئة `Flutter Native (Android)` بالاتجاهين `RTL` و`LTR`. لم تُرصد أي عيوب مؤكدة في نطاق الكود الساكن والقياسات اللونية المفحوصة، بينما تبقى اختبارات التشغيل الفعلي (`E3`) مطلوبة لحسم حالات التمرير وتكبير النص.
+تم تنفيذ تدقيق سريع (`Quick Audit`) على شاشة تفاصيل الفاتورة (`InvoiceDetailScreen`) في بيئة `Flutter Native (Android)`
+بالاتجاهين `RTL` و`LTR`. لم تُرصد أي عيوب مؤكدة في نطاق الكود الساكن والقياسات اللونية المفحوصة، بينما تبقى اختبارات
+التشغيل الفعلي (`E3`) مطلوبة لحسم حالات التمرير وتكبير النص.
 
 ### 2. Audit Scope
 
@@ -19,7 +22,8 @@
 
 ### 3. Screen Context & User Goals
 
-تتيح الشاشة للمحاسب مراجعة بنود الفاتورة وتأكيد الدفع أو طباعة الإيصال. وجود زرين متجاورين (`تأكيد الدفع` كـ `FilledButton` و`طباعة` كـ `OutlinedButton`) مبرر وظيفيًا لاختلاف المهمتين.
+تتيح الشاشة للمحاسب مراجعة بنود الفاتورة وتأكيد الدفع أو طباعة الإيصال. وجود زرين متجاورين (`تأكيد الدفع` كـ
+`FilledButton` و`طباعة` كـ `OutlinedButton`) مبرر وظيفيًا لاختلاف المهمتين.
 
 ### 4. Design System Inventory
 
@@ -46,7 +50,8 @@
 
 ### 9. Visual Accessibility Observations
 
-- `UID-A11Y-001` (`E4 — Confirmed Pass`): نسبة التباين بين نص المبلغ الإجمالي `#1A1C1E` وخلفية البطاقة `#FFFFFF` هي `16.95:1` (`SC 1.4.3 Pass`).
+- `UID-A11Y-001` (`E4 — Confirmed Pass`): نسبة التباين بين نص المبلغ الإجمالي `#1A1C1E` وخلفية البطاقة `#FFFFFF` هي
+  `16.95:1` (`SC 1.4.3 Pass`).
 
 ### 10. Prioritized Remediation Plan
 
@@ -58,8 +63,10 @@
 
 ### 12. Limitations & Unverified Areas
 
-- **ما ثبتت سلامته ضمن النطاق:** بنية المسافات (`AppSpacing`)، الخصائص المنطقية (`EdgeInsetsDirectional`)، والتباين اللوني للأزواج الثابتة الـ `3`.
-- **ما لم يُفحص أصلًا:** لقطات الشاشة (`E2`) والتشغيل الفعلي (`E3`) وحالات `Focus` بلوحة المفاتيح؛ ولا يُفسر غياب الملاحظات هنا على أنه إثبات سلامة تشغيلية.
+- **ما ثبتت سلامته ضمن النطاق:** بنية المسافات (`AppSpacing`)، الخصائص المنطقية (`EdgeInsetsDirectional`)، والتباين
+  اللوني للأزواج الثابتة الـ `3`.
+- **ما لم يُفحص أصلًا:** لقطات الشاشة (`E2`) والتشغيل الفعلي (`E3`) وحالات `Focus` بلوحة المفاتيح؛ ولا يُفسر غياب
+  الملاحظات هنا على أنه إثبات سلامة تشغيلية.
 
 ---
 
@@ -67,7 +74,8 @@
 
 ### 1. Executive Summary
 
-تم تنفيذ تدقيق شامل (`Comprehensive Audit`) على شاشة إنشاء الطلب (`OrderCreatePage`) على `Flutter Web (RTL/LTR)`. تم رصد `2` اكتشاف مؤكد (`1 P0` و`1 P1`).
+تم تنفيذ تدقيق شامل (`Comprehensive Audit`) على شاشة إنشاء الطلب (`OrderCreatePage`) على `Flutter Web (RTL/LTR)`. تم رصد
+`2` اكتشاف مؤكد (`1 P0` و`1 P1`).
 
 ### 2. Audit Scope
 
@@ -98,15 +106,22 @@
 - **المعرّف:** `UID-001`
 - **الطبقة والمبدأ/المعيار:** `Layer 4 — Focus Not Obscured (WCAG 2.4.11 — Applicable)`
 - **الشدة والأولوية:** `High / P0`
-- **نوع الدليل ومستوى الثقة:** `E3 — Confirmed` (`Source`: Chrome DevTools Keyboard Walkthrough, `Tool & Version`: Chrome 131, `Test Environment`: `320×568 CSS px / RTL`, `Tested Scope`: مسار إرسال الطلب، `Result`: زر `إرسال الطلب` محجوب بالكامل خلف الشريط السفلي الثابت عند التركيز، `Limitations`: فُحص على متصفح سطح المكتب فقط).
-- **الموقع الدقيق:** شاشة `OrderCreatePage`، محدد العنصر `Key('submit_order_btn')`، خطوة إعادة الإنتاج: `Tab` متكرر حتى حقل الملاحظات ثم `Tab` للزر في عرض `320px`.
-- **الدليل الفعلي والأثر:** الشريط السفلي (`height: 64px`) يغطي الزر بالكامل (`100% obscured`) مما يمنع مستخدم لوحة المفاتيح من رؤية التركيز.
-- **المعالجة المقترحة:** إضافة `scrollPadding` بمقدار `80px` أو استدعاء `Scrollable.ensureVisible` عند `Focus` لضمان بقاء الزر ظاهرًا فوق الشريط الثابت.
+- **نوع الدليل ومستوى الثقة:** `E3 — Confirmed` (`Source`: Chrome DevTools Keyboard Walkthrough, `Tool & Version`:
+  Chrome 131, `Test Environment`: `320×568 CSS px / RTL`, `Tested Scope`: مسار إرسال الطلب، `Result`: زر `إرسال الطلب`
+  محجوب بالكامل خلف الشريط السفلي الثابت عند التركيز، `Limitations`: فُحص على متصفح سطح المكتب فقط).
+- **الموقع الدقيق:** شاشة `OrderCreatePage`، محدد العنصر `Key('submit_order_btn')`، خطوة إعادة الإنتاج: `Tab` متكرر حتى
+  حقل الملاحظات ثم `Tab` للزر في عرض `320px`.
+- **الدليل الفعلي والأثر:** الشريط السفلي (`height: 64px`) يغطي الزر بالكامل (`100% obscured`) مما يمنع مستخدم لوحة
+  المفاتيح من رؤية التركيز.
+- **المعالجة المقترحة:** إضافة `scrollPadding` بمقدار `80px` أو استدعاء `Scrollable.ensureVisible` عند `Focus` لضمان
+  بقاء الزر ظاهرًا فوق الشريط الثابت.
 
 - **المعرّف:** `UID-002`
 - **الطبقة والمبدأ/المعيار:** `Layer 2 — Design Tokens & Spacing`
 - **الشدة والأولوية:** `Medium / P1`
-- **نوع الدليل ومستوى الثقة:** `E1 — Confirmed` (`Source`: Static Code, `Tool & Version`: `ui-design-principles-auditor 2.9.2`, `Test Environment`: Dart AST/Text, `Tested Scope`: `order_create_page.dart`, `Result`: استخدام `EdgeInsets.all(13)` بدل `AppSpacing.md (16)`, `Limitations`: لا يشمل باقي الوحدات).
+- **نوع الدليل ومستوى الثقة:** `E1 — Confirmed` (`Source`: Static Code, `Tool & Version`: `ui-design-principles-auditor
+  2.9.2`, `Test Environment`: Dart AST/Text, `Tested Scope`: `order_create_page.dart`, `Result`: استخدام
+  `EdgeInsets.all(13)` بدل `AppSpacing.md (16)`, `Limitations`: لا يشمل باقي الوحدات).
 - **الموقع الدقيق:** `lib/features/orders/order_create_page.dart`، `OrderSummaryCard`، السطر `84`.
 - **الدليل الفعلي والأثر:** قيمة صلبة `13px` تكسر محاذاة الحافة اليسرى/اليمنى مقارنةً ببطاقة العميل (`16px`).
 - **المعالجة المقترحة:** استبدال `13` بـ `AppSpacing.md`.
@@ -138,7 +153,8 @@
 
 ### 1. Executive Summary
 
-تم تنفيذ تدقيق سريع (`Quick Audit`) ساكن (`E1` فقط) على شاشة التقارير المالية (`ReportsOverviewScreen`). رُصد اشتباهان (`1 Likely`, `1 Needs Verification`) دون الجزم بهما لغياب التشغيل الفعلي (`E3`) ولقطة الشاشة (`E2`).
+تم تنفيذ تدقيق سريع (`Quick Audit`) ساكن (`E1` فقط) على شاشة التقارير المالية (`ReportsOverviewScreen`). رُصد اشتباهان
+(`1 Likely`, `1 Needs Verification`) دون الجزم بهما لغياب التشغيل الفعلي (`E3`) ولقطة الشاشة (`E2`).
 
 ### 2. Audit Scope
 
@@ -168,7 +184,9 @@
 - **المعرّف:** `UID-003`
 - **الطبقة والمبدأ/المعيار:** `Layer 3 — RTL/LTR Adaptability`
 - **الشدة والأولوية:** `Medium / P2`
-- **نوع الدليل ومستوى الثقة:** `E1 — Likely` (`Source`: Static Code, `Tool & Version`: `ui-design-principles-auditor 2.9.2`, `Test Environment`: Static, `Tested Scope`: `reports_overview_screen.dart`, `Result`: استخدام `EdgeInsets.only(left: 16)` داخل صف عربي, `Limitations`: يحتاج تشغيل `E3` في وضع `RTL` لتأكيد الانعكاس الفعلي).
+- **نوع الدليل ومستوى الثقة:** `E1 — Likely` (`Source`: Static Code, `Tool & Version`: `ui-design-principles-auditor
+  2.9.2`, `Test Environment`: Static, `Tested Scope`: `reports_overview_screen.dart`, `Result`: استخدام
+  `EdgeInsets.only(left: 16)` داخل صف عربي, `Limitations`: يحتاج تشغيل `E3` في وضع `RTL` لتأكيد الانعكاس الفعلي).
 - **الموقع الدقيق:** `lib/features/reports/reports_overview_screen.dart`، `SalesMetricRow`، السطر `112`.
 - **الدليل الفعلي والأثر:** الهامش الثابت `left: 16` قد يظهر في الجانب الخاطئ عند تبديل الاتجاه إلى `RTL`.
 - **المعالجة المقترحة:** استبداله بـ `EdgeInsetsDirectional.only(start: 16)`.
@@ -179,17 +197,21 @@
 
 ### 9. Visual Accessibility Observations
 
-- نص العنوان فوق `LinearGradient` (`#1E88E5` إلى `#64B5F6`) لم يُحسب ذهنيًا؛ أُحيل إلى `Verification Requirements` (`E_GRADIENT_UNBOUNDED`).
+- نص العنوان فوق `LinearGradient` (`#1E88E5` إلى `#64B5F6`) لم يُحسب ذهنيًا؛ أُحيل إلى `Verification Requirements`
+  (`E_GRADIENT_UNBOUNDED`).
 
 ### 10. Prioritized Remediation Plan
 
-1. **`P2` (بعد التحقق):** تحويل `EdgeInsets.only(left: 16)` إلى `EdgeInsetsDirectional.only(start: 16)` (أولوية `P2` لكون الخلل `Medium` ومحصورًا في شاشة واحدة).
+1. **`P2` (بعد التحقق):** تحويل `EdgeInsets.only(left: 16)` إلى `EdgeInsetsDirectional.only(start: 16)` (أولوية `P2`
+   لكون الخلل `Medium` ومحصورًا في شاشة واحدة).
 
 ### 11. Verification Requirements
 
 - **`UID-003` (`E3`):** تشغيل الشاشة في وضع `RTL` والتحقق بصريًا من محاذاة `SalesMetricRow`.
-- **`UID-CTR-004` (`E3 + E4`):** استخراج أسوأ نقطة لونية خلف النص داخل منطقة التدرج وتمريرها عبر `check_contrast_bridge.py`.
+- **`UID-CTR-004` (`E3 + E4`):** استخراج أسوأ نقطة لونية خلف النص داخل منطقة التدرج وتمريرها عبر
+  `check_contrast_bridge.py`.
 
 ### 12. Limitations & Unverified Areas
 
-- غياب `E2` و`E3` يمنع الجزم بسلامة التخطيط أو التباين اللوني فوق التدرج؛ لذا صُنّفت الحالتان كـ `Likely` و`Needs Verification`.
+- غياب `E2` و`E3` يمنع الجزم بسلامة التخطيط أو التباين اللوني فوق التدرج؛ لذا صُنّفت الحالتان كـ `Likely` و`Needs
+  Verification`.

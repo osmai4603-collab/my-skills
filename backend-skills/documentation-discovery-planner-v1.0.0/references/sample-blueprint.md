@@ -1,10 +1,14 @@
 # Illustrative Documentation Blueprint (Fictional Example)
 
-> This example demonstrates format only. It is not a recommended structure for every project and contains no claim about a real repository.
+> This example demonstrates format only. It is not a recommended structure for every project and contains no claim about
+> a real repository.
 
 ## Executive assessment
 
-The fictional project has a clear user-facing purpose, but knowledge about its approval lifecycle and responsibility boundaries is scattered across implementation and tests. The highest-value documentation need is to explain the lifecycle and the rules that govern transitions. An integration overview is also needed because several independent participants rely on the same contract.
+The fictional project has a clear user-facing purpose, but knowledge about its approval lifecycle and responsibility
+boundaries is scattered across implementation and tests. The highest-value documentation need is to explain the
+lifecycle and the rules that govern transitions. An integration overview is also needed because several independent
+participants rely on the same contract.
 
 ## Conceptual map
 
@@ -22,8 +26,10 @@ The fictional project has a clear user-facing purpose, but knowledge about its a
 
 - **Reader need:** contributors and reviewers need to understand valid states, transitions, and who can cause them.
 - **Why document it:** misunderstanding transitions can produce invalid outcomes and inconsistent records.
-- **Required coverage:** state meanings, allowed transitions, actors, preconditions, rejection paths, cancellation, and unresolved reversal behavior.
-- **Evidence:** `workflow/review-flow` (implementation path, illustrative locator); `tests/review-lifecycle` (test group, illustrative locator).
+- **Required coverage:** state meanings, allowed transitions, actors, preconditions, rejection paths, cancellation, and
+  unresolved reversal behavior.
+- **Evidence:** `workflow/review-flow` (implementation path, illustrative locator); `tests/review-lifecycle` (test
+  group, illustrative locator).
 - **Evidence strength / confidence:** Strong / High for observed transitions; Low for reversal behavior.
 - **Existing coverage:** Partial.
 - **Canonical home:** proposed `docs/domain/request-review-lifecycle.md`.
@@ -36,7 +42,8 @@ The fictional project has a clear user-facing purpose, but knowledge about its a
 
 - **Reader need:** maintainers and integration owners need to know which participant owns each decision and record.
 - **Why document it:** unclear ownership can cause conflicting updates and incorrect assumptions about authority.
-- **Required coverage:** project responsibility, external responsibility, information ownership, contract, and failure/partial-completion behavior.
+- **Required coverage:** project responsibility, external responsibility, information ownership, contract, and
+  failure/partial-completion behavior.
 - **Evidence:** `integration/record-adapter` and `contracts/record-exchange` (illustrative locators).
 - **Evidence strength / confidence:** Moderate / Medium.
 - **Existing coverage:** Missing.

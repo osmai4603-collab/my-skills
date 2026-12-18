@@ -1,6 +1,7 @@
 # documentation-auditor
 
-**Version 2.0.0** — a reusable, domain-neutral skill for evidence-led documentation audits with explicit coverage, metrics, dependency analysis, risk triage, and report quality gates.
+**Version 2.0.0** — a reusable, domain-neutral skill for evidence-led documentation audits with explicit coverage,
+metrics, dependency analysis, risk triage, and report quality gates.
 
 ## Install
 
@@ -28,12 +29,19 @@ Copy the `documentation-auditor` directory into the skill directory supported by
 
 ## Use
 
-Invoke `documentation-auditor`, specify role and scope, and state whether the task is audit-only or authorized remediation. Audit-only remains the default. A full audit must produce a coverage matrix, applicable metrics, dependency analysis, evidence confidence, risk rationale, and a completed report gate. If scope cannot be fully inspected, the result must be labeled `PARTIAL`.
+Invoke `documentation-auditor`, specify role and scope, and state whether the task is audit-only or authorized
+remediation. Audit-only remains the default. A full audit must produce a coverage matrix, applicable metrics, dependency
+analysis, evidence confidence, risk rationale, and a completed report gate. If scope cannot be fully inspected, the
+result must be labeled `PARTIAL`.
 
 ## Upgrade notes
 
-This release preserves the original role model, audit dimensions, severity/disposition distinction, workflow intent, and safe-by-default behavior. It adds supporting protocols rather than replacing the skill's foundation. Metrics are not combined into an arbitrary overall score; unknown values are reported as `NOT MEASURED`.
+This release preserves the original role model, audit dimensions, severity/disposition distinction, workflow intent, and
+safe-by-default behavior. It adds supporting protocols rather than replacing the skill's foundation. Metrics are not
+combined into an arbitrary overall score; unknown values are reported as `NOT MEASURED`.
 
 ## Portability
 
-The skill does not assume a specific repository, product, language, framework, architecture, industry, or documentation folder name. It selects validation evidence appropriate to the workspace and reports limitations when evidence is unavailable.
+The skill does not assume a specific repository, product, language, framework, architecture, industry, or documentation
+folder name. It selects validation evidence appropriate to the workspace and reports limitations when evidence is
+unavailable.

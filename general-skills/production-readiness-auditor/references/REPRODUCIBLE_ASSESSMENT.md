@@ -18,9 +18,13 @@ Do not store secrets, personal data, or sensitive environment values in the fing
 
 ## 2. Reproduction record
 
-For each executed check, capture the command or job, prerequisites, inputs, environment, version, exit state, result summary, and known side effects. Prefer immutable logs or reports with stable identifiers. Record hashes for artifacts/reports when available and safe, but do not treat a hash as proof of correctness.
+For each executed check, capture the command or job, prerequisites, inputs, environment, version, exit state, result
+summary, and known side effects. Prefer immutable logs or reports with stable identifiers. Record hashes for
+artifacts/reports when available and safe, but do not treat a hash as proof of correctness.
 
-A check is reproducible when another authorized reviewer can follow the recorded procedure in an equivalent controlled context and obtain materially equivalent results. State differences in platform, data, timing, permissions, or external services that may affect reproduction.
+A check is reproducible when another authorized reviewer can follow the recorded procedure in an equivalent controlled
+context and obtain materially equivalent results. State differences in platform, data, timing, permissions, or external
+services that may affect reproduction.
 
 ## 3. Reassessment protocol
 
@@ -47,4 +51,5 @@ Compare assessments by stable Control IDs, Component IDs, Finding IDs, and metho
 - critical-gate regressions or improvements;
 - release candidate/environment differences.
 
-Never compare percentages alone. Explain changes in denominator, weights, control definitions, or assessment scope. A score increase does not prove readiness improved when critical gates regressed or evidence quality declined.
+Never compare percentages alone. Explain changes in denominator, weights, control definitions, or assessment scope. A
+score increase does not prove readiness improved when critical gates regressed or evidence quality declined.

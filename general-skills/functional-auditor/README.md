@@ -4,22 +4,35 @@
 > **Type:** Domain-neutral functional audit skill  
 > **Default mode:** Evidence-based, audit-only
 
-`functional-auditor` performs independent functional reviews of software products and business systems. It examines business capabilities, requirements, use cases, workflows, business rules, roles, validations, states, exceptions, outputs, integrations, and alignment between intended and implemented behavior.
+`functional-auditor` performs independent functional reviews of software products and business systems. It examines
+business capabilities, requirements, use cases, workflows, business rules, roles, validations, states, exceptions,
+outputs, integrations, and alignment between intended and implemented behavior.
 
-The skill is designed for real project reviews, but its findings remain bounded by the scope, sources, and verification actually available. It is not, by itself, an architecture, security, performance, operational, or production-readiness certification.
+The skill is designed for real project reviews, but its findings remain bounded by the scope, sources, and verification
+actually available. It is not, by itself, an architecture, security, performance, operational, or production-readiness
+certification.
 
 ## 1. Version 1.2.0 changes
 
 This release preserves the core review approach and adds an explicit assessment architecture:
 
-- **Functional completeness model:** canonical capability statuses, verification gates, roll-up rules, optional scoring constraints, and functional readiness verdicts.
-- **Evidence and traceability model:** stable IDs, evidence classes, evidence registers, claim boundaries, and bidirectional traceability.
-- **Sampling, confidence, and severity guide:** risk-based sample selection, confidence criteria, severity/priority separation, and sampling disclosure.
-- **Domain extension architecture:** optional commercial and financial-accounting review prompts plus a reusable extension template.
-- **Project Type Profiles:** a composable profile layer for frontend, backend, full-stack, API/integration, mobile, library/SDK, and data-pipeline projects. Profiles adapt evidence discovery and scenario emphasis without prescribing product requirements. Profile-selection confidence is recorded separately from audit findings and product quality.
-- **Profile selection model:** evidence-led audit-unit selection, profile composition, applicability states, user-scope precedence, topology separation, and no-profile fallback.
-- **Skill QA suite:** 22 synthetic regression cases, including profile selection, scope boundaries, profile composition, and separation from domain extensions.
-- **Updated workflow, checklist, and report template:** explicit profile selection, applicability records, artifact requirements, and readiness boundaries.
+- **Functional completeness model:** canonical capability statuses, verification gates, roll-up rules, optional scoring
+  constraints, and functional readiness verdicts.
+- **Evidence and traceability model:** stable IDs, evidence classes, evidence registers, claim boundaries, and
+  bidirectional traceability.
+- **Sampling, confidence, and severity guide:** risk-based sample selection, confidence criteria, severity/priority
+  separation, and sampling disclosure.
+- **Domain extension architecture:** optional commercial and financial-accounting review prompts plus a reusable
+  extension template.
+- **Project Type Profiles:** a composable profile layer for frontend, backend, full-stack, API/integration, mobile,
+  library/SDK, and data-pipeline projects. Profiles adapt evidence discovery and scenario emphasis without prescribing
+  product requirements. Profile-selection confidence is recorded separately from audit findings and product quality.
+- **Profile selection model:** evidence-led audit-unit selection, profile composition, applicability states, user-scope
+  precedence, topology separation, and no-profile fallback.
+- **Skill QA suite:** 22 synthetic regression cases, including profile selection, scope boundaries, profile composition,
+  and separation from domain extensions.
+- **Updated workflow, checklist, and report template:** explicit profile selection, applicability records, artifact
+  requirements, and readiness boundaries.
 
 ## 2. Package structure
 
@@ -84,11 +97,15 @@ Do not install only `SKILL.md`; full audits depend on the reference models and r
 
 ## 4. Use
 
-Invoke `functional-auditor`, identify the project/repository and scope, and select a role if needed. The default mode is audit-only and does not modify files.
+Invoke `functional-auditor`, identify the project/repository and scope, and select a role if needed. The default mode is
+audit-only and does not modify files.
 
-For a full audit, the skill must apply the three assessment models, Project Type Profile selection model, checklist, and report template referenced in `SKILL.md`. For a focused review, only the relevant models need to be loaded, but the evidence standard remains unchanged.
+For a full audit, the skill must apply the three assessment models, Project Type Profile selection model, checklist, and
+report template referenced in `SKILL.md`. For a focused review, only the relevant models need to be loaded, but the
+evidence standard remains unchanged.
 
-When the project's domain is established and a matching extension exists, load that extension and identify its version in the report. Extensions provide review prompts, not assumed business policies.
+When the project's domain is established and a matching extension exists, load that extension and identify its version
+in the report. Extensions provide review prompts, not assumed business policies.
 
 Example:
 
@@ -119,14 +136,22 @@ The canonical capability statuses are:
 - `Blocked`
 - `Not Applicable`
 
-A numeric score never overrides an uncovered critical requirement or mandatory scenario. Functional readiness does not imply production readiness. Production signoff requires separate technical, security, performance, deployment, and operational evidence.
+A numeric score never overrides an uncovered critical requirement or mandatory scenario. Functional readiness does not
+imply production readiness. Production signoff requires separate technical, security, performance, deployment, and
+operational evidence.
 
 ## 7. Quality assurance
 
-The `qa/` directory contains 22 synthetic cases covering evidence discipline, policy ambiguity, source conflicts, test skips, traceability, sampling, domain-specific restraint, and correct Project Type Profile selection/application. It also provides a run-record template and a repeatability protocol.
+The `qa/` directory contains 22 synthetic cases covering evidence discipline, policy ambiguity, source conflicts, test
+skips, traceability, sampling, domain-specific restraint, and correct Project Type Profile selection/application. It
+also provides a run-record template and a repeatability protocol.
 
-The suite must be run and recorded before claiming that a skill revision passed QA. A pass applies only to the tested cases and evaluated environment; it is not a general certification.
+The suite must be run and recorded before claiming that a skill revision passed QA. A pass applies only to the tested
+cases and evaluated environment; it is not a general certification.
 
 ## 8. Portability
 
-The core skill does not assume an industry, product, language, framework, database, deployment platform, or documentation structure. Project Type Profiles adapt the audit to product shape; domain-specific prompts remain a separate optional layer. Neither profiles nor extensions create unapproved requirements. When sources are silent or conflict, the auditor reports the gap or decision required rather than silently inventing policy.
+The core skill does not assume an industry, product, language, framework, database, deployment platform, or
+documentation structure. Project Type Profiles adapt the audit to product shape; domain-specific prompts remain a
+separate optional layer. Neither profiles nor extensions create unapproved requirements. When sources are silent or
+conflict, the auditor reports the gap or decision required rather than silently inventing policy.

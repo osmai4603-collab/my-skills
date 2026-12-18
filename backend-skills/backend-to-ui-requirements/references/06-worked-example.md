@@ -1,12 +1,14 @@
 # Worked Example — Fictional Service Request System
 
-This example is fictional and demonstrates the reasoning pattern only. It is not a recommendation for a specific product or a claim about any real backend.
+This example is fictional and demonstrates the reasoning pattern only. It is not a recommendation for a specific product
+or a claim about any real backend.
 
 ## 1. Observed backend evidence
 
 Assume repository inspection finds:
 
-- A `CreateRequest` application operation that accepts a customer reference, request category, description, and optional supporting document reference.
+- A `CreateRequest` application operation that accepts a customer reference, request category, description, and optional
+  supporting document reference.
 - A domain rule that a request begins in `Draft` and can be submitted only when category and description are valid.
 - A `SubmitRequest` operation that transitions `Draft` to `Submitted` and records the submitting actor and time.
 - A review policy that permits assigned reviewers to view and decide submitted requests.
@@ -33,7 +35,8 @@ Do not add an edit action to the submitted request UI based on convention.
 ### WF-001 — Create and submit a request
 
 - Actor: customer or other confirmed request creator.
-- Main path: open new request → enter category and description → optionally attach a supported document → save draft → review details → submit.
+- Main path: open new request → enter category and description → optionally attach a supported document → save draft →
+  review details → submit.
 - Rule: submission is allowed only when required fields pass validation.
 - Result: request becomes `Submitted` and records actor/time.
 - Failure paths: field validation failure; submission failure; uncertain timeout outcome.
@@ -58,24 +61,33 @@ Do not add an edit action to the submitted request UI based on convention.
 | `SCR-004` Assigned review queue | Find work assigned to the reviewer | Only include if a query for assigned work is confirmed |
 | `SCR-005` Review decision interaction | Approve or reject with the required reason | Enforces assignment and rejection rules |
 
-Note: a list or queue screen is conditional if the required read/query capability has not been confirmed. It must not be invented just because it is a common pattern.
+Note: a list or queue screen is conditional if the required read/query capability has not been confirmed. It must not be
+invented just because it is a common pattern.
 
 ## 5. Example UI requirements
 
 **UIR-001 — Draft creation**  
-When an authorized request creator starts a new request, the interface shall provide the fields supported by the create contract and identify which fields are required. The interface shall preserve optionality as defined by the backend contract. [EVD-001]
+When an authorized request creator starts a new request, the interface shall provide the fields supported by the create
+contract and identify which fields are required. The interface shall preserve optionality as defined by the backend
+contract. [EVD-001]
 
 **UIR-002 — Submission eligibility**  
-For a draft request, the interface shall allow submission only when the required values are present and valid according to the confirmed business rules. The backend remains authoritative and any server-side rejection shall be presented as a recoverable validation or business-rule outcome where possible. [EVD-002, EVD-003]
+For a draft request, the interface shall allow submission only when the required values are present and valid according
+to the confirmed business rules. The backend remains authoritative and any server-side rejection shall be presented as a
+recoverable validation or business-rule outcome where possible. [EVD-002, EVD-003]
 
 **UIR-003 — Assigned reviewer action**  
-The interface shall offer decision actions only to a reviewer who is authorized for the request. It shall handle a permission rejection if assignment changes after the request is displayed. [EVD-004, EVD-005]
+The interface shall offer decision actions only to a reviewer who is authorized for the request. It shall handle a
+permission rejection if assignment changes after the request is displayed. [EVD-004, EVD-005]
 
 **UIR-004 — Rejection reason**  
-When a reviewer chooses to reject a request, the interface shall require a reason before submission and present any server-side reason validation clearly. [EVD-006]
+When a reviewer chooses to reject a request, the interface shall require a reason before submission and present any
+server-side reason validation clearly. [EVD-006]
 
 **GAP-001 — Post-submission correction**  
-The inspected backend evidence does not establish a supported edit, recall, or amendment workflow after submission. The product owner must decide whether submitted information is immutable or whether an amendment capability is required. Do not show post-submission editing until this is resolved.
+The inspected backend evidence does not establish a supported edit, recall, or amendment workflow after submission. The
+product owner must decide whether submitted information is immutable or whether an amendment capability is required. Do
+not show post-submission editing until this is resolved.
 
 ## 6. Example state and error coverage
 
@@ -102,7 +114,8 @@ The analyst did not map each backend operation to a screen. Instead, the analyst
 
 ## 8. Example coverage, contract, validation, and delivery controls (v1.1.0)
 
-The following records illustrate the new controls. In a real analysis, source paths and outcomes must come from the inspected project; these IDs and values remain fictional.
+The following records illustrate the new controls. In a real analysis, source paths and outcomes must come from the
+inspected project; these IDs and values remain fictional.
 
 ### Discovery coverage excerpt
 
@@ -112,7 +125,8 @@ The following records illustrate the new controls. In a real analysis, source pa
 | `COV-002` | Assigned-review query | In scope | Partial | `OPR-003`, `WF-002` | Pagination behavior not established |
 | `COV-003` | Post-submission amendment | Unknown scope | Not found after bounded search | `GAP-002` | Search boundary and sources must be named in a real report |
 
-The analyst must not infer that no amendment capability exists everywhere merely because it was not found in the inspected sources.
+The analyst must not infer that no amendment capability exists everywhere merely because it was not found in the
+inspected sources.
 
 ### Contract readiness excerpt
 
@@ -122,7 +136,8 @@ The analyst must not infer that no amendment capability exists everywhere merely
 | `OPR-002 SubmitRequest` | Submit a draft | Blocked for blind retry | Result transition is evidenced; no safe idempotency/status-reconciliation behavior is established |
 | `OPR-003 AssignedReviewQuery` | Populate reviewer queue | Conditional | Assignment filtering is evidenced; pagination and stable ordering need confirmation |
 
-A contract can be suitable for a limited use and blocked for another. Do not turn unknown retry behavior into a frontend retry instruction.
+A contract can be suitable for a limited use and blocked for another. Do not turn unknown retry behavior into a frontend
+retry instruction.
 
 ### Stakeholder validation and priority excerpt
 
@@ -135,7 +150,9 @@ A contract can be suitable for a limited use and blocked for another. Do not tur
 
 **AC-022 — Reject a duplicate/uncertain submission safely**
 
-Given a user submitted a request and the response outcome is unknown, when the user returns to the workflow, then the interface shall use a verified status/reconciliation capability before offering a repeat submission. If that capability is not available, the repeat action remains blocked and the contract gap is escalated.
+Given a user submitted a request and the response outcome is unknown, when the user returns to the workflow, then the
+interface shall use a verified status/reconciliation capability before offering a repeat submission. If that capability
+is not available, the repeat action remains blocked and the contract gap is escalated.
 
 ### Traceability reconciliation excerpt
 
@@ -151,7 +168,9 @@ The example demonstrates controls only; it does not imply that its fictional bac
 
 ## 9. Complete evidence-to-handoff walkthrough (v1.2.0)
 
-This expanded walkthrough demonstrates the canonical records and their relationships. All records below are fictional. The example source locations are illustrative labels, not claims about a real repository. In an actual analysis, replace them with exact inspected paths, symbols, revisions, and source limitations.
+This expanded walkthrough demonstrates the canonical records and their relationships. All records below are fictional.
+The example source locations are illustrative labels, not claims about a real repository. In an actual analysis, replace
+them with exact inspected paths, symbols, revisions, and source limitations.
 
 ### 9.1 Canonical evidence register excerpt
 
@@ -188,7 +207,9 @@ Example field records (abbreviated):
 | `FLD-006` | `CTR-003` | Request: `decision` | Approval or rejection choice | Allowed values: `Approve`, `Reject` |
 | `FLD-007` | `CTR-003` | Request: `reason` | Explanation for rejection | Required when decision is `Reject` |
 
-No response identifier is assigned an `FLD` ID in this example because the fictional evidence above does not establish one; confirm the response contract before creating the field record. The use of a separate `FLD` for request and response semantics is intentional. Do not reuse one field ID merely because names match.
+No response identifier is assigned an `FLD` ID in this example because the fictional evidence above does not establish
+one; confirm the response contract before creating the field record. The use of a separate `FLD` for request and
+response semantics is intentional. Do not reuse one field ID merely because names match.
 
 ### 9.3 Need, workflow, screen, and requirement chain
 
@@ -217,31 +238,36 @@ No response identifier is assigned an `FLD` ID in this example because the ficti
 
 - **Given** an authorized request creator opens the creation flow,
 - **When** the creator enters a category and description,
-- **Then** the interface shall validate and present those values according to the evidenced contract rules, and shall not invent additional required fields.
+- **Then** the interface shall validate and present those values according to the evidenced contract rules, and shall
+  not invent additional required fields.
 
 **AC-002 — Submission eligibility**
 
 - **Given** a request is in `Draft`,
 - **When** the creator attempts to submit it,
-- **Then** the interface shall enable the action only when known submission prerequisites are satisfied and shall still handle authoritative server-side rejection.
+- **Then** the interface shall enable the action only when known submission prerequisites are satisfied and shall still
+  handle authoritative server-side rejection.
 
 **AC-003 — Unknown submission outcome**
 
 - **Given** a submission request was sent but the client did not receive a definitive result,
 - **When** the user returns to the workflow,
-- **Then** the interface shall not blindly repeat the command; it shall use a verified status/reconciliation operation if one exists, otherwise keep repeat submission blocked and expose the contract gap.
+- **Then** the interface shall not blindly repeat the command; it shall use a verified status/reconciliation operation
+  if one exists, otherwise keep repeat submission blocked and expose the contract gap.
 
 **AC-004 — Assignment revoked after load**
 
 - **Given** an assigned reviewer has loaded a request,
 - **When** the assignment is revoked before the reviewer submits a decision,
-- **Then** the backend denial shall be handled without presenting the decision as successful or exposing restricted details.
+- **Then** the backend denial shall be handled without presenting the decision as successful or exposing restricted
+  details.
 
 **AC-005 — Rejection reason required**
 
 - **Given** an authorized reviewer selects `Reject`,
 - **When** the reviewer attempts to submit without a reason,
-- **Then** the interface shall prevent the incomplete submission and identify the reason field; the backend remains authoritative.
+- **Then** the interface shall prevent the incomplete submission and identify the reason field; the backend remains
+  authoritative.
 
 ### 9.6 Evidence-to-handoff trace row
 
@@ -260,4 +286,5 @@ No response identifier is assigned an `FLD` ID in this example because the ficti
 | Contract/readiness consistency | Conditional | Unknown retry, queue, response, and concurrency semantics remain blockers/conditions |
 | Overall pack result | Not ready for full implementation handoff | This excerpt is deliberately incomplete and must not be represented as a passed full pack |
 
-This walkthrough shows a full trace path for selected behaviors while retaining the distinction between backend proof, user validation, contract readiness, and release approval.
+This walkthrough shows a full trace path for selected behaviors while retaining the distinction between backend proof,
+user validation, contract readiness, and release approval.

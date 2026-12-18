@@ -1,6 +1,8 @@
 # Documentation Concept Discovery Catalog
 
-Use this catalog to avoid blind spots. It is not a required folder structure, and not every category belongs in every project. A category becomes a documentation candidate only when the project contains meaningful knowledge in that area and the value test supports preserving it.
+Use this catalog to avoid blind spots. It is not a required folder structure, and not every category belongs in every
+project. A category becomes a documentation candidate only when the project contains meaningful knowledge in that area
+and the value test supports preserving it.
 
 | Discovery area | Candidate concepts | Questions a durable document should answer |
 | --- | --- | --- |
@@ -41,7 +43,8 @@ Do not automatically propose pages for:
 - Temporary debugging notes with no durable operational or historical value.
 - Repeated copies of material already owned by an authoritative document.
 
-These details may still belong in generated reference material, inline explanations, a source schema, an operations runbook, or a focused section of a broader conceptual document.
+These details may still belong in generated reference material, inline explanations, a source schema, an operations
+runbook, or a focused section of a broader conceptual document.
 
 ## Distinguish concept, reference, procedure, and decision
 

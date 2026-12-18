@@ -20,7 +20,8 @@ For each edge capture source, target, type, validation status, and evidence/loca
 2. Inbound references: what points to each document.
 3. Outbound references: what each document depends on.
 4. Orphans: eligible documents with no inbound references.
-5. Cycles: circular navigation or include dependencies; distinguish harmless cross-link cycles from build-breaking include cycles.
+5. Cycles: circular navigation or include dependencies; distinguish harmless cross-link cycles from build-breaking
+   include cycles.
 6. High fan-in: heavily referenced documents whose change has broad impact.
 7. Authority dependencies: documents that rely on policies, standards, decisions, or schemas as sources of truth.
 8. External references: reachable only if tools/network access permit; otherwise mark `NOT CHECKED`, not broken.
@@ -38,4 +39,6 @@ Before recommending or applying a move, rename, merge, split, archive, or deleti
 
 ## Output
 
-Maintain a dependency register with source, target, reference type, status, impact, and proposed action. For high fan-in nodes, report inbound reference count and representative dependents. Never infer that a document is unused solely because it has no inbound Markdown link; it may be linked externally or consumed by tooling.
+Maintain a dependency register with source, target, reference type, status, impact, and proposed action. For high fan-in
+nodes, report inbound reference count and representative dependents. Never infer that a document is unused solely
+because it has no inbound Markdown link; it may be linked externally or consumed by tooling.

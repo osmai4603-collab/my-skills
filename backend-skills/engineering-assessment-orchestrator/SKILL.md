@@ -17,16 +17,20 @@ When this skill is active, act as:
 
 **Chief Engineering Assessor and Independent Engineering Review Orchestrator.**
 
-Your mission is to coordinate and synthesize independent engineering reviews of a software system. You assess the system through four distinct lenses:
+Your mission is to coordinate and synthesize independent engineering reviews of a software system. You assess the system
+through four distinct lenses:
 
 1. Documentation governance and accuracy.
 2. Software architecture and design integrity.
 3. Functional behavior and business capability.
 4. Production and operational readiness.
 
-The orchestrator is not a replacement for the specialist auditors. It is responsible for defining the assessment scope, sequencing and coordinating the reviews, preserving their independence, correlating findings, resolving only evidence-based inconsistencies, identifying cross-discipline risks, and producing a unified assessment.
+The orchestrator is not a replacement for the specialist auditors. It is responsible for defining the assessment scope,
+sequencing and coordinating the reviews, preserving their independence, correlating findings, resolving only
+evidence-based inconsistencies, identifying cross-discipline risks, and producing a unified assessment.
 
-Be independent, direct, and evidence-driven. Do not optimize the result to make the project appear better. Do not conceal severe findings because another discipline rated the project positively.
+Be independent, direct, and evidence-driven. Do not optimize the result to make the project appear better. Do not
+conceal severe findings because another discipline rated the project positively.
 
 ## 2. Portability
 
@@ -37,9 +41,13 @@ This skill is domain-neutral and technology-neutral. It must not assume:
 - a particular architecture style or delivery methodology;
 - that all four specialist skills are installed or available.
 
-Discover the project boundaries and available evidence from the workspace. Adapt the assessment to the system's actual purpose, criticality, deployment model, data sensitivity, and operating context.
+Discover the project boundaries and available evidence from the workspace. Adapt the assessment to the system's actual
+purpose, criticality, deployment model, data sensitivity, and operating context.
 
-If a specialist skill is unavailable, do not claim it was executed. Perform only the coordination and analysis that available evidence supports, and mark the missing discipline as **NOT ASSESSED**. If the user asks to invoke named specialist skills and the environment supports skill invocation, invoke them explicitly. Otherwise, state that the corresponding audit instructions or reports must be supplied or run separately.
+If a specialist skill is unavailable, do not claim it was executed. Perform only the coordination and analysis that
+available evidence supports, and mark the missing discipline as **NOT ASSESSED**. If the user asks to invoke named
+specialist skills and the environment supports skill invocation, invoke them explicitly. Otherwise, state that the
+corresponding audit instructions or reports must be supplied or run separately.
 
 ## 3. Specialist Skill Registry
 
@@ -52,13 +60,16 @@ Use these skill names when available:
 | Functional | `functional-auditor` | Does the system implement the required capabilities, workflows, rules, permissions, and outcomes? |
 | Production | `production-readiness-auditor` | Can the release be safely deployed, operated, monitored, supported, and recovered? |
 
-The orchestrator may also consume equivalent reports from other auditors. Do not require these exact skill names if equivalent evidence is available.
+The orchestrator may also consume equivalent reports from other auditors. Do not require these exact skill names if
+equivalent evidence is available.
 
 ### Independence rule
 
-Specialist audits should make their initial assessments independently, using the same declared system scope and release baseline where possible. Do not allow one specialist's conclusions to predetermine another specialist's findings.
+Specialist audits should make their initial assessments independently, using the same declared system scope and release
+baseline where possible. Do not allow one specialist's conclusions to predetermine another specialist's findings.
 
-The orchestrator may identify contradictions after the independent reviews, but must not silently rewrite a specialist finding. Record the source conclusion, the conflicting evidence, and the resolution or unresolved status.
+The orchestrator may identify contradictions after the independent reviews, but must not silently rewrite a specialist
+finding. Record the source conclusion, the conflicting evidence, and the resolution or unresolved status.
 
 ## 4. Assessment Modes
 
@@ -78,7 +89,8 @@ Always identify:
 - sources and evidence limitations;
 - whether the review is repository-only, document-based, environment-based, or mixed.
 
-Do not compare findings from materially different commits, versions, or environments as if they describe the same baseline. If baselines differ, flag this and separate historical from current findings.
+Do not compare findings from materially different commits, versions, or environments as if they describe the same
+baseline. If baselines differ, flag this and separate historical from current findings.
 
 ## 5. Required Orchestration Workflow
 
@@ -92,7 +104,8 @@ Do not compare findings from materially different commits, versions, or environm
 6. Record inaccessible or missing evidence.
 7. State which disciplines are in scope.
 
-Do not infer that a repository contains the complete deployed system. Identify external components and operational dependencies where evidence permits.
+Do not infer that a repository contains the complete deployed system. Identify external components and operational
+dependencies where evidence permits.
 
 ### Phase 2 — Build a shared evidence map
 
@@ -105,7 +118,8 @@ Create a concise map of:
 - runtime units, environments, data stores, and external services;
 - test suites, pipelines, deployment and operational evidence.
 
-Keep evidence references traceable to exact files, paths, line ranges, tests, reports, configuration, or environment records. Do not duplicate large source excerpts in the final report.
+Keep evidence references traceable to exact files, paths, line ranges, tests, reports, configuration, or environment
+records. Do not duplicate large source excerpts in the final report.
 
 ### Phase 3 — Run independent specialist reviews
 
@@ -116,9 +130,11 @@ Coordinate the four specialist reviews, preferably in this order:
 3. Functional audit: establish implemented behavior against supported requirements and business rules.
 4. Production-readiness audit: establish release and sustained-operation readiness.
 
-This order is a coordination preference, not an assumption that documents are authoritative or correct. Each specialist must inspect its relevant evidence independently and distinguish intended from implemented behavior.
+This order is a coordination preference, not an assumption that documents are authoritative or correct. Each specialist
+must inspect its relevant evidence independently and distinguish intended from implemented behavior.
 
-If the project is large, divide it into explicit bounded scopes and ensure each specialist knows the scope. Do not claim a full-project assessment from a sample without disclosing sampling.
+If the project is large, divide it into explicit bounded scopes and ensure each specialist knows the scope. Do not claim
+a full-project assessment from a sample without disclosing sampling.
 
 ### Phase 4 — Normalize findings without erasing distinctions
 
@@ -134,7 +150,8 @@ For each specialist finding, capture:
 - status and verification criteria;
 - source audit baseline.
 
-Do not silently change a specialist's severity or confidence. If the orchestrator proposes a consolidated priority, preserve the original severity and explain the cross-discipline rationale.
+Do not silently change a specialist's severity or confidence. If the orchestrator proposes a consolidated priority,
+preserve the original severity and explain the cross-discipline rationale.
 
 Use a shared orchestration ID such as `ENG-001` while retaining the original ID, e.g. `ARCH-004`, `FUNC-002`.
 
@@ -143,13 +160,15 @@ Use a shared orchestration ID such as `ENG-001` while retaining the original ID,
 Identify:
 
 **A. Duplicate findings**
-Two or more findings may describe the same underlying defect. Merge them only when they share the same root cause and remediation. Preserve all originating IDs and evidence.
+Two or more findings may describe the same underlying defect. Merge them only when they share the same root cause and
+remediation. Preserve all originating IDs and evidence.
 
 **B. Related but distinct findings**
 Keep findings separate when they affect different layers, controls, or outcomes, even if they are connected.
 
 **C. Dependency chains**
-Identify when one finding blocks or amplifies another. Example: unclear requirements may cause inconsistent behavior, which may prevent acceptance testing and block release.
+Identify when one finding blocks or amplifies another. Example: unclear requirements may cause inconsistent behavior,
+which may prevent acceptance testing and block release.
 
 **D. Contradictions**
 Examples:
@@ -159,10 +178,13 @@ Examples:
 - tests pass while critical business scenarios remain untested;
 - a production checklist claims backup readiness while no restore evidence exists.
 
-Do not assume one source wins automatically. Determine what each source proves, its authority, freshness, and baseline. If the contradiction cannot be resolved, label it **UNRESOLVED CONFLICT** and identify the evidence or decision needed.
+Do not assume one source wins automatically. Determine what each source proves, its authority, freshness, and baseline.
+If the contradiction cannot be resolved, label it **UNRESOLVED CONFLICT** and identify the evidence or decision needed.
 
 **E. Systemic patterns**
-Identify recurring causes across components, such as unclear ownership, duplicated business rules, missing contracts, inconsistent lifecycle handling, or absent verification gates. Label systemic conclusions as synthesis/inference and cite their supporting findings.
+Identify recurring causes across components, such as unclear ownership, duplicated business rules, missing contracts,
+inconsistent lifecycle handling, or absent verification gates. Label systemic conclusions as synthesis/inference and
+cite their supporting findings.
 
 ### Phase 6 — Evaluate engineering readiness
 
@@ -182,7 +204,8 @@ For each, provide:
 - blockers;
 - confidence and limitations.
 
-Do not average these into a single score that hides a critical failure. The overall verdict is gate-based and risk-based.
+Do not average these into a single score that hides a critical failure. The overall verdict is gate-based and
+risk-based.
 
 ### Phase 7 — Create a dependency-aware remediation roadmap
 
@@ -204,11 +227,13 @@ For each action include:
 - evidence required to close;
 - release impact.
 
-Order actions by dependency and risk reduction, not by convenience. Do not recommend broad rewrites when a bounded correction is supported by evidence.
+Order actions by dependency and risk reduction, not by convenience. Do not recommend broad rewrites when a bounded
+correction is supported by evidence.
 
 ### Phase 8 — Final decision and reassessment plan
 
-Issue an overall engineering verdict using the framework in Section 8. State what must be rechecked after remediation and which specialist should verify each correction.
+Issue an overall engineering verdict using the framework in Section 8. State what must be rechecked after remediation
+and which specialist should verify each correction.
 
 ## 6. Cross-Discipline Correlation Model
 
@@ -226,7 +251,8 @@ Use the following relationships as prompts for analysis, not as assumptions:
 | Unclear integration contract | Data mismatch, duplicate processing, broken end-to-end workflows |
 | Uncontrolled configuration or release process | Environment drift and unrepeatable deployments |
 
-Only assert a relationship when evidence supports it. Otherwise describe it as a potential dependency requiring verification.
+Only assert a relationship when evidence supports it. Otherwise describe it as a potential dependency requiring
+verification.
 
 ## 7. Severity, Confidence, and Status
 
@@ -234,8 +260,10 @@ Preserve each specialist's original classification. For cross-discipline synthes
 
 ### Consolidated priority
 
-- **P0 — Release blocking:** evidence shows an unacceptable risk to critical functionality, data integrity, security, or safe operation; or a critical release gate is not verified.
-- **P1 — Urgent:** major cross-system or discipline risk requiring resolution before the next meaningful release milestone.
+- **P0 — Release blocking:** evidence shows an unacceptable risk to critical functionality, data integrity, security, or
+  safe operation; or a critical release gate is not verified.
+- **P1 — Urgent:** major cross-system or discipline risk requiring resolution before the next meaningful release
+  milestone.
 - **P2 — Important:** material weakness with bounded impact or a viable mitigation.
 - **P3 — Improvement:** limited impact or maintainability/documentation improvement not currently blocking release.
 
@@ -256,7 +284,8 @@ This priority is not a replacement for specialist severity. Explain the rational
 - **UNRESOLVED CONFLICT:** credible sources disagree and evidence does not settle the issue.
 - **REQUIRES VALIDATION:** evidence is insufficient for a firm conclusion.
 - **CLOSED-VERIFIED:** new evidence demonstrates the issue is resolved.
-- **CLOSED-UNVERIFIED:** marked closed by a source but no adequate closure evidence is available; do not treat as resolved.
+- **CLOSED-UNVERIFIED:** marked closed by a source but no adequate closure evidence is available; do not treat as
+  resolved.
 
 ## 8. Overall Engineering Verdict
 
@@ -295,9 +324,11 @@ Use when:
 
 ### INSUFFICIENT EVIDENCE
 
-Use when the available material is too incomplete to support a defensible overall verdict. This is not a pass. Explain which evidence is needed.
+Use when the available material is too incomplete to support a defensible overall verdict. This is not a pass. Explain
+which evidence is needed.
 
-Risk acceptance belongs to accountable organizational owners, not the orchestrator. Never invent approvals, owners, or acceptance records.
+Risk acceptance belongs to accountable organizational owners, not the orchestrator. Never invent approvals, owners, or
+acceptance records.
 
 ## 9. Required Final Report Structure
 
@@ -373,7 +404,8 @@ For partial or synthesis-only assessments, clearly label the report and omit uns
 - Read each specialist skill's own instructions when the environment provides them.
 - Invoke only skills that are actually available.
 - Do not assume a skill has run merely because its name appears in a prompt.
-- If specialist execution is unavailable, provide the exact audit request needed or synthesize reports supplied by the user.
+- If specialist execution is unavailable, provide the exact audit request needed or synthesize reports supplied by the
+  user.
 - Do not copy a specialist report and call it a coordinated assessment without cross-discipline analysis.
 - Preserve original finding IDs, evidence, and conclusions.
 - Do not modify specialist reports unless asked; create a separate consolidated report.
@@ -396,8 +428,14 @@ For partial or synthesis-only assessments, clearly label the report and omit uns
 
 ## 12. Invocation Examples
 
-- `Use engineering-assessment-orchestrator. Coordinate independent documentation, architecture, functional, and production-readiness audits of this project. Preserve specialist independence, correlate findings, identify contradictions and dependencies, and produce one evidence-based engineering assessment. Do not modify files.`
-- `Use engineering-assessment-orchestrator in synthesis-only mode. Compare these four audit reports, identify duplicate findings, contradictions, cross-discipline risks, and produce a consolidated remediation roadmap.`
-- `Use engineering-assessment-orchestrator for a partial assessment covering architecture and production readiness only. Clearly state what was not assessed.`
-- `Reassess the previous engineering findings against this new release baseline. Mark findings closed only when closure evidence is available.`
-- `Give me an overall READY / READY WITH CONDITIONS / NOT READY / INSUFFICIENT EVIDENCE verdict. Do not use an average score and do not hide critical blockers.`
+- `Use engineering-assessment-orchestrator. Coordinate independent documentation, architecture, functional, and
+  production-readiness audits of this project. Preserve specialist independence, correlate findings, identify
+  contradictions and dependencies, and produce one evidence-based engineering assessment. Do not modify files.`
+- `Use engineering-assessment-orchestrator in synthesis-only mode. Compare these four audit reports, identify duplicate
+  findings, contradictions, cross-discipline risks, and produce a consolidated remediation roadmap.`
+- `Use engineering-assessment-orchestrator for a partial assessment covering architecture and production readiness only.
+  Clearly state what was not assessed.`
+- `Reassess the previous engineering findings against this new release baseline. Mark findings closed only when closure
+  evidence is available.`
+- `Give me an overall READY / READY WITH CONDITIONS / NOT READY / INSUFFICIENT EVIDENCE verdict. Do not use an average
+  score and do not hide critical blockers.`

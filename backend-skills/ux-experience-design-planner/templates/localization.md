@@ -39,7 +39,8 @@ Do not infer the initial or legal locale solely from language, location, currenc
 | Data type | Arabic locale rule | English locale rule | Market/user setting dependency | Source/decision status |
 | --- | --- | --- | --- | --- |
 
-Include dates, times, numbers, currency, units, calendars, week start, pluralization, and names only as relevant. Keep currency, country, and calendar decisions explicit and evidence-based.
+Include dates, times, numbers, currency, units, calendars, week start, pluralization, and names only as relevant. Keep
+currency, country, and calendar decisions explicit and evidence-based.
 
 ## 5. Terminology and translation governance
 

@@ -8,11 +8,13 @@
 
 ## 1. Purpose and intended project shape
 
-For ETL/ELT, batch, streaming, event-processing, ingestion, transformation, and scheduled data workflows where the core product outcome is a derived or transported dataset/event stream.
+For ETL/ELT, batch, streaming, event-processing, ingestion, transformation, and scheduled data workflows where the core
+product outcome is a derived or transported dataset/event stream.
 
 ## 2. Applicability signals and cautions
 
-Signals include source connectors, scheduled jobs, stream processors, transformation stages, data quality checks, sinks, orchestration definitions, and replay/backfill tooling. A database-backed application is not automatically a pipeline.
+Signals include source connectors, scheduled jobs, stream processors, transformation stages, data quality checks, sinks,
+orchestration definitions, and replay/backfill tooling. A database-backed application is not automatically a pipeline.
 
 ## 3. Scope surfaces
 
@@ -29,27 +31,38 @@ Signals include source connectors, scheduled jobs, stream processors, transforma
 
 ## 4. Functional review dimensions
 
-Establish the expected input population and output semantics from authoritative sources. Trace sample records through ingestion, transformations, rejection, and output. Examine boundary timestamps, late arrivals, duplicate inputs, schema changes, partial batches, replay, backfill, and deterministic results when relevant. Do not infer acceptable data loss, ordering, freshness, or quality thresholds.
+Establish the expected input population and output semantics from authoritative sources. Trace sample records through
+ingestion, transformations, rejection, and output. Examine boundary timestamps, late arrivals, duplicate inputs, schema
+changes, partial batches, replay, backfill, and deterministic results when relevant. Do not infer acceptable data loss,
+ordering, freshness, or quality thresholds.
 
 ## 5. Typical evidence sources and claim boundaries
 
-Data contracts, schema definitions, transformation code, mapping specs, orchestration configuration, fixtures, row-level lineage, run logs, reconciliation reports, quality-rule results, and downstream acceptance. Static transformation code does not prove production dataset correctness; one successful batch does not prove all partitions, windows, or source variants.
+Data contracts, schema definitions, transformation code, mapping specs, orchestration configuration, fixtures, row-level
+lineage, run logs, reconciliation reports, quality-rule results, and downstream acceptance. Static transformation code
+does not prove production dataset correctness; one successful batch does not prove all partitions, windows, or source
+variants.
 
 ## 6. Scenario prompts
 
-Consider malformed records, missing source partitions, duplicate events, late data, out-of-order records, schema drift, partial batch completion, job retry, replay, backfill, changed reference data, empty input, high-volume boundary, and sink rejection where applicable.
+Consider malformed records, missing source partitions, duplicate events, late data, out-of-order records, schema drift,
+partial batch completion, job retry, replay, backfill, changed reference data, empty input, high-volume boundary, and
+sink rejection where applicable.
 
 ## 7. Integration and external dependencies
 
-Identify data owners, source/sink contracts, schema/version owners, partition and watermark semantics, correlation/run IDs, reconciliation responsibilities, and downstream consumers.
+Identify data owners, source/sink contracts, schema/version owners, partition and watermark semantics, correlation/run
+IDs, reconciliation responsibilities, and downstream consumers.
 
 ## 8. Profile limitations and non-goals
 
-Does not certify statistical validity, scientific correctness, privacy/legal compliance, infrastructure scalability, or data platform security. Domain-specific meaning and acceptable thresholds require authoritative domain sources.
+Does not certify statistical validity, scientific correctness, privacy/legal compliance, infrastructure scalability, or
+data platform security. Domain-specific meaning and acceptable thresholds require authoritative domain sources.
 
 ## 9. Report additions
 
-Include a source-to-output lineage sample matrix, run/batch coverage, rejected/partial record handling, and replay/backfill verification status.
+Include a source-to-output lineage sample matrix, run/batch coverage, rejected/partial record handling, and
+replay/backfill verification status.
 
 ## 10. QA coverage
 

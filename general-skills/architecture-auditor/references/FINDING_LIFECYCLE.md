@@ -13,12 +13,16 @@
 
 ## Stable identity
 
-Preserve stable IDs for materially identical root causes across comparable reviews. Create a new ID for a distinct root cause even if the visible symptom is similar. Do not recycle retired IDs for unrelated issues.
+Preserve stable IDs for materially identical root causes across comparable reviews. Create a new ID for a distinct root
+cause even if the visible symptom is similar. Do not recycle retired IDs for unrelated issues.
 
 ## Required tracking fields
 
-Track severity, confidence, risk index/rationale, affected components, quality attribute/boundary, evidence, validation state, and lifecycle status. Record owner, due date, approval, or status only when supplied or directly evidenced; never infer them.
+Track severity, confidence, risk index/rationale, affected components, quality attribute/boundary, evidence, validation
+state, and lifecycle status. Record owner, due date, approval, or status only when supplied or directly evidenced; never
+infer them.
 
 ## Cross-review change labels
 
-When comparing audits, classify a finding as `New`, `Unchanged`, `Updated`, `Fixed`, `Verified`, `Reopened`, `Deferred`, or `Rejected` as evidence supports. A change in score alone does not necessarily mean the root cause changed.
+When comparing audits, classify a finding as `New`, `Unchanged`, `Updated`, `Fixed`, `Verified`, `Reopened`, `Deferred`,
+or `Rejected` as evidence supports. A change in score alone does not necessarily mean the root cause changed.

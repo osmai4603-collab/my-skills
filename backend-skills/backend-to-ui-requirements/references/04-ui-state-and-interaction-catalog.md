@@ -1,6 +1,7 @@
 # UI State and Interaction Catalog
 
-Use this as a discovery checklist, not as a requirement to include every state on every screen. Include a state when the underlying workflow or contract makes it possible or consequential.
+Use this as a discovery checklist, not as a requirement to include every state on every screen. Include a state when the
+underlying workflow or contract makes it possible or consequential.
 
 ## 1. Data presentation states
 
@@ -40,7 +41,8 @@ Evaluate:
 - Whether optimistic updates are permitted and how rollback is communicated when the authoritative operation fails.
 - Whether local changes can be queued offline or must be discarded/blocked until connectivity returns.
 
-For each field, document meaning, source of truth, editability, requiredness, constraints, default, dependency, visibility, and error mapping.
+For each field, document meaning, source of truth, editability, requiredness, constraints, default, dependency,
+visibility, and error mapping.
 
 ## 3. Action states
 
@@ -104,7 +106,8 @@ Where supported, verify:
 - Deep links and record visibility on direct navigation.
 - Browser/back navigation or platform navigation expectations.
 
-Do not promise search, sort, filter, or bulk actions just because they are common UI conventions. Confirm that the backend or an explicitly approved client-side dataset supports them safely.
+Do not promise search, sort, filter, or bulk actions just because they are common UI conventions. Confirm that the
+backend or an explicitly approved client-side dataset supports them safely.
 
 ## 7. Asynchronous and external operations
 
@@ -120,7 +123,8 @@ For background or external work, determine:
 - What happens if the user leaves and returns later.
 - Whether notifications or a status history exist.
 
-If no reliable status mechanism exists, record a backend/contract gap rather than inventing a progress indicator that cannot be populated accurately.
+If no reliable status mechanism exists, record a backend/contract gap rather than inventing a progress indicator that
+cannot be populated accurately.
 
 ## 8. Session and client-data lifecycle
 
@@ -128,17 +132,23 @@ Where applicable, establish from project evidence:
 
 - Session states: active, expiring, expired, renewal in progress, revoked, re-authentication required, and signed out.
 - Whether renewal is silent or requires user action; do not infer this from a common identity-provider pattern.
-- What happens to unsaved forms, drafts, queued operations, and sensitive cached data after expiry, revocation, logout, or a permission change.
-- Whether access is rechecked before consequential actions and how a permission change invalidates previously loaded data.
-- Data freshness rules, authoritative version/timestamp semantics, cache invalidation triggers, and user-visible refresh behavior.
-- Persistence boundaries: what may remain locally, for how long, and under which security/privacy policy. If unknown, record a decision/gap.
+- What happens to unsaved forms, drafts, queued operations, and sensitive cached data after expiry, revocation, logout,
+  or a permission change.
+- Whether access is rechecked before consequential actions and how a permission change invalidates previously loaded
+  data.
+- Data freshness rules, authoritative version/timestamp semantics, cache invalidation triggers, and user-visible refresh
+  behavior.
+- Persistence boundaries: what may remain locally, for how long, and under which security/privacy policy. If unknown,
+  record a decision/gap.
 - Offline and synchronization behavior, including conflict handling and whether queued writes are safe.
 
-Do not specify a token storage mechanism, cache technology, polling interval, or persistence duration unless the project provides an approved requirement or implementation constraint.
+Do not specify a token storage mechanism, cache technology, polling interval, or persistence duration unless the project
+provides an approved requirement or implementation constraint.
 
 ## 9. Real-time and event-driven interaction
 
-When the system uses subscriptions, server-sent updates, sockets, polling, push notifications, or event-driven background updates, determine:
+When the system uses subscriptions, server-sent updates, sockets, polling, push notifications, or event-driven
+background updates, determine:
 
 - Authoritative event source and the data that is safe to expose to each actor.
 - Delivery guarantees: at-most-once/at-least-once/unknown, if established by the contract.
@@ -149,7 +159,8 @@ When the system uses subscriptions, server-sent updates, sockets, polling, push 
 - User-visible state during delayed, stale, disconnected, or resynchronizing periods.
 - Whether the interface must block or revalidate sensitive actions while state is stale.
 
-Never invent exactly-once delivery, event ordering, or guaranteed real-time latency. If there is no live-update mechanism in scope, record Not applicable with rationale.
+Never invent exactly-once delivery, event ordering, or guaranteed real-time latency. If there is no live-update
+mechanism in scope, record Not applicable with rationale.
 
 ## 10. Security and privacy interaction checks
 
@@ -175,7 +186,8 @@ Where applicable, requirements should cover:
 - Time zone semantics, including whether a date is local, business-local, or UTC-derived.
 - Pluralization and long translated labels.
 
-Do not infer locale, currency, time zone, or right-to-left requirements solely from a user's language; confirm project scope and audience.
+Do not infer locale, currency, time zone, or right-to-left requirements solely from a user's language; confirm project
+scope and audience.
 
 ## 12. Applying this catalog
 
@@ -186,8 +198,10 @@ This catalog is a discovery checklist, not proof that every state exists in ever
 - Distinguish a truly empty result from unavailable/failed retrieval.
 - Distinguish rejected command from timeout with unknown outcome.
 - Distinguish a lost live connection from an authoritative service failure or an empty dataset.
-- After reconnect, do not assume missed events were replayed; verify whether a fresh snapshot/reconciliation is required.
-- Do not offer offline writes, automatic conflict resolution, or persistent drafts without evidence and an approved policy.
+- After reconnect, do not assume missed events were replayed; verify whether a fresh snapshot/reconciliation is
+  required.
+- Do not offer offline writes, automatic conflict resolution, or persistent drafts without evidence and an approved
+  policy.
 - Do not recommend a retry until contract idempotency/recovery semantics are known.
 - Use `Not applicable` only with a reason; use `Unknown` when evidence is insufficient.
 

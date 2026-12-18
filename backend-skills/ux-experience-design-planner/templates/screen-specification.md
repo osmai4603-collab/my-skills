@@ -58,7 +58,8 @@
 | State | Trigger | Content/behavior | Available actions | Recovery/next step | Applicable? |
 | --- | --- | --- | --- | --- | --- |
 
-Consider initial/loading, empty, no-results, success, error, partial, offline, permission-restricted, read-only, disabled, timeout, and stale-data states as relevant.
+Consider initial/loading, empty, no-results, success, error, partial, offline, permission-restricted, read-only,
+disabled, timeout, and stale-data states as relevant.
 
 ## 7. Navigation
 

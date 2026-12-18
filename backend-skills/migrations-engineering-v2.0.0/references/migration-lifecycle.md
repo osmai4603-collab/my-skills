@@ -6,7 +6,8 @@
 
 Exceptional states: `BLOCKED`, `PAUSED`, `FAILED`, `RECOVERING`, `ROLLED_BACK`, `ROLLED_FORWARD`, `CANCELLED`.
 
-A state transition requires an explicit entry condition, evidence, decision owner and exit condition. Do not skip gates because a schedule is under pressure.
+A state transition requires an explicit entry condition, evidence, decision owner and exit condition. Do not skip gates
+because a schedule is under pressure.
 
 ## Stage gates
 
@@ -31,18 +32,24 @@ Choose based on risk and constraints; do not assume one is universally best:
 - Parallel run: old and new paths coexist; requires clear source-of-truth and divergence controls.
 - Expand-contract: introduce compatible target structures, migrate consumers/data, then remove obsolete structures.
 - Strangler/gradual replacement: route bounded capabilities to the target incrementally.
-- Replication/synchronization: maintain target freshness before cutover; requires lag, conflict and consistency controls.
+- Replication/synchronization: maintain target freshness before cutover; requires lag, conflict and consistency
+  controls.
 - Rebuild/reload: reconstruct target from authoritative source; requires completeness and repeatability.
 - Rehost/replatform/refactor: distinguish movement from redesign; avoid mixing unrelated change unless justified.
 
 ## Compatibility dimensions
 
-Evaluate producer/consumer versions, data representation, semantics, identity, ordering, authorization, error behavior, timing, operational ownership and support expectations. Compatibility is behavioral, not merely syntactic.
+Evaluate producer/consumer versions, data representation, semantics, identity, ordering, authorization, error behavior,
+timing, operational ownership and support expectations. Compatibility is behavioral, not merely syntactic.
 
 ## Coexistence
 
-Define which system is authoritative for each entity/capability and time period. Specify read routing, write routing, synchronization direction, conflict handling, duplicate prevention, retry/replay, reconciliation cadence and exit criteria. Avoid dual-write unless consistency and failure semantics are explicitly designed.
+Define which system is authoritative for each entity/capability and time period. Specify read routing, write routing,
+synchronization direction, conflict handling, duplicate prevention, retry/replay, reconciliation cadence and exit
+criteria. Avoid dual-write unless consistency and failure semantics are explicitly designed.
 
 ## Evidence
 
-Evidence may include approved designs, source/target snapshots, checksums, reconciliation reports, test results, operational metrics, access logs, execution records, restore-test results and signed decisions. Record provenance, timestamp, scope and limitations.
+Evidence may include approved designs, source/target snapshots, checksums, reconciliation reports, test results,
+operational metrics, access logs, execution records, restore-test results and signed decisions. Record provenance,
+timestamp, scope and limitations.

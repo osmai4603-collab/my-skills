@@ -64,7 +64,8 @@
 | Capability ID | Business outcome / source | Criticality | Applicable requirements / scenarios | Implementation evidence | Verification evidence | Status | Gaps / open decisions |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-For each capability, note which verification gates passed, failed, were blocked, or were not applicable. Explain every `Not Applicable` decision.
+For each capability, note which verification gates passed, failed, were blocked, or were not applicable. Explain every
+`Not Applicable` decision.
 
 ## 5. Evidence Register
 
@@ -144,7 +145,8 @@ For each capability, note which verification gates passed, failed, were blocked,
 
 ## 15. Usability and User Journey Observations
 
-Separate usability concerns from functional defects. Do not claim formal accessibility conformance without appropriate testing.
+Separate usability concerns from functional defects. Do not claim formal accessibility conformance without appropriate
+testing.
 
 ## 16. Prioritized Remediation Roadmap
 
@@ -176,4 +178,5 @@ Rationale and exact scope boundary:
 - Accepted residual risks and approving owner:
 - Required next verification:
 
-**Boundary statement:** This verdict concerns functional readiness only. It is not production signoff or a certification of architecture, security, performance, deployment, accounting/legal compliance, or operational readiness.
+**Boundary statement:** This verdict concerns functional readiness only. It is not production signoff or a certification
+of architecture, security, performance, deployment, accounting/legal compliance, or operational readiness.

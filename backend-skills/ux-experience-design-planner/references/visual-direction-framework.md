@@ -2,7 +2,9 @@
 
 ## Purpose
 
-Select a visual direction that supports the product's users, tasks, trust requirements, data density, and operating context. This is a design decision, not a mood-board exercise. Do not select a direction solely because it is fashionable or visually attractive.
+Select a visual direction that supports the product's users, tasks, trust requirements, data density, and operating
+context. This is a design decision, not a mood-board exercise. Do not select a direction solely because it is
+fashionable or visually attractive.
 
 ## 1. Inputs to assess
 
@@ -30,11 +32,13 @@ These are starting hypotheses, not mandatory styles. Combine or adapt them when 
 | Consumer / guided | Occasional use, simple tasks, broad audiences | Learnability, clarity, progressive disclosure | Too many steps, excessive simplification |
 | Specialized / field-work | Touch, constrained connectivity, hands-busy or harsh environments | Large targets, resilience, glanceability | Device/context assumptions and accessibility gaps |
 
-Do not force one family onto every area. A product may need a coherent base system with different density or emphasis modes.
+Do not force one family onto every area. A product may need a coherent base system with different density or emphasis
+modes.
 
 ## 3. Decision matrix
 
-Score each plausible direction using `Strong fit`, `Partial fit`, `Weak fit`, or `Unknown`. Do not invent numerical precision. Record evidence and confidence per criterion.
+Score each plausible direction using `Strong fit`, `Partial fit`, `Weak fit`, or `Unknown`. Do not invent numerical
+precision. Record evidence and confidence per criterion.
 
 | Criterion | Weight/importance | Candidate A | Candidate B | Candidate C | Evidence/notes |
 | --- | --- | --- | --- | --- | --- |
@@ -48,7 +52,8 @@ Score each plausible direction using `Strong fit`, `Partial fit`, `Weak fit`, or
 | Maintainability and scale | | | | | |
 | Consistency with existing UI | | | | | |
 
-Choose a direction only when the decision has a defensible basis. If important criteria are unknown, provide a conditional recommendation and mark approval `Pending`.
+Choose a direction only when the decision has a defensible basis. If important criteria are unknown, provide a
+conditional recommendation and mark approval `Pending`.
 
 ## 4. Describe the selected direction concretely
 
@@ -67,7 +72,8 @@ Record:
 - accessibility constraints;
 - what the direction intentionally avoids.
 
-Avoid unqualified adjectives such as “modern”, “clean”, or “beautiful”. Translate them into rules a design team can apply.
+Avoid unqualified adjectives such as “modern”, “clean”, or “beautiful”. Translate them into rules a design team can
+apply.
 
 ## 5. Required decision record
 

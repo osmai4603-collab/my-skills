@@ -1,6 +1,8 @@
 # UI Requirements Pack — Template
 
-> Replace bracketed guidance. Remove sections that are genuinely out of scope, but never remove discovery coverage, evidence, permission, contract-readiness, state, gap, priority, or acceptance information for an in-scope workflow. Define each record once; use stable IDs elsewhere instead of copying full records.
+> Replace bracketed guidance. Remove sections that are genuinely out of scope, but never remove discovery coverage,
+> evidence, permission, contract-readiness, state, gap, priority, or acceptance information for an in-scope workflow.
+> Define each record once; use stable IDs elsewhere instead of copying full records.
 
 ## 0. Document control
 
@@ -27,14 +29,16 @@
 | ID | Record type | Canonical name | Lifecycle/status | Canonical section/register | Related IDs |
 | --- | --- | --- | --- | --- | --- |
 
-Every active ID must be defined exactly once in the canonical register. Detailed sections may expand the record but must not create conflicting copies. For large projects, this index is global across all bounded slices.
+Every active ID must be defined exactly once in the canonical register. Detailed sections may expand the record but must
+not create conflicting copies. For large projects, this index is global across all bounded slices.
 
 ### 0.2 UI Requirements Register — canonical
 
 | UIR ID | Atomic requirement statement | Actor/scope/condition | Classification | NEED/VAL/WF | SCR/action or cross-cutting scope | OPR/CTR/rule/GAP/DEC | EVD/DEC | AC IDs | MoSCoW | Release | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Use one row per atomic `UIR`. Detailed screen specifications reference these IDs; do not maintain a second competing requirement statement.
+Use one row per atomic `UIR`. Detailed screen specifications reference these IDs; do not maintain a second competing
+requirement statement.
 
 ### 0.3 Evidence Register — canonical
 
@@ -48,14 +52,18 @@ Record only observed facts. State what a source does not prove. Redact secrets, 
 | AC ID | Related UIR IDs | Given | When | Then (observable result) | Scenario class | Evidence/test basis | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Each material `UIR` must link to one or more `AC` records, and every `AC` must link back to at least one `UIR`. Screen-level acceptance checklists reference the canonical `AC` rather than redefining it.
+Each material `UIR` must link to one or more `AC` records, and every `AC` must link back to at least one `UIR`.
+Screen-level acceptance checklists reference the canonical `AC` rather than redefining it.
 
 ### 0.5 Shared record conventions
 
 - `OPR` identifies a discovered backend operation/interface in the operation inventory.
-- `CTR` identifies a contract/readiness assessment for an `OPR` and a particular consumer/use/version. One `OPR` may have multiple `CTR` records when their contract semantics or intended use materially differ.
-- `FLD` identifies a field occurrence/semantics within a `CTR` request or response. Reuse an ID only for the same field with unchanged meaning; otherwise create a new `FLD` and link the semantic relationship.
-- `CHG` identifies a baseline change and its propagated impact. `CHG` is required when comparing revisions or assessing a requested change.
+- `CTR` identifies a contract/readiness assessment for an `OPR` and a particular consumer/use/version. One `OPR` may
+  have multiple `CTR` records when their contract semantics or intended use materially differ.
+- `FLD` identifies a field occurrence/semantics within a `CTR` request or response. Reuse an ID only for the same field
+  with unchanged meaning; otherwise create a new `FLD` and link the semantic relationship.
+- `CHG` identifies a baseline change and its propagated impact. `CHG` is required when comparing revisions or assessing
+  a requested change.
 - Use `references/13-requirements-pack-validator.md` to validate IDs and cross-references.
 
 ## 1. Executive summary
@@ -99,7 +107,9 @@ Summarize the two independent dimensions separately. Do not mix scope dispositio
 | --- | --- :| --- :| --- :| --- :| --- :|
 | [Dimension] | | | | | |
 
-Explain the denominator and counting rule for each percentage. `Unknown scope` is not an inspection status. `Not found after bounded search` is not proof that a capability does not exist outside the recorded search boundary. List material exclusions and uninspected areas.
+Explain the denominator and counting rule for each percentage. `Unknown scope` is not an inspection status. `Not found
+after bounded search` is not proof that a capability does not exist outside the recorded search boundary. List material
+exclusions and uninspected areas.
 
 ### 2.3 Operation inventory and disposition
 
@@ -159,7 +169,8 @@ Use `Allowed`, `Denied`, `Conditional`, or `Unknown`; explain every conditional 
 
 ## 6. Information architecture
 
-Describe proposed navigation and grouping in terms of user tasks. Explain important grouping decisions and any role-based visibility. If a diagram is unavailable, provide a concise hierarchy. Link each area to workflow IDs.
+Describe proposed navigation and grouping in terms of user tasks. Explain important grouping decisions and any
+role-based visibility. If a diagram is unavailable, provide a concise hierarchy. Link each area to workflow IDs.
 
 ## 7. Screen catalogue
 
@@ -252,7 +263,8 @@ Repeat for every UI-relevant operation, following `08-frontend-contract-readines
 
 ### 9.3 Field dictionary
 
-`FLD` records identify field semantics within a specific contract assessment and direction. They are not automatically shared merely because two APIs use the same technical field name.
+`FLD` records identify field semantics within a specific contract assessment and direction. They are not automatically
+shared merely because two APIs use the same technical field name.
 
 | FLD ID | OPR/CTR/direction | Technical name | Business meaning | Type/semantics | Requiredness | Null/default | Format/constraints | Allowed values | Validation/mutability/visibility | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -262,7 +274,8 @@ Repeat for every UI-relevant operation, following `08-frontend-contract-readines
 | Boundary ID | Intended UI use | OPR/CTR IDs | Exposure/stability | Authorization/data scope | Task fit/error/recovery | Suitability | Conditions/risks | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Allowed suitability: Suitable, Suitable with conditions, Not suitable, Unknown. Explain any proposed integration change as an option tied to a user task; do not prescribe an architecture without evidence.
+Allowed suitability: Suitable, Suitable with conditions, Not suitable, Unknown. Explain any proposed integration change
+as an option tied to a user task; do not prescribe an architecture without evidence.
 
 ## 11. UI state and error catalogue
 
@@ -281,7 +294,10 @@ Allowed suitability: Suitable, Suitable with conditions, Not suitable, Unknown. 
 | Requirement ID | Area | Requirement | Applies to | Source/decision | Measure/acceptance | Priority/release | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Consider security, privacy, accessibility, localization, date/time/currency semantics, performance, responsiveness, supported environments, session lifecycle, client data lifecycle/cache freshness, offline/synchronization, real-time updates, auditability, notifications, files/exports, regulatory/contractual constraints, and operational support. Do not invent numeric targets or compliance obligations.
+Consider security, privacy, accessibility, localization, date/time/currency semantics, performance, responsiveness,
+supported environments, session lifecycle, client data lifecycle/cache freshness, offline/synchronization, real-time
+updates, auditability, notifications, files/exports, regulatory/contractual constraints, and operational support. Do not
+invent numeric targets or compliance obligations.
 
 ## 13. Traceability matrix
 
@@ -305,14 +321,16 @@ Consider security, privacy, accessibility, localization, date/time/currency sema
 | ID | Type | Affected IDs | Description | Evidence/conflict | Impact | Severity | Blocks delivery? | Owner | Needed decision/action | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-List assumptions separately and give each an expiry/review condition where possible. Distinguish missing evidence from confirmed defects.
+List assumptions separately and give each an expiry/review condition where possible. Distinguish missing evidence from
+confirmed defects.
 
 ## 15. Prioritized requirements and release plan
 
 | Requirement ID | MoSCoW | Release target | Rationale | Dependencies | Blocks | Risk if deferred | Approval/source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Release targets: MVP/Release 1, Next release, Later, Out of scope, Unassigned. MoSCoW and release placement must not be inferred from implementation effort. State whether the release baseline is approved or provisional.
+Release targets: MVP/Release 1, Next release, Later, Out of scope, Unassigned. MoSCoW and release placement must not be
+inferred from implementation effort. State whether the release baseline is approved or provisional.
 
 ## 16. Acceptance and handoff readiness
 
@@ -340,7 +358,8 @@ Release targets: MVP/Release 1, Next release, Later, Out of scope, Unassigned. M
 - [ ] Contract semantics include errors, retries, idempotency, concurrency, and async outcomes where applicable.
 - [ ] Integration boundaries have suitability decisions.
 - [ ] Success, empty, loading, failure, conflict, and unknown-outcome states are covered where applicable.
-- [ ] Security, privacy, accessibility, localization, performance, compatibility, and operational applicability are addressed.
+- [ ] Security, privacy, accessibility, localization, performance, compatibility, and operational applicability are
+  addressed.
 - [ ] Requirements are prioritized and release placement/dependencies are explicit or Unassigned.
 - [ ] Acceptance criteria use Given/When/Then and are testable.
 - [ ] Bidirectional traceability has no unexplained orphans/dangling IDs.
@@ -370,7 +389,8 @@ Use `references/14-existing-ui-and-user-validation.md`.
 | CUI ID | Current UI item/behavior | Actor/context | Backend OPR/CTR/FLD | NEED/VAL/EVD | Target SCR/UIR | Disposition | Impact/required action |
 | --- | --- | --- | --- | --- | --- | --- |
 
-Dispositions: Supported, Supported with conditions, Unsupported by backend, Conflicts with backend rules, Unvalidated user need, Redundant/obsolete, Unknown.
+Dispositions: Supported, Supported with conditions, Unsupported by backend, Conflicts with backend rules, Unvalidated
+user need, Redundant/obsolete, Unknown.
 
 ## 18. Change impact and project-slice governance (when applicable)
 

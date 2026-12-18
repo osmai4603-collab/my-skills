@@ -21,17 +21,21 @@ Use one primary category per finding and optional secondary tags.
 - **Control failure:** an operational control is absent or ineffective.
 - **Control weakness:** a control exists but has a material limitation.
 - **Verification gap:** a control is claimed/configured but effectiveness is not evidenced.
-- **Documentation gap:** the operational mechanism may exist, but operators lack necessary instructions. Do not automatically equate this with absence of the mechanism.
+- **Documentation gap:** the operational mechanism may exist, but operators lack necessary instructions. Do not
+  automatically equate this with absence of the mechanism.
 - **Ownership gap:** no clear accountable role for a critical operational activity.
 - **Operational inconsistency:** different files, environments, services, or procedures contradict one another.
 
 ## Deduplication
 
-Group symptoms under one root cause when the same control gap drives them. Keep separate findings when remediation owners, failure modes, or acceptance criteria materially differ. Link related finding IDs rather than copying the same evidence and recommendation.
+Group symptoms under one root cause when the same control gap drives them. Keep separate findings when remediation
+owners, failure modes, or acceptance criteria materially differ. Link related finding IDs rather than copying the same
+evidence and recommendation.
 
 ## ID convention
 
-Use `OPS-001`, `OPS-002`, and so on, stable within one report. Evidence IDs use `EV-001`; recommendations use `REC-001` where useful.
+Use `OPS-001`, `OPS-002`, and so on, stable within one report. Evidence IDs use `EV-001`; recommendations use `REC-001`
+where useful.
 
 ## Minimum finding structure
 

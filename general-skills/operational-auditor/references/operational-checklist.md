@@ -1,6 +1,7 @@
 # Operational Domain Checklist
 
-Use this as a coverage framework, not a mechanical pass/fail list. Adapt controls to the system's actual deployment model and business criticality.
+Use this as a coverage framework, not a mechanical pass/fail list. Adapt controls to the system's actual deployment
+model and business criticality.
 
 ## A. Service lifecycle and runtime behavior
 
@@ -148,4 +149,6 @@ Use this as a coverage framework, not a mechanical pass/fail list. Adapt control
 
 ## Final coverage status
 
-For each domain, report one of: `Assessed`, `Partially assessed`, `Not assessed`, `Blocked`, or `Not applicable`. For individual controls use the status set defined in `SKILL.md`. Include a reason for every `Not assessed`, `Blocked`, or `Not applicable` domain.
+For each domain, report one of: `Assessed`, `Partially assessed`, `Not assessed`, `Blocked`, or `Not applicable`. For
+individual controls use the status set defined in `SKILL.md`. Include a reason for every `Not assessed`, `Blocked`, or
+`Not applicable` domain.

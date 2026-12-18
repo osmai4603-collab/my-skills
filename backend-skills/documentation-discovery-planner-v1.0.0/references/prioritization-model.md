@@ -1,15 +1,19 @@
 # Documentation Value and Prioritization Model
 
-Prioritize knowledge by the cost and risk of not understanding it, not by the ease of writing it or the amount of code associated with it.
+Prioritize knowledge by the cost and risk of not understanding it, not by the ease of writing it or the amount of code
+associated with it.
 
 ## 1. Value tests
 
 For each candidate, ask:
 
-1. **Understanding:** Would the absence of this explanation make it materially harder to understand the system or its domain?
+1. **Understanding:** Would the absence of this explanation make it materially harder to understand the system or its
+   domain?
 2. **Correctness:** Could misunderstanding it cause incorrect behavior, decisions, or outcomes?
-3. **Risk:** Could misunderstanding it cause security, privacy, data integrity, availability, compliance, or financial harm?
-4. **Coordination:** Does it cross boundaries or require multiple people/components to agree on the same meaning or contract?
+3. **Risk:** Could misunderstanding it cause security, privacy, data integrity, availability, compliance, or financial
+   harm?
+4. **Coordination:** Does it cross boundaries or require multiple people/components to agree on the same meaning or
+   contract?
 5. **Rediscovery cost:** Would a future contributor spend substantial time reconstructing it?
 6. **Reuse:** Is the knowledge used by several parts, audiences, or workflows?
 7. **Change support:** Does it help people make future changes without violating hidden assumptions?
@@ -36,9 +40,11 @@ Suggested priority bands:
 - **Critical (13–15):** must be addressed early; omission creates serious risk or blocks safe operation/change.
 - **High (10–12):** important shared or complex knowledge; schedule in the first practical waves.
 - **Medium (6–9):** useful durable knowledge with moderate consequence or reach.
-- **Low (0–5):** optional, local, self-evident, or low-consequence knowledge; often defer or keep in a more lightweight form.
+- **Low (0–5):** optional, local, self-evident, or low-consequence knowledge; often defer or keep in a more lightweight
+  form.
 
-Use judgment. Explain any adjustment to the suggested band. A high-risk concept may be Critical even if evidence coverage is incomplete; clearly state that uncertainty does not reduce the risk of resolving it.
+Use judgment. Explain any adjustment to the suggested band. A high-risk concept may be Critical even if evidence
+coverage is incomplete; clearly state that uncertainty does not reduce the risk of resolving it.
 
 ## 3. Confidence is separate from priority
 
@@ -47,7 +53,8 @@ Do not mix evidence confidence with documentation priority.
 - Priority answers: **How important is it to preserve this knowledge?**
 - Confidence answers: **How strongly do the available sources support our understanding of it?**
 
-A concept can be Critical with low confidence. That should produce a high-priority discovery question, not a confident document containing guesses.
+A concept can be Critical with low confidence. That should produce a high-priority discovery question, not a confident
+document containing guesses.
 
 ## 4. Implementation sequencing
 

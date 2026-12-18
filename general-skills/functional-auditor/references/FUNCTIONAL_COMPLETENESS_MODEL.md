@@ -5,11 +5,18 @@
 
 ## 1. Purpose and governing rules
 
-Use this model to make capability coverage judgments repeatable and auditable. Assess the behavior required by the system's approved purpose and sources; do not import customary features or domain rules merely because other products commonly provide them.
+Use this model to make capability coverage judgments repeatable and auditable. Assess the behavior required by the
+system's approved purpose and sources; do not import customary features or domain rules merely because other products
+commonly provide them.
 
-The unit of assessment is a **business capability in a defined scope**, not a screen, endpoint, class, or repository folder. Split a capability into smaller outcomes when one status would hide materially different behavior. Keep parent and child capability IDs linked. Project Type Profiles may help discover relevant evidence surfaces and scenarios, but they do not define capabilities, create requirements, alter verification gates, or contribute to capability scores. Apply this model only after the audit scope and profile applicability have been established.
+The unit of assessment is a **business capability in a defined scope**, not a screen, endpoint, class, or repository
+folder. Split a capability into smaller outcomes when one status would hide materially different behavior. Keep parent
+and child capability IDs linked. Project Type Profiles may help discover relevant evidence surfaces and scenarios, but
+they do not define capabilities, create requirements, alter verification gates, or contribute to capability scores.
+Apply this model only after the audit scope and profile applicability have been established.
 
-A capability may be considered complete only against its **applicable** requirements and scenarios. Record why a scenario is applicable or not applicable. Do not use a high average score to conceal a critical missing behavior.
+A capability may be considered complete only against its **applicable** requirements and scenarios. Record why a
+scenario is applicable or not applicable. Do not use a high average score to conceal a critical missing behavior.
 
 ## 2. Capability assessment record
 
@@ -45,24 +52,40 @@ Use exactly one primary status per capability or requirement. Add a short ration
 
 ### 3.1 Mapping older status labels
 
-When consuming older reports, map `complete` to `Verified Complete` only if all gates in Section 4 are satisfied. Otherwise map it to `Implemented — Not Verified` or `Partially Implemented`, as the evidence supports. Map `absent` to `Not Implemented` only when the behavior is explicitly required and inspection scope is adequate. Preserve the original status in notes when migration could change its meaning.
+When consuming older reports, map `complete` to `Verified Complete` only if all gates in Section 4 are satisfied.
+Otherwise map it to `Implemented — Not Verified` or `Partially Implemented`, as the evidence supports. Map `absent` to
+`Not Implemented` only when the behavior is explicitly required and inspection scope is adequate. Preserve the original
+status in notes when migration could change its meaning.
 
 ## 4. Verification gates for `Verified Complete`
 
-A capability may receive `Verified Complete` only when each applicable gate below is satisfied or explicitly marked `Not Applicable` with rationale:
+A capability may receive `Verified Complete` only when each applicable gate below is satisfied or explicitly marked `Not
+Applicable` with rationale:
 
-1. **Requirement baseline:** expected business outcome and applicable requirements are identified, sourced, and sufficiently unambiguous to test.
-2. **Traceability:** every mandatory requirement maps to implementation evidence and one or more verification scenarios; every material in-scope implemented behavior maps to a requirement or approved decision, or is flagged as undocumented behavior.
-3. **Main and alternate paths:** the primary success path and applicable alternate paths reach valid, observable outcomes.
-4. **Rules and validation:** applicable rules, calculations, constraints, and validation points are traced to their authoritative source and checked at the correct enforcement boundary.
-5. **Lifecycle and state:** relevant creation, update, approval, rejection, cancellation, correction, reversal, terminal, and reopen paths are covered where applicable.
-6. **Roles and data scope:** relevant actors, permissions, ownership, and data boundaries are verified at enforcement points; UI visibility alone is insufficient.
-7. **Exceptions and recovery:** material negative, boundary, duplicate, partial-failure, retry, and recovery scenarios are covered where applicable.
-8. **Integration and outputs:** downstream effects, status synchronization, reports, notifications, and external contracts are consistent with the intended outcome where applicable.
-9. **Verification evidence:** the evidence is adequate for the claim. Static code inspection alone cannot establish runtime behavior; unit tests alone cannot establish end-to-end behavior.
-10. **No blocking unknowns:** no unresolved ambiguity, source conflict, or decision could materially change whether the capability works as required.
+1. **Requirement baseline:** expected business outcome and applicable requirements are identified, sourced, and
+   sufficiently unambiguous to test.
+2. **Traceability:** every mandatory requirement maps to implementation evidence and one or more verification scenarios;
+   every material in-scope implemented behavior maps to a requirement or approved decision, or is flagged as
+   undocumented behavior.
+3. **Main and alternate paths:** the primary success path and applicable alternate paths reach valid, observable
+   outcomes.
+4. **Rules and validation:** applicable rules, calculations, constraints, and validation points are traced to their
+   authoritative source and checked at the correct enforcement boundary.
+5. **Lifecycle and state:** relevant creation, update, approval, rejection, cancellation, correction, reversal,
+   terminal, and reopen paths are covered where applicable.
+6. **Roles and data scope:** relevant actors, permissions, ownership, and data boundaries are verified at enforcement
+   points; UI visibility alone is insufficient.
+7. **Exceptions and recovery:** material negative, boundary, duplicate, partial-failure, retry, and recovery scenarios
+   are covered where applicable.
+8. **Integration and outputs:** downstream effects, status synchronization, reports, notifications, and external
+   contracts are consistent with the intended outcome where applicable.
+9. **Verification evidence:** the evidence is adequate for the claim. Static code inspection alone cannot establish
+   runtime behavior; unit tests alone cannot establish end-to-end behavior.
+10. **No blocking unknowns:** no unresolved ambiguity, source conflict, or decision could materially change whether the
+    capability works as required.
 
-A gate can be satisfied by different evidence types depending on the claim. Do not force an expensive end-to-end test for an irrelevant scenario; do not substitute a unit test for an integration claim.
+A gate can be satisfied by different evidence types depending on the claim. Do not force an expensive end-to-end test
+for an irrelevant scenario; do not substitute a unit test for an integration claim.
 
 ## 5. Scenario coverage model
 
@@ -82,11 +105,14 @@ Build a scenario set for each capability. Include applicable categories, not a m
 | Outputs / reporting | Do user-visible outputs reflect the underlying business records and rules? |
 | Usability / accessibility | Can the intended user understand and complete the flow using the tested interaction modes? |
 
-Record `Scenario ID`, preconditions, actor, action, expected result and source, observed result, test method, evidence ID, status, and applicability rationale.
+Record `Scenario ID`, preconditions, actor, action, expected result and source, observed result, test method, evidence
+ID, status, and applicability rationale.
 
 ## 6. Optional quantitative scoring
 
-A score is optional and must never replace statuses, findings, or evidence. Lack of access or incomplete inspection is `Not Assessed` / `Blocked`, not a zero score. Do not publish a composite percentage unless the denominator, applicable scope, and weighting method are disclosed.
+A score is optional and must never replace statuses, findings, or evidence. Lack of access or incomplete inspection is
+`Not Assessed` / `Blocked`, not a zero score. Do not publish a composite percentage unless the denominator, applicable
+scope, and weighting method are disclosed.
 
 If a numeric score is requested, assess each applicable dimension from 0 to 4:
 
@@ -98,23 +124,30 @@ If a numeric score is requested, assess each applicable dimension from 0 to 4:
 | 3 | Substantially implemented and supported by relevant evidence; limited non-blocking gaps remain |
 | 4 | Applicable acceptance criteria and scenarios are verified with evidence adequate to the claim |
 
-Suggested dimensions: requirement coverage; workflow/use-case coverage; business rules and validation; lifecycle and state transitions; actor and data-scope enforcement; exception and recovery behavior; integration and outputs; verification evidence.
+Suggested dimensions: requirement coverage; workflow/use-case coverage; business rules and validation; lifecycle and
+state transitions; actor and data-scope enforcement; exception and recovery behavior; integration and outputs;
+verification evidence.
 
 Scoring rules:
 
 - Define applicable dimensions before scoring. Mark `N/A` with rationale and exclude them from the denominator.
-- Use project-approved weights where they exist. If no approved weights exist, report dimension scores without a composite score; do not invent weights and present them as objective.
+- Use project-approved weights where they exist. If no approved weights exist, report dimension scores without a
+  composite score; do not invent weights and present them as objective.
 - Show the numerator, denominator, weights, and evidence boundary for any composite.
-- A critical mandatory gap, unverified critical rule, or unresolved decision that could materially change the outcome blocks a `Functionally Ready` verdict regardless of average score.
+- A critical mandatory gap, unverified critical rule, or unresolved decision that could materially change the outcome
+  blocks a `Functionally Ready` verdict regardless of average score.
 - Never interpret a score as a probability of correctness or production readiness.
 
 ## 7. Capability roll-up rules
 
 When aggregating child capabilities:
 
-- A parent is `Verified Complete` only when all in-scope mandatory children are `Verified Complete` and no parent-level requirement remains uncovered.
-- A parent is `Partially Implemented` when one or more mandatory children are partial, absent, or implemented but not verified.
-- A parent is `Blocked` when a blocking dependency prevents a meaningful decision; still disclose any independently established gaps.
+- A parent is `Verified Complete` only when all in-scope mandatory children are `Verified Complete` and no parent-level
+  requirement remains uncovered.
+- A parent is `Partially Implemented` when one or more mandatory children are partial, absent, or implemented but not
+  verified.
+- A parent is `Blocked` when a blocking dependency prevents a meaningful decision; still disclose any independently
+  established gaps.
 - A parent is not `Not Applicable` merely because one child is not applicable.
 - Never average child scores to override a critical child failure.
 
@@ -129,7 +162,9 @@ Use a functional verdict, not a general production-readiness verdict:
 | `Not Functionally Ready` | A critical requirement is missing/incorrect, an essential journey cannot complete, a material integrity/authorization issue exists, or a blocking business decision remains unresolved. |
 | `Insufficient Evidence to Determine` | Scope, sources, access, or verification evidence are too incomplete to support a readiness conclusion. |
 
-Always report separately: (a) verified capability coverage, (b) implementation that is not verified, (c) partial or missing requirements, (d) blocked/not-assessed scope, and (e) accepted residual risks. A functional verdict must not imply architecture, security, performance, deployment, or operational readiness.
+Always report separately: (a) verified capability coverage, (b) implementation that is not verified, (c) partial or
+missing requirements, (d) blocked/not-assessed scope, and (e) accepted residual risks. A functional verdict must not
+imply architecture, security, performance, deployment, or operational readiness.
 
 ## 9. Minimum completion statement
 

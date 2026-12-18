@@ -38,4 +38,6 @@
 
 ## 5. Detailed specifications
 
-Use `templates/screen-specification.md` for each material screen. For large products, create files under a project-approved subdirectory (for example `screens/UX-SCR-001.md`) and link them in the catalogue. Do not duplicate the canonical specification across multiple documents.
+Use `templates/screen-specification.md` for each material screen. For large products, create files under a
+project-approved subdirectory (for example `screens/UX-SCR-001.md`) and link them in the catalogue. Do not duplicate the
+canonical specification across multiple documents.

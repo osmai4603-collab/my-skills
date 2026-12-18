@@ -2,9 +2,13 @@
 
 ## 1. Why traceability is mandatory
 
-Traceability prevents an attractive but unsupported interface specification. A reviewer must be able to move from a UI requirement back to the validated user need, workflow, backend behavior, authorization rule, or approved decision that justifies it. A reviewer must also be able to move forward from an in-scope backend operation to its UI disposition and from each acceptance criterion to the requirement it verifies.
+Traceability prevents an attractive but unsupported interface specification. A reviewer must be able to move from a UI
+requirement back to the validated user need, workflow, backend behavior, authorization rule, or approved decision that
+justifies it. A reviewer must also be able to move forward from an in-scope backend operation to its UI disposition and
+from each acceptance criterion to the requirement it verifies.
 
-Traceability exposes missing backend capabilities, unverified assumptions, unconsumed operations, and unsupported screens before frontend work is committed.
+Traceability exposes missing backend capabilities, unverified assumptions, unconsumed operations, and unsupported
+screens before frontend work is committed.
 
 ## 2. Evidence record
 
@@ -24,26 +28,33 @@ Create one evidence record for each source finding used by material requirements
 
 Evidence statement example:
 
-> `EVD-014` — Authorization policy and associated test show that an operator can read records belonging to their assigned organization but cannot approve them. This confirms organization-scoped read access for the tested route; it does not prove that all record types use the same policy.
+> `EVD-014` — Authorization policy and associated test show that an operator can read records belonging to their
+> assigned organization but cannot approve them. This confirms organization-scoped read access for the tested route; it
+> does not prove that all record types use the same policy.
 
 ## 3. Evidence hierarchy and triangulation
 
-No single source is universally authoritative. Prefer the source closest to the behavior being claimed and triangulate important requirements.
+No single source is universally authoritative. Prefer the source closest to the behavior being claimed and triangulate
+important requirements.
 
 Typical interpretation:
 
 - Executable implementation plus relevant tests: strong evidence of implemented behavior.
-- Runtime observation in a controlled environment: strong evidence of observed behavior for that environment and configuration.
+- Runtime observation in a controlled environment: strong evidence of observed behavior for that environment and
+  configuration.
 - Formal API contract: evidence of intended interface shape; verify implementation where possible.
 - Domain rules and application services: evidence of business constraints and outcomes.
 - Authorization tests/policies: evidence of access decisions for tested scope.
 - Database constraints: evidence of persistence invariants, not necessarily the complete business rule.
 - Approved product decisions and stakeholder confirmation: evidence of agreed intent within the named scope.
-- User observation/feedback: evidence of observed tasks or needs for the observed users/context, not necessarily all users.
+- User observation/feedback: evidence of observed tasks or needs for the observed users/context, not necessarily all
+  users.
 - Product documentation: evidence of intended behavior, not proof that it is implemented or still current.
-- Names, comments, TODOs, examples, and inferred conventions: weak evidence; do not use alone to assert capability or user need.
+- Names, comments, TODOs, examples, and inferred conventions: weak evidence; do not use alone to assert capability or
+  user need.
 
-If sources disagree, create a contradiction record. Do not choose the source that best fits a proposed UI. Preserve date/revision and scope when sources may differ over time.
+If sources disagree, create a contradiction record. Do not choose the source that best fits a proposed UI. Preserve
+date/revision and scope when sources may differ over time.
 
 ## 4. Confidence labels versus validation status
 
@@ -64,7 +75,8 @@ Confidence level:
 - **Medium:** direct evidence exists but coverage/configuration is limited.
 - **Low:** indirect or incomplete evidence; use only as a hypothesis.
 
-For user need/workflow validation, separately use `Confirmed`, `Disputed`, `Unvalidated`, or `Not applicable` as defined in `09-prioritization-validation-and-acceptance.md`. Backend confidence cannot upgrade user validation status.
+For user need/workflow validation, separately use `Confirmed`, `Disputed`, `Unvalidated`, or `Not applicable` as defined
+in `09-prioritization-validation-and-acceptance.md`. Backend confidence cannot upgrade user validation status.
 
 ## 5. Stable identifiers
 
@@ -100,17 +112,22 @@ Use stable, unique identifiers and do not renumber existing items after review. 
 | `CHG` | Change/baseline comparison and impact record |
 | `SLI` | Bounded analysis slice in a large project |
 
-A single source may support multiple requirements, and a single requirement may need several sources. Do not force one-to-one mappings.
+A single source may support multiple requirements, and a single requirement may need several sources. Do not force
+one-to-one mappings.
 
 ### Canonical contract identifier model
 
 - `OPR` identifies the discovered operation/interface independently of a particular UI consumer.
-- `CTR` identifies the contract semantics and readiness for a specific intended consumer/use/version of that operation. Use separate `CTR` records when contract variants or compatibility expectations differ materially.
-- `FLD` identifies a field within a `CTR` and direction (request/response/event). Do not reuse one `FLD` ID for different meanings merely because technical names match. A shared semantic may be cross-linked explicitly.
+- `CTR` identifies the contract semantics and readiness for a specific intended consumer/use/version of that operation.
+  Use separate `CTR` records when contract variants or compatibility expectations differ materially.
+- `FLD` identifies a field within a `CTR` and direction (request/response/event). Do not reuse one `FLD` ID for
+  different meanings merely because technical names match. A shared semantic may be cross-linked explicitly.
 
 ### Canonical registers
 
-Maintain one canonical definition for every active `UIR`, `EVD`, and `AC`. The requirements pack template supplies dedicated registers. Other sections refer to those IDs and may provide context, but must not redefine the canonical requirement, evidence fact, or acceptance outcome inconsistently.
+Maintain one canonical definition for every active `UIR`, `EVD`, and `AC`. The requirements pack template supplies
+dedicated registers. Other sections refer to those IDs and may provide context, but must not redefine the canonical
+requirement, evidence fact, or acceptance outcome inconsistently.
 
 ## 6. Requirement classification
 
@@ -129,9 +146,11 @@ This classification is separate from MoSCoW priority, severity, and readiness.
 
 Use this chain where applicable:
 
-`User need → Validation record → Capability → Workflow → Screen/action → UI requirement → Backend operation/contract/rule → Evidence/decision → Acceptance criterion`
+`User need → Validation record → Capability → Workflow → Screen/action → UI requirement → Backend
+operation/contract/rule → Evidence/decision → Acceptance criterion`
 
-A requirement is weak when one of these links is missing without explanation. A non-user-facing cross-cutting requirement may begin from an approved policy, standard, contract, or security decision rather than a user need.
+A requirement is weak when one of these links is missing without explanation. A non-user-facing cross-cutting
+requirement may begin from an approved policy, standard, contract, or security decision rather than a user need.
 
 ## 8. Bidirectional reconciliation rules
 
@@ -152,8 +171,10 @@ Run these checks before handoff:
 - Every `SCR` maps to a user workflow or documented navigation/operational rationale.
 - Every `AC` maps to at least one `UIR`.
 - Every material `UIR`, `EVD`, and `AC` has exactly one canonical active record in its register.
-- Every `OPR` referenced for UI use maps to an appropriate `CTR`; every UI-used contract field maps to `FLD` or a justified domain/display rule.
-- When a change is assessed, every material impacted artifact links to a `CHG` record or an explicit No impact/Not assessed disposition.
+- Every `OPR` referenced for UI use maps to an appropriate `CTR`; every UI-used contract field maps to `FLD` or a
+  justified domain/display rule.
+- When a change is assessed, every material impacted artifact links to a `CHG` record or an explicit No impact/Not
+  assessed disposition.
 - Every `EVD` cited in a claim has an exact source location and stated limitation.
 - Every `GAP`/`DEC` maps to affected requirements/workflows and a resolution action.
 - Every relevant `COV` item is reflected in the coverage summary and residual limitations.
@@ -167,7 +188,8 @@ Run these checks before handoff:
 - Contradictory evidence remains visible until resolved.
 - Superseded records remain identifiable and are not reused.
 
-A traceability percentage may be reported only with an explicit denominator and rule. Report orphan counts and classes; do not hide them behind an aggregate score.
+A traceability percentage may be reported only with an explicit denominator and rule. Report orphan counts and classes;
+do not hide them behind an aggregate score.
 
 ## 9. Example traceability row
 
@@ -177,7 +199,10 @@ A traceability percentage may be reported only with an explicit denominator and 
 
 ## 10. Validator handoff
 
-Use `references/13-requirements-pack-validator.md` to check identifier uniqueness, reference integrity, required links, orphan records, contract/readiness consistency, and pack-level readiness claims. Report automated and manual checks separately. A validator confirms structural consistency only; it does not certify the truth of a user need, the authority of evidence, or the correctness of business interpretation.
+Use `references/13-requirements-pack-validator.md` to check identifier uniqueness, reference integrity, required links,
+orphan records, contract/readiness consistency, and pack-level readiness claims. Report automated and manual checks
+separately. A validator confirms structural consistency only; it does not certify the truth of a user need, the
+authority of evidence, or the correctness of business interpretation.
 
 ## 11. Handling evidence and traceability gaps
 

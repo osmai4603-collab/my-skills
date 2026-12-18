@@ -1,6 +1,7 @@
 # Documentation Blueprint Quality Gates
 
-A blueprint is ready to deliver only when it passes the applicable gates below. Mark each as Pass, Partial, Fail, or Not applicable and explain partial/failing results.
+A blueprint is ready to deliver only when it passes the applicable gates below. Mark each as Pass, Partial, Fail, or Not
+applicable and explain partial/failing results.
 
 ## A. Scope and understanding
 
@@ -65,4 +66,5 @@ A blueprint is ready to deliver only when it passes the applicable gates below. 
 
 - **Ready:** no failures in evidence, scope safety, or candidate traceability; remaining partial items are disclosed.
 - **Conditionally ready:** one or more non-critical gates are partial, with clear limitations and follow-up actions.
-- **Not ready:** material findings lack evidence, the conceptual model is unreliable, or the report imposes an unsupported structure.
+- **Not ready:** material findings lack evidence, the conceptual model is unreliable, or the report imposes an
+  unsupported structure.

@@ -25,14 +25,16 @@
 | Token ID/name | Semantic purpose | Light value | Dark value | Contrast target/check | Usage / prohibited use | Status/source |
 | --- | --- | --- | --- | --- | --- | --- |
 
-Use semantic roles rather than raw color names wherever possible. Do not mark contrast as verified unless it has been checked.
+Use semantic roles rather than raw color names wherever possible. Do not mark contrast as verified unless it has been
+checked.
 
 ### 2.2 Typography
 
 | Role | Purpose | Arabic font/fallback | Latin font/fallback | Weight | Size/line-height rule | Notes/status |
 | --- | --- | --- | --- | --- | --- | --- |
 
-Include display, heading, body, label, caption, helper/error, and numeric/data roles as applicable. Avoid hardcoding a font family without licensing, platform, and glyph-coverage evidence.
+Include display, heading, body, label, caption, helper/error, and numeric/data roles as applicable. Avoid hardcoding a
+font family without licensing, platform, and glyph-coverage evidence.
 
 ### 2.3 Spacing, sizing, and layout
 

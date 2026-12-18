@@ -8,11 +8,13 @@
 
 ## 1. Purpose and intended project shape
 
-For native and cross-platform mobile applications where app lifecycle, device capabilities, connectivity, and mobile interaction affect user-visible functions.
+For native and cross-platform mobile applications where app lifecycle, device capabilities, connectivity, and mobile
+interaction affect user-visible functions.
 
 ## 2. Applicability signals and cautions
 
-Confirm a mobile application is in the agreed scope. A responsive website is generally better assessed with `frontend-client` unless installed-app behaviors are material.
+Confirm a mobile application is in the agreed scope. A responsive website is generally better assessed with
+`frontend-client` unless installed-app behaviors are material.
 
 ## 3. Scope surfaces
 
@@ -28,23 +30,30 @@ Confirm a mobile application is in the agreed scope. A responsive website is gen
 
 ## 4. Functional review dimensions
 
-Consider device permission granted/denied/revoked, connection lost/restored, app backgrounded or terminated during a workflow, duplicate action after retry, deep-link entry, notification tap, and upgrade with pending local work. Confirm expected behavior from requirements; do not assume offline support or background execution is required.
+Consider device permission granted/denied/revoked, connection lost/restored, app backgrounded or terminated during a
+workflow, duplicate action after retry, deep-link entry, notification tap, and upgrade with pending local work. Confirm
+expected behavior from requirements; do not assume offline support or background execution is required.
 
 ## 5. Typical evidence sources and claim boundaries
 
-Mobile requirements, platform behavior specifications, app navigation/state code, device/integration tests, test-device matrix, network traces, notification fixtures, and release acceptance reports. Simulator tests do not necessarily prove behavior on all physical devices or OS versions; source code does not prove runtime lifecycle behavior.
+Mobile requirements, platform behavior specifications, app navigation/state code, device/integration tests, test-device
+matrix, network traces, notification fixtures, and release acceptance reports. Simulator tests do not necessarily prove
+behavior on all physical devices or OS versions; source code does not prove runtime lifecycle behavior.
 
 ## 6. Scenario prompts
 
-Use the applicable prompts from Section 4 plus authentication/session expiry, device rotation or window resize where relevant, permission changes in settings, local storage exhaustion, and synchronization conflict.
+Use the applicable prompts from Section 4 plus authentication/session expiry, device rotation or window resize where
+relevant, permission changes in settings, local storage exhaustion, and synchronization conflict.
 
 ## 7. Integration and external dependencies
 
-Review APIs, push-notification providers, identity providers, OS services, and local persistence as functional dependencies. Identify which outcomes are user-visible and which require server-side verification.
+Review APIs, push-notification providers, identity providers, OS services, and local persistence as functional
+dependencies. Identify which outcomes are user-visible and which require server-side verification.
 
 ## 8. Profile limitations and non-goals
 
-Does not certify mobile security, privacy-law compliance, store-policy compliance, battery/performance, or complete device/OS compatibility.
+Does not certify mobile security, privacy-law compliance, store-policy compliance, battery/performance, or complete
+device/OS compatibility.
 
 ## 9. Report additions
 

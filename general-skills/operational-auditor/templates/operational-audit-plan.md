@@ -12,7 +12,8 @@
 
 ## 2. Objective
 
-Assess whether the system can be deployed, operated, monitored, supported, recovered, and maintained safely and predictably.
+Assess whether the system can be deployed, operated, monitored, supported, recovered, and maintained safely and
+predictably.
 
 ## 3. Scope
 

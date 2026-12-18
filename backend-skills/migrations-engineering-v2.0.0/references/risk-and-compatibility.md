@@ -1,11 +1,16 @@
 # Risk & Compatibility Reference
 
 ## Risk dimensions
-Assess at minimum: data loss/corruption, availability, integrity, security/privacy, compatibility, performance/capacity, operational complexity, external dependencies, cost, compliance, reversibility, vendor/platform dependency and human error.
 
-Score likelihood and impact using a project-defined scale. Do not imply numerical precision unsupported by evidence. Include severity, rationale, exposure window, mitigation, contingency, owner and residual risk.
+Assess at minimum: data loss/corruption, availability, integrity, security/privacy, compatibility, performance/capacity,
+operational complexity, external dependencies, cost, compliance, reversibility, vendor/platform dependency and human
+error.
+
+Score likelihood and impact using a project-defined scale. Do not imply numerical precision unsupported by evidence.
+Include severity, rationale, exposure window, mitigation, contingency, owner and residual risk.
 
 ## Common failure patterns
+
 - Unknown source state or undocumented dependencies.
 - Transformation rules inferred rather than agreed.
 - Hidden consumers or integrations.
@@ -20,7 +25,11 @@ Score likelihood and impact using a project-defined scale. Do not imply numerica
 - No owner for post-migration operation.
 
 ## Compatibility contract
-For every affected interface or consumer, specify supported source/target versions, behavior, data semantics, error handling, authentication/authorization, performance expectations, deprecation window and removal condition.
+
+For every affected interface or consumer, specify supported source/target versions, behavior, data semantics, error
+handling, authentication/authorization, performance expectations, deprecation window and removal condition.
 
 ## Go/no-go principle
-A high-impact unresolved risk without a tested mitigation or explicitly accepted exception is a no-go. Schedule pressure is not a risk treatment.
+
+A high-impact unresolved risk without a tested mitigation or explicitly accepted exception is a no-go. Schedule pressure
+is not a risk treatment.

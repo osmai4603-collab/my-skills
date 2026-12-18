@@ -19,7 +19,8 @@ List questions that help discover the project's actual capabilities. Do not pres
 
 ## 4. Workflow and lifecycle prompts
 
-Identify candidate processes, roles, handoffs, states, transitions, terminal states, and correction paths that should be checked if applicable.
+Identify candidate processes, roles, handoffs, states, transitions, terminal states, and correction paths that should be
+checked if applicable.
 
 ## 5. Policy-dependent rules
 
@@ -28,7 +29,8 @@ Identify candidate processes, roles, handoffs, states, transitions, terminal sta
 
 ## 6. Data and validation concerns
 
-Describe domain-specific data relationships, precision, effective dates, identifiers, units, and validation questions. Do not assume the project's policy.
+Describe domain-specific data relationships, precision, effective dates, identifiers, units, and validation questions.
+Do not assume the project's policy.
 
 ## 7. Integrations and outputs
 
@@ -36,15 +38,18 @@ List relevant contracts, mappings, reports, notifications, reconciliation, and d
 
 ## 8. Failure and recovery scenarios
 
-List applicable duplicate, partial-completion, cancellation, reversal, retry, correction, dispute, and recovery scenarios.
+List applicable duplicate, partial-completion, cancellation, reversal, retry, correction, dispute, and recovery
+scenarios.
 
 ## 9. Expected evidence artifacts
 
-List source documents, approved policies, reports, event samples, test fixtures, reconciliation artifacts, or acceptance evidence that may be relevant.
+List source documents, approved policies, reports, event samples, test fixtures, reconciliation artifacts, or acceptance
+evidence that may be relevant.
 
 ## 10. Domain expert questions
 
-Provide questions that resolve material ambiguities. Record answers as project decisions with owner and date; do not silently make them reusable defaults.
+Provide questions that resolve material ambiguities. Record answers as project decisions with owner and date; do not
+silently make them reusable defaults.
 
 ## 11. Specialist boundaries
 

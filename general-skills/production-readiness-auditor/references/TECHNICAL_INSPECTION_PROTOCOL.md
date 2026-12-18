@@ -2,15 +2,19 @@
 
 ## 1. Purpose
 
-Turn each readiness domain into a repeatable inspection without assuming a specific language, framework, cloud, database, or repository layout. Adapt the protocol to the actual system and document skipped checks.
+Turn each readiness domain into a repeatable inspection without assuming a specific language, framework, cloud,
+database, or repository layout. Adapt the protocol to the actual system and document skipped checks.
 
 ## 2. Inspection sequence
 
 For each component/control:
 
-1. **Locate:** identify authoritative files, manifests, tests, pipeline definitions, IaC, dashboards, reports, and owners.
-2. **Understand:** read surrounding context and trace configuration to its consumers. Do not judge isolated snippets without checking how they are invoked.
-3. **Validate:** use the least-invasive check that can establish the claim: static inspection, existing test result, safe local test, staging evidence, or authorized read-only environment inspection.
+1. **Locate:** identify authoritative files, manifests, tests, pipeline definitions, IaC, dashboards, reports, and
+   owners.
+2. **Understand:** read surrounding context and trace configuration to its consumers. Do not judge isolated snippets
+   without checking how they are invoked.
+3. **Validate:** use the least-invasive check that can establish the claim: static inspection, existing test result,
+   safe local test, staging evidence, or authorized read-only environment inspection.
 4. **Correlate:** compare source configuration with runtime/deployment evidence and the exact release candidate.
 5. **Record:** create Evidence Registry entries and update component/control coverage.
 6. **Conclude:** assign status, confidence, limitation, and release implication.
@@ -37,12 +41,20 @@ For each component/control:
 
 Classify a proposed check before running it:
 
-- **Tier 0 — Read-only inspection:** read files, list metadata, inspect reports, query documented read-only interfaces. Default allowed within workspace permissions.
-- **Tier 1 — Local reversible validation:** parse/lint, static analysis, or tests in an isolated local environment. Inspect the command and its scripts first; use only when dependencies and side effects are understood.
-- **Tier 2 — Non-production stateful validation:** integration tests, migrations, deployment rehearsals, restore exercises, load/fault tests. Requires explicit authorization and a controlled target.
-- **Tier 3 — Production mutation or disruptive test:** deployment, migration, failover, deletion, credential rotation, load/fault injection, or other production changes. Do not perform under this skill without separate explicit authorization, approved change controls, and a safe execution plan. Destructive production actions remain prohibited unless separately and specifically authorized and safely governed.
+- **Tier 0 — Read-only inspection:** read files, list metadata, inspect reports, query documented read-only interfaces.
+  Default allowed within workspace permissions.
+- **Tier 1 — Local reversible validation:** parse/lint, static analysis, or tests in an isolated local environment.
+  Inspect the command and its scripts first; use only when dependencies and side effects are understood.
+- **Tier 2 — Non-production stateful validation:** integration tests, migrations, deployment rehearsals, restore
+  exercises, load/fault tests. Requires explicit authorization and a controlled target.
+- **Tier 3 — Production mutation or disruptive test:** deployment, migration, failover, deletion, credential rotation,
+  load/fault injection, or other production changes. Do not perform under this skill without separate explicit
+  authorization, approved change controls, and a safe execution plan. Destructive production actions remain prohibited
+  unless separately and specifically authorized and safely governed.
 
-Before any command, inspect its exact invocation and likely side effects. Do not run unknown package scripts, install hooks, migration commands, cleanup commands, or scripts that can access production simply because they appear in a manifest. Do not expose secrets in terminal output or reports.
+Before any command, inspect its exact invocation and likely side effects. Do not run unknown package scripts, install
+hooks, migration commands, cleanup commands, or scripts that can access production simply because they appear in a
+manifest. Do not expose secrets in terminal output or reports.
 
 ## 5. Command and result recording
 
@@ -57,7 +69,8 @@ For executed checks, record:
 - whether execution was complete, partial, skipped, or interrupted;
 - known environmental constraints.
 
-A command's exit code is not sufficient when the command can mask failures or when output indicates partial execution. Inspect the output and the test/report summary.
+A command's exit code is not sufficient when the command can mask failures or when output indicates partial execution.
+Inspect the output and the test/report summary.
 
 ## 6. Missing capability handling
 
@@ -71,4 +84,6 @@ If tools, permissions, connectivity, target environments, or vendor evidence are
 
 ## 7. Finding standard
 
-A finding should include: observed condition, evidence IDs, expected control/requirement, impact and plausible failure scenario, affected components, severity, confidence, release implication, recommended correction, and objective verification criteria. Separate verified facts from causal hypotheses.
+A finding should include: observed condition, evidence IDs, expected control/requirement, impact and plausible failure
+scenario, affected components, severity, confidence, release implication, recommended correction, and objective
+verification criteria. Separate verified facts from causal hypotheses.

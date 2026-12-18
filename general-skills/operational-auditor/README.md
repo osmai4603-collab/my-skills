@@ -3,7 +3,8 @@
 **Version:** 1.0.0  
 **Skill name:** `operational-auditor`
 
-An evidence-led software operational audit skill. It evaluates whether a system can be deployed, operated, monitored, supported, recovered, and maintained safely and predictably.
+An evidence-led software operational audit skill. It evaluates whether a system can be deployed, operated, monitored,
+supported, recovered, and maintained safely and predictably.
 
 ## Scope
 
@@ -26,7 +27,8 @@ The skill covers:
 - A functional auditor for business-rule correctness and feature completeness.
 - A performance auditor for detailed benchmarking and profiling.
 
-Operationally relevant overlaps should be recorded and routed to the specialist audit rather than duplicating its full scope.
+Operationally relevant overlaps should be recorded and routed to the specialist audit rather than duplicating its full
+scope.
 
 ## Package layout
 
@@ -55,7 +57,8 @@ Copy the `operational-auditor` directory into the agent's skills directory, for 
 .agent/skills/operational-auditor/
 ```
 
-The exact parent directory depends on the agent platform. Keep the internal directory structure unchanged so the references resolve correctly.
+The exact parent directory depends on the agent platform. Keep the internal directory structure unchanged so the
+references resolve correctly.
 
 ## How to invoke
 
@@ -77,4 +80,5 @@ Examples:
 
 ### 1.0.0
 
-Initial release with a defined audit workflow, operational domain checklist, evidence and safe-execution protocol, metrics methodology, risk model, finding taxonomy, audit plan, and report template.
+Initial release with a defined audit workflow, operational domain checklist, evidence and safe-execution protocol,
+metrics methodology, risk model, finding taxonomy, audit plan, and report template.

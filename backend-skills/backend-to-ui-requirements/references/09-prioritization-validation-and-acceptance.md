@@ -30,12 +30,15 @@ Record a validation entry for each material user need and workflow.
 
 ### Status definitions
 
-- **Confirmed:** an authorized stakeholder or reliable user/product source explicitly supports the need and its relevant workflow behavior.
+- **Confirmed:** an authorized stakeholder or reliable user/product source explicitly supports the need and its relevant
+  workflow behavior.
 - **Disputed:** credible sources disagree or stakeholders have not reached a decision.
 - **Unvalidated:** the need/workflow is plausible but lacks adequate confirmation.
-- **Not applicable:** user validation is not meaningful for the item (for example, a purely technical requirement), with a reason.
+- **Not applicable:** user validation is not meaningful for the item (for example, a purely technical requirement), with
+  a reason.
 
-Do not treat a developer's inference, a route name, an existing screen, or a backend operation as stakeholder confirmation.
+Do not treat a developer's inference, a route name, an existing screen, or a backend operation as stakeholder
+confirmation.
 
 ### Workflow validation questions
 
@@ -50,7 +53,8 @@ For each primary workflow, check:
 - Which terminology do users recognize?
 - What is explicitly not part of this workflow?
 
-Where direct user research is unavailable, record the limitation and produce a validation question rather than presenting the inferred workflow as confirmed.
+Where direct user research is unavailable, record the limitation and produce a validation question rather than
+presenting the inferred workflow as confirmed.
 
 ## 3. Requirements prioritization
 
@@ -63,9 +67,12 @@ Prioritize each atomic requirement, not just each screen or module. Use MoSCoW:
 | **Could** | Valuable improvement with limited consequence if deferred | Keep separate from core acceptance |
 | **Won't this release** | Explicitly excluded from the current release while potentially remaining in product scope | Record who/what authorized the exclusion when known |
 
-Do not assign priority from code complexity, implementation convenience, or endpoint availability alone. Consider user/business value, workflow criticality, safety/security, frequency where evidenced, risk reduction, dependencies, and approved scope.
+Do not assign priority from code complexity, implementation convenience, or endpoint availability alone. Consider
+user/business value, workflow criticality, safety/security, frequency where evidenced, risk reduction, dependencies, and
+approved scope.
 
-If evidence or authority is insufficient, use **Unassigned** rather than guessing. Unassigned is a tracking state, not a fifth MoSCoW category.
+If evidence or authority is insufficient, use **Unassigned** rather than guessing. Unassigned is a tracking state, not a
+fifth MoSCoW category.
 
 ## 4. Release placement and dependency
 
@@ -87,7 +94,8 @@ Rules:
 - Do not claim an MVP or release baseline is approved unless the authorized product owner/stakeholder has approved it.
 - Show dependencies between requirements, contracts, backend changes, product decisions, and external services.
 - Mark circular or unresolved dependencies for decision; do not hide them in prose.
-- A Must requirement with a blocked contract is still Must, but its delivery status is Blocked; priority does not make it buildable.
+- A Must requirement with a blocked contract is still Must, but its delivery status is Blocked; priority does not make
+  it buildable.
 - A low-priority issue can still be a critical security defect; keep requirement priority and finding severity separate.
 
 ## 5. Acceptance criteria standard
@@ -116,13 +124,17 @@ Add scenarios where they materially apply:
 - tenant/organization/ownership isolation;
 - keyboard/accessibility or localization behavior where relevant.
 
-Acceptance criteria must not require behavior that the backend contract does not support unless the requirement is explicitly classified as Backend change required.
+Acceptance criteria must not require behavior that the backend contract does not support unless the requirement is
+explicitly classified as Backend change required.
 
 ### Example
 
 **AC-021 — Prevent duplicate request submission**
 
-Given an authorized user has submitted a request and the response outcome is unknown due to a timeout, when the user returns to the request workflow, then the interface shall check for the existing operation/result using a verified backend capability before offering another submission. If no safe verification/idempotency mechanism exists, the behavior shall remain blocked and be recorded as a contract gap rather than instructing the user to retry blindly.
+Given an authorized user has submitted a request and the response outcome is unknown due to a timeout, when the user
+returns to the request workflow, then the interface shall check for the existing operation/result using a verified
+backend capability before offering another submission. If no safe verification/idempotency mechanism exists, the
+behavior shall remain blocked and be recorded as a contract gap rather than instructing the user to retry blindly.
 
 ## 6. Traceability and acceptance linkage
 
@@ -139,17 +151,20 @@ An acceptance criterion must link back to at least one requirement. Orphan accep
 
 ## 7. Requirements pack consistency and anti-duplication
 
-Treat the stable-ID record as the canonical source of truth. Repeated sections are views or summaries, not independently maintained copies.
+Treat the stable-ID record as the canonical source of truth. Repeated sections are views or summaries, not independently
+maintained copies.
 
 Rules:
 
-- Define each `UIR`, `CTR`, `OPR`, `WF`, `CUI`, `SCR`, `EVD`, `AC`, `GAP`, and `DEC` once in its canonical section; define `CHG` records whenever change impact is in scope.
+- Define each `UIR`, `CTR`, `OPR`, `WF`, `CUI`, `SCR`, `EVD`, `AC`, `GAP`, and `DEC` once in its canonical section;
+  define `CHG` records whenever change impact is in scope.
 - In other sections, reference IDs and summarize only what is needed for context.
 - Do not paste a full contract into every screen specification; link to its `CTR`/`OPR` record.
 - Do not duplicate acceptance criteria in multiple tables; reference `AC` IDs.
 - If a fact changes, update the canonical record and run traceability reconciliation.
 - Preserve IDs across revisions; mark obsolete IDs as superseded rather than silently reusing them.
-- For large projects, split the pack by bounded context while retaining a shared ID registry and cross-context dependency index.
+- For large projects, split the pack by bounded context while retaining a shared ID registry and cross-context
+  dependency index.
 
 ## 8. Prioritization and validation exit checklist
 

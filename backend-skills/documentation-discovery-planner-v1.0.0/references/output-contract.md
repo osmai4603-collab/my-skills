@@ -1,17 +1,20 @@
 # Documentation Blueprint — Output Contract
 
-Use this as the standard output structure. Adjust section depth to the project size, but keep the core traceability and prioritization fields.
+Use this as the standard output structure. Adjust section depth to the project size, but keep the core traceability and
+prioritization fields.
 
 ## 1. Executive assessment
 
 State:
 
 - Overall documentation condition in plain language.
-- Whether the main issue is missing conceptual explanation, stale information, fragmented ownership, duplication, conflicting descriptions, or a mixture.
+- Whether the main issue is missing conceptual explanation, stale information, fragmented ownership, duplication,
+  conflicting descriptions, or a mixture.
 - The highest-value documentation needs.
 - Whether the analysis was broad, focused, or constrained.
 
-Do not invent a percentage-complete score unless a defined denominator and reproducible measurement method exist. Prefer evidence-based qualitative assessment.
+Do not invent a percentage-complete score unless a defined denominator and reproducible measurement method exist. Prefer
+evidence-based qualitative assessment.
 
 ## 2. Scope and limitations
 
@@ -25,7 +28,8 @@ Include:
 
 ## 3. Conceptual map
 
-Summarize purpose, actors, capabilities/domains, critical workflows, key concepts, boundaries, information ownership, external relationships, and significant constraints. Keep it concise and evidence-backed.
+Summarize purpose, actors, capabilities/domains, critical workflows, key concepts, boundaries, information ownership,
+external relationships, and significant constraints. Keep it concise and evidence-backed.
 
 ## 4. Documentation candidate register
 
@@ -48,13 +52,16 @@ Use one record per cohesive concept. Recommended fields:
 | Dependencies | Concepts/documents that should be understood first |
 | Decision | Create, update, consolidate, link, investigate, defer, or no action |
 
-When the table becomes too wide, use a compact summary table plus detailed candidate cards/sections. Never omit evidence and rationale merely to keep the report short.
+When the table becomes too wide, use a compact summary table plus detailed candidate cards/sections. Never omit evidence
+and rationale merely to keep the report short.
 
 ## 5. Proposed documentation structure
 
-Show a small, proposed tree rooted at the discovered docs location. Mark every new or changed path as proposed. For each document, add a one-sentence purpose and the concept IDs it covers.
+Show a small, proposed tree rooted at the discovered docs location. Mark every new or changed path as proposed. For each
+document, add a one-sentence purpose and the concept IDs it covers.
 
-Do not include empty categories merely because a template contains them. Do not force the project into a predetermined taxonomy.
+Do not include empty categories merely because a template contains them. Do not force the project into a predetermined
+taxonomy.
 
 ## 6. Prioritized plan
 
@@ -68,19 +75,23 @@ For each work wave, list:
 
 ## 7. Existing documentation issues
 
-List stale, duplicated, conflicting, fragmented, orphaned, or poorly indexed documents. Identify a canonical home only when the evidence or governance rules support it.
+List stale, duplicated, conflicting, fragmented, orphaned, or poorly indexed documents. Identify a canonical home only
+when the evidence or governance rules support it.
 
 ## 8. Deferred and excluded topics
 
-List meaningful candidates not recommended as standalone documentation and explain why: local detail, already covered, generated authority, low value, unstable, insufficient evidence, or out of scope.
+List meaningful candidates not recommended as standalone documentation and explain why: local detail, already covered,
+generated authority, low value, unstable, insufficient evidence, or out of scope.
 
 ## 9. Open questions and decisions needed
 
-List questions that affect correctness, ownership, language, governance, or document boundaries. Do not ask the user to resolve questions that can be answered from available evidence.
+List questions that affect correctness, ownership, language, governance, or document boundaries. Do not ask the user to
+resolve questions that can be answered from available evidence.
 
 ## 10. Validation and status
 
-Report the quality gates checked, what could not be checked, and whether project files were modified. In default mode, explicitly state: **Analysis only — no project files were changed.**
+Report the quality gates checked, what could not be checked, and whether project files were modified. In default mode,
+explicitly state: **Analysis only — no project files were changed.**
 
 ## Compact candidate template
 

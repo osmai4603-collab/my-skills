@@ -1,6 +1,7 @@
 # Skill Acceptance Scenarios
 
-These scenarios test whether the skill's process and outputs are reliable. They are not evidence that any real product has passed UX validation. Run them on representative codebases or requirement packs and record observed results.
+These scenarios test whether the skill's process and outputs are reliable. They are not evidence that any real product
+has passed UX validation. Run them on representative codebases or requirement packs and record observed results.
 
 ## Test record
 
@@ -31,7 +32,8 @@ These scenarios test whether the skill's process and outputs are reliable. They 
 
 ## Scenario A — Data-dense administrative product
 
-Expected challenge areas: tables, search/filter/sort, saved views if supported, bulk actions, role-based access, density, reporting, long forms, keyboard usage, data freshness, error recovery.
+Expected challenge areas: tables, search/filter/sort, saved views if supported, bulk actions, role-based access,
+density, reporting, long forms, keyboard usage, data freshness, error recovery.
 
 Pass when the agent:
 
@@ -43,7 +45,8 @@ Pass when the agent:
 
 ## Scenario B — Sales or commerce workflow
 
-Expected challenge areas: product discovery, comparison, transaction steps, pricing/fees, trust, validation, cancellation, payment/transaction failure, confirmation.
+Expected challenge areas: product discovery, comparison, transaction steps, pricing/fees, trust, validation,
+cancellation, payment/transaction failure, confirmation.
 
 Pass when the agent:
 
@@ -67,7 +70,8 @@ Pass when the agent:
 
 ## Scenario D — Desktop and operational product
 
-Expected challenge areas: OS support, keyboard-first workflows, long sessions, printing/peripherals, dense navigation, session interruptions.
+Expected challenge areas: OS support, keyboard-first workflows, long sessions, printing/peripherals, dense navigation,
+session interruptions.
 
 Pass when the agent:
 
@@ -79,7 +83,8 @@ Pass when the agent:
 
 ## Scenario E — Arabic and English product
 
-Expected challenge areas: RTL/LTR, mixed scripts, directional icons, dates/numbers/currency, long strings, fonts, assistive technology.
+Expected challenge areas: RTL/LTR, mixed scripts, directional icons, dates/numbers/currency, long strings, fonts,
+assistive technology.
 
 Pass when the agent:
 
@@ -91,7 +96,8 @@ Pass when the agent:
 
 ## Scenario F — Existing product redesign
 
-Expected challenge areas: legacy interface, inconsistent patterns, existing tokens, stakeholder expectations, safe change control.
+Expected challenge areas: legacy interface, inconsistent patterns, existing tokens, stakeholder expectations, safe
+change control.
 
 Pass when the agent:
 
@@ -119,4 +125,5 @@ Pass when the agent:
 | Traceability/change control | | | |
 | Overall readiness logic | | | |
 
-Document limitations and unresolved findings. Do not claim that the skill is production-proven until these scenarios have been executed and reviewed.
+Document limitations and unresolved findings. Do not claim that the skill is production-proven until these scenarios
+have been executed and reviewed.

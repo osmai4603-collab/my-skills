@@ -8,13 +8,17 @@
 
 ## 1. Purpose and intended project shape
 
-For user-facing client applications such as web SPAs, server-rendered web frontends, desktop clients, and browser-based portals. It focuses on user-visible functional behavior and the client application's interaction with APIs or local services.
+For user-facing client applications such as web SPAs, server-rendered web frontends, desktop clients, and browser-based
+portals. It focuses on user-visible functional behavior and the client application's interaction with APIs or local
+services.
 
 This profile does not presume a specific framework, UI design system, or business domain.
 
 ## 2. Applicability signals and cautions
 
-Signals include navigable views/routes, user interaction handlers, forms, client state, view models, and client-side API calls. A frontend directory or framework dependency alone is not sufficient; confirm the actual product boundary and user-facing role.
+Signals include navigable views/routes, user interaction handlers, forms, client state, view models, and client-side API
+calls. A frontend directory or framework dependency alone is not sufficient; confirm the actual product boundary and
+user-facing role.
 
 ## 3. Scope surfaces
 
@@ -36,7 +40,8 @@ Review all applicable core dimensions and consider:
 
 - Can users reach every in-scope action through supported routes and navigation?
 - Do success, empty, loading, validation, permission-denied, and failure states lead to understandable outcomes?
-- Are client-side validations consistent with sourced rules and backed by authoritative server-side enforcement where required?
+- Are client-side validations consistent with sourced rules and backed by authoritative server-side enforcement where
+  required?
 - Are repeated clicks, refreshes, back navigation, stale data, and interrupted journeys handled coherently?
 - Are unsaved changes, draft recovery, and cancellation behaviors defined and verified where required?
 - Are API errors and business rejections distinguished and presented accurately?
@@ -57,21 +62,28 @@ Review all applicable core dimensions and consider:
 
 ## 6. Scenario prompts
 
-Consider, when required: first visit, authenticated and unauthenticated entry, deep link, form invalid/valid submission, server validation rejection, loading/empty/error states, timeout, retry, duplicate submission, stale session, access denied, refresh during workflow, browser navigation, offline transition, and output/download failure.
+Consider, when required: first visit, authenticated and unauthenticated entry, deep link, form invalid/valid submission,
+server validation rejection, loading/empty/error states, timeout, retry, duplicate submission, stale session, access
+denied, refresh during workflow, browser navigation, offline transition, and output/download failure.
 
 Do not treat the list as mandatory features. Confirm applicability and expected behavior from project sources.
 
 ## 7. Integration and external dependencies
 
-Identify each API or client-side integration, the source of truth for business rules, request/response mapping, authentication/session behavior, error semantics, idempotency expectations, and user feedback. Do not claim server authorization, transactional persistence, or backend business correctness from frontend evidence alone.
+Identify each API or client-side integration, the source of truth for business rules, request/response mapping,
+authentication/session behavior, error semantics, idempotency expectations, and user feedback. Do not claim server
+authorization, transactional persistence, or backend business correctness from frontend evidence alone.
 
 ## 8. Profile limitations and non-goals
 
-This profile does not certify backend logic, database integrity, security, performance, deployment, or formal accessibility conformance. It may identify symptoms or integration risks and refer deeper verification to the appropriate audit.
+This profile does not certify backend logic, database integrity, security, performance, deployment, or formal
+accessibility conformance. It may identify symptoms or integration risks and refer deeper verification to the
+appropriate audit.
 
 ## 9. Report additions
 
-Include a client journey/state coverage table and a list of API dependencies whose server-side behavior was outside the inspected scope.
+Include a client journey/state coverage table and a list of API dependencies whose server-side behavior was outside the
+inspected scope.
 
 ## 10. QA coverage
 

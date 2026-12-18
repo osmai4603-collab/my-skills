@@ -1,6 +1,7 @@
 # Report Quality Gate
 
-Run this checklist before issuing a full assessment report. A failed item must be corrected or explicitly documented as a limitation. Critical traceability or verdict-integrity failures prevent a final `GO` recommendation.
+Run this checklist before issuing a full assessment report. A failed item must be corrected or explicitly documented as
+a limitation. Critical traceability or verdict-integrity failures prevent a final `GO` recommendation.
 
 ## Scope and coverage
 
@@ -28,13 +29,15 @@ Run this checklist before issuing a full assessment report. A failed item must b
 ## Technical and operational coverage
 
 - [ ] Critical dependencies and relevant failure domains are identified.
-- [ ] Applicable quality attributes are tied to stakeholder goals, targets, and verification evidence; unspecified targets are stated.
+- [ ] Applicable quality attributes are tied to stakeholder goals, targets, and verification evidence; unspecified
+  targets are stated.
 - [ ] Critical paths are assessed without implying static evidence proves live behavior.
 - [ ] Phase exit criteria are met or gaps are recorded.
 
 ## Findings and remediation
 
-- [ ] Findings use stable IDs and include impact, required action, owner role where known, and objective verification criteria.
+- [ ] Findings use stable IDs and include impact, required action, owner role where known, and objective verification
+  criteria.
 - [ ] Remediation state is accurate; fixed items pending verification are not closed.
 - [ ] Accepted risks show explicit accepting authority, mitigation, expiry/review, and trigger; no approval is invented.
 - [ ] Reassessment requirements and evidence needed for closure are stated.
@@ -43,5 +46,6 @@ Run this checklist before issuing a full assessment report. A failed item must b
 
 - [ ] Verdict follows critical-gate rules, not a numerical average.
 - [ ] Executive summary, dashboard, findings, risk register, roadmap, and final rationale agree.
-- [ ] Release restrictions, staged rollout conditions, monitoring, rollback/containment, and decision authority are explicit where applicable.
+- [ ] Release restrictions, staged rollout conditions, monitoring, rollback/containment, and decision authority are
+  explicit where applicable.
 - [ ] Scope and methodology differences are disclosed when comparing assessments.

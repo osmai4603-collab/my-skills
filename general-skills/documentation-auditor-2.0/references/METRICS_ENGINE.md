@@ -2,7 +2,9 @@
 
 ## Purpose and rules
 
-Metrics make observations reproducible; they do not replace expert judgment. For every metric report: name, definition, formula, numerator, denominator, raw counts, scope, exclusions, timestamp, source method, and limitations. Use `N/A` when a denominator is zero and `NOT MEASURED` when evidence is unavailable. Never silently treat unknown as zero.
+Metrics make observations reproducible; they do not replace expert judgment. For every metric report: name, definition,
+formula, numerator, denominator, raw counts, scope, exclusions, timestamp, source method, and limitations. Use `N/A`
+when a denominator is zero and `NOT MEASURED` when evidence is unavailable. Never silently treat unknown as zero.
 
 ## Core metrics
 
@@ -30,8 +32,12 @@ Metrics make observations reproducible; they do not replace expert judgment. For
 
 ## Optional composite score
 
-Only create a composite when the user requests it and approves weights. Publish dimensions, weights, normalization, missing-data treatment, and sensitivity. Do not let a strong score in one dimension hide a critical defect in another. Critical unresolved issues must be shown separately.
+Only create a composite when the user requests it and approves weights. Publish dimensions, weights, normalization,
+missing-data treatment, and sensitivity. Do not let a strong score in one dimension hide a critical defect in another.
+Critical unresolved issues must be shown separately.
 
 ## Reproducibility record
 
-Record: audit ID, date/time and timezone if available, repository revision/commit if available, scope expression, inventory method, supported file types, tool limitations, metric version, exclusions, and raw numerator/denominator values.
+Record: audit ID, date/time and timezone if available, repository revision/commit if available, scope expression,
+inventory method, supported file types, tool limitations, metric version, exclusions, and raw numerator/denominator
+values.

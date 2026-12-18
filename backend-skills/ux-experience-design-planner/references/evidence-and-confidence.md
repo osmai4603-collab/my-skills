@@ -2,7 +2,8 @@
 
 ## Purpose
 
-Keep design decisions grounded and make uncertainty visible. Confidence is an assessment of the evidence, not a statement of certainty by the agent.
+Keep design decisions grounded and make uncertainty visible. Confidence is an assessment of the evidence, not a
+statement of certainty by the agent.
 
 ## 1. Evidence types
 
@@ -16,7 +17,8 @@ Keep design decisions grounded and make uncertainty visible. Confidence is an as
 - Secondary source or external guidance.
 - Agent inference or design hypothesis.
 
-Record what the source actually supports. Do not convert a stakeholder preference into a user need or an interface observation into a user-research finding.
+Record what the source actually supports. Do not convert a stakeholder preference into a user need or an interface
+observation into a user-research finding.
 
 ## 2. Confidence levels
 
@@ -37,8 +39,11 @@ Record what the source actually supports. Do not convert a stakeholder preferenc
 
 ## 4. Evidence-to-decision chain
 
-For every material decision, link: source/evidence → user need or requirement → design choice → affected artifacts → validation method. If any link is missing, mark the gap and explain the consequence.
+For every material decision, link: source/evidence → user need or requirement → design choice → affected artifacts →
+validation method. If any link is missing, mark the gap and explain the consequence.
 
 ## 5. Claims to avoid
 
-Do not say “users want”, “research shows”, “validated”, “compliant”, “supported”, or “approved” unless a source or completed test substantiates the claim. Use “hypothesis”, “recommendation”, “proposed”, or “pending validation” as appropriate.
+Do not say “users want”, “research shows”, “validated”, “compliant”, “supported”, or “approved” unless a source or
+completed test substantiates the claim. Use “hypothesis”, “recommendation”, “proposed”, or “pending validation” as
+appropriate.

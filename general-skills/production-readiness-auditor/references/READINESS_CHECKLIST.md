@@ -1,6 +1,9 @@
 # Production Readiness Audit Checklist
 
-Use stable Control IDs in every assessment. Assign each item a status: `VERIFIED`, `PARTIALLY VERIFIED`, `NOT VERIFIED`, `FAILED`, or `NOT APPLICABLE`. Record evidence IDs, component IDs, date/context, criticality, and release-gate flag. `NOT VERIFIED` is not a pass. If a control is not applicable, record the reason. This checklist is a control catalog starter; tailor it to the actual system and do not force irrelevant controls.
+Use stable Control IDs in every assessment. Assign each item a status: `VERIFIED`, `PARTIALLY VERIFIED`, `NOT VERIFIED`,
+`FAILED`, or `NOT APPLICABLE`. Record evidence IDs, component IDs, date/context, criticality, and release-gate flag.
+`NOT VERIFIED` is not a pass. If a control is not applicable, record the reason. This checklist is a control catalog
+starter; tailor it to the actual system and do not force irrelevant controls.
 
 ## Scope, system map, and ownership
 
@@ -20,7 +23,8 @@ Use stable Control IDs in every assessment. Assign each item a status: `VERIFIED
 - [ ] `SWE-004` Error handling, resource lifecycle, concurrency, and graceful shutdown reviewed where relevant.
 - [ ] `SWE-005` Critical code paths and high-risk technical debt reviewed.
 - [ ] `TST-001` Critical requirements map to identifiable test cases.
-- [ ] `TST-002` Relevant unit, integration, contract, end-to-end, negative, and regression tests passed against the candidate where applicable.
+- [ ] `TST-002` Relevant unit, integration, contract, end-to-end, negative, and regression tests passed against the
+  candidate where applicable.
 - [ ] `TST-003` Skipped, flaky, disabled, and ignored tests reviewed.
 - [ ] `TST-004` Acceptance evidence exists for critical capabilities.
 - [ ] `TST-005` Test environment parity and test data quality are adequate.
@@ -77,13 +81,15 @@ Use stable Control IDs in every assessment. Assign each item a status: `VERIFIED
 ## Quality attributes, operations, governance, and cost
 
 - [ ] `QA-001` Stakeholder quality goals and applicable quality attributes are identified.
-- [ ] `QA-002` Quality scenarios, targets, measurement methods, and evidence are recorded; unspecified targets are explicit.
+- [ ] `QA-002` Quality scenarios, targets, measurement methods, and evidence are recorded; unspecified targets are
+  explicit.
 - [ ] `OPS-001` Service ownership, escalation, and support coverage are explicit.
 - [ ] `OPS-002` Runbooks are current, actionable, accessible, and exercised where needed.
 - [ ] `OPS-003` Incident response, maintenance, patching, credential, and certificate renewal are covered.
 - [ ] `GOV-001` Applicable compliance/privacy obligations and specialist confirmation needs identified.
 - [ ] `GOV-002` Accepted risks have accountable authority, mitigation, expiry/review, and rollback trigger.
-- [ ] `COST-001` Production cost assumptions, resource visibility, quotas, and cost anomaly ownership reviewed where applicable.
+- [ ] `COST-001` Production cost assumptions, resource visibility, quotas, and cost anomaly ownership reviewed where
+  applicable.
 
 ## Metrics, evidence, remediation, and verdict integrity
 

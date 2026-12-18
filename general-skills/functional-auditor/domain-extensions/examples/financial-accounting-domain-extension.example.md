@@ -1,15 +1,20 @@
 # Financial Accounting — Functional Review Prompts
 
 > Example extension version: 0.1.0  
-> Status: Illustrative only; not accounting advice or a substitute for applicable accounting standards and approved accounting policies.
+> Status: Illustrative only; not accounting advice or a substitute for applicable accounting standards and
+> approved accounting policies.
 
 ## Scope
 
-This example helps identify functional requirements in general-ledger and accounting workflows. It does not prescribe accounting treatment, chart-of-accounts design, tax treatment, or compliance conclusions. Those must come from the entity's approved accounting policies and applicable authoritative requirements, validated by qualified accounting professionals.
+This example helps identify functional requirements in general-ledger and accounting workflows. It does not prescribe
+accounting treatment, chart-of-accounts design, tax treatment, or compliance conclusions. Those must come from the
+entity's approved accounting policies and applicable authoritative requirements, validated by qualified accounting
+professionals.
 
 ## Capability discovery prompts
 
-- Which accounting domains are in scope: general ledger, receivables, payables, cash, fixed assets, inventory valuation, projects, consolidation, or reporting?
+- Which accounting domains are in scope: general ledger, receivables, payables, cash, fixed assets, inventory valuation,
+  projects, consolidation, or reporting?
 - Which systems originate economic or operational events, and which system owns accounting recognition and posting?
 - How are source events identified, classified, transformed, approved, posted, corrected, reversed, and reconciled?
 - What are the legal entity, ledger, book, currency, calendar, and period boundaries actually supported?
@@ -31,7 +36,10 @@ This example helps identify functional requirements in general-ledger and accoun
 
 ## Workflow and lifecycle prompts
 
-Trace the actual lifecycle from source transaction or economic event through validation, accounting determination, journal creation, approval if applicable, posting, downstream balance updates, reporting, reconciliation, and correction/reversal. Identify idempotency, duplicate handling, sequencing, period controls, and failure recovery where applicable.
+Trace the actual lifecycle from source transaction or economic event through validation, accounting determination,
+journal creation, approval if applicable, posting, downstream balance updates, reporting, reconciliation, and
+correction/reversal. Identify idempotency, duplicate handling, sequencing, period controls, and failure recovery where
+applicable.
 
 ## Candidate verification scenarios
 
@@ -43,8 +51,11 @@ Trace the actual lifecycle from source transaction or economic event through val
 - Source and ledger balances disagree during reconciliation.
 - A foreign-currency event exercises the project's configured conversion and rounding policy.
 
-Do not infer expected debit/credit entries, account classifications, recognition rules, or standard compliance from these prompts. Require approved policy evidence and record unresolved treatments as business decisions.
+Do not infer expected debit/credit entries, account classifications, recognition rules, or standard compliance from
+these prompts. Require approved policy evidence and record unresolved treatments as business decisions.
 
 ## Specialist boundaries
 
-This functional extension does not independently certify IFRS/IAS, tax, statutory reporting, audit, internal-control, database transaction, performance, security, or production compliance. Those require their own evidence and qualified review.
+This functional extension does not independently certify IFRS/IAS, tax, statutory reporting, audit, internal-control,
+database transaction, performance, security, or production compliance. Those require their own evidence and qualified
+review.

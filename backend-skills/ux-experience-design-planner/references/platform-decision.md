@@ -1,6 +1,7 @@
 # Platform, Form-Factor, and Operating-System Decision Record
 
-Do not choose a surface, OS, browser, version policy, or input mode without product/user/operational evidence. Distinguish the delivery surface from the operating system and physical form factor.
+Do not choose a surface, OS, browser, version policy, or input mode without product/user/operational evidence.
+Distinguish the delivery surface from the operating system and physical form factor.
 
 ## 1. Candidate evaluation
 

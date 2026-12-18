@@ -131,11 +131,13 @@ List metrics marked `Not measurable` and what data/instrumentation is needed.
 
 ## 8. Backup, Recovery, and Continuity
 
-Document backup scope, evidence of integrity checks, restore testing, stated/measured RPO and RTO, and limitations. Explicitly distinguish scheduled backups from proven restoration.
+Document backup scope, evidence of integrity checks, restore testing, stated/measured RPO and RTO, and limitations.
+Explicitly distinguish scheduled backups from proven restoration.
 
 ## 9. Observability and Incident Readiness
 
-Assess critical signals, alert actionability, ownership, runbooks, escalation, incident records, and post-incident improvement.
+Assess critical signals, alert actionability, ownership, runbooks, escalation, incident records, and post-incident
+improvement.
 
 ## 10. Coverage and Evidence Register
 
@@ -167,4 +169,5 @@ State:
 - What was not verified and why.
 - Whether the evidence is sufficient to make an operational-readiness conclusion.
 
-Do not issue a blanket `production-ready` statement unless the audit scope and evidence genuinely support it, including runtime and recovery validation appropriate to system criticality.
+Do not issue a blanket `production-ready` statement unless the audit scope and evidence genuinely support it, including
+runtime and recovery validation appropriate to system criticality.

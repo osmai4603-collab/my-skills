@@ -9,7 +9,8 @@
 
 ## 1. Traceability chain
 
-Use exact upstream requirement IDs when supplied. Do not invent them. If no source ID exists, identify the source artifact and mark formal requirement mapping `Unavailable` or `Pending`.
+Use exact upstream requirement IDs when supplied. Do not invent them. If no source ID exists, identify the source
+artifact and mark formal requirement mapping `Unavailable` or `Pending`.
 
 | Source requirement/user need ID | Description/source | User group/goal ID | Journey ID | IA node ID | Route/navigation ID | Screen ID | Component/token ID | Validation case ID | Coverage/status/notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

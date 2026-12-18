@@ -2,7 +2,8 @@
 
 ## Purpose
 
-Define how the experience changes with available space, input mode, orientation, and task context. Responsive design is not simply shrinking a desktop layout or assigning arbitrary device-specific breakpoints.
+Define how the experience changes with available space, input mode, orientation, and task context. Responsive design is
+not simply shrinking a desktop layout or assigning arbitrary device-specific breakpoints.
 
 ## 1. Inputs
 
@@ -16,7 +17,8 @@ Define how the experience changes with available space, input mode, orientation,
 
 ## 2. Content-driven layout ranges
 
-Define ranges based on when the content or task becomes difficult to use. If numeric breakpoints are not supported by a design system or tested viewport, mark proposed values as provisional and explain how they should be validated.
+Define ranges based on when the content or task becomes difficult to use. If numeric breakpoints are not supported by a
+design system or tested viewport, mark proposed values as provisional and explain how they should be validated.
 
 | Range/context | Usable area assumption | Layout strategy | Navigation | Density | Overflow behavior | Validation |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +50,9 @@ For each relevant pattern, state what changes and why:
 
 ## 5. Reflow, zoom, and overflow
 
-Specify text resizing, zoom, reflow, orientation, minimum content area, horizontal scrolling exceptions, sticky regions, and how the user returns to hidden content. Do not hide critical task content or actions without an accessible alternative.
+Specify text resizing, zoom, reflow, orientation, minimum content area, horizontal scrolling exceptions, sticky regions,
+and how the user returns to hidden content. Do not hide critical task content or actions without an accessible
+alternative.
 
 ## 6. Responsive acceptance checks
 

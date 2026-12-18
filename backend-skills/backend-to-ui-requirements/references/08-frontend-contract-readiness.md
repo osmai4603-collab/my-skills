@@ -2,17 +2,23 @@
 
 ## 1. Purpose
 
-A frontend team needs more than an operation name or a sample payload. It needs stable semantics for the data it sends, receives, displays, edits, and retries. This standard turns every UI-relevant operation into a reviewable contract record and prevents missing details from being hidden inside implementation assumptions.
+A frontend team needs more than an operation name or a sample payload. It needs stable semantics for the data it sends,
+receives, displays, edits, and retries. This standard turns every UI-relevant operation into a reviewable contract
+record and prevents missing details from being hidden inside implementation assumptions.
 
 ## 2. Operation-level contract record
 
 Use three distinct identifiers:
 
 - `OPR-###` — the discovered backend operation/interface inventory item.
-- `CTR-###` — a contract/readiness assessment for that operation and a specific consumer, intended use, and version. One `OPR` may have multiple `CTR` records when the contract variant, consumer, or use differs materially.
-- `FLD-###` — a field occurrence and its semantics within a particular `CTR` and direction (request, response, query, event).
+- `CTR-###` — a contract/readiness assessment for that operation and a specific consumer, intended use, and version. One
+  `OPR` may have multiple `CTR` records when the contract variant, consumer, or use differs materially.
+- `FLD-###` — a field occurrence and its semantics within a particular `CTR` and direction (request, response, query,
+  event).
 
-Create a stable `OPR` record for every discovered operation. Create one or more `CTR` records for UI-relevant uses; do not conflate the operation inventory with a particular contract mapping. Capture only evidenced behavior; use `Unknown` or `Not specified` for gaps.
+Create a stable `OPR` record for every discovered operation. Create one or more `CTR` records for UI-relevant uses; do
+not conflate the operation inventory with a particular contract mapping. Capture only evidenced behavior; use `Unknown`
+or `Not specified` for gaps.
 
 | Area | Required questions |
 | --- | --- |
@@ -38,7 +44,8 @@ Create a stable `OPR` record for every discovered operation. Create one or more 
 
 ## 3. Field-level contract dictionary
 
-For every field that affects a UI requirement, use a field record. A request and response field with the same name may have different semantics; record them separately where necessary.
+For every field that affects a UI requirement, use a field record. A request and response field with the same name may
+have different semantics; record them separately where necessary.
 
 | Field | What to record |
 | --- | --- |
@@ -121,7 +128,8 @@ Evaluate each item for applicability. Mark `Not applicable` only with a reason.
 - Is a fresh read required after reconnect or after a missed update?
 - Does the contract permit optimistic updates or queued offline writes, and under what constraints?
 
-Unknown semantics that affect safe presentation or mutation must remain a gap. Do not invent cache duration, event replay, or session lifetime.
+Unknown semantics that affect safe presentation or mutation must remain a gap. Do not invent cache duration, event
+replay, or session lifetime.
 
 ### Concurrency and duplicate requests
 
@@ -133,18 +141,25 @@ Unknown semantics that affect safe presentation or mutation must remain a gap. D
 
 ## 5. Contract readiness status
 
-Assign one readiness status to each `CTR` (the contract assessment for a specific use), not one blanket status to an `OPR` that may have several consumers or uses. The `OPR` record retains its discovery disposition. Add a workflow/screen summary only when its underlying contract statuses and unresolved conditions remain visible.
+Assign one readiness status to each `CTR` (the contract assessment for a specific use), not one blanket status to an
+`OPR` that may have several consumers or uses. The `OPR` record retains its discovery disposition. Add a workflow/screen
+summary only when its underlying contract statuses and unresolved conditions remain visible.
 
-- **Ready:** all contract semantics material to the UI behavior are evidenced, security/access scope is understood, and success/failure/recovery can be specified without guessing.
-- **Conditional:** the operation is usable for a limited path, but a non-critical or bounded clarification/decision remains; state the condition and affected feature.
-- **Blocked:** a critical request/response, authorization, validation, error, lifecycle, idempotency, concurrency, or outcome semantic is missing/contradictory such that safe UI integration cannot be specified.
+- **Ready:** all contract semantics material to the UI behavior are evidenced, security/access scope is understood, and
+  success/failure/recovery can be specified without guessing.
+- **Conditional:** the operation is usable for a limited path, but a non-critical or bounded clarification/decision
+  remains; state the condition and affected feature.
+- **Blocked:** a critical request/response, authorization, validation, error, lifecycle, idempotency, concurrency, or
+  outcome semantic is missing/contradictory such that safe UI integration cannot be specified.
 - **Not applicable:** the operation is intentionally not consumed by the UI; record its disposition and rationale.
 
-Status applies to the intended use, not to the operation in the abstract. The same operation could be ready for read-only display but blocked for editing if write semantics are unknown.
+Status applies to the intended use, not to the operation in the abstract. The same operation could be ready for
+read-only display but blocked for editing if write semantics are unknown.
 
 ## 6. Readiness rules
 
-An operation cannot be marked Ready for a workflow when any applicable item below is unknown and materially affects correctness or safety:
+An operation cannot be marked Ready for a workflow when any applicable item below is unknown and materially affects
+correctness or safety:
 
 - Request requiredness/default/conditional semantics for the fields the UI must send.
 - Response meaning or identity needed to confirm the user action.
@@ -158,23 +173,28 @@ An operation cannot be marked Ready for a workflow when any applicable item belo
 - Data freshness or live-update semantics when the UI relies on cached, subscribed, or asynchronously updated state.
 - Money/time/file semantics where those values affect user decisions or data integrity.
 
-A gap that affects only an optional feature should not automatically block unrelated paths. Scope the status and blocker precisely.
+A gap that affects only an optional feature should not automatically block unrelated paths. Scope the status and blocker
+precisely.
 
 ## 7. API-to-UI translation
 
 Do not present raw technical payloads as UI requirements. Maintain two linked views:
 
 1. **Contract view:** exact technical names, types, request/response semantics, constraints, error codes, evidence.
-2. **UI view:** business labels, user meaning, display/edit behavior, validation messages/behavior, visibility, and recovery.
+2. **UI view:** business labels, user meaning, display/edit behavior, validation messages/behavior, visibility, and
+   recovery.
 
-Every UI input/output must link to its field record and operation. Every material operation behavior relied on by a UI requirement must link back to the source evidence.
+Every UI input/output must link to its field record and operation. Every material operation behavior relied on by a UI
+requirement must link back to the source evidence.
 
 ## 8. Contract gap record
 
 | ID | Operation/field | Missing or conflicting semantic | Why UI needs it | Risk | Required evidence/decision | Blocks which scope? | Owner/status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Describe the needed semantic, not a premature implementation prescription. Example: "The response does not identify whether `null` means no value or not yet calculated; the summary screen cannot safely render the amount" is better than "change response DTO".
+Describe the needed semantic, not a premature implementation prescription. Example: "The response does not identify
+whether `null` means no value or not yet calculated; the summary screen cannot safely render the amount" is better than
+"change response DTO".
 
 ## 9. Contract readiness exit checklist
 
@@ -187,7 +207,8 @@ Describe the needed semantic, not a premature implementation prescription. Examp
 - [ ] Search/filter/sort/pagination semantics are captured where relevant.
 - [ ] Time, money, files, and enumeration edge cases are assessed where relevant.
 - [ ] Concurrency, idempotency, retries, and asynchronous outcomes are addressed where relevant.
-- [ ] Session/permission continuity, data freshness, cache assumptions, and live-update semantics are addressed where relevant.
+- [ ] Session/permission continuity, data freshness, cache assumptions, and live-update semantics are addressed where
+  relevant.
 - [ ] Operation, contract, and field identifiers follow OPR → CTR → FLD without conflating record types.
 - [ ] Every gap has an affected scope and readiness consequence.
 - [ ] The operation has a Ready / Conditional / Blocked / Not applicable status with rationale.

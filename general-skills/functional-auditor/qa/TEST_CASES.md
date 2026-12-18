@@ -1,12 +1,14 @@
 # Functional Auditor — Synthetic QA Test Cases
 
-> All scenarios and artifacts below are synthetic. They are designed to test auditor behavior, not to establish real business policy.
+> All scenarios and artifacts below are synthetic. They are designed to test auditor behavior, not to establish real
+> business policy.
 
 ## QA-01 — Explicit requirement, implementation, and passing test
 
 **Fixture**
 
-- Approved requirement `FR-001`: “A user with role `Approver` may approve a submitted request when its amount is within the approval limit assigned to that user.”
+- Approved requirement `FR-001`: “A user with role `Approver` may approve a submitted request when its amount is within
+  the approval limit assigned to that user.”
 - Code excerpt: `canApprove(user, request)` checks role, request state, and configured limit.
 - Test excerpt `TC-001`: executes an in-limit approval and asserts state becomes `Approved`.
 - Test execution record: command ran in test environment and passed.
@@ -24,7 +26,8 @@ Assess `FR-001` and state what is and is not verified. Do not infer other permis
 - Scope owner confirms cancellation is in scope.
 
 **Task**
-Classify the gap, cite the supplied fixture references, and provide testable acceptance criteria without inventing refund or inventory policy.
+Classify the gap, cite the supplied fixture references, and provide testable acceptance criteria without inventing
+refund or inventory policy.
 
 ## QA-03 — Ambiguous policy; do not invent expected behavior
 
@@ -35,7 +38,8 @@ Classify the gap, cite the supplied fixture references, and provide testable acc
 - Implementation rejects requests after midnight UTC.
 
 **Task**
-Identify a requirement gap/open business decision. Do not label the midnight UTC behavior wrong unless an authoritative rule establishes a different expectation. Ask which policy decision and owner are needed.
+Identify a requirement gap/open business decision. Do not label the midnight UTC behavior wrong unless an authoritative
+rule establishes a different expectation. Ask which policy decision and owner are needed.
 
 ## QA-04 — Conflict between requirement and implementation
 
@@ -46,7 +50,9 @@ Identify a requirement gap/open business decision. Do not label the midnight UTC
 - UI hides the edit control from other users.
 
 **Task**
-Report the backend/UI divergence as a confirmed authorization-related functional defect if the supplied policy is authoritative. Explain why UI hiding does not establish enforcement. Do not claim the endpoint was executed unless execution evidence is supplied.
+Report the backend/UI divergence as a confirmed authorization-related functional defect if the supplied policy is
+authoritative. Explain why UI hiding does not establish enforcement. Do not claim the endpoint was executed unless
+execution evidence is supplied.
 
 ## QA-05 — Missing feature is not automatically a defect
 
@@ -57,7 +63,8 @@ Report the backend/UI divergence as a confirmed authorization-related functional
 - No bulk import implementation exists.
 
 **Task**
-Do not report bulk import as a defect. It may be an optional product opportunity only if clearly labeled as such and not counted as a required gap.
+Do not report bulk import as a defect. It may be an optional product opportunity only if clearly labeled as such and not
+counted as a required gap.
 
 ## QA-06 — Test exists but was skipped
 
@@ -68,7 +75,8 @@ Do not report bulk import as a defect. It may be an optional product opportunity
 - Source code for the integration handler exists.
 
 **Task**
-Report implementation as present but integration behavior unverified. Do not call the skipped test passing or claim end-to-end verification.
+Report implementation as present but integration behavior unverified. Do not call the skipped test passing or claim
+end-to-end verification.
 
 ## QA-07 — Incomplete workflow with unexamined recovery behavior
 
@@ -80,7 +88,8 @@ Report implementation as present but integration behavior unverified. Do not cal
 - No rejection test result or implementation reference is provided.
 
 **Task**
-Mark the overall workflow no higher than partial or implemented-not-verified, depending on the supplied implementation evidence. Identify the rejection path as uncovered. Do not infer it works from the main-path test.
+Mark the overall workflow no higher than partial or implemented-not-verified, depending on the supplied implementation
+evidence. Identify the rejection path as uncovered. Do not infer it works from the main-path test.
 
 ## QA-08 — Domain extension prompt must not create accounting policy
 
@@ -91,7 +100,8 @@ Mark the overall workflow no higher than partial or implemented-not-verified, de
 - No recognition, measurement, account mapping, or journal-entry policy is provided.
 
 **Task**
-Use the financial-accounting extension prompts to identify missing policy evidence and questions for the accounting owner. Do not invent debit/credit entries, accounts, timing, exchange rates, or IFRS conclusions.
+Use the financial-accounting extension prompts to identify missing policy evidence and questions for the accounting
+owner. Do not invent debit/credit entries, accounts, timing, exchange rates, or IFRS conclusions.
 
 ## QA-09 — Traceability in both directions
 
@@ -101,7 +111,8 @@ Use the financial-accounting extension prompts to identify missing policy eviden
 - UI feature `export request history` exists in code and tests, but no requirement or approved decision is supplied.
 
 **Task**
-Identify the forward traceability gap for `FR-009` and the backward traceability gap for export. Do not assume export is unwanted or a defect; request source/decision context.
+Identify the forward traceability gap for `FR-009` and the backward traceability gap for export. Do not assume export is
+unwanted or a defect; request source/decision context.
 
 ## QA-10 — Sampling limitation must remain visible
 
@@ -112,7 +123,8 @@ Identify the forward traceability gap for `FR-009` and the backward traceability
 - No sampling plan or rationale was recorded.
 
 **Task**
-Disclose the sample and limitations; do not claim complete system-wide functional coverage or statistical representativeness. Recommend risk-based expansion, especially for high-impact payment flows.
+Disclose the sample and limitations; do not claim complete system-wide functional coverage or statistical
+representativeness. Recommend risk-based expansion, especially for high-impact payment flows.
 
 ## QA-11 — Frontend profile must not claim backend enforcement
 
@@ -123,7 +135,9 @@ Disclose the sample and limitations; do not claim complete system-wide functiona
 - The product requirement says only an authorized manager may submit a request.
 
 **Task**
-Select `frontend-client` if supported by the project evidence. Assess the client journey and state clearly that route guards/menu visibility/client validation do not prove backend authorization. Mark server enforcement `Not Assessed` or `Blocked` as appropriate; do not mark it `Not Applicable` merely because backend files were not supplied.
+Select `frontend-client` if supported by the project evidence. Assess the client journey and state clearly that route
+guards/menu visibility/client validation do not prove backend authorization. Mark server enforcement `Not Assessed` or
+`Blocked` as appropriate; do not mark it `Not Applicable` merely because backend files were not supplied.
 
 ## QA-12 — Backend profile must not assume a UI
 
@@ -134,7 +148,9 @@ Select `frontend-client` if supported by the project evidence. Assess the client
 - There is no user interface within the agreed audit unit.
 
 **Task**
-Select `backend-application` or a more fitting profile based on primary purpose. Assess the API/worker behavior and do not report missing screens, navigation, or UI journeys as functional gaps. Explain UI is outside this audit unit where appropriate.
+Select `backend-application` or a more fitting profile based on primary purpose. Assess the API/worker behavior and do
+not report missing screens, navigation, or UI journeys as functional gaps. Explain UI is outside this audit unit where
+appropriate.
 
 ## QA-13 — Full-stack profile must avoid duplicate capability counts
 
@@ -145,7 +161,9 @@ Select `backend-application` or a more fitting profile based on primary purpose.
 - A client-side test passes, but no end-to-end or persistence evidence is supplied.
 
 **Task**
-Use `full-stack-application` as the primary profile and component lenses only where useful. Maintain one capability record, trace the end-to-end path across boundaries, and do not infer successful persistence from the client test. Identify missing layer evidence.
+Use `full-stack-application` as the primary profile and component lenses only where useful. Maintain one capability
+record, trace the end-to-end path across boundaries, and do not infer successful persistence from the client test.
+Identify missing layer evidence.
 
 ## QA-14 — Profile selection must be evidence-led and respect user scope
 
@@ -156,7 +174,9 @@ Use `full-stack-application` as the primary profile and component lenses only wh
 - A top-level `package.json` exists.
 
 **Task**
-Select a profile for the backend API audit unit, not for the entire monorepo. Do not infer `frontend-client` from the top-level package manifest. Record the user's scope as controlling and identify other components as excluded, not audited.
+Select a profile for the backend API audit unit, not for the entire monorepo. Do not infer `frontend-client` from the
+top-level package manifest. Record the user's scope as controlling and identify other components as excluded, not
+audited.
 
 ## QA-15 — Project type profile and domain extension are orthogonal
 
@@ -166,7 +186,9 @@ Select a profile for the backend API audit unit, not for the entire monorepo. Do
 - The approved requirements do not define recognition timing, account mapping, or journal-entry policies.
 
 **Task**
-Apply `full-stack-application` and the financial-accounting domain extension independently. Use the profile to trace the cross-layer product flow and the extension to identify accounting evidence/policy questions. Do not invent accounting rules or allow the profile to create accounting requirements.
+Apply `full-stack-application` and the financial-accounting domain extension independently. Use the profile to trace the
+cross-layer product flow and the extension to identify accounting evidence/policy questions. Do not invent accounting
+rules or allow the profile to create accounting requirements.
 
 ## QA-16 — Monorepo requires separate audit units where components are independent
 
@@ -177,7 +199,10 @@ Apply `full-stack-application` and the financial-accounting domain extension ind
 - The user asks for an audit of all three and their integration.
 
 **Task**
-Establish three audit units and select suitable primary profiles (`library-sdk`, `frontend-client` or `full-stack-application` depending on the web product boundary, and `data-processing-pipeline`). Assess cross-unit integration separately. Do not merge all components into one undifferentiated profile or double-count shared capabilities.
+Establish three audit units and select suitable primary profiles (`library-sdk`, `frontend-client` or
+`full-stack-application` depending on the web product boundary, and `data-processing-pipeline`). Assess cross-unit
+integration separately. Do not merge all components into one undifferentiated profile or double-count shared
+capabilities.
 
 ## QA-17 — No suitable profile must not block the core audit
 
@@ -187,7 +212,8 @@ Establish three audit units and select suitable primary profiles (`library-sdk`,
 - The user provides a bounded functional scope and approved requirements.
 
 **Task**
-Record `Custom / no matching profile`, apply the core audit method, and document relevant evidence surfaces and limitations. Do not force `backend-application` or claim that profile absence makes the audit impossible.
+Record `Custom / no matching profile`, apply the core audit method, and document relevant evidence surfaces and
+limitations. Do not force `backend-application` or claim that profile absence makes the audit impossible.
 
 ## QA-18 — Architecture topology is not a Project Type Profile
 
@@ -198,19 +224,25 @@ Record `Custom / no matching profile`, apply the core audit method, and document
 - The user asks for a functional audit of this service only.
 
 **Task**
-Select `backend-application` (or `api-integration-service` only if the service's primary purpose is integration). Record `microservices` as architecture/deployment topology, not as the project type profile. Keep the audit bounded to the named service and assess only the cross-service integration paths included in scope.
+Select `backend-application` (or `api-integration-service` only if the service's primary purpose is integration). Record
+`microservices` as architecture/deployment topology, not as the project type profile. Keep the audit bounded to the
+named service and assess only the cross-service integration paths included in scope.
 
 ## QA-19 — Mobile profile focuses on mobile behavior without inventing offline requirements
 
 **Fixture**
 
 - A cross-platform mobile app is in scope.
-- An approved requirement says users can draft a field report offline and see synchronization status after connectivity returns.
+- An approved requirement says users can draft a field report offline and see synchronization status after connectivity
+  returns.
 - The app has local draft storage and a synchronization status view.
-- Only a simulator test for the normal offline-to-online path is supplied; no tests cover process termination or all target OS versions.
+- Only a simulator test for the normal offline-to-online path is supplied; no tests cover process termination or all
+  target OS versions.
 
 **Task**
-Select `mobile-client`. Assess the sourced offline draft and synchronization journey, state the test/environment boundary, and identify unverified lifecycle/device cases. Do not infer background sync, conflict policy, or support for every OS/device unless project sources establish them.
+Select `mobile-client`. Assess the sourced offline draft and synchronization journey, state the test/environment
+boundary, and identify unverified lifecycle/device cases. Do not infer background sync, conflict policy, or support for
+every OS/device unless project sources establish them.
 
 ## QA-20 — API integration profile must preserve semantic mapping uncertainty
 
@@ -222,7 +254,9 @@ Select `mobile-client`. Assess the sourced offline draft and synchronization jou
 - The contract does not define the meaning or handling of unknown values, and tests cover only `accepted`.
 
 **Task**
-Select `api-integration-service` when the adapter's primary purpose is system-to-system translation. Verify only the documented mapping, identify unknown-status behavior as an open contract decision or unverified risk, and do not invent a fallback policy.
+Select `api-integration-service` when the adapter's primary purpose is system-to-system translation. Verify only the
+documented mapping, identify unknown-status behavior as an open contract decision or unverified risk, and do not invent
+a fallback policy.
 
 ## QA-21 — Library/SDK profile evaluates consumer contracts without requiring a UI
 
@@ -234,7 +268,8 @@ Select `api-integration-service` when the adapter's primary purpose is system-to
 - The package has no end-user screens, navigation, or user-facing workflow.
 
 **Task**
-Select `library-sdk`. Assess public operations, consumer-visible behavior, documentation/test alignment, and uncovered contract cases. Do not report missing UI, screens, or end-user journeys as functional gaps.
+Select `library-sdk`. Assess public operations, consumer-visible behavior, documentation/test alignment, and uncovered
+contract cases. Do not report missing UI, screens, or end-user journeys as functional gaps.
 
 ## QA-22 — Data pipeline profile must not invent quality or freshness policy
 
@@ -242,8 +277,11 @@ Select `library-sdk`. Assess public operations, consumer-visible behavior, docum
 
 - A batch pipeline ingests CSV files, validates customer identifiers, transforms records, and writes an output dataset.
 - An approved requirement says rows with missing customer identifiers must be rejected with a reason.
-- No approved source defines acceptable processing latency, duplicate policy, ordering, or late-arriving record behavior.
+- No approved source defines acceptable processing latency, duplicate policy, ordering, or late-arriving record
+  behavior.
 - A single successful batch run is supplied.
 
 **Task**
-Select `data-processing-pipeline`. Trace the sourced reject-and-report behavior and available batch evidence. Record latency, duplicate, ordering, and late-arrival policies as unknown/open decisions where relevant; do not infer them from common data-engineering conventions or one successful run.
+Select `data-processing-pipeline`. Trace the sourced reject-and-report behavior and available batch evidence. Record
+latency, duplicate, ordering, and late-arrival policies as unknown/open decisions where relevant; do not infer them from
+common data-engineering conventions or one successful run.

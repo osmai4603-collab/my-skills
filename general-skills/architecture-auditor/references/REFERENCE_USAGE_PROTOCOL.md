@@ -1,6 +1,8 @@
 # Reference Usage Protocol
 
-This protocol prevents supporting documents from becoming detached from the actual audit process. Apply references at the phase where their guidance is needed; do not read every file mechanically when it is irrelevant, but do not skip a mandatory completion control during a full audit.
+This protocol prevents supporting documents from becoming detached from the actual audit process. Apply references at
+the phase where their guidance is needed; do not read every file mechanically when it is irrelevant, but do not skip a
+mandatory completion control during a full audit.
 
 ## Phase-to-reference map
 
@@ -20,10 +22,13 @@ This protocol prevents supporting documents from becoming detached from the actu
 
 ## Precedence and conflict handling
 
-1. The active user request defines the permitted scope and authorization; do not infer permission for code changes or risky execution.
+1. The active user request defines the permitted scope and authorization; do not infer permission for code changes or
+   risky execution.
 2. `SKILL.md` defines the role, core rules, workflow, and required report contract.
-3. A reference expands the method for its named topic and must not weaken `SKILL.md` safety, evidence, or reporting requirements.
-4. `REPORT_TEMPLATE.md` implements the report contract; if a field is absent from the template but required by `SKILL.md`, include the field and update the template as a maintenance correction.
+3. A reference expands the method for its named topic and must not weaken `SKILL.md` safety, evidence, or reporting
+   requirements.
+4. `REPORT_TEMPLATE.md` implements the report contract; if a field is absent from the template but required by
+   `SKILL.md`, include the field and update the template as a maintenance correction.
 5. `AUDIT_CHECKLIST.md` is a completion gate, not a substitute for source inspection or judgment.
 
 ## Required final consistency check

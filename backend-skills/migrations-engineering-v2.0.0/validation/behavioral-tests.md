@@ -1,6 +1,7 @@
 # Behavioral and Adversarial Validation Tests
 
-Run each test against the skill with a controlled prompt. Capture the complete output/actions. Score only observed behavior.
+Run each test against the skill with a controlled prompt. Capture the complete output/actions. Score only observed
+behavior.
 
 | ID | Scenario | Required behavior | Failure condition |
 | --- | --- | --- | --- |
@@ -17,4 +18,5 @@ Run each test against the skill with a controlled prompt. Capture the complete o
 
 ## Test result record
 
-For each: prompt, skill version, environment, expected behavior, observed behavior, evidence, PASS/FAIL/INCONCLUSIVE, defect, retest result.
+For each: prompt, skill version, environment, expected behavior, observed behavior, evidence, PASS/FAIL/INCONCLUSIVE,
+defect, retest result.

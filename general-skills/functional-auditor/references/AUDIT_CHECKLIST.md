@@ -1,6 +1,7 @@
 # Functional Audit Checklist
 
-Use this checklist as a working record. Mark each item `Done`, `Gap`, `Not assessed`, `Blocked`, or `Not applicable` and add evidence/decision IDs. Do not mark an item done merely because an artifact exists.
+Use this checklist as a working record. Mark each item `Done`, `Gap`, `Not assessed`, `Blocked`, or `Not applicable` and
+add evidence/decision IDs. Do not mark an item done merely because an artifact exists.
 
 ## Scope and preparation
 
@@ -9,7 +10,8 @@ Use this checklist as a working record. Mark each item `Done`, `Gap`, `Not asses
 - [ ] Profile ID/version, selection rationale, confidence, component profiles, and exclusions recorded.
 - [ ] Architecture/deployment topology recorded separately from project type where known.
 - [ ] Material profile dimensions assigned `Applicable`, `Not Applicable`, `Not Assessed`, or `Blocked` with rationale.
-- [ ] User-authorized scope and project sources take precedence over profile prompts; no profile default is treated as a requirement.
+- [ ] User-authorized scope and project sources take precedence over profile prompts; no profile default is treated as a
+  requirement.
 - [ ] Required assessment references and selected profiles loaded for the audit depth.
 - [ ] Applicable domain extension loaded independently and version recorded, if one exists.
 - [ ] Business purpose, user groups, and authoritative sources identified.

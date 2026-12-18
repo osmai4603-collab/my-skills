@@ -1,6 +1,7 @@
 # سجل المراجع الرسمية وعقد التكامل (Standards & References Registry)
 
-> يضمن هذا الملف استقلالية حزمة مهارة `ui-design-principles-auditor` وقابلية التحقق من كل مرجع، مع ضبط نطاق التطبيق وحالة الانطباق (`Applicability`) بين الويب والتطبيقات الأصلية.
+> يضمن هذا الملف استقلالية حزمة مهارة `ui-design-principles-auditor` وقابلية التحقق من كل مرجع، مع ضبط نطاق التطبيق
+> وحالة الانطباق (`Applicability`) بين الويب والتطبيقات الأصلية.
 
 ---
 
@@ -18,7 +19,9 @@
 
 ## 2. سجل المراجع الرسمية المعتمدة وحوكمة التحديث
 
-> **سياسة المراجعة الدورية (`Reference Registry Governance`):** يُراجع هذا السجل كل **6 أشهر** للمعايير التقنية (`WCAG` / `WCAG2ICT`) وعند كل تحديث رئيسي لأنظمة المنصات (`Material 3` / `Apple HIG` / `Flutter`). **آخر تحقق شامل:** `2026-12-17` — **الموعد القادم للمراجعة:** `2027-06-17`.
+> **سياسة المراجعة الدورية (`Reference Registry Governance`):** يُراجع هذا السجل كل **6 أشهر** للمعايير التقنية (`WCAG`
+> / `WCAG2ICT`) وعند كل تحديث رئيسي لأنظمة المنصات (`Material 3` / `Apple HIG` / `Flutter`). **آخر تحقق شامل:**
+> `2026-12-17` — **الموعد القادم للمراجعة:** `2027-06-17`.
 
 | المرجع | الجهة الناشرة | الرابط الرسمي | الإصدار / الحالة | آخر تحقق | الموضوع المدعوم |
 | :--- | :--- | :--- | :--- | :--- |
@@ -49,12 +52,16 @@
 
 ## 3. عقد التكامل الموثق مع `color-contrast-auditor` *(Verified Contract Specification — `^1.0.0`)*
 
-- **حالة العقد:** هذا العقد **موثق بمخطط JSON رسمي** ([contrast-contract.schema.json](contrast-contract.schema.json)) ومُختبر عمليًا عبر الجسر البرمجي `scripts/check_contrast_bridge.py` المتكامل مع `color-contrast-auditor/scripts/check_contrast.py` (`v1.0.0`).
-- **توزيع المسؤوليات:** تتولى `ui-design-principles-auditor` **التباين البصري (Visual Contrast)**، وتُحال قياسات **التباين اللوني (Color Contrast Compliance)** إلى `color-contrast-auditor`.
+- **حالة العقد:** هذا العقد **موثق بمخطط JSON رسمي** ([contrast-contract.schema.json](contrast-contract.schema.json))
+  ومُختبر عمليًا عبر الجسر البرمجي `scripts/check_contrast_bridge.py` المتكامل مع
+  `color-contrast-auditor/scripts/check_contrast.py` (`v1.0.0`).
+- **توزيع المسؤوليات:** تتولى `ui-design-principles-auditor` **التباين البصري (Visual Contrast)**، وتُحال قياسات
+  **التباين اللوني (Color Contrast Compliance)** إلى `color-contrast-auditor`.
 
 ### 3.1 مخطط المدخلات والمخرجات المعتمد (`Verified I/O Contract`)
 
-> **ملاحظة:** يُتحقق من صحة كل طلب واستجابة آليًا وفق [contrast-contract.schema.json](contrast-contract.schema.json) مع دعم البنى الفرعية `alpha_stack` و`gradient_spec` و`image_region`:
+> **ملاحظة:** يُتحقق من صحة كل طلب واستجابة آليًا وفق [contrast-contract.schema.json](contrast-contract.schema.json) مع
+> دعم البنى الفرعية `alpha_stack` و`gradient_spec` و`image_region`:
 
 ```json
 {
@@ -108,12 +115,22 @@
 ### 3.2 قواعد التدرجات والصور والشفافية (Gradients, Images & Alpha)
 
 - **Alpha / Opacity:** تُدمج الشفافية رياضيًا (`Alpha Compositing`) فوق الخلفية الفعلية قبل الحساب.
-- **Gradients:** فحص نقاط التوقف (`Stops`) وحدها **غير كافٍ** لأن اللون الوسيط الناتج عن مزج التدرج قد يكون أقل تباينًا من نقاط التوقف نفسها. يجب: (1) حساب الخلفية المركبة فعليًا عبر التدرج بين نقاطه، (2) تقييم أسوأ تباين في **المساحة الفعلية التي يظهر فيها النص** (`text_bounding_box`) مع تجاهل أي `interpolated_worst_color` يقع خارج هذا النطاق، و(3) توثيق طريقة أخذ العينات وحدودها. التدرجات من نوع `linear` تُحلّ عبر الاستيفاء أحادي البعد، أما `radial` و`sweep` فتُرجع `E_GRADIENT_UNBOUNDED` لافتقارها للهندسة ثنائية الأبعاد وتُحال إلى التحقق التشغيلي (`E3 + E4`).
-- **توافق الدور والطباعة (`Large Text`):** عند توفر `font_size` و`unit` قابلين للقياس، يُحكم تصنيف النص الكبير رياضيًا وفق حدود WCAG (`18pt` / `24px|dp|sp` عادي، `14pt` / `18.67px|dp|sp` عريض) ويُرفض أي تعارض مع `element_role: "large_text"` برمز `E_INVALID_REQUEST`.
-- **Images:** تقييم مناطق الصورة الواقعة مباشرةً خلف النص أو المكون مع توثيق طريقة أخذ العينات وحدود الضغط/الانعكاس (`E2`/`E3`).
-- **حدود الصور مقابل الكود:** القيم المستخرجة من الكود (`E1`) دقيقة حسابيًا؛ أما القيم الملتقطة من لقطات الشاشة (`E2`) فتتأثر بالضغط وتنعيم الحواف (`Anti-aliasing`).
+- **Gradients:** فحص نقاط التوقف (`Stops`) وحدها **غير كافٍ** لأن اللون الوسيط الناتج عن مزج التدرج قد يكون أقل تباينًا
+  من نقاط التوقف نفسها. يجب: (1) حساب الخلفية المركبة فعليًا عبر التدرج بين نقاطه، (2) تقييم أسوأ تباين في **المساحة
+  الفعلية التي يظهر فيها النص** (`text_bounding_box`) مع تجاهل أي `interpolated_worst_color` يقع خارج هذا النطاق، و(3)
+  توثيق طريقة أخذ العينات وحدودها. التدرجات من نوع `linear` تُحلّ عبر الاستيفاء أحادي البعد، أما `radial` و`sweep`
+  فتُرجع `E_GRADIENT_UNBOUNDED` لافتقارها للهندسة ثنائية الأبعاد وتُحال إلى التحقق التشغيلي (`E3 + E4`).
+- **توافق الدور والطباعة (`Large Text`):** عند توفر `font_size` و`unit` قابلين للقياس، يُحكم تصنيف النص الكبير رياضيًا
+  وفق حدود WCAG (`18pt` / `24px|dp|sp` عادي، `14pt` / `18.67px|dp|sp` عريض) ويُرفض أي تعارض مع `element_role:
+  "large_text"` برمز `E_INVALID_REQUEST`.
+- **Images:** تقييم مناطق الصورة الواقعة مباشرةً خلف النص أو المكون مع توثيق طريقة أخذ العينات وحدود الضغط/الانعكاس
+  (`E2`/`E3`).
+- **حدود الصور مقابل الكود:** القيم المستخرجة من الكود (`E1`) دقيقة حسابيًا؛ أما القيم الملتقطة من لقطات الشاشة (`E2`)
+  فتتأثر بالضغط وتنعيم الحواف (`Anti-aliasing`).
 
 ### 3.3 حالات فشل التكامل (`error_code` & Fallback)
 
-- **`E_UNAVAILABLE` / `E_VERSION_MISMATCH`:** عدم توفر المهارة أو اختلاف الإصدار الرئيسي (`>=2.0.0`) -> يُمنع التخمين الذهني، ويُسجّل الزوج في `Verification Requirements` كـ `Needs Verification`.
-- **`E_DYNAMIC_BG` / `E_GRADIENT_UNBOUNDED`:** تعذر تحديد الخلفية الفعلية من الكود الساكن -> يُطلب تحقق تشغيلي `E3` + `E4` في `Verification Requirements`.
+- **`E_UNAVAILABLE` / `E_VERSION_MISMATCH`:** عدم توفر المهارة أو اختلاف الإصدار الرئيسي (`>=2.0.0`) -> يُمنع التخمين
+  الذهني، ويُسجّل الزوج في `Verification Requirements` كـ `Needs Verification`.
+- **`E_DYNAMIC_BG` / `E_GRADIENT_UNBOUNDED`:** تعذر تحديد الخلفية الفعلية من الكود الساكن -> يُطلب تحقق تشغيلي `E3` +
+  `E4` في `Verification Requirements`.

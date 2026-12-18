@@ -2,7 +2,9 @@
 
 ## 1. Purpose
 
-A backend may expose operations that are technically callable but unsuitable for direct UI consumption. This assessment checks whether each proposed integration boundary is safe, stable, coherent, and sufficient for the user task. It does not mandate a particular architecture or technology.
+A backend may expose operations that are technically callable but unsuitable for direct UI consumption. This assessment
+checks whether each proposed integration boundary is safe, stable, coherent, and sufficient for the user task. It does
+not mandate a particular architecture or technology.
 
 ## 2. Assess the intended use, not only the interface
 
@@ -40,19 +42,25 @@ For each proposed UI integration, record:
 
 Assign one outcome per intended use:
 
-- **Suitable:** the boundary is intended for the consumer, security/access scope is evidenced, contract semantics support the task, and important failure/recovery behavior is understood.
-- **Suitable with conditions:** the boundary can support a limited scope once named clarifications, controls, or non-critical changes are resolved. State the exact condition and affected requirement.
-- **Not suitable:** using the boundary directly would create material security, correctness, stability, data exposure, or coupling risk for the intended task.
+- **Suitable:** the boundary is intended for the consumer, security/access scope is evidenced, contract semantics
+  support the task, and important failure/recovery behavior is understood.
+- **Suitable with conditions:** the boundary can support a limited scope once named clarifications, controls, or
+  non-critical changes are resolved. State the exact condition and affected requirement.
+- **Not suitable:** using the boundary directly would create material security, correctness, stability, data exposure,
+  or coupling risk for the intended task.
 - **Unknown:** evidence is insufficient to judge. Do not assume suitability.
 
-A boundary may be suitable for read-only display but not for mutation; assess per operation/use rather than assigning a blanket rating to an entire service.
+A boundary may be suitable for read-only display but not for mutation; assess per operation/use rather than assigning a
+blanket rating to an entire service.
 
 ## 5. Record and recommendations
 
 | Boundary ID | Intended UI use | Operations/contracts | Suitability | Evidence | Risk/limitation | Required condition or option | Owner/status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Potential options may include using an already-approved public boundary, adding a task-oriented query/command, introducing a mediation/aggregation layer, defining a stable external contract, or changing authorization/error semantics. These are options, not automatic prescriptions. Explain:
+Potential options may include using an already-approved public boundary, adding a task-oriented query/command,
+introducing a mediation/aggregation layer, defining a stable external contract, or changing authorization/error
+semantics. These are options, not automatic prescriptions. Explain:
 
 1. the user task that cannot be safely supported today;
 2. the specific contract/boundary limitation;
@@ -60,7 +68,8 @@ Potential options may include using an already-approved public boundary, adding 
 4. alternatives and trade-offs if known;
 5. affected release and requirements.
 
-Do not recommend a backend-for-frontend, gateway, adapter, or new endpoint solely because it is a familiar pattern. Do not recommend direct UI consumption of an internal interface merely because it is reachable in development.
+Do not recommend a backend-for-frontend, gateway, adapter, or new endpoint solely because it is a familiar pattern. Do
+not recommend direct UI consumption of an internal interface merely because it is reachable in development.
 
 ## 6. Boundary exit checklist
 

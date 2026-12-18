@@ -48,7 +48,8 @@ For each case:
 - Locale/direction:
 - Theme:
 - Accessibility/input mode:
-- Method: expert review / cognitive walkthrough / moderated test / unmoderated test / automated check / manual check / other
+- Method: expert review / cognitive walkthrough / moderated test / unmoderated test / automated check / manual check /
+  other
 - Participants/evidence source (if applicable):
 - Owner:
 - Execution status: Not run / In progress / Passed / Failed / Blocked
@@ -60,7 +61,8 @@ For each case:
 | Area | Required coverage | Planned cases | Executed cases | Gaps/limitations |
 | --- | --- | --- | --- | --- |
 
-Include critical journeys, navigation findability, error/recovery, responsive behavior, themes, Arabic/English, RTL/LTR, accessibility, and high-risk interactions where applicable.
+Include critical journeys, navigation findability, error/recovery, responsive behavior, themes, Arabic/English, RTL/LTR,
+accessibility, and high-risk interactions where applicable.
 
 ## 6. Exit criteria
 
@@ -74,4 +76,5 @@ Include critical journeys, navigation findability, error/recovery, responsive be
 | Case ID | Result | Finding IDs | Severity | Evidence | Retest status |
 | --- | --- | --- | --- | --- | --- |
 
-Do not populate execution results from planned scenarios. If no tests have been run, state `Validation planned, not executed`.
+Do not populate execution results from planned scenarios. If no tests have been run, state `Validation planned, not
+executed`.

@@ -1,15 +1,20 @@
 # Migration Classification and Assurance Tiers
 
-Classify both the migration **type** and its **impact tier**. A migration may involve multiple types; apply all relevant methodology references. Classification is a decision aid, not a substitute for judgment.
+Classify both the migration **type** and its **impact tier**. A migration may involve multiple types; apply all relevant
+methodology references. Classification is a decision aid, not a substitute for judgment.
 
 ## Type classification
 
-- Data/state; schema/structure; application/behavior; infrastructure/environment; API/interface/contract; platform/provider; configuration/policy; identity/security boundary; operational/process; or mixed.
-- Record source, target, what changes, what remains invariant, affected consumers, and whether the migration includes redesign/refactoring.
+- Data/state; schema/structure; application/behavior; infrastructure/environment; API/interface/contract;
+  platform/provider; configuration/policy; identity/security boundary; operational/process; or mixed.
+- Record source, target, what changes, what remains invariant, affected consumers, and whether the migration includes
+  redesign/refactoring.
 
 ## Impact dimensions
 
-Assess: business/service criticality; sensitivity and volume of information; number and criticality of consumers; downtime and data-loss tolerance; reversibility; blast radius; external/regulatory obligations; dependency uncertainty; and recovery complexity. Record evidence and unknowns for each.
+Assess: business/service criticality; sensitivity and volume of information; number and criticality of consumers;
+downtime and data-loss tolerance; reversibility; blast radius; external/regulatory obligations; dependency uncertainty;
+and recovery complexity. Record evidence and unknowns for each.
 
 ## Assurance tiers
 
@@ -27,7 +32,8 @@ Assess: business/service criticality; sensitivity and volume of information; num
 3. Reassess after discovery, design changes, new dependencies, incidents or scope changes.
 4. Record classifier, date, rationale, evidence, approver and any exception.
 5. Do not reduce tier solely to meet a deadline or avoid controls.
-6. Tier determines assurance depth, not whether core controls apply. Authorization, sensitive-data protection, evidence, acceptance criteria and safe recovery remain mandatory.
+6. Tier determines assurance depth, not whether core controls apply. Authorization, sensitive-data protection, evidence,
+   acceptance criteria and safe recovery remain mandatory.
 
 ## Classification record
 

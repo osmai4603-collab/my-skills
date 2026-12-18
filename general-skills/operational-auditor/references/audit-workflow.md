@@ -20,7 +20,9 @@ Do not delay a repository audit because some framing fields are unknown. Mark th
 
 ## 2. Inventory before judgement
 
-Build a list of services, workers, databases, queues, scheduled tasks, external integrations, deployment units, environments, and operational owners. Trace references from deployment configuration to actual commands and service entry points. Search for duplicate or stale deployment definitions and note contradictions.
+Build a list of services, workers, databases, queues, scheduled tasks, external integrations, deployment units,
+environments, and operational owners. Trace references from deployment configuration to actual commands and service
+entry points. Search for duplicate or stale deployment definitions and note contradictions.
 
 Suggested repository discovery areas (adapt to the stack):
 
@@ -63,7 +65,9 @@ Repeat equivalent tracing for incident detection, recovery, data restoration, ba
 
 ## 5. Evidence triangulation
 
-Where possible compare at least two evidence types, such as configuration plus runbook, or alert rule plus incident record. A configuration file proves intent/configuration, not operational success. A runbook proves documentation, not that an operator can execute it. A successful test proves only the tested path, version, and environment.
+Where possible compare at least two evidence types, such as configuration plus runbook, or alert rule plus incident
+record. A configuration file proves intent/configuration, not operational success. A runbook proves documentation, not
+that an operator can execute it. A successful test proves only the tested path, version, and environment.
 
 ## 6. Coverage accounting
 
@@ -75,7 +79,8 @@ Coverage must be explicit. Report:
 - Controls blocked by missing access or unavailable evidence.
 - Runtime paths not exercised.
 
-Do not compute a success percentage by silently excluding unknown or blocked controls. If presenting a completion ratio, show its denominator and separate applicability, assessment coverage, and control effectiveness.
+Do not compute a success percentage by silently excluding unknown or blocked controls. If presenting a completion ratio,
+show its denominator and separate applicability, assessment coverage, and control effectiveness.
 
 ## 7. Cross-domain reasoning
 
@@ -109,4 +114,5 @@ Group actions by urgency and dependencies:
 - Reliability improvements: strengthen resilience, recovery, and capacity handling.
 - Optimization: automate toil, improve service objectives, and reduce unnecessary operational cost.
 
-For each action identify an owner role (not an invented person), dependencies, and measurable completion evidence. If ownership is unknown, say `Owner to be assigned`.
+For each action identify an owner role (not an invented person), dependencies, and measurable completion evidence. If
+ownership is unknown, say `Owner to be assigned`.

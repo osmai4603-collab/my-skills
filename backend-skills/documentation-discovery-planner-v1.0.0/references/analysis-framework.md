@@ -1,6 +1,8 @@
 # Project Understanding Framework
 
-This framework helps the analyst understand a project without assuming a particular technology, architecture style, business sector, or repository layout. It is a set of inquiry lenses, not a mandatory checklist that every project must satisfy.
+This framework helps the analyst understand a project without assuming a particular technology, architecture style,
+business sector, or repository layout. It is a set of inquiry lenses, not a mandatory checklist that every project must
+satisfy.
 
 ## 1. Establish the system's identity
 
@@ -13,11 +15,13 @@ Seek answers to these questions:
 - What outcomes does it enable?
 - What are its explicit constraints, assumptions, and non-goals?
 
-Do not infer product intent solely from a repository name or a short README. Corroborate it with user-facing behavior, domain language, decisions, tests, and project guidance.
+Do not infer product intent solely from a repository name or a short README. Corroborate it with user-facing behavior,
+domain language, decisions, tests, and project guidance.
 
 ## 2. Identify actors and responsibilities
 
-Look for human, organizational, and system actors, such as users, administrators, operators, external systems, scheduled processes, or other project components.
+Look for human, organizational, and system actors, such as users, administrators, operators, external systems, scheduled
+processes, or other project components.
 
 For each meaningful actor, discover:
 
@@ -57,7 +61,8 @@ For each important workflow, look for:
 - Failure, retry, cancellation, compensation, or recovery behavior.
 - Completion conditions and observable results.
 
-Document a workflow when understanding its sequence or rules is important to correctness, support, integration, or future change.
+Document a workflow when understanding its sequence or rules is important to correctness, support, integration, or
+future change.
 
 ## 5. Discover boundaries and collaboration
 
@@ -83,22 +88,26 @@ Investigate information as a conceptual asset:
 - What consistency, ordering, retention, privacy, or audit expectations apply.
 - Which records or facts are snapshots, calculated values, copied values, or externally owned values.
 
-Avoid duplicating exhaustive field-level references when an authoritative schema or generated contract already exists. Document meaning, ownership, lifecycle, and important constraints.
+Avoid duplicating exhaustive field-level references when an authoritative schema or generated contract already exists.
+Document meaning, ownership, lifecycle, and important constraints.
 
 ## 7. Discover external relationships and extension points
 
-Identify meaningful relationships with external parties, systems, products, teams, or independently maintained parts of the repository.
+Identify meaningful relationships with external parties, systems, products, teams, or independently maintained parts of
+the repository.
 
 Explore:
 
 - What is exchanged and why.
 - Which side owns each responsibility or decision.
 - The contract, assumptions, versioning expectations, and compatibility constraints.
-- How identity, errors, timeouts, retries, duplicate delivery, ordering, and partial completion are handled where relevant.
+- How identity, errors, timeouts, retries, duplicate delivery, ordering, and partial completion are handled where
+  relevant.
 - How a new integration, provider, plugin, or capability is introduced.
 - What is configurable versus fixed.
 
-Document the conceptual integration model separately from exhaustive protocol or endpoint references when that improves clarity.
+Document the conceptual integration model separately from exhaustive protocol or endpoint references when that improves
+clarity.
 
 ## 8. Discover trust, permissions, and sensitive boundaries
 
@@ -111,7 +120,8 @@ Where relevant, understand:
 - Which actions require approval, traceability, or separation of duties.
 - What information or operations require special handling.
 
-Do not infer a security guarantee from the presence of a mechanism name. Document only verified behavior and mark gaps or uncertainty.
+Do not infer a security guarantee from the presence of a mechanism name. Document only verified behavior and mark gaps
+or uncertainty.
 
 ## 9. Discover resilience and exceptional behavior
 
@@ -139,7 +149,8 @@ Look for knowledge needed to run, support, evolve, or govern the project:
 - Configuration intent, safe defaults, and consequences of important choices.
 - Ownership, review cadence, deprecation, and change governance.
 
-Do not invent service levels, alert thresholds, recovery objectives, or ownership assignments. Record them as unknown when not established.
+Do not invent service levels, alert thresholds, recovery objectives, or ownership assignments. Record them as unknown
+when not established.
 
 ## 11. Discover decisions and constraints
 
@@ -152,7 +163,8 @@ Find durable decisions that explain why the project is shaped as it is:
 - Explicit non-goals.
 - Known temporary arrangements or migration states.
 
-A decision is worth preserving when future contributors may otherwise repeat the debate or accidentally undo an intentional constraint.
+A decision is worth preserving when future contributors may otherwise repeat the debate or accidentally undo an
+intentional constraint.
 
 ## 12. Synthesize a conceptual map
 
@@ -168,4 +180,5 @@ Before proposing documentation files, summarize the project in a compact map:
 8. External relationships and extension points.
 9. Major constraints, risks, and unresolved questions.
 
-The map should be understandable without reading the full repository tree. Include only concepts that are supported by evidence.
+The map should be understandable without reading the full repository tree. Include only concepts that are supported by
+evidence.

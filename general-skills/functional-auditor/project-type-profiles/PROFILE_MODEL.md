@@ -5,7 +5,9 @@
 
 ## 1. Purpose
 
-A Project Type Profile is a **context adapter** for a particular software product shape. It helps the auditor identify likely functional surfaces, suitable evidence sources, relevant scenario classes, and the limits of claims that can be made from those sources.
+A Project Type Profile is a **context adapter** for a particular software product shape. It helps the auditor identify
+likely functional surfaces, suitable evidence sources, relevant scenario classes, and the limits of claims that can be
+made from those sources.
 
 A profile answers:
 
@@ -15,19 +17,22 @@ A profile answers:
 - Which scenarios are worth considering?
 - Which conclusions cannot be established from this project boundary alone?
 
-A profile does **not** answer what business behavior the product must implement. Requirements, acceptance criteria, policies, and expected outcomes must still come from authoritative project sources or authorized stakeholder decisions.
+A profile does **not** answer what business behavior the product must implement. Requirements, acceptance criteria,
+policies, and expected outcomes must still come from authoritative project sources or authorized stakeholder decisions.
 
 ## 2. Architectural position
 
 The profile layer sits between the core audit method and the project being reviewed:
 
 1. **Core skill:** universal audit discipline, evidence rules, workflow, findings, statuses, and readiness boundary.
-2. **Assessment models:** completeness, traceability, evidence, sampling, confidence, severity, and functional readiness.
+2. **Assessment models:** completeness, traceability, evidence, sampling, confidence, severity, and functional
+   readiness.
 3. **Project Type Profiles:** project-shape-specific evidence surfaces and review prompts.
 4. **Domain extensions:** domain vocabulary and policy-discovery prompts, independent of project shape.
 5. **QA suite:** regression tests for the skill and profile-selection behavior.
 
-Profiles and domain extensions are orthogonal. Select them independently. Example: a mobile accounting product can use `mobile-client` plus the financial-accounting domain extension.
+Profiles and domain extensions are orthogonal. Select them independently. Example: a mobile accounting product can use
+`mobile-client` plus the financial-accounting domain extension.
 
 ## 3. Selection principles
 
@@ -53,33 +58,46 @@ Use, in this order:
 3. observed structure and implementation evidence;
 4. repository naming, framework, manifests, and directory conventions as supporting clues only.
 
-Record the rationale and confidence. Do not infer a profile from one weak signal (for example, a `web/` folder or a `package.json` alone).
+Record the rationale and confidence. Do not infer a profile from one weak signal (for example, a `web/` folder or a
+`package.json` alone).
 
 ### 3.3 Profile-selection confidence
 
-Use the existing High / Medium / Low confidence vocabulary, but assess confidence in the **classification**, not the quality of the product:
+Use the existing High / Medium / Low confidence vocabulary, but assess confidence in the **classification**, not the
+quality of the product:
 
-- `High`: the user or authoritative product documentation clearly defines the audit unit and product shape, and available project evidence is consistent with it.
-- `Medium`: multiple independent project signals support the profile, but one boundary or component relationship remains partly inferred.
-- `Low`: selection relies mainly on naming, framework/manifests, incomplete repository structure, or conflicting sources.
+- `High`: the user or authoritative product documentation clearly defines the audit unit and product shape, and
+  available project evidence is consistent with it.
+- `Medium`: multiple independent project signals support the profile, but one boundary or component relationship remains
+  partly inferred.
+- `Low`: selection relies mainly on naming, framework/manifests, incomplete repository structure, or conflicting
+  sources.
 
-A low-confidence profile is provisional. Continue with the core method, record the uncertainty, and do not use profile defaults to exclude surfaces or declare them not applicable. Seek better scope evidence when profile choice materially changes the audit.
+A low-confidence profile is provisional. Continue with the core method, record the uncertainty, and do not use profile
+defaults to exclude surfaces or declare them not applicable. Seek better scope evidence when profile choice materially
+changes the audit.
 
 ### 3.4 Primary and component profiles
 
 - Select one **primary profile** for each coherent audit unit when a suitable profile exists.
 - A primary profile may identify component profiles to activate for distinct surfaces.
-- Component profiles refine evidence and scenarios; they do not create duplicate capability inventories or duplicate scores.
+- Component profiles refine evidence and scenarios; they do not create duplicate capability inventories or duplicate
+  scores.
 - Use a component profile only when the component is in scope and its behavior can be assessed from available evidence.
-- For a product composed of independently scoped applications/services, define separate audit units and profile selections, then assess cross-unit integration separately.
+- For a product composed of independently scoped applications/services, define separate audit units and profile
+  selections, then assess cross-unit integration separately.
 
 Examples:
 
-- A web product with a browser client and backend API: `full-stack-application` as primary, with `frontend-client` and `backend-application` component lenses.
-- A standalone SPA consuming a third-party API: `frontend-client` as primary; the external API is a dependency, not an in-scope backend profile unless explicitly included.
+- A web product with a browser client and backend API: `full-stack-application` as primary, with `frontend-client` and
+  `backend-application` component lenses.
+- A standalone SPA consuming a third-party API: `frontend-client` as primary; the external API is a dependency, not an
+  in-scope backend profile unless explicitly included.
 - A Go API service: `backend-application` or `api-integration-service`, depending on its primary purpose.
-- A mobile client using a remote backend: `mobile-client` as primary; the remote backend is a dependency unless explicitly included.
-- A monorepo containing an SDK and an independent web application: separate audit units with `library-sdk` and `frontend-client` profiles.
+- A mobile client using a remote backend: `mobile-client` as primary; the remote backend is a dependency unless
+  explicitly included.
+- A monorepo containing an SDK and an independent web application: separate audit units with `library-sdk` and
+  `frontend-client` profiles.
 
 ### 3.5 No suitable profile
 
@@ -102,9 +120,11 @@ Profiles contain candidate review dimensions. For each dimension or prompt, reco
 | `Not Assessed` | Relevance or behavior cannot be determined, or inspection was not performed | Preserve as a coverage limitation |
 | `Blocked` | A concrete dependency/access/environment/decision prevents assessment | Name blocker, owner, and unblocking evidence |
 
-These are profile applicability states, not capability statuses. Use the canonical capability statuses from `FUNCTIONAL_COMPLETENESS_MODEL.md` for actual capabilities.
+These are profile applicability states, not capability statuses. Use the canonical capability statuses from
+`FUNCTIONAL_COMPLETENESS_MODEL.md` for actual capabilities.
 
-Never set a dimension to `Not Applicable` merely because the repository contains no obvious implementation. Absence may be a missing requirement, a product decision, an architectural boundary, or simply an inspection gap.
+Never set a dimension to `Not Applicable` merely because the repository contains no obvious implementation. Absence may
+be a missing requirement, a product decision, an architectural boundary, or simply an inspection gap.
 
 ## 5. Scope and precedence rules
 
@@ -116,7 +136,9 @@ Apply these rules in order:
 4. Profile defaults and prompts.
 5. Auditor inference, clearly labeled and never used to invent expected behavior.
 
-Profiles may narrow the **review emphasis** to relevant surfaces but must never silently widen the agreed audit scope. When a profile suggestion conflicts with a user-defined boundary, preserve the user boundary and record the profile item as excluded or not applicable with rationale.
+Profiles may narrow the **review emphasis** to relevant surfaces but must never silently widen the agreed audit scope.
+When a profile suggestion conflicts with a user-defined boundary, preserve the user boundary and record the profile item
+as excluded or not applicable with rationale.
 
 ## 6. Project type versus architecture topology
 
@@ -133,7 +155,8 @@ Record topology separately when relevant, for example:
 - distributed data pipeline;
 - hybrid or unknown.
 
-Topology may change evidence sources, integration boundaries, and failure scenarios. It does not by itself define business capabilities or make every topology-related concern part of a functional audit.
+Topology may change evidence sources, integration boundaries, and failure scenarios. It does not by itself define
+business capabilities or make every topology-related concern part of a functional audit.
 
 ## 7. Profile contract
 
@@ -151,7 +174,8 @@ Each profile must declare:
 - QA cases that validate correct use;
 - change history.
 
-Profiles must use the core evidence classes, IDs, capability statuses, severity/confidence model, and readiness rules without redefining them.
+Profiles must use the core evidence classes, IDs, capability statuses, severity/confidence model, and readiness rules
+without redefining them.
 
 ## 8. Report requirements
 
@@ -178,4 +202,5 @@ Before publishing a new or changed profile:
 5. update the profile registry and package structure;
 6. record compatibility and change history.
 
-Review profiles when project patterns or evidence practices change. Do not update profiles merely to encode one organization's private policy; keep those rules in project sources or a clearly scoped domain extension.
+Review profiles when project patterns or evidence practices change. Do not update profiles merely to encode one
+organization's private policy; keep those rules in project sources or a clearly scoped domain extension.

@@ -11,7 +11,8 @@ Use the strongest available evidence and describe its limits:
 5. **Procedure/documentation:** runbook, policy, design note, or operator guide.
 6. **Inference:** reasoned conclusion from indirect evidence, explicitly labeled as inference.
 
-Different evidence types prove different things. Configuration proves a mechanism is configured, not that it is healthy. Documentation proves an instruction exists, not that it is followed. A test proves only its tested scope and conditions.
+Different evidence types prove different things. Configuration proves a mechanism is configured, not that it is healthy.
+Documentation proves an instruction exists, not that it is followed. A test proves only its tested scope and conditions.
 
 ## Evidence capture format
 
@@ -40,9 +41,11 @@ Allowed by default when available and appropriate:
 
 Treat the following as potentially unsafe unless explicitly reviewed and authorized:
 
-- Running arbitrary scripts, package installation, build hooks, migrations, application startup against real dependencies, or test suites with external side effects.
+- Running arbitrary scripts, package installation, build hooks, migrations, application startup against real
+  dependencies, or test suites with external side effects.
 - Commands that connect to databases, cloud accounts, Kubernetes clusters, queues, or external providers.
-- `kubectl`, cloud CLI, database, or infrastructure commands even when they appear read-only: confirm context, identity, namespace/account, and permissions first.
+- `kubectl`, cloud CLI, database, or infrastructure commands even when they appear read-only: confirm context, identity,
+  namespace/account, and permissions first.
 - Commands that may reveal environment variables, credentials, customer data, or internal endpoints.
 
 Never perform without explicit, specific authorization:
@@ -56,10 +59,13 @@ Never perform without explicit, specific authorization:
 
 ## Secret and data protection
 
-- Never print or reproduce secret values, access tokens, private keys, passwords, connection strings, or session credentials.
+- Never print or reproduce secret values, access tokens, private keys, passwords, connection strings, or session
+  credentials.
 - When inspecting configuration, report the presence and source of a secret reference, not its value.
-- Redact user/customer data, personal data, internal hostnames, IPs, and identifiers unless they are essential and safe to include.
-- If a secret appears in command output or a file excerpt, do not repeat it; note that sensitive material was detected and recommend secure handling.
+- Redact user/customer data, personal data, internal hostnames, IPs, and identifiers unless they are essential and safe
+  to include.
+- If a secret appears in command output or a file excerpt, do not repeat it; note that sensitive material was detected
+  and recommend secure handling.
 - Do not add sensitive raw evidence to generated reports or artifacts.
 
 ## Command discipline
@@ -72,9 +78,11 @@ Before any command, establish:
 4. Could it create load, cost, or side effects?
 5. Is the execution context (repository, account, namespace, environment) known?
 
-If any answer is uncertain, do not run the command. State the limitation and provide a safe proposed validation procedure.
+If any answer is uncertain, do not run the command. State the limitation and provide a safe proposed validation
+procedure.
 
-Record the exact command only if it is safe to disclose. Sanitize output and note the exit status. Avoid claiming a command was run when it was only proposed.
+Record the exact command only if it is safe to disclose. Sanitize output and note the exit status. Avoid claiming a
+command was run when it was only proposed.
 
 ## Runtime verification boundaries
 
@@ -86,4 +94,5 @@ A runtime check must specify:
 - Timestamp and result.
 - Potential blind spots (permissions, sampling, transient state, monitoring delay).
 
-Do not infer global service health from one successful request or one healthy instance. Do not infer restore capability from a backup listing. Do not infer failover readiness without a safe, authorized test or reliable recent evidence.
+Do not infer global service health from one successful request or one healthy instance. Do not infer restore capability
+from a backup listing. Do not infer failover readiness without a safe, authorized test or reliable recent evidence.

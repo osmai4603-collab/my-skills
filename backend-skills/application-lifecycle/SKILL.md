@@ -123,12 +123,17 @@ If the user does not specify a mode, infer it from the request and state the cho
 
 ## Mandatory technology-neutrality rules
 
-1. Do not assume or prescribe a specific language, framework, protocol, library, infrastructure, deployment platform, or vendor.
-2. Do not copy a technology-specific API, command, endpoint, signal name, configuration key, or code snippet into the generic design.
-3. Discover the project's actual stack from its files and runtime configuration before discussing implementation details.
-4. Describe requirements as observable behavior and contracts. Translate them into the project's native mechanisms only after inspection.
+1. Do not assume or prescribe a specific language, framework, protocol, library, infrastructure, deployment platform, or
+   vendor.
+2. Do not copy a technology-specific API, command, endpoint, signal name, configuration key, or code snippet into the
+   generic design.
+3. Discover the project's actual stack from its files and runtime configuration before discussing implementation
+   details.
+4. Describe requirements as observable behavior and contracts. Translate them into the project's native mechanisms only
+   after inspection.
 5. Keep examples in this skill conceptual. They illustrate lifecycle behavior, not a required implementation structure.
-6. When a behavior depends on the actual platform, mark it as an adaptation point and verify it against authoritative documentation for that platform.
+6. When a behavior depends on the actual platform, mark it as an adaptation point and verify it against authoritative
+   documentation for that platform.
 7. Do not claim that one timeout, probe interval, shutdown sequence, or resource order is universally correct.
 
 ## Core lifecycle model

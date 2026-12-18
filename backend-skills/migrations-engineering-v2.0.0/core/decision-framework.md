@@ -3,10 +3,12 @@
 ## Decision outcomes
 
 - **GO:** all mandatory entry criteria are evidenced and authorized.
-- **GO WITH CONTROLLED EXCEPTION:** only where the exception is bounded, lawful, mitigated, time-limited, explicitly accepted by the correct risk owner, and does not waive a non-negotiable safety control.
+- **GO WITH CONTROLLED EXCEPTION:** only where the exception is bounded, lawful, mitigated, time-limited, explicitly
+  accepted by the correct risk owner, and does not waive a non-negotiable safety control.
 - **NO-GO:** one or more mandatory criteria fail or a material risk is unmitigated/unaccepted.
 - **PAUSE:** new information, drift or an unexpected result requires safe suspension and reassessment.
-- **STOP / RECOVER:** safety, integrity, security or service conditions are breached; contain and invoke the approved recovery process.
+- **STOP / RECOVER:** safety, integrity, security or service conditions are breached; contain and invoke the approved
+  recovery process.
 - **INCONCLUSIVE:** evidence is insufficient to support pass or fail.
 
 ## Gate decision matrix
@@ -25,11 +27,15 @@
 
 ## Tolerance and exception rules
 
-- Tolerances must be numeric or objectively testable where possible, defined before execution, linked to business meaning, and approved by the relevant owner.
+- Tolerances must be numeric or objectively testable where possible, defined before execution, linked to business
+  meaning, and approved by the relevant owner.
 - Never invent acceptable data loss, downtime, variance, error rate or performance degradation.
-- A difference is not acceptable merely because it is small; classify it as expected, approved tolerance, defect, or unexplained variance.
-- No exception may authorize unlawful handling, fabricated evidence, uncontrolled exposure, or bypass of explicit destructive-action approval.
+- A difference is not acceptable merely because it is small; classify it as expected, approved tolerance, defect, or
+  unexplained variance.
+- No exception may authorize unlawful handling, fabricated evidence, uncontrolled exposure, or bypass of explicit
+  destructive-action approval.
 
 ## Decision record
 
-Record: decision ID; migration/gate; outcome; criteria and evidence reviewed; open risks; exception and expiry; decision owner; consulted roles; timestamp; next review/trigger. Silence is not approval.
+Record: decision ID; migration/gate; outcome; criteria and evidence reviewed; open risks; exception and expiry; decision
+owner; consulted roles; timestamp; next review/trigger. Silence is not approval.

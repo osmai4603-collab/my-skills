@@ -22,6 +22,8 @@ Run before labeling a full audit complete.
 
 - `PASS`: all mandatory checks satisfied; limitations are disclosed and do not invalidate declared scope.
 - `PARTIAL`: one or more mandatory checks incomplete, scope not fully inspected, or required evidence unavailable.
-- `FAIL`: report contains unsupported material claims, concealed scope gaps, unsafe evidence disclosure, or inconsistent counts.
+- `FAIL`: report contains unsupported material claims, concealed scope gaps, unsafe evidence disclosure, or inconsistent
+  counts.
 
-A partial audit may still be useful. Never relabel it complete to satisfy a deadline. List blocking items and the minimum work needed to pass.
+A partial audit may still be useful. Never relabel it complete to satisfy a deadline. List blocking items and the
+minimum work needed to pass.

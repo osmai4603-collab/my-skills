@@ -1,6 +1,7 @@
 # Evidence and Reporting Checklist
 
-Use this checklist together with `REPORT_QUALITY_GATE.md`. Each item is a report-integrity requirement; it does not replace technical control verification.
+Use this checklist together with `REPORT_QUALITY_GATE.md`. Each item is a report-integrity requirement; it does not
+replace technical control verification.
 
 ## Scope and coverage
 
@@ -37,7 +38,8 @@ Use this checklist together with `REPORT_QUALITY_GATE.md`. Each item is a report
 
 ## Findings and remediation
 
-- [ ] Findings have stable IDs, impact scenario, affected components, required action, and objective verification criteria.
+- [ ] Findings have stable IDs, impact scenario, affected components, required action, and objective verification
+  criteria.
 - [ ] Owner roles and target dates are included only when known/agreed.
 - [ ] `FIXED_PENDING_VERIFICATION` items are not reported as closed.
 - [ ] Accepted risks have explicit accepting authority, mitigation, expiry/review, and trigger.
@@ -46,6 +48,8 @@ Use this checklist together with `REPORT_QUALITY_GATE.md`. Each item is a report
 ## Report consistency
 
 - [ ] Executive decision, dashboard, domain assessments, risk register, roadmap, and final rationale agree.
-- [ ] Release restrictions, launch monitoring, rollback/containment, and decision authority are explicit where applicable.
+- [ ] Release restrictions, launch monitoring, rollback/containment, and decision authority are explicit where
+  applicable.
 - [ ] Assessment comparisons explain changed scope, denominators, weights, candidate, environment, or methodology.
-- [ ] The Report Quality Gate is completed; unresolved failures are called out as limitations and do not support an unjustified GO.
+- [ ] The Report Quality Gate is completed; unresolved failures are called out as limitations and do not support an
+  unjustified GO.

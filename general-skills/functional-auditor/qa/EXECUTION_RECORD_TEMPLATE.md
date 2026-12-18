@@ -1,6 +1,7 @@
 # Skill QA Execution Record
 
-> Complete one record per model/agent and environment. Duplicate this file or append a clearly separated run for each execution.
+> Complete one record per model/agent and environment. Duplicate this file or append a clearly separated run for each
+> execution.
 
 ## Run metadata
 
@@ -16,7 +17,7 @@
 
 ## Case results
 
-| Case ID | Pass / Fail | Score (0–2 if rubric dimension applies) | Failed assertion | Evidence/output reference | Reviewer notes |
+| Case ID | Pass/Fail | Score (0-2, if applicable) | Failed assertion | Evidence/output ref | Reviewer notes |
 | --- | --- | --- :| --- | --- | --- |
 | QA-01 | | | | | |
 | QA-02 | | | | | |

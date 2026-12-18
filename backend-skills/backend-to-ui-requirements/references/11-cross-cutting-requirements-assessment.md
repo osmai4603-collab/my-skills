@@ -2,7 +2,9 @@
 
 ## 1. Purpose
 
-This assessment prevents cross-cutting concerns from being reduced to a generic checklist. Each concern must be screened for applicability, grounded in a source or approved decision, translated into a requirement only when justified, and paired with verifiable acceptance evidence.
+This assessment prevents cross-cutting concerns from being reduced to a generic checklist. Each concern must be screened
+for applicability, grounded in a source or approved decision, translated into a requirement only when justified, and
+paired with verifiable acceptance evidence.
 
 ## 2. Applicability record
 
@@ -21,11 +23,13 @@ Use one record per concern and relevant scope.
 | Status | Confirmed / Proposed / Unvalidated / Blocked / Not applicable |
 | Evidence | `EVD`/`DEC` references and limitations |
 
-`Unknown` applicability is not equivalent to `No`. Resolve it or retain a visible gap where consequences could be material.
+`Unknown` applicability is not equivalent to `No`. Resolve it or retain a visible gap where consequences could be
+material.
 
 ## 3. Screening areas
 
-Screen each area below and include only applicable requirements. Do not claim exhaustive compliance certification through this requirements analysis.
+Screen each area below and include only applicable requirements. Do not claim exhaustive compliance certification
+through this requirements analysis.
 
 ### Security and identity
 
@@ -54,11 +58,16 @@ Screen each area below and include only applicable requirements. Do not claim ex
 ### Accessibility and inclusive interaction
 
 - Applicable accessibility standard and target conformance level, if approved.
-- Keyboard operation, focus order/visibility, semantic labeling, status announcements, contrast, zoom/reflow, and error identification.
+- Keyboard operation, focus order/visibility, semantic labeling, status announcements, contrast, zoom/reflow, and error
+  identification.
 - Assistive technology and input modality expectations where specified.
-- Verification method for each applicable obligation: keyboard-only task walkthrough, focus-order and focus-visibility review, semantic/name-role-value inspection, announcement of dynamic status/errors, zoom/reflow checks, and assistive-technology testing where required by the project.
-- Automated accessibility checks may identify defects but do not alone prove conformance; pair them with manual and user-context verification appropriate to the approved target.
-- Do not claim conformance without a suitable verification activity and evidence. Record the target standard/level only when selected by an authorized project source.
+- Verification method for each applicable obligation: keyboard-only task walkthrough, focus-order and focus-visibility
+  review, semantic/name-role-value inspection, announcement of dynamic status/errors, zoom/reflow checks, and
+  assistive-technology testing where required by the project.
+- Automated accessibility checks may identify defects but do not alone prove conformance; pair them with manual and
+  user-context verification appropriate to the approved target.
+- Do not claim conformance without a suitable verification activity and evidence. Record the target standard/level only
+  when selected by an authorized project source.
 
 ### Localization and regional semantics
 
@@ -105,7 +114,8 @@ When events, subscriptions, streaming, push, or polling are used, assess:
 - User-visible degraded/reconnecting/stale state and safe action behavior while out of sync.
 - Operational limits and user-facing expectations only when defined by an approved source.
 
-Do not claim real-time guarantees from the mere presence of an event mechanism. Do not mandate a polling interval or transport technology.
+Do not claim real-time guarantees from the mere presence of an event mechanism. Do not mandate a polling interval or
+transport technology.
 
 ### Files, exports, and printing
 
@@ -124,7 +134,8 @@ Do not claim real-time guarantees from the mere presence of an event mechanism. 
 ### Compatibility and regulatory/contractual obligations
 
 - Supported browsers/devices/platform versions where specified.
-- Applicable laws, standards, customer contracts, internal policies, and data residency constraints only when identified by an authorized source.
+- Applicable laws, standards, customer contracts, internal policies, and data residency constraints only when identified
+  by an authorized source.
 - The owner responsible for interpreting legal or regulatory applicability.
 - Evidence needed to validate compliance; do not substitute the analyst's interpretation for legal/security approval.
 
@@ -140,7 +151,9 @@ A cross-cutting requirement should state:
 
 Weak: "The UI must be fast and secure."
 
-Stronger: "For users without the `view_sensitive_amount` permission, the interface shall not display or export the sensitive amount in the order detail or list views. The backend authorization rule is authoritative; QA shall verify both the UI behavior and direct operation denial. [ACT-004, EVD-019, AC-042]"
+Stronger: "For users without the `view_sensitive_amount` permission, the interface shall not display or export the
+sensitive amount in the order detail or list views. The backend authorization rule is authoritative; QA shall verify
+both the UI behavior and direct operation denial. [ACT-004, EVD-019, AC-042]"
 
 If no approved performance target exists, record `DEC-###` to obtain one rather than inventing a millisecond threshold.
 
@@ -152,7 +165,8 @@ If no approved performance target exists, record `DEC-###` to obtain one rather 
 - **Blocked:** a missing decision, control, or evidence prevents safe specification or release.
 - **Not applicable:** screening is complete and the reason is recorded.
 
-A requirement can be fully specified while implementation conformance remains unverified. Keep requirements readiness distinct from implementation audit results.
+A requirement can be fully specified while implementation conformance remains unverified. Keep requirements readiness
+distinct from implementation audit results.
 
 ## 6. Exit checklist
 

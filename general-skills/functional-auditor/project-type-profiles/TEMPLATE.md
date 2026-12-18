@@ -22,7 +22,8 @@ Describe the product/component shape this profile helps assess. Avoid prescribin
 
 ## 4. Functional review dimensions
 
-List conditional prompts. For each item, the auditor must determine `Applicable`, `Not Applicable`, `Not Assessed`, or `Blocked` and record rationale.
+List conditional prompts. For each item, the auditor must determine `Applicable`, `Not Applicable`, `Not Assessed`, or
+`Blocked` and record rationale.
 
 ## 5. Typical evidence sources and claim boundaries
 
@@ -31,7 +32,8 @@ List conditional prompts. For each item, the auditor must determine `Applicable`
 
 ## 6. Scenario prompts
 
-List normal, alternate, boundary, permission, lifecycle, integration, failure, and recovery scenarios as relevant. Keep all behavior conditional on project requirements.
+List normal, alternate, boundary, permission, lifecycle, integration, failure, and recovery scenarios as relevant. Keep
+all behavior conditional on project requirements.
 
 ## 7. Integration and external dependencies
 

@@ -31,7 +31,8 @@
 | Area | Expected scope | Status | Evidence inspected | Exclusions / gaps | Reason / limitations |
 | --- | --- | --- | --- | --- | --- |
 
-Coverage note: Coverage is not a quality score. Any percentage must define its denominator and comparability; otherwise do not calculate one.
+Coverage note: Coverage is not a quality score. Any percentage must define its denominator and comparability; otherwise
+do not calculate one.
 
 ## 4. System and Architecture Map
 
@@ -55,7 +56,9 @@ Coverage note: Coverage is not a quality score. Any percentage must define its d
 | Metric / question | Scope and graph model | Definition / formula | Method/tool/version | Date/revision | Result/status | Interpretation | Baseline comparability / delta | Limitations |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Mark unavailable measurements `Not measured`; mark non-applicable metrics `N/A` with a reason. If no usable baseline exists, state: `Baseline unavailable — this review establishes the initial reference point. No historical improvement or regression is claimed.`
+Mark unavailable measurements `Not measured`; mark non-applicable metrics `N/A` with a reason. If no usable baseline
+exists, state: `Baseline unavailable — this review establishes the initial reference point. No historical improvement or
+regression is claimed.`
 
 ## 7. Findings
 
@@ -75,7 +78,8 @@ Mark unavailable measurements `Not measured`; mark non-applicable metrics `N/A` 
 - Exposure (where useful):
 - Detectability (where useful):
 - Remediation effort: XS / S / M / L / XL / Not estimated — rationale:
-- Validation state: Static evidence only / Test evidence / Local runtime verified / Staging verified / Production evidence supplied / Not validated
+- Validation state: Static evidence only / Test evidence / Local runtime verified / Staging verified / Production
+  evidence supplied / Not validated
 - Affected components:
 - Quality attribute / boundary affected:
 - Observed condition (facts, not interpretation):

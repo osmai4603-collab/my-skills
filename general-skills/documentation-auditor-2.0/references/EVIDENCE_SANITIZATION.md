@@ -2,7 +2,8 @@
 
 ## Threat model
 
-Documentation repositories may contain API keys, tokens, passwords, private keys, connection strings, personal data, customer records, internal URLs, incident details, or confidential commercial information.
+Documentation repositories may contain API keys, tokens, passwords, private keys, connection strings, personal data,
+customer records, internal URLs, incident details, or confidential commercial information.
 
 ## Inspection rules
 
@@ -25,4 +26,5 @@ Documentation repositories may contain API keys, tokens, passwords, private keys
 
 ## Reporting
 
-State that evidence was redacted. If the environment cannot safely inspect a sensitive source, mark it `BLOCKED` and explain the limitation without exposing the data.
+State that evidence was redacted. If the environment cannot safely inspect a sensitive source, mark it `BLOCKED` and
+explain the limitation without exposing the data.

@@ -45,7 +45,8 @@
 | Component ID | Component / type | Location | Criticality | Inspection scope | Control IDs | Evidence IDs | Coverage state | Limitation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Coverage summary: total identified / inspected / partially inspected / not inspected / out of scope. Explicitly list critical/high components not fully inspected.
+Coverage summary: total identified / inspected / partially inspected / not inspected / out of scope. Explicitly list
+critical/high components not fully inspected.
 
 ## 5. Readiness Metrics Dashboard
 
@@ -66,7 +67,8 @@ Assessment denominator: `<A applicable controls>`; N/A excluded: `<count>`.
 
 ## 6. Domain and Quality Attribute Assessments
 
-For each applicable domain: scope, control IDs, findings, evidence IDs/quality, status, limitations, and release implication.
+For each applicable domain: scope, control IDs, findings, evidence IDs/quality, status, limitations, and release
+implication.
 
 ### 6.1 Software Engineering
 
@@ -141,7 +143,8 @@ For each applicable domain: scope, control IDs, findings, evidence IDs/quality, 
 | Finding ID | State | Action | Dependencies | Owner role | Target date | Verification criteria | Verification evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Priority groups: Must fix before release / Must verify before release / Only with explicit risk acceptance / Post-launch improvement.
+Priority groups: Must fix before release / Must verify before release / Only with explicit risk acceptance / Post-launch
+improvement.
 
 ## 12. Production Launch Plan
 
@@ -155,7 +158,8 @@ Priority groups: Must fix before release / Must verify before release / Only wit
 
 ## 13. Final Go / No-Go Rationale
 
-Explain each critical gate, unresolved risk, evidence limitation, accepted risk, and why the verdict follows. Do not use a numeric score as the sole reason.
+Explain each critical gate, unresolved risk, evidence limitation, accepted risk, and why the verdict follows. Do not use
+a numeric score as the sole reason.
 
 ## 14. Reassessment Evidence Required and History Comparison
 

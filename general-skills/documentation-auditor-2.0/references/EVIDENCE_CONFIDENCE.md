@@ -4,7 +4,8 @@
 
 Assign a confidence label to each material finding, separately from its risk:
 
-- `A — DIRECT / AUTHORITATIVE`: direct observation from an approved authoritative source, validated test, controlled record, or exact document passage relevant to the claim.
+- `A — DIRECT / AUTHORITATIVE`: direct observation from an approved authoritative source, validated test, controlled
+  record, or exact document passage relevant to the claim.
 - `B — CORROBORATED`: multiple independent, relevant sources agree, but no single source fully establishes the claim.
 - `C — INDIRECT`: inference from adjacent evidence, naming, context, metadata, or partial observations.
 - `D — UNVERIFIED`: plausible concern or assertion without adequate supporting evidence.

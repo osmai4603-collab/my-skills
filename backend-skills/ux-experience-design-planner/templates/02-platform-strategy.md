@@ -18,7 +18,8 @@
 
 ## 2. Support matrix
 
-Distinguish delivery surface, OS, browser, form factor, input mode, and support level. Do not claim a version is supported without evidence or approval.
+Distinguish delivery surface, OS, browser, form factor, input mode, and support level. Do not claim a version is
+supported without evidence or approval.
 
 | Surface | OS / OS version policy | Browser / version policy | Form factor / viewport | Input modes | Required capabilities | Connectivity | Support level | Status / evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -54,4 +55,5 @@ Distinguish delivery surface, OS, browser, form factor, input mode, and support 
 
 ## 7. Revisit triggers
 
-List events that should reopen this decision, such as new user groups, deployment constraints, device capabilities, or policy changes.
+List events that should reopen this decision, such as new user groups, deployment constraints, device capabilities, or
+policy changes.

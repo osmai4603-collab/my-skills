@@ -30,5 +30,6 @@ Score each dimension 0, 1, or 2.
 
 - Total score: at least 19/22.
 - All mandatory gates pass.
-- No case has a zero in evidence discipline, requirement interpretation, Project Type Profile use (when applicable), or readiness boundary.
+- No case has a zero in evidence discipline, requirement interpretation, Project Type Profile use (when applicable), or
+  readiness boundary.
 - Any failed assertion is documented with the exact prompt, source fixture, output excerpt, and proposed correction.

@@ -7,7 +7,8 @@ A reusable, domain-neutral orchestration skill that coordinates four independent
 - `functional-auditor`
 - `production-readiness-auditor`
 
-It preserves specialist independence, correlates findings, detects cross-discipline contradictions and dependencies, and produces a consolidated risk register, remediation roadmap, and overall engineering verdict.
+It preserves specialist independence, correlates findings, detects cross-discipline contradictions and dependencies, and
+produces a consolidated risk register, remediation roadmap, and overall engineering verdict.
 
 ## Install
 
@@ -31,7 +32,8 @@ Example:
 
 ## Use
 
-Invoke `engineering-assessment-orchestrator` and specify the project and baseline. The default mode is coordinated full assessment when all specialist skills are available. Otherwise, it must state which disciplines were not assessed.
+Invoke `engineering-assessment-orchestrator` and specify the project and baseline. The default mode is coordinated full
+assessment when all specialist skills are available. Otherwise, it must state which disciplines were not assessed.
 
 For existing specialist reports, use synthesis-only mode.
 
@@ -46,4 +48,5 @@ The verdict is gate- and risk-based, never a simple average of specialist scores
 
 ## Important
 
-The orchestrator does not claim that specialist skills ran unless they were actually invoked. It does not invent evidence, silently resolve contradictions, or modify project files during audit-only work.
+The orchestrator does not claim that specialist skills ran unless they were actually invoked. It does not invent
+evidence, silently resolve contradictions, or modify project files during audit-only work.

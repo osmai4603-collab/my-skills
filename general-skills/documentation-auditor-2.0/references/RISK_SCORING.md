@@ -29,14 +29,19 @@ Factor-specific reasoning must be included; the anchors are not a substitute for
 | 36–74 | High |
 | 75–125 | Critical |
 
-These are default triage bands, not universal safety or compliance thresholds. Calibrate them to the domain and organizational risk policy where available. A credible security, privacy, legal, safety, or data-loss exposure may be escalated regardless of arithmetic score.
+These are default triage bands, not universal safety or compliance thresholds. Calibrate them to the domain and
+organizational risk policy where available. A credible security, privacy, legal, safety, or data-loss exposure may be
+escalated regardless of arithmetic score.
 
 ## Confidence and uncertainty
 
-Record evidence confidence separately. If likelihood or impact cannot be estimated, use `UNSCored / NEEDS TRIAGE`; do not substitute a guessed midpoint. State assumptions and the owner needed to validate them.
+Record evidence confidence separately. If likelihood or impact cannot be estimated, use `UNSCored / NEEDS TRIAGE`; do
+not substitute a guessed midpoint. State assumptions and the owner needed to validate them.
 
 ## Report fields
 
-Finding ID, impact statement, L, I, E, score, band, rationale, evidence confidence, mitigation, owner role to assign, dependencies, reversibility, and due-date recommendation (only if requested or policy-defined).
+Finding ID, impact statement, L, I, E, score, band, rationale, evidence confidence, mitigation, owner role to assign,
+dependencies, reversibility, and due-date recommendation (only if requested or policy-defined).
 
-Severity labels in the main skill remain available. Map score bands to severity only after domain calibration; explain any override. Do not equate priority with disposition.
+Severity labels in the main skill remain available. Map score bands to severity only after domain calibration; explain
+any override. Do not equate priority with disposition.

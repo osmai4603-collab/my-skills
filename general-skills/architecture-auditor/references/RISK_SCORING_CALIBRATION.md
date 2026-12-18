@@ -3,7 +3,8 @@
 ## 1. Keep judgments separate
 
 - **Severity** classifies the seriousness of the architectural condition and its credible consequence.
-- **Likelihood** estimates the chance of the stated scenario within a declared horizon or next relevant operational/change cycle.
+- **Likelihood** estimates the chance of the stated scenario within a declared horizon or next relevant
+  operational/change cycle.
 - **Impact** estimates the consequence if that scenario occurs.
 - **Confidence** expresses evidence strength and completeness, not probability of occurrence.
 - **Risk Index** is `Likelihood × Impact` (1–25), a triage aid. Do not multiply by confidence.
@@ -20,7 +21,8 @@ If a score cannot be supported, use `Not scored` and explain what evidence is mi
 | 4 — Likely | Expected to recur or arise under common conditions | Trigger is frequent, weakly controlled, or already observed in representative evidence |
 | 5 — Almost certain | Expected in ordinary operation or repeatedly evidenced | Trigger is inherent in the current path, routinely present, or repeatedly observed; explain evidence |
 
-A past incident alone does not automatically mean likelihood 5. Consider recurrence conditions and whether controls changed.
+A past incident alone does not automatically mean likelihood 5. Consider recurrence conditions and whether controls
+changed.
 
 ## 3. Impact anchors
 
@@ -32,11 +34,14 @@ A past incident alone does not automatically mean likelihood 5. Consider recurre
 | 4 — Major | Critical workflow, multiple components, or substantial operational/security effect | Significant outage/degradation, broad rework, material data exposure/loss, or difficult recovery |
 | 5 — Severe/systemic | Core invariant, system-wide capability, or severe trust/data boundary threatened | Systemic outage, unrecoverable/large-scale data corruption/loss, severe security/privacy impact, or major business continuity failure |
 
-Calibrate impact to the system's actual criticality, blast radius, recovery options, and stated goals. Do not assume a financial, safety, regulatory, or public-service impact unless context supports it.
+Calibrate impact to the system's actual criticality, blast radius, recovery options, and stated goals. Do not assume a
+financial, safety, regulatory, or public-service impact unless context supports it.
 
 ## 4. Scoring horizon and rationale
 
-Declare a horizon appropriate to the review, for example the next 12 months, next release cycle, next major migration, or next relevant transaction/operational cycle. Use the same horizon for likelihood comparisons within the same report when possible.
+Declare a horizon appropriate to the review, for example the next 12 months, next release cycle, next major migration,
+or next relevant transaction/operational cycle. Use the same horizon for likelihood comparisons within the same report
+when possible.
 
 For each scored finding record:
 
@@ -58,7 +63,9 @@ For each scored finding record:
 | 10–16 | High | Prioritize and define an accountable mitigation/validation path |
 | 17–25 | Critical | Promptly assess containment and decision-maker visibility |
 
-These bands do not mechanically determine severity or priority. A severe low-likelihood scenario may warrant high severity and contingency planning; a frequent low-impact issue may have a moderate score. Explain material deviations from the bands.
+These bands do not mechanically determine severity or priority. A severe low-likelihood scenario may warrant high
+severity and contingency planning; a frequent low-impact issue may have a moderate score. Explain material deviations
+from the bands.
 
 ## 6. Calibration consistency checks
 

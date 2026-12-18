@@ -10,7 +10,8 @@
 | Evidence ID | Source/artifact/path | Version/date | Source class | Authority/status | Evidence type | Claim/finding supported | Confidence | Limitations/bias | Related decision/UX IDs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Suggested source classes: approved requirement, business rule, user research, observation, analytics, support record, existing UI, brand/design standard, stakeholder statement, regulatory/policy source, agent inference.
+Suggested source classes: approved requirement, business rule, user research, observation, analytics, support record,
+existing UI, brand/design standard, stakeholder statement, regulatory/policy source, agent inference.
 
 Confidence guidance:
 

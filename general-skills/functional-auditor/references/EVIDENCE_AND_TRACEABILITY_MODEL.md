@@ -4,9 +4,12 @@
 
 ## 1. Purpose
 
-This reference defines how to identify, record, and connect requirements, business rules, implementation locations, tests, execution results, and findings. Its purpose is to make every material conclusion independently reviewable.
+This reference defines how to identify, record, and connect requirements, business rules, implementation locations,
+tests, execution results, and findings. Its purpose is to make every material conclusion independently reviewable.
 
-Evidence supports a specific claim; it does not prove more than its scope. A source-code reference proves that code exists at a location, not that it executed correctly. A passing test proves the assertions made by that test for the observed run, not the completeness of the requirement set.
+Evidence supports a specific claim; it does not prove more than its scope. A source-code reference proves that code
+exists at a location, not that it executed correctly. A passing test proves the assertions made by that test for the
+observed run, not the completeness of the requirement set.
 
 ## 2. Stable identifiers
 
@@ -36,14 +39,16 @@ Example IDs: `CAP-001`, `FR-014`, `BR-006`, `SCN-021`, `EV-009`, `FND-003`.
 
 For material functional behavior, maintain the following links where applicable:
 
-`Business goal → Capability → Requirement / Business rule → Actor / Use case / Workflow → Implementation → Scenario / Test → Evidence → Finding or acceptance decision`
+`Business goal → Capability → Requirement / Business rule → Actor / Use case / Workflow → Implementation → Scenario /
+Test → Evidence → Finding or acceptance decision`
 
 Trace in both directions:
 
 - **Forward:** Can each approved mandatory requirement be followed to implementation and verification evidence?
 - **Backward:** Can each material implemented capability or behavior be tied to an approved requirement or decision?
 
-A missing link is a traceability gap. It is not automatically a functional defect; classify it according to the evidence and impact.
+A missing link is a traceability gap. It is not automatically a functional defect; classify it according to the evidence
+and impact.
 
 ## 4. Traceability matrix
 
@@ -65,11 +70,13 @@ Allowed mapping statuses:
 - `Not applicable` (with rationale)
 - `Not assessed`
 
-Do not mark a row verified merely because a path, symbol, endpoint, or test name exists. Explain what the referenced artifact demonstrates.
+Do not mark a row verified merely because a path, symbol, endpoint, or test name exists. Explain what the referenced
+artifact demonstrates.
 
 ## 5. Evidence strength and claim boundaries
 
-Use the following evidence classes. These are evidence types, not a universal quality ladder; select the type that can support the claim being made.
+Use the following evidence classes. These are evidence types, not a universal quality ladder; select the type that can
+support the claim being made.
 
 | Class | Evidence type | Can support | Cannot establish by itself |
 | --- | --- | --- | --- |
@@ -80,7 +87,8 @@ Use the following evidence classes. These are evidence types, not a universal qu
 | `E4 — Runtime integration` | Executed integration, API, end-to-end, sandbox, or controlled environment evidence | Observed behavior across the tested components and environment | Untested environments, production scale, or business acceptance |
 | `E5 — Business acceptance` | Recorded UAT, owner approval, acceptance evidence, controlled operational walkthrough | Acceptance of the stated scenarios by the authorized business party | Broad correctness beyond the accepted scope or other technical readiness domains |
 
-For each evidence item, identify the environment and execution date when applicable. A claim may require multiple classes, and E5 does not replace technical evidence where technical behavior is in question.
+For each evidence item, identify the environment and execution date when applicable. A claim may require multiple
+classes, and E5 does not replace technical evidence where technical behavior is in question.
 
 ### 5.1 Evidence record schema
 
@@ -113,9 +121,12 @@ For every material requirement or rule, record who or what authorizes it. Sugges
 5. Test expectation or fixture.
 6. Industry convention or analyst inference.
 
-This is not an automatic precedence order for every organization. Identify the project's declared source-of-truth policy. If no precedence policy exists, report the conflict and request a decision; do not silently prefer whichever source is easiest to inspect.
+This is not an automatic precedence order for every organization. Identify the project's declared source-of-truth
+policy. If no precedence policy exists, report the conflict and request a decision; do not silently prefer whichever
+source is easiest to inspect.
 
-When sources disagree, create a `DEC-*` record with: conflicting statements, source references, potential impact, decision owner, decision needed, and interim audit treatment.
+When sources disagree, create a `DEC-*` record with: conflicting statements, source references, potential impact,
+decision owner, decision needed, and interim audit treatment.
 
 ## 7. Test evidence rules
 
@@ -129,11 +140,14 @@ For every test claim, distinguish:
 - scenario actually covered;
 - assertions and limitations.
 
-A skipped integration test is not a passing integration test. A test suite's overall green status must not be generalized to scenarios it does not assert. A manually reasoned scenario must be labeled `desk-reviewed` or `not executed`, not `tested`.
+A skipped integration test is not a passing integration test. A test suite's overall green status must not be
+generalized to scenarios it does not assert. A manually reasoned scenario must be labeled `desk-reviewed` or `not
+executed`, not `tested`.
 
 ## 8. Findings must link to evidence
 
-Every finding must reference one or more `EV-*` records and the relevant `FR-*`, `BR-*`, `CAP-*`, or `SCN-*` IDs when available.
+Every finding must reference one or more `EV-*` records and the relevant `FR-*`, `BR-*`, `CAP-*`, or `SCN-*` IDs when
+available.
 
 Use the distinction:
 
@@ -144,7 +158,8 @@ Use the distinction:
 - **Unverified risk:** plausible concern without enough evidence to confirm a defect.
 - **Open decision:** an authorized business decision is required.
 
-For unverified risks, describe the evidence that raised the concern and the test or source needed to confirm it. Do not write an unverified risk as an established defect.
+For unverified risks, describe the evidence that raised the concern and the test or source needed to confirm it. Do not
+write an unverified risk as an established defect.
 
 ## 9. Minimum evidence reporting
 

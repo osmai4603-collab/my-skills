@@ -26,7 +26,8 @@ Maintain a row for every discovered in-scope file or explicitly grouped non-file
 - `BLOCKED`: access, tool, or safety restriction prevented review.
 - `OUT_OF_SCOPE`: excluded by explicit scope rule, with reason.
 
-Do not use `INSPECTED` for metadata-only listing. A file may have multiple validation dimensions; track their completion independently where needed.
+Do not use `INSPECTED` for metadata-only listing. A file may have multiple validation dimensions; track their completion
+independently where needed.
 
 ## Completion rules
 
@@ -37,7 +38,8 @@ Do not use `INSPECTED` for metadata-only listing. A file may have multiple valid
 5. Report both file count and bytes/size distribution where available.
 6. Report coverage by directory, file type, and terminal status for large collections.
 7. Any remaining nonterminal in-scope item makes the audit `PARTIAL`.
-8. `UNREADABLE`, `BLOCKED`, and `INSPECTED_WITH_LIMITATIONS` remain visible in the final report and affect coverage interpretation.
+8. `UNREADABLE`, `BLOCKED`, and `INSPECTED_WITH_LIMITATIONS` remain visible in the final report and affect coverage
+   interpretation.
 
 ## Suggested compact output
 

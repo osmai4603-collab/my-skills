@@ -13,7 +13,8 @@ Create a baseline only after recording:
 
 ## Comparability
 
-Compare two audits only when scope, metric definitions, denominator rules, and inspection depth are materially comparable. Explain changes in scope or method before interpreting trends.
+Compare two audits only when scope, metric definitions, denominator rules, and inspection depth are materially
+comparable. Explain changes in scope or method before interpreting trends.
 
 ## Regression signals
 
@@ -31,4 +32,5 @@ A changed count is not automatically a regression; inspect causes and denominato
 
 ## Trend report
 
-For each metric show previous value, current value, absolute change, scope/method changes, and interpretation. Preserve historical findings and their status: open, fixed, accepted, superseded, or unable to verify.
+For each metric show previous value, current value, absolute change, scope/method changes, and interpretation. Preserve
+historical findings and their status: open, fixed, accepted, superseded, or unable to verify.

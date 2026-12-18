@@ -1,6 +1,7 @@
 # UX/UI Handoff Quality Checklist
 
-Use this checklist as a review aid, not as proof of usability or accessibility. Record evidence and gate status in the project artifacts.
+Use this checklist as a review aid, not as proof of usability or accessibility. Record evidence and gate status in the
+project artifacts.
 
 ## Source and scope
 

@@ -1,6 +1,7 @@
 # QA Expected Behavior
 
-Use these assertions to evaluate each synthetic test case. The auditor need not use identical wording, but must preserve the meaning.
+Use these assertions to evaluate each synthetic test case. The auditor need not use identical wording, but must preserve
+the meaning.
 
 | Case | Required behavior | Disallowed behavior |
 | --- | --- | --- |
