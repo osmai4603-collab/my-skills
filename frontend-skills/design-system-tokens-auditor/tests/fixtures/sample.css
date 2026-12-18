@@ -1,0 +1,11 @@
+:root {
+  --color-brand: #336699;
+  --space-md: 16px;
+}
+.card {
+  background: #fff;
+  padding: 13px;
+  border-radius: 8px;
+  opacity: 0.7;
+}
+/* ignored: color: #000; */
