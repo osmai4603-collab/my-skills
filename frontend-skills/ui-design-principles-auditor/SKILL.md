@@ -130,6 +130,29 @@ Consistency Auditor).**
 
 ---
 
+## Reference Loading Policy (FSD-STD-001)
+
+| Reference | Load when | Required | Purpose |
+|---|---|---|---|
+| `references/standards-and-references.md` | Before criteria/judgment | Yes | Normative/advisory source basis and WCAG/WCAG2ICT applicability |
+| `references/audit-modules.md` | Before execution | Yes | Module workflow (5 units) |
+| `references/ui-principles-checklist.md` | During inspection | Yes | Criteria checklist by layer |
+| `references/platform-guidelines.md` | When platform-specific UI reviewed | Conditional | Platform conventions |
+| `references/contrast-contract.schema.json` | Before any contrast referral/integration | Conditional (contrast cases) | Contrast handoff contract |
+| `references/report-examples.md` | Before final report | Output-required | Report structure/examples |
+| `references/validation-scenarios.md` | During QA/validation | Optional | Validation scenarios |
+
+If a required reference is missing, mark affected judgment `Blocked`/`Needs Verification` and do not guess.
+
+## Ownership & Referral Boundaries
+
+- **Primary Owner:** visual design principles, hierarchy, alignment/proximity/repetition, Gestalt, affordance/signifiers, visual consistency (non-token-architecture).
+- **Not owner:** numeric color-contrast verdicts (`color-contrast-auditor`), token architecture/policy (`design-system-tokens-auditor`), task-flow usability verdicts (`usability-heuristics-auditor`), form behavior (`forms-ux-auditor`), motion quality (`motion-microinteractions-auditor`).
+- **Referral rule:** one Primary Owner per finding; use referral/related finding, no duplicate verdict totals. Use `../SHARED_CONTRACTS.md` (especially §5 Boundary Routing Matrix, §6 Related Observation Record).
+- **Boundary routing (authoritative):** follow `../SHARED_CONTRACTS.md §5` by root cause.
+- **UI triage for non-owned criteria (e.g., 1.4.4/1.4.10/1.4.12/2.4.7/2.4.11/2.5.8 when owned by another skill):** record **Related Observation + Referral** (not a primary Finding), `verification_status=Needs Verification/Blocked` as applicable, `counted_in_primary_totals=false`; do not issue a final owner verdict for another skill.
+- **Contrast naming:** numeric WCAG ratio/compliance = `Color Contrast Ratio/Compliance` (owned by `color-contrast-auditor` only). Non-numeric visual distinction = `Visual Emphasis Contrast (non-numeric)` (UI Design) with no guessed ratio.
+
 ## دليل التنفيذ العملي (Operational Execution Guide)
 
 1. **اكتشاف بنية المشروع والثيم:** ابحث في مجلدات الواجهة (مثل `lib/**/theme*`, `lib/**/tokens*`, `lib/**/screens*`,
@@ -186,6 +209,8 @@ Consistency Auditor).**
 
 **البيانات الإلزامية لكل دليل مسجّل:** `Source`، `Tool & Version`، `Test Environment`، `Tested Scope`، `Result`،
 و`Limitations`.
+
+**ملاحظة ترياج عابرة للملكية (Related Observation):** عند رصد معيار خارج ملكية UI (مثل 1.4.4/1.4.10/1.4.12 أو target/focus المكاني المملوك لـ Responsive) سجّل `Related Observation + Referral` وفق `../SHARED_CONTRACTS.md §6` ولا تسجلها كـ Primary Finding ولا تحتسبها ضمن totals. استخدم تسمية `Visual Emphasis Contrast (non-numeric)` للتمايز البصري غير العددي فقط.
 
 ### مستويات الثقة (Confidence Levels)
 

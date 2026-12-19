@@ -199,7 +199,30 @@ description: تدقيق هندسي قائم على الأدلة للحركة و�
 
 **لا تستخدم عبارة “خالية من العيوب” أو “مطابقة بالكامل” إلا إذا كان الادعاء محددًا ومسنودًا بفحص كامل لنطاق معلن وأدلة مناسبة.**
 
-## 10. ملفات هذه المهارة
+## 10. Reference Loading Policy (سياسة تحميل المراجع)
+
+| Reference | Load when | Required | Purpose |
+|---|---|---|---|
+| `references/motion-taxonomy.md` | مرحلة B (الجرد) | Yes | تصنيف الحركة وحقول الجرد |
+| `references/wcag-motion-criteria.md` | مرحلة D (الإتاحة/المعايير) | Yes | مصدر الحقيقة المعياري للحركة |
+| `references/motion-design-guidance.md` | مرحلة C (مراجعة السلوك/التصميم) | Conditional | إرشادات تصميمية (ليست WCAG) |
+| `references/evidence-confidence-severity.md` | قبل إصدار Findings | Yes | الأدلة/الثقة/الشدة/الأولوية |
+| `references/audit-checklist.md` | أثناء التنفيذ | Optional | قائمة تحقق |
+| `workflows/project-discovery.md` | مرحلة A | Yes | اكتشاف مصادر الحركة |
+| `workflows/runtime-testing.md` | عند توفر runtime | Conditional | اختبار التشغيل |
+| `workflows/reduced-motion-testing.md` | عند اختبار reduced motion | Conditional | إجراء reduced motion |
+| `workflows/finding-validation.md` | قبل تأكيد Finding | Yes | تحقق الاكتشاف |
+| `templates/audit-report-template.md`, `templates/finding-template.md`, `templates/remediation-plan-template.md` | عند إخراج artifacts | Output-required | قوالب التقرير/الاكتشاف/الخطة |
+
+إذا تعذر تحميل مرجع إلزامي: سجّل `Blocked/Needs Verification` للمرحلة المتأثرة.
+
+## 10.1 Ownership & Referral Boundaries
+
+- **Primary Owner:** motion/animation/transition/timing/easing behavior, reduced-motion handling, motion triggers, flashing/motion-safety verdicts in scope.
+- **Not owner:** token architecture/naming (design-system-tokens-auditor), task-flow usability beyond motion impact (usability-heuristics-auditor), layout breakpoint ownership (responsive-layout-auditor), numeric contrast (color-contrast-auditor).
+- **Referral rule:** one Primary Owner per finding; use related/referral, no duplicate verdict totals. Use `../SHARED_CONTRACTS.md` (§5 Boundary Routing Matrix, §6 Related Observation Record). Referral statuses: `requested|accepted|not_applicable|blocked|completed`.
+
+## 11. ملفات هذه المهارة
 
 - `references/wcag-motion-criteria.md` — التفسير المعياري.
 - `references/motion-design-guidance.md` — إرشادات التصميم والمدة والمنحنيات.

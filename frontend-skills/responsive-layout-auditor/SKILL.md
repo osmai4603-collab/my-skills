@@ -203,20 +203,43 @@ description: تدقيق هندسي قائم على الأدلة لاستجابة
 
 إذا كان المستخدم طلب تحليل مشروع كامل، لا تقدم قائمة عامة فقط؛ قدّم جردًا، ومصفوفة تغطية، واكتشافات قابلة للتتبع، وقرار بوابة جودة. إذا كانت بعض الأدلة غير متاحة، حافظ على نفس البنية مع `NOT VERIFIED` بدل التخمين.
 
-## 9. الملفات المرجعية
+## 9. Reference Loading Policy (سياسة تحميل المراجع)
 
-- `references/standards-and-measurement.md` — المتطلبات والتوصيات والوحدات والاستثناءات.
-- `references/platform-profiles.md` — خطط الاختبار حسب المنصة.
-- `references/audit-methodology.md` — الجرد، اختيار العينات، تحليل المخاطر، والتغطية.
-- `references/test-catalog.md` — حالات الاختبار التفصيلية.
-- `references/evidence-and-classification.md` — الأدلة والثقة والشدة والأولوية والبوابة.
-- `references/audit-checklist.md` — قائمة تحقق تنفيذية.
-- `templates/audit-report.md` — هيكل التقرير.
-- `templates/finding-template.md` — قالب اكتشاف منفرد.
-- `templates/responsive-test-matrix.md` — مصفوفة الاختبارات.
-- `templates/remediation-plan.md` — خطة المعالجة وإعادة الاختبار.
-- `tests/test-scenarios.md` — سيناريوهات تحقق من سلوك المهارة.
-- `tests/acceptance-criteria.md` — معايير قبول إصدار المهارة.
+| Reference | Load when | Required | Purpose |
+|---|---|---|---|
+| `references/standards-and-measurement.md` | قبل اختيار المعايير/القياسات | Yes | الوحدات، المتطلبات، الاستثناءات |
+| `references/audit-methodology.md` | بداية التنفيذ/الجرد | Yes | المنهجية والتغطية |
+| `references/platform-profiles.md` | عند تحديد منصة/أجهزة | Conditional | ملفات المنصة |
+| `references/test-catalog.md` | عند بناء/تنفيذ الاختبارات | Yes | حالات الاختبار |
+| `references/evidence-and-classification.md` | قبل إصدار findings/البوابة | Yes | الأدلة والتصنيف والحالات |
+| `references/audit-checklist.md` | أثناء الفحص | Optional | قائمة تحقق تشغيلية |
+| `templates/responsive-test-matrix.md` / `templates/finding-template.md` / `templates/audit-report.md` / `templates/remediation-plan.md` | عند إخراج artifacts | Output-required | قوالب المخرجات |
+| `tests/test-scenarios.md` / `tests/acceptance-criteria.md` | عند QA للحزمة | Optional | تحقق الحزمة |
+
+إذا تعذر تحميل مرجع إلزامي: سجّل `Blocked/Needs Verification` للمرحلة المتأثرة.
+
+## 9.1 Ownership & Referral Boundaries
+
+- **Primary Owner:** layout/reflow/breakpoints/container overflow/viewport adaptation/safe areas/target-size spatial behavior.
+- **Not owner:** typography shaping/readability rules (typography-readability-auditor), numeric contrast (color-contrast-auditor), token architecture (design-system-tokens-auditor), form validation semantics (forms-ux-auditor), motion quality (motion-microinteractions-auditor).
+- **Referral rule:** one Primary Owner per finding; related/referral only, no duplicate verdict totals. Use `../SHARED_CONTRACTS.md` (see §5 Boundary Routing Matrix, §6 Related Observation Record).
+- **Boundary routing (root cause):** owns spatial/layout root causes including layout reflow/overflow (WCAG 1.4.10 spatial aspect), target-size spatial/hit-area, and focus-not-obscured by layout/viewport placement. For text resize/spacing/text-reflow behavior root cause -> refer to `typography-readability-auditor`. For form-control behavior root cause -> `forms-ux-auditor`. For task-flow impact root cause -> `usability-heuristics-auditor`. For RTL, owns layout mirroring/alignment/overflow; text bidi/shaping owned by Typography.
+- **Triage intake:** if another skill sends a Related Observation/Referral, confirm as primary Finding only when root cause is spatial/layout; otherwise keep as referral/not_applicable.
+
+## 10. الملفات المرجعية (فهرس)
+
+- `references/standards-and-measurement.md`
+- `references/platform-profiles.md`
+- `references/audit-methodology.md`
+- `references/test-catalog.md`
+- `references/evidence-and-classification.md`
+- `references/audit-checklist.md`
+- `templates/audit-report.md`
+- `templates/finding-template.md`
+- `templates/responsive-test-matrix.md`
+- `templates/remediation-plan.md`
+- `tests/test-scenarios.md`
+- `tests/acceptance-criteria.md`
 
 ## 10. المراجع الرسمية
 

@@ -125,22 +125,29 @@ description: تدقيق هندسة Design Tokens والثيمات عبر الج�
 5. قدّم خطة إصلاح متسلسلة، اعتماديات المهام، ومعايير قبول موضوعية.
 6. اعرض ما تم وما لم يتم التحقق منه بوضوح.
 
-## 5. استخدام المراجع والأطر
+## 5. Reference Loading Policy (سياسة تحميل المراجع)
 
-- `references/reference-sources.md`: قائمة المصادر ومكان استخدامها وحالة المرجعية.
-- `references/dtcg-2025.10-review-guide.md`: حدود فحص تنسيق DTCG.
-- `references/token-taxonomy-checklist.md`: أنواع الرموز ومعايير تدقيقها.
-- `references/platform-adapters.md`: اكتشاف مصادر الرموز حسب المنصة.
-- `references/hardcoded-and-exceptions.md`: تحليل القيم المباشرة والاستثناءات.
-- `references/themes-and-contexts.md`: الثيمات والسياقات ومصفوفة التغطية.
-- `references/scoring-and-gates.md`: المقاييس والتصنيف وبوابات القبول.
-- `references/finding-schema.json`: حقول Finding القابلة للمعالجة آليًا.
-- `references/report-template.md`: قالب التقرير.
-- `references/examples.md` و`references/finding-example.json`: أمثلة تفسيرية واكتشاف منظم.
-- `VALIDATION.md`: سجل اختبارات الحزمة وحدود ما لم يتم اختباره.
-- `references/scanner-usage.md`: طريقة استخدام الماسح وحدوده.
+| Reference | Load when | Required | Purpose |
+|---|---|---|---|
+| `references/reference-sources.md` | بداية التدقيق | Yes | مصادر الحكم وتراتبيتها |
+| `references/platform-adapters.md` | مرحلة A/B اكتشاف المنصة | Conditional | مواقع مصادر الرموز حسب المنصة |
+| `references/dtcg-2025.10-review-guide.md` | عند ادعاء/فحص DTCG | Conditional | حدود فحص DTCG |
+| `references/token-taxonomy-checklist.md` | مرحلة C تحليل البنية | Yes | أنواع الرموز ومعاييرها |
+| `references/hardcoded-and-exceptions.md` | مرحلة D تحليل الاستهلاك | Yes | تصنيف القيم المباشرة/الاستثناءات |
+| `references/themes-and-contexts.md` | مرحلة E السياقات | Conditional | مصفوفة السياق/الثيم |
+| `references/scoring-and-gates.md` | مرحلة F/G القياس والحكم | Yes | المقاييس والبوابات |
+| `references/finding-schema.json` | قبل إصدار Findings | Yes | عقد Finding المنظم |
+| `references/report-template.md` | قبل التقرير النهائي | Output-required | قالب التقرير |
+| `references/scanner-usage.md` | قبل تشغيل الماسح | Tool-required | حدود وأمر الماسح |
+| `references/examples.md` / `finding-example.json` | عند الحاجة للمعايرة | Optional | أمثلة |
 
-استخدم المصادر الرسمية المناسبة للمنصة. لا تنقل قاعدة من Material أو Apple إلى مشروع متعدد المنصات كأنها إلزام عالمي؛ صنّفها توصية مرتبطة بسياق المنصة.
+إذا تعذر تحميل مرجع إلزامي: سجّل `Blocked/Needs Verification` للمرحلة المتأثرة.
+
+## 5.1 Ownership & Referral Boundaries
+
+- **Primary Owner:** token architecture/definitions, naming, aliases/references, theme/context token coverage, adoption, hardcoded-token policy/exceptions, deprecation/governance.
+- **Not owner:** numeric contrast pass/fail (color-contrast-auditor), visual hierarchy aesthetics (ui-design-principles-auditor), motion quality behavior (motion-microinteractions-auditor), layout reflow (responsive-layout-auditor).
+- **Referral rule:** one Primary Owner per finding; link related findings/referrals, no duplicate totals. Use `../SHARED_CONTRACTS.md` (§5 Boundary Routing Matrix, §6 Related Observation Record). Hardcoded/token-policy root cause is owned here; visual-only symptom can be Related Observation from UI Design.
 
 ## 6. تنسيق المخرجات الإلزامي
 

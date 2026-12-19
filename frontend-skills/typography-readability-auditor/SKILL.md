@@ -149,17 +149,38 @@ Use the templates in `assets/templates/` when creating a formal audit:
 
 For a quick review, a compact report is acceptable, but it must still state scope, evidence strength, key findings, and untested areas.
 
-## Reference loading
+## Reference Loading Policy (FSD-STD-001)
 
-Load only the supporting reference needed for the current audit:
+Load minimum needed by stage. Do not issue a verdict before required references for that verdict are loaded.
 
-- Normative criteria and heuristics: `references/standards-and-guidance.md`
-- Repeatable execution procedure: `references/audit-protocol.md`
-- Arabic/RTL: `references/arabic-rtl-guide.md`
-- Web/Android/iOS: `references/platform-guidance.md`
-- Evidence model: `references/evidence-and-findings.md`
-- Severity and priority: `references/severity-and-priority.md`
-- Complete checklist: `references/audit-checklist.md`
+| Reference | Load when | Required | Purpose |
+|---|---|---|---|
+| `references/standards-and-guidance.md` | Before criteria selection/verdicts | Yes | Normative vs heuristic source of truth |
+| `references/audit-protocol.md` | Before execution | Yes | Repeatable audit procedure |
+| `references/evidence-and-findings.md` | Before recording findings | Yes | Evidence/finding contract |
+| `references/severity-and-priority.md` | Before severity/priority/readiness | Yes | Classification rules |
+| `references/audit-checklist.md` | During coverage review | Recommended | Completeness check |
+| `references/platform-guidance.md` | When platform-specific behavior in scope | Conditional | Web/Android/iOS/Desktop specifics |
+| `references/arabic-rtl-guide.md` | When Arabic/RTL/mixed-direction in scope | Conditional | Script/bidi rules |
+| `assets/templates/coverage-matrix.md` | When creating coverage matrix | Output-required | Coverage record |
+| `assets/templates/test-matrix.md` | When planning/running tests | Output-required | Test traceability |
+| `assets/templates/audit-report-template.md` | Before final report | Output-required | Report structure |
+
+If a required reference is missing, mark affected stage `Blocked` or `Needs Verification` and do not guess.
+
+## Ownership & Referral Boundaries
+
+- **Primary Owner:** typography/readability/text behavior (type scale, line length/height, font loading/fallback, text spacing, resize, reflow text behavior, Arabic shaping/bidi/mixed-direction).
+- **Not owner:** numeric color contrast (refer to `color-contrast-auditor`), spatial layout/container breakpoints except text impact (refer to `responsive-layout-auditor`), token architecture (refer to `design-system-tokens-auditor`), form flow semantics (refer to `forms-ux-auditor`).
+- **Referral rule:** one Primary Owner per finding. Use referral/related finding instead of duplicate verdicts. Referral statuses: `requested|accepted|not_applicable|blocked|completed`. Use `../SHARED_CONTRACTS.md §5-§6`.
+- **Boundary routing (root cause):** owns WCAG 1.4.4 resize-text and 1.4.12 text-spacing behavior, text-caused reflow/clipping/wrapping/truncation, and Arabic shaping/bidi/mixed-direction text issues. If clipping/obscuring is caused by layout container/viewport/breakpoint/safe-area/fixed positioning -> refer to `responsive-layout-auditor` (keep Related Observation only). If issue is form-field localization/validation behavior -> refer to `forms-ux-auditor`.
+
+## Finding Contract & Verification
+
+Use shared contract: `../SHARED_CONTRACTS.md`. Verification states: `Verified | Partially Verified | Needs Verification | Not Assessed | Not Applicable | Blocked | No Finding`.
+- No Finding only after scoped verification.
+- N/A requires reason and is excluded from pass totals.
+- Separate Severity (impact), Priority (fix order), Confidence (evidence).
 
 ## Final decision language
 

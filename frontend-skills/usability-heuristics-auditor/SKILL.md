@@ -239,7 +239,30 @@ description: تدقيق منهجي لقابلية الاستخدام وتدفق�
 
 لا تستخدم `Production Ready` كاستنتاج شامل من هذا التدقيق وحده. لا يعني اجتياز heuristic review أن المنتج اختُبر مع مستخدمين فعليين أو أنه متاح الوصول أو صحيح وظيفياً.
 
-## 10. المراجع
+## 10. Reference Loading Policy (FSD-STD-001)
+
+| Reference | Load when | Required | Purpose |
+|---|---|---|---|
+| `references/audit-method-by-source.md` | مرحلة 1 تحديد المصدر | Yes | اختيار طريقة الفحص حسب المصدر |
+| `references/audit-coverage-model.md` | مرحلة 2/8 التغطية | Yes | نموذج التغطية وحالاتها |
+| `references/nng-heuristics/heuristic-01.md`..`heuristic-10.md` | مرحلة 4 عند تقييم كل مبدأ | Yes (per heuristic used) | مصدر المبدأ/الفحوص |
+| `references/ui-state-guidelines.md` | مرحلة 5 حالات الواجهة | Conditional | انطباق Loading/Empty/Error/Success |
+| `references/evidence-standard.md` | قبل إصدار Finding | Yes | الأدلة والربط |
+| `references/severity-priority-model.md` | قبل التصنيف | Yes | Severity/Priority/Confidence |
+| `references/accessibility-boundaries.md` | عند ملاحظة أعرق إتاحة | Conditional | حدود الإحالة وعدم ادعاء امتثال WCAG |
+| `templates/coverage-registry.md` / `finding-template.md` / `audit-report.md` / `remediation-plan.md` | عند إخراج الأثر | Output-required | قوالب موحدة |
+| `qa/quality-gates.md` | مرحلة 8 | Yes | بوابات الجودة |
+
+إذا تعذر تحميل مرجع إلزامي: سجّل `Blocked/Needs Verification` للمرحلة المتأثرة.
+
+## 11. Ownership & Referral Boundaries
+
+- **Primary Owner:** usability/task-flow heuristics (learnability, feedback, user control, error prevention/recovery, efficiency, cognitive load in task context).
+- **Not owner:** numeric contrast (color-contrast-auditor), token architecture (design-system-tokens-auditor), spatial layout breakpoints (responsive-layout-auditor), text shaping/typography metrics (typography-readability-auditor), form-field-specific mechanics when isolated (forms-ux-auditor), motion implementation quality (motion-microinteractions-auditor).
+- **Referral rule:** one Primary Owner per finding; related observations/referrals only; no duplicate verdict totals. Use `../SHARED_CONTRACTS.md` (§5 Boundary Routing Matrix, §6 Related Observation Record).
+- **Boundary routing (root cause):** owns task/flow impact when the root cause is understanding, control, feedback, error prevention/recovery, or efficiency across a journey. If root cause is a form-field mechanic/validation/submission state -> `forms-ux-auditor`. If visual layout obstruction/target-size spatial issue is root cause -> `responsive-layout-auditor` (Usability may keep Related Observation for task impact). If motion quality/reduced-motion implementation is root cause -> `motion-microinteractions-auditor`.
+
+## 12. المراجع
 
 - Nielsen Norman Group — 10 Usability Heuristics: <https://www.nngroup.com/articles/ten-usability-heuristics/>
 - W3C — WCAG 2.2 Quick Reference: <https://www.w3.org/WAI/WCAG22/quickref/>

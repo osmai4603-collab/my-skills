@@ -141,13 +141,28 @@ description: منهجية مستقلة لتدقيق النماذج وعناصر 
 
 الاكتشافات المشتبه بها أو غير المتحقق منها لا تُصاغ بصيغة مخالفة مؤكدة. استخدم `Suspected` أو `Unverified` واشرح ما يلزم للتحقق.
 
-## 8. المراجع التي يجب تحميلها
+## 7.1 Ownership & Referral Boundaries (FSD-STD-001)
 
-- دائمًا: `references/audit-model.md`.
-- عند بناء المعايير: `references/criteria-catalog.md`.
-- قبل الاختبار أو إصدار Finding: `references/evidence-and-testing.md`.
-- قبل تحديد Severity/Score/Readiness: `references/severity-scoring-readiness.md`.
-- استخدم `references/audit-checklist.md` كقائمة تشغيل مختصرة فقط؛ الكتالوج هو مصدر الحقيقة للمعايير.
+- **Primary Owner:** عناصر النموذج وسلوكها (labels/instructions, validation, field states, submission, recovery, dynamic/conditional/repeated fields, form-specific a11y cues).
+- **Not owner:** رحلة المستخدم متعددة الشاشات العامة (usability-heuristics-auditor)، الحساب العددي للتباين (color-contrast-auditor)، بنية التوكنز (design-system-tokens-auditor)، تخطيط الاستجابة المكاني العام (responsive-layout-auditor)، طباعة/اتجاه نص عام (typography-readability-auditor)، جودة الحركة (motion-microinteractions-auditor).
+- **Referral rule:** اكتشاف واحد = مالك أساسي واحد. أضف referral/related_skills بدل تكرار Finding. الحالات: `requested|accepted|not_applicable|blocked|completed`. استخدم العقد المشترك `../SHARED_CONTRACTS.md` (خصوصًا §5 مصفوفة الحدود و§6 سجل الملاحظة المرتبطة).
+- **Boundary routing (root cause):** تملك Forms المشاكل عندما يكون السبب الجذري سلوك/تحقق/حالة/استعادة حقل نموذج (بما في ذلك RTL/تنسيق إدخال خاص بالحقل). إذا السبب الجذري task-flow عام = `usability-heuristics-auditor`؛ تباين عددي = `color-contrast-auditor`؛ bidi/shaping نص عام = `typography-readability-auditor`؛ حجب/موضع/target مكاني بسبب layout = `responsive-layout-auditor`؛ حركة/Reduced Motion = `motion-microinteractions-auditor`. عند استقبال Related Observation من UI triage، حوّلها إلى Finding أساسي فقط بعد تحقق وكون السبب داخل ملكية Forms.
+
+## 8. Reference Loading Policy (سياسة تحميل المراجع)
+
+| Reference | Load when | Required | Purpose |
+|---|---|---|---|
+| `references/audit-model.md` | بداية التدقيق دائمًا | Yes | نموذج التدقيق/النطاق/التغطية |
+| `references/criteria-catalog.md` | عند بناء/اختيار المعايير | Yes | مصدر الحقيقة للمعايير (NR/UX/CH/PR) |
+| `references/evidence-and-testing.md` | قبل الاختبار أو إصدار Finding | Yes | الأدلة المقبولة وطريقة التحقق |
+| `references/severity-scoring-readiness.md` | قبل التصنيف/الدرجة/الجاهزية | Yes | Severity/Priority/Confidence/Readiness |
+| `references/audit-checklist.md` | أثناء التنفيذ كمرجع تشغيل سريع | Optional | Checklist مختصرة (ليست مصدر حقيقة) |
+| `templates/form-inventory.md` | عند الجرد | Output-required | سجل النماذج |
+| `templates/test-matrix.md` | عند تخطيط الاختبار | Output-required | تتبع الاختبارات |
+| `templates/finding-record.md` | عند إصدار Finding | Output-required | عقد Finding |
+| `templates/final-report.md` | قبل التقرير النهائي | Output-required | التقرير النهائي |
+
+إذا تعذر تحميل مرجع إلزامي: أوقف الحكم المتأثر وسجّل `Blocked/Needs Verification` مع السبب.
 
 ## 9. المخرجات المطلوبة
 
