@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:v1:validation-result-v1",
+  "title": "Validation Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "validation_id",
+    "subject_ref",
+    "validation_type",
+    "status",
+    "method",
+    "expected",
+    "actual",
+    "limitations"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "validation_id": {
+      "type": "string",
+      "pattern": "^VAL-[A-Z0-9-]+$"
+    },
+    "subject_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validation_type": {
+      "enum": [
+        "structural",
+        "schema",
+        "semantic",
+        "build",
+        "unit_test",
+        "integration_test",
+        "e2e_test",
+        "runtime",
+        "security_scan",
+        "performance",
+        "manual_review",
+        "other"
+      ]
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed",
+        "partial",
+        "blocked",
+        "not_run",
+        "not_applicable"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "command": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "string"
+    },
+    "expected": {
+      "type": "string"
+    },
+    "actual": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage_summary": {
+      "type": "string"
+    },
+    "executed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "executed_by": {
+      "type": "string"
+    }
+  }
+}

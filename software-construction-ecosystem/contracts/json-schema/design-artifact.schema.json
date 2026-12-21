@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:v1:design-artifact-v1",
+  "title": "Design Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "artifact_id",
+    "artifact_type",
+    "title",
+    "version",
+    "status",
+    "owner_skill",
+    "source_requirement_ids",
+    "content_ref"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^ART-[A-Z0-9-]+$"
+    },
+    "artifact_type": {
+      "enum": [
+        "domain_model",
+        "glossary",
+        "context_map",
+        "ux_specification",
+        "ui_specification",
+        "architecture_view",
+        "data_model",
+        "api_contract",
+        "event_contract",
+        "deployment_design",
+        "test_strategy",
+        "security_model",
+        "observability_model",
+        "code_artifact",
+        "configuration_artifact",
+        "test_artifact",
+        "other"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "implemented",
+        "verified",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "owner_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "content_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "profile_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_result_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

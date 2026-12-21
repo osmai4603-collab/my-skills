@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:context-profile:1.0.0",
+  "title": "Context Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "profile_id",
+    "profile_version",
+    "dimension",
+    "owner_skill_id",
+    "status",
+    "description",
+    "compatible_with",
+    "incompatible_with",
+    "composition_effects",
+    "precedence",
+    "mandatory_constraints",
+    "validation_status"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.ContextProfile"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+    },
+    "profile_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "dimension": {
+      "enum": [
+        "product_workload",
+        "technology",
+        "architecture",
+        "environment",
+        "assurance_regulation",
+        "scale_constraints"
+      ]
+    },
+    "owner_skill_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "approved",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compatible_with": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "incompatible_with": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "composition_effects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compositionEffect"
+      }
+    },
+    "precedence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mandatory_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_status": {
+      "enum": [
+        "not_assessed",
+        "pending",
+        "verified",
+        "partially_verified",
+        "failed",
+        "blocked",
+        "not_applicable"
+      ]
+    },
+    "validation_result_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "compositionEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "description"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "add",
+            "strengthen",
+            "restrict",
+            "replace"
+          ]
+        },
+        "target_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_ref": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "replace"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "target_rule_ids",
+              "authority_ref"
+            ],
+            "properties": {
+              "target_rule_ids": {
+                "minItems": 1
+              },
+              "authority_ref": {
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

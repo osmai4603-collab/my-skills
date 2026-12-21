@@ -1,0 +1,80 @@
+{
+  "contract_id": "software-construction.OrchestrationPlan",
+  "contract_version": "1.0.0",
+  "plan_id": "OP-DEMO-001",
+  "plan_version": "0.1.0",
+  "project_context_ref": "PC-DEMO-001",
+  "requested_outcome": "Deliver a bounded API feature with backend implementation and integration tests.",
+  "execution_mode": "plan_only",
+  "project_mode": "brownfield",
+  "scope": {
+    "in_scope": [
+      "API feature implementation plan",
+      "contract and test handoffs"
+    ],
+    "out_of_scope": [
+      "production deployment",
+      "database production migration"
+    ],
+    "protected_resources": [
+      "production environment"
+    ],
+    "allowed_operations": [
+      "read",
+      "coordination_write"
+    ],
+    "baseline_ref": "BASELINE-DEMO-001"
+  },
+  "selected_skills": [
+    {
+      "skill_id": "software-construction.api-integration-contract-engineer",
+      "skill_version": "0.1.0",
+      "selection_rationale": "Owns API wire contract."
+    },
+    {
+      "skill_id": "software-construction.backend-construction-engineer",
+      "skill_version": "0.1.0",
+      "selection_rationale": "Owns backend implementation."
+    },
+    {
+      "skill_id": "software-construction.quality-engineering",
+      "skill_version": "0.1.0",
+      "selection_rationale": "Owns test strategy and suites."
+    }
+  ],
+  "work_packages": [
+    "WP-API-001",
+    "WP-BE-001",
+    "WP-QE-001"
+  ],
+  "dependency_edges": [
+    {
+      "from": "WP-API-001",
+      "to": "WP-BE-001",
+      "type": "hard",
+      "rationale": "Backend implementation consumes the accepted API contract."
+    },
+    {
+      "from": "WP-BE-001",
+      "to": "WP-QE-001",
+      "type": "soft",
+      "rationale": "QE may prepare fixtures early but final validation requires implementation artifacts."
+    }
+  ],
+  "profile_resolution_ref": "PR-DEMO-001",
+  "skill_registry_snapshot_ref": "REG-DEMO-001",
+  "approval_refs": [],
+  "acceptance_policy": [
+    "API contract accepted before backend implementation dispatch",
+    "No production writes"
+  ],
+  "qg_routing_refs": [
+    "QUALITY_GATES_INTEGRATION.md"
+  ],
+  "status": "validated",
+  "created_at": "2026-12-20T10:00:00Z",
+  "created_by": "user-authorized-planner",
+  "limitations": [
+    "Plan-only; no specialist execution performed."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "contract_version": "1.0.0",
+  "handoff_id": "HOF-REQ-DOM-001",
+  "source_skill": "system-requirements-engineer",
+  "target_skill": "domain-modeling-engineer",
+  "status": "requested",
+  "reason": "Produce domain language and candidate bounded contexts from the requirements baseline.",
+  "work_package_id": "WP-DOM-001",
+  "project_context_ref": "CASHFLOW-ERP",
+  "artifact_refs": [
+    "REQ-BASELINE-001"
+  ],
+  "requirement_ids": [
+    "REQ-SALES-014"
+  ],
+  "decision_ids": [],
+  "acceptance_criteria": [
+    "Glossary includes each key domain term."
+  ],
+  "open_items": [
+    "Confirm invoice approval roles with product owner."
+  ],
+  "constraints": [
+    "Do not design physical database schema."
+  ],
+  "created_at": "2026-12-20T00:00:00Z"
+}

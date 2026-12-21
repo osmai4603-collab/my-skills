@@ -1,0 +1,38 @@
+{
+  "contract_id": "software-construction.WorkflowRun",
+  "contract_version": "1.0.0",
+  "workflow_run_id": "WR-DEMO-001",
+  "plan_ref": "OP-DEMO-001@0.1.0",
+  "project_context_ref": "PC-DEMO-001",
+  "trace_id": "TRACE-DEMO-001",
+  "status": "planned",
+  "started_at": "2026-12-20T10:00:00Z",
+  "attempt_count": 0,
+  "step_records": [
+    {
+      "step_id": "STEP-API-001",
+      "work_package_id": "WP-API-001",
+      "owner_skill_id": "software-construction.api-integration-contract-engineer",
+      "owner_skill_version": "0.1.0",
+      "status": "pending",
+      "attempts": 0,
+      "handoff_refs": [],
+      "artifact_refs": [],
+      "validation_refs": []
+    }
+  ],
+  "qg_results": [
+    {
+      "gate_id": "QG-3",
+      "owner_skill_id": "level-3-engineering-gate",
+      "status": "not_assessed",
+      "source_report_ref": "NOT-AVAILABLE"
+    }
+  ],
+  "approval_refs": [],
+  "event_log_ref": "EVENTLOG-DEMO-001",
+  "recovery_refs": [],
+  "limitations": [
+    "No runtime execution has started."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "1.0.0",
+  "profile_id": "software-construction.privacy-sensitive-requirements",
+  "profile_version": "1.0.0",
+  "dimension": "assurance_regulation",
+  "owner_skill_id": "software-construction.system-requirements-engineer",
+  "status": "draft",
+  "description": "Requirements profile for systems processing personal or sensitive information; applicability and obligations must be confirmed by the responsible privacy/legal owner.",
+  "compatible_with": [],
+  "incompatible_with": [],
+  "composition_effects": [
+    {
+      "mode": "add",
+      "description": "Identify data categories, purposes, jurisdictions, user rights, access roles, retention, deletion, disclosure and audit requirements."
+    }
+  ],
+  "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+  "mandatory_constraints": [
+    "Identify data categories, purposes, jurisdictions, user rights, access roles, retention, deletion, disclosure and audit requirements."
+  ],
+  "validation_status": "not_assessed",
+  "source_refs": [
+    "skills/system-requirements-engineer/references/context-profiles.md"
+  ],
+  "limitations": [
+    "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+  ]
+}

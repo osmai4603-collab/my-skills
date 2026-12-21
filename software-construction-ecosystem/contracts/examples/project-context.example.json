@@ -1,0 +1,24 @@
+{
+  "contract_version": "1.0.0",
+  "project_id": "CASHFLOW-ERP",
+  "project_name": "Cashflow ERP",
+  "lifecycle_mode": "brownfield_evolution",
+  "project_type": "erp",
+  "technology_profiles": [
+    "go_postgresql",
+    "flutter_web"
+  ],
+  "architecture_profile": "modular_monolith",
+  "environment_profiles": [
+    "local_dev",
+    "ci_cd",
+    "staging"
+  ],
+  "constraints": [
+    "Preserve existing accounting posting invariants"
+  ],
+  "assumptions": [],
+  "source_refs": [
+    "docs/architecture/README.md"
+  ]
+}

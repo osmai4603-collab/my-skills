@@ -1,0 +1,24 @@
+# Orchestration Plan
+
+- Plan ID / Version:
+- Project Context Ref:
+- Requested Outcome:
+- Mode: `plan_only | execute`
+- Project Mode: `greenfield | brownfield | unknown`
+- Scope / Exclusions:
+- Authority / Approval Refs:
+- Workspace Baseline Ref (if mutation):
+- Resolved Profiles and ProfileResolutionRecord Ref:
+- Skill Registry Snapshot Ref:
+- Selected Skills (ID + version + rationale):
+- Artifact Inventory (ID + version + owner + status + verification):
+- Dependency Graph Ref and Validation Result:
+- WorkPackages:
+- Parallel Execution Waves and Conflict Analysis:
+- Handoffs:
+- Acceptance Checks:
+- QG Routing Plan (owners only; no predicted verdicts):
+- Risks / Open Decisions / Blockers:
+- Retry / Recovery Constraints:
+- Planned Reports:
+- Limitations:

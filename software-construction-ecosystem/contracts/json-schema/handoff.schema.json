@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:v1:handoff-v1",
+  "title": "Skill Handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "handoff_id",
+    "source_skill",
+    "target_skill",
+    "status",
+    "reason",
+    "artifact_refs",
+    "open_items"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^HOF-[A-Z0-9-]+$"
+    },
+    "source_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "requested",
+        "accepted",
+        "rejected",
+        "not_applicable",
+        "blocked",
+        "completed"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "work_package_id": {
+      "type": "string"
+    },
+    "project_context_ref": {
+      "type": "string"
+    },
+    "artifact_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rejection_or_block_reason": {
+      "type": "string"
+    },
+    "resolution": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

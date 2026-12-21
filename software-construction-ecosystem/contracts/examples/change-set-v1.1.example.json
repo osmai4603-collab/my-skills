@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.1.0",
+  "change_set_id": "CHG-BE-001",
+  "skill_id": "software-construction.backend-construction-engineer",
+  "skill_version": "0.1.0",
+  "execution_id": "EXEC-LOCAL-001",
+  "trace_id": "TRACE-001",
+  "scope": {
+    "allowed_resources": [
+      "internal/orders/**"
+    ],
+    "excluded_resources": [
+      "deploy/**",
+      ".env"
+    ]
+  },
+  "baseline_ref": "git:working-tree-inventory-2026-12-20",
+  "planned_changes": [
+    {
+      "target": "internal/orders/service.go",
+      "action": "modify",
+      "purpose": "Implement approved use case"
+    }
+  ],
+  "actual_changes": {
+    "created": [],
+    "modified": [],
+    "deleted": [],
+    "moved": []
+  },
+  "approval_refs": [],
+  "requirement_refs": [
+    "REQ-ORDERS-001"
+  ],
+  "decision_refs": [
+    "ADR-ARCH-002"
+  ],
+  "diff_refs": [],
+  "validation_results": [],
+  "recovery_plan": "Restore only files within this Change Set from captured baseline if authorized",
+  "recovery_result": "Not executed",
+  "atomicity": "multi_step_recoverable",
+  "idempotency_reference": "Re-read baseline and diff before retry",
+  "implementation_status": "Planned",
+  "verification_status": "Not Assessed",
+  "status": "planned",
+  "created_at": "2026-12-20T00:00:00Z",
+  "contract_id": "software-construction.ChangeSet",
+  "contract_version": "1.1.0"
+}

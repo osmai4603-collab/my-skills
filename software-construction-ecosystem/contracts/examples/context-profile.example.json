@@ -1,0 +1,32 @@
+{
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "1.0.0",
+  "profile_id": "software-construction.technology-go-backend",
+  "profile_version": "1.0.0",
+  "dimension": "technology",
+  "owner_skill_id": "software-construction.backend-construction-engineer",
+  "status": "draft",
+  "description": "Illustrative Go backend technology profile. It requires discovery of the repository Go version and does not impose a version or framework.",
+  "compatible_with": [],
+  "incompatible_with": [],
+  "composition_effects": [
+    {
+      "mode": "restrict",
+      "target_rule_ids": [],
+      "description": "Use the Go version and package/module conventions declared by the actual workspace; do not add dependencies without scope and approval."
+    }
+  ],
+  "precedence": "Project-pinned toolchain and approved architecture decisions govern; unresolved conflicts block implementation.",
+  "mandatory_constraints": [
+    "Do not expose credentials in generated artifacts or logs.",
+    "No production writes or deployment without action-specific approval."
+  ],
+  "validation_status": "not_assessed",
+  "validation_result_refs": [],
+  "source_refs": [
+    "SRC-BE-001"
+  ],
+  "limitations": [
+    "Profile is a draft definition and is not operationally validated."
+  ]
+}

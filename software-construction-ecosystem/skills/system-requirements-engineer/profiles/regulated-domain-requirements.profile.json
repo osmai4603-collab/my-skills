@@ -1,0 +1,29 @@
+{
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "1.0.0",
+  "profile_id": "software-construction.regulated-domain-requirements",
+  "profile_version": "1.0.0",
+  "dimension": "assurance_regulation",
+  "owner_skill_id": "software-construction.system-requirements-engineer",
+  "status": "draft",
+  "description": "Requirements profile for regulated or contractually controlled systems; does not determine compliance or legal applicability.",
+  "compatible_with": [],
+  "incompatible_with": [],
+  "composition_effects": [
+    {
+      "mode": "add",
+      "description": "Register applicable jurisdiction, regulator/contract, source edition, control owner, evidence expectation and approval authority."
+    }
+  ],
+  "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+  "mandatory_constraints": [
+    "Register applicable jurisdiction, regulator/contract, source edition, control owner, evidence expectation and approval authority."
+  ],
+  "validation_status": "not_assessed",
+  "source_refs": [
+    "skills/system-requirements-engineer/references/context-profiles.md"
+  ],
+  "limitations": [
+    "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+  ]
+}

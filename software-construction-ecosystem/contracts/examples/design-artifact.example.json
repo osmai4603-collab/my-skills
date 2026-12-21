@@ -1,0 +1,17 @@
+{
+  "contract_version": "1.0.0",
+  "artifact_id": "ART-ARCH-SALES-001",
+  "artifact_type": "architecture_view",
+  "title": "Sales module component view",
+  "version": "0.1.0",
+  "status": "draft",
+  "owner_skill": "solution-architecture-engineer",
+  "source_requirement_ids": [
+    "REQ-SALES-014"
+  ],
+  "related_decision_ids": [
+    "ADR-SALES-001"
+  ],
+  "content_ref": "docs/architecture/sales-components.md",
+  "summary": "Sales module responsibility and dependencies."
+}

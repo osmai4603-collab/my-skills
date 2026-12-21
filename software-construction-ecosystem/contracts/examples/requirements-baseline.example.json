@@ -1,0 +1,107 @@
+{
+  "contract_id": "software-construction.RequirementsBaseline",
+  "contract_version": "1.0.0",
+  "baseline_id": "RB-SALES-ERP-001",
+  "baseline_version": "0.1.0",
+  "project_id": "SALES-ERP",
+  "skill_id": "software-construction.system-requirements-engineer",
+  "skill_version": "0.2.0",
+  "status": "in_review",
+  "lifecycle_mode": "brownfield_evolution",
+  "scope": {
+    "in_scope": [
+      "Sales invoice approval workflow",
+      "Authorization outcome and approval audit record"
+    ],
+    "out_of_scope": [
+      "Invoice accounting policy design",
+      "Detailed API and database schema design"
+    ],
+    "system_boundary": "Sales ERP invoice module and its authorized users",
+    "constraints": [
+      "Existing invoice lifecycle must remain compatible"
+    ],
+    "dependencies": [
+      "Existing identity and permission service"
+    ]
+  },
+  "stakeholders": [
+    {
+      "stakeholder_id": "STK-SALES-OWNER",
+      "role": "Sales Operations Product Owner",
+      "interest": "Correct and auditable invoice approval",
+      "authority": "decision_maker",
+      "validation_status": "pending"
+    }
+  ],
+  "source_refs": [
+    "SRC-WORKSHOP-SALES-2026-12-20"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-SALES-014",
+      "contract_version": "2.0.0",
+      "revision": 1
+    }
+  ],
+  "business_rule_candidates": [
+    {
+      "candidate_id": "BRC-SALES-002",
+      "statement": "Only a user with invoice-approval permission may approve a validated sales invoice.",
+      "source_refs": [
+        "SRC-WORKSHOP-SALES-2026-12-20"
+      ],
+      "owner_role": "Sales Operations Product Owner",
+      "status": "candidate"
+    }
+  ],
+  "assumptions": [],
+  "open_questions": [
+    {
+      "question_id": "Q-SALES-008",
+      "question": "Does a second approval become mandatory above a defined invoice value?",
+      "impact": "May add an approval step and change acceptance criteria.",
+      "owner_role": "Sales Operations Product Owner",
+      "status": "open"
+    }
+  ],
+  "conflicts": [],
+  "prioritization_decisions": [
+    {
+      "requirement_id": "REQ-SALES-014",
+      "proposed_priority": "high",
+      "score": 70,
+      "decision_status": "proposed",
+      "rationale": "Enables the confirmed workflow; pending product-owner decision.",
+      "decision_owner_role": "Sales Operations Product Owner"
+    }
+  ],
+  "traceability": [
+    {
+      "source_or_need_ref": "SRC-WORKSHOP-SALES-2026-12-20",
+      "requirement_ids": [
+        "REQ-SALES-014"
+      ],
+      "decision_refs": [],
+      "design_refs": [],
+      "test_refs": [],
+      "coverage_status": "partial",
+      "gap_reason": "Downstream design and test artifacts have not yet been produced."
+    }
+  ],
+  "decisions": [],
+  "change_log": [],
+  "created_at": "2026-12-20T06:00:00+03:00",
+  "updated_at": "2026-12-20T06:00:00+03:00",
+  "limitations": [
+    "Illustrative example only; not a validated project baseline."
+  ],
+  "profile_resolution_ref": "PRF-SALES-ERP-001",
+  "selected_profiles": [
+    {
+      "profile_id": "software-construction.enterprise-information-system-requirements",
+      "version": "1.0.0",
+      "selection_source": "user"
+    }
+  ]
+}

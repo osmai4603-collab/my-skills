@@ -1,0 +1,52 @@
+{
+  "contract_version": "1.0.0",
+  "work_package_id": "WP-SALES-014",
+  "title": "Implement invoice approval endpoint",
+  "owner_skill": "backend-construction-engineer",
+  "status": "proposed",
+  "objective": "Implement the approved API contract and application behavior.",
+  "scope": {
+    "in_scope": [
+      "internal/sales/approval/"
+    ],
+    "out_of_scope": [
+      "internal/accounting/"
+    ],
+    "allowed_paths": [
+      "internal/sales/approval/**"
+    ],
+    "protected_paths": [
+      "internal/accounting/**"
+    ],
+    "allowed_operations": [
+      "read",
+      "create",
+      "modify",
+      "execute_test"
+    ]
+  },
+  "required_inputs": [
+    "ART-API-SALES-014",
+    "ART-DOM-SALES-001"
+  ],
+  "expected_outputs": [
+    "ART-CODE-SALES-014"
+  ],
+  "acceptance_checks": [
+    {
+      "check_id": "ACCEPT-01",
+      "description": "Approval transition follows business rules",
+      "method": "integration_test",
+      "expected_result": "approved",
+      "required": true
+    }
+  ],
+  "dependency_ids": [],
+  "requirement_ids": [
+    "REQ-SALES-014"
+  ],
+  "decision_ids": [
+    "ADR-SALES-001"
+  ],
+  "approval_required": false
+}

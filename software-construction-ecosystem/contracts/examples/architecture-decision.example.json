@@ -1,0 +1,39 @@
+{
+  "contract_version": "1.0.0",
+  "decision_id": "ADR-SALES-001",
+  "title": "Keep Sales as a module in the modular monolith",
+  "status": "proposed",
+  "context": "The product is currently deployed as a single Go application with PostgreSQL.",
+  "decision": "Keep Sales as an internal module with explicit contracts.",
+  "options": [
+    {
+      "name": "Separate microservice",
+      "description": "Deploy Sales independently.",
+      "pros": [
+        "Independent deployment"
+      ],
+      "cons": [
+        "Distributed transactions and operational overhead"
+      ],
+      "rejected_reason": "No current scale or team boundary requires independent deployment."
+    },
+    {
+      "name": "Modular monolith",
+      "description": "Keep module boundaries in one deployable.",
+      "pros": [
+        "Simpler transactions and operations"
+      ],
+      "cons": [
+        "Requires strict dependency enforcement"
+      ]
+    }
+  ],
+  "consequences": [
+    "Module boundaries must be enforced by tests and package rules."
+  ],
+  "owner_skill": "solution-architecture-engineer",
+  "source_requirement_ids": [
+    "REQ-SALES-014"
+  ],
+  "decision_date": "2026-12-20"
+}

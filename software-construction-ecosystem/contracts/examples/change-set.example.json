@@ -1,0 +1,27 @@
+{
+  "contract_version": "1.0.0",
+  "change_id": "CHG-SALES-014",
+  "project_id": "CASHFLOW-ERP",
+  "source_skill": "backend-construction-engineer",
+  "status": "planned",
+  "changes": [
+    {
+      "target": "internal/sales/approval/service.go",
+      "action": "created",
+      "purpose": "Implement invoice approval use case",
+      "risk_level": "medium"
+    }
+  ],
+  "linked_requirement_ids": [
+    "REQ-SALES-014"
+  ],
+  "linked_decision_ids": [
+    "ADR-SALES-001"
+  ],
+  "work_package_id": "WP-SALES-014",
+  "validation_result_ids": [],
+  "approval_refs": [],
+  "rollback_strategy": "Revert the isolated change set before deployment.",
+  "rollback_limitations": "Database migration, if any, requires a separately reviewed backward-compatible plan.",
+  "side_effects": []
+}

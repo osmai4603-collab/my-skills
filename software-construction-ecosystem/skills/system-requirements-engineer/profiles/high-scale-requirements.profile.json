@@ -1,0 +1,29 @@
+{
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "1.0.0",
+  "profile_id": "software-construction.high-scale-requirements",
+  "profile_version": "1.0.0",
+  "dimension": "scale_constraints",
+  "owner_skill_id": "software-construction.system-requirements-engineer",
+  "status": "draft",
+  "description": "Requirements profile for high-throughput, high-availability or rapidly growing systems; requires workload and service-boundary evidence.",
+  "compatible_with": [],
+  "incompatible_with": [],
+  "composition_effects": [
+    {
+      "mode": "add",
+      "description": "Capture average/peak workload, concurrency, payload, growth horizon, latency percentiles, availability windows, recovery and cost constraints."
+    }
+  ],
+  "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+  "mandatory_constraints": [
+    "Capture average/peak workload, concurrency, payload, growth horizon, latency percentiles, availability windows, recovery and cost constraints."
+  ],
+  "validation_status": "not_assessed",
+  "source_refs": [
+    "skills/system-requirements-engineer/references/context-profiles.md"
+  ],
+  "limitations": [
+    "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+  ]
+}

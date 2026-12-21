@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:change-set:1.1.0",
+  "title": "Change Set v1.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "schema_version",
+    "change_set_id",
+    "skill_id",
+    "skill_version",
+    "execution_id",
+    "scope",
+    "baseline_ref",
+    "planned_changes",
+    "actual_changes",
+    "implementation_status",
+    "verification_status",
+    "status"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.ChangeSet"
+    },
+    "contract_version": {
+      "const": "1.1.0"
+    },
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "change_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "execution_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowed_resources",
+        "excluded_resources"
+      ],
+      "properties": {
+        "allowed_resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded_resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "baseline_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planned_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "action",
+          "purpose"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "action": {
+            "enum": [
+              "create",
+              "modify",
+              "delete",
+              "move",
+              "generate"
+            ]
+          },
+          "purpose": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "actual_changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "created",
+        "modified",
+        "deleted",
+        "moved"
+      ],
+      "properties": {
+        "created": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "modified": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "moved": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "approval_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requirement_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diff_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_results": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recovery_plan": {
+      "type": "string"
+    },
+    "recovery_result": {
+      "type": "string"
+    },
+    "atomicity": {
+      "enum": [
+        "atomic",
+        "multi_step_recoverable",
+        "non_atomic"
+      ]
+    },
+    "idempotency_reference": {
+      "type": "string"
+    },
+    "implementation_status": {
+      "enum": [
+        "Planned",
+        "In Progress",
+        "Implemented",
+        "Partially Implemented",
+        "Not Implemented",
+        "Blocked",
+        "Cancelled"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "Not Assessed",
+        "Pending",
+        "Verified",
+        "Partially Verified",
+        "Failed",
+        "Blocked",
+        "Not Applicable"
+      ]
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "awaiting_approval",
+        "approved",
+        "applying",
+        "applied",
+        "partially_applied",
+        "validated",
+        "failed",
+        "reverting",
+        "reverted",
+        "cancelled"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "validated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification_status": {
+            "const": "Verified"
+          },
+          "validation_results": {
+            "minItems": 1
+          }
+        },
+        "required": [
+          "validation_results",
+          "verification_status"
+        ]
+      }
+    }
+  ]
+}

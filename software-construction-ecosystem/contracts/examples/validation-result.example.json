@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0.0",
+  "validation_id": "VAL-SALES-014-01",
+  "subject_ref": "CHG-SALES-014",
+  "validation_type": "integration_test",
+  "status": "not_run",
+  "method": "Run sales approval integration test suite",
+  "command": "go test ./internal/sales/approval/...",
+  "environment": "local test database",
+  "expected": "Approval succeeds only for authorized actor and valid invoice.",
+  "actual": "Not run.",
+  "evidence_refs": [],
+  "limitations": [
+    "No runtime verification has been performed."
+  ]
+}

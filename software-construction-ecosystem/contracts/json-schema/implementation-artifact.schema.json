@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:implementation-artifact:1.0.0",
+  "title": "Implementation Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "artifact_id",
+    "artifact_type",
+    "artifact_version",
+    "owner_skill_id",
+    "status",
+    "target_scope",
+    "location_refs",
+    "requirement_refs",
+    "producer_skill_version",
+    "source_context",
+    "profile_refs",
+    "rule_refs",
+    "content_ref",
+    "implementation_status",
+    "verification_status",
+    "validation_scope",
+    "evidence_refs"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.ImplementationArtifact"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^IMPL-[A-Z0-9-]+$"
+    },
+    "artifact_type": {
+      "enum": [
+        "backend_service",
+        "backend_module",
+        "http_handler",
+        "application_service",
+        "repository_adapter",
+        "database_migration",
+        "worker",
+        "frontend_application",
+        "ui_component",
+        "page_or_screen",
+        "route_configuration",
+        "state_module",
+        "api_client",
+        "test_artifact",
+        "configuration_artifact",
+        "other"
+      ]
+    },
+    "artifact_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "owner_skill_id": {
+      "enum": [
+        "software-construction.backend-construction-engineer",
+        "software-construction.frontend-construction-engineer"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "active",
+        "superseded",
+        "retired",
+        "rejected"
+      ],
+      "description": "Artifact lifecycle; does not mean implementation or verification success."
+    },
+    "target_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "location_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "technology_profile_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requirement_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "api_contract_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_architecture_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ux_spec_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "change_set_ref": {
+      "type": "string"
+    },
+    "validation_result_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "implementation_status": {
+      "enum": [
+        "Planned",
+        "In Progress",
+        "Implemented",
+        "Partially Implemented",
+        "Not Implemented",
+        "Blocked",
+        "Cancelled"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "Not Assessed",
+        "Pending",
+        "Verified",
+        "Partially Verified",
+        "Failed",
+        "Blocked",
+        "Not Applicable"
+      ]
+    },
+    "producer_skill_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "source_context": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Safe context summary or source context reference; do not embed secrets."
+    },
+    "profile_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rule_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "superseded_by": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "content_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verification_status": {
+            "const": "Verified"
+          }
+        },
+        "required": [
+          "verification_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "validation_result_refs": {
+            "minItems": 1
+          },
+          "evidence_refs": {
+            "minItems": 1
+          }
+        },
+        "required": [
+          "validation_result_refs",
+          "evidence_refs"
+        ]
+      }
+    }
+  ]
+}

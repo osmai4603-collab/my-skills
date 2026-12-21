@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:orchestrator:workflow-run:2.0.0",
+  "title": "Workflow Run Response",
+  "description": "Public, payload-redacted workflow state projection emitted by Orchestrator Runtime v0.1.0. Internal event snapshots are not exposed through this contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "workflow_run_id",
+    "plan_ref",
+    "status",
+    "created_at",
+    "step_records",
+    "attempt_count",
+    "qg_results",
+    "approval_refs",
+    "event_log_ref",
+    "recovery_refs",
+    "limitations"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.WorkflowRun"
+    },
+    "contract_version": {
+      "const": "2.0.0"
+    },
+    "workflow_run_id": {
+      "type": "string",
+      "pattern": "^WR-[A-Z0-9-]+$"
+    },
+    "plan_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_context_ref": {
+      "type": "string"
+    },
+    "trace_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "ready",
+        "running",
+        "waiting",
+        "partially_completed",
+        "completed",
+        "blocked",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "step_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "work_package_id",
+          "owner_skill_id",
+          "status",
+          "execution_state",
+          "implementation_status",
+          "verification_status",
+          "handoff_status",
+          "attempts",
+          "handoff_refs",
+          "artifact_refs",
+          "validation_refs"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "work_package_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner_skill_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner_skill_version": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "ready",
+              "dispatched",
+              "accepted",
+              "in_progress",
+              "implemented",
+              "validating",
+              "verified",
+              "partially_implemented",
+              "blocked",
+              "rejected",
+              "failed",
+              "cancelled",
+              "not_applicable"
+            ]
+          },
+          "execution_state": {
+            "enum": [
+              "pending",
+              "ready",
+              "running",
+              "retry_wait",
+              "succeeded",
+              "partial",
+              "blocked",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "implementation_status": {
+            "type": "string"
+          },
+          "verification_status": {
+            "type": "string"
+          },
+          "handoff_status": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "handoff_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "artifact_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "validation_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "error_class": {
+            "type": "string"
+          },
+          "transition_reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "attempt_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "qg_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate_id",
+          "owner_skill_id",
+          "status",
+          "source_report_ref"
+        ],
+        "properties": {
+          "gate_id": {
+            "enum": [
+              "QG-1",
+              "QG-2",
+              "QG-3",
+              "QG-4",
+              "QG-5",
+              "QG-6",
+              "QG-7"
+            ]
+          },
+          "owner_skill_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "source_report_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "approval_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "event_log_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recovery_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

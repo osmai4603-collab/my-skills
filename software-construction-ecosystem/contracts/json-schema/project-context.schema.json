@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:v1:project-context-v1",
+  "title": "Project Context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "project_id",
+    "project_name",
+    "lifecycle_mode",
+    "project_type",
+    "technology_profiles",
+    "environment_profiles"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,63}$"
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_mode": {
+      "enum": [
+        "greenfield",
+        "brownfield_evolution",
+        "targeted_change"
+      ]
+    },
+    "project_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "technology_profiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "architecture_profile": {
+      "type": "string"
+    },
+    "environment_profiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repository_root": {
+      "type": "string"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

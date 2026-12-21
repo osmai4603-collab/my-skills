@@ -1,0 +1,36 @@
+{
+  "contract_id": "software-construction.WorkflowRun",
+  "contract_version": "2.0.0",
+  "workflow_run_id": "WR-0123456789ABCDEF",
+  "plan_ref": "OP-EXAMPLE-001@1.0.0",
+  "project_context_ref": "PROJECT-EXAMPLE",
+  "trace_id": "0123456789abcdef01234567",
+  "status": "planned",
+  "created_at": "2026-12-20T10:00:00Z",
+  "step_records": [
+    {
+      "step_id": "WP-01",
+      "work_package_id": "WP-01",
+      "owner_skill_id": "system-requirements-engineer",
+      "owner_skill_version": "0.1.0",
+      "status": "pending",
+      "execution_state": "pending",
+      "implementation_status": "not_started",
+      "verification_status": "not_assessed",
+      "handoff_status": "not_required",
+      "attempts": 0,
+      "handoff_refs": [],
+      "artifact_refs": [],
+      "validation_refs": [],
+      "transition_reason": "WorkPackage accepted into validated workflow plan"
+    }
+  ],
+  "attempt_count": 0,
+  "qg_results": [],
+  "approval_refs": [],
+  "event_log_ref": "orchestrator-events://WR-0123456789ABCDEF",
+  "recovery_refs": [],
+  "limitations": [
+    "Example only; no skill dispatch performed."
+  ]
+}

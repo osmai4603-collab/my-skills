@@ -1,0 +1,30 @@
+{
+  "contract_id": "software-construction.SkillRegistryEntry",
+  "contract_version": "1.0.0",
+  "skill_id": "software-construction.backend-construction-engineer",
+  "skill_version": "0.1.0",
+  "primary_archetype": "Construction / Implementation",
+  "status": "draft",
+  "owned_artifact_types": [
+    "BackendImplementation",
+    "BackendTests"
+  ],
+  "consumed_artifact_types": [
+    "APIContractArtifact",
+    "DataArchitectureArtifact",
+    "ArchitectureDecision"
+  ],
+  "supported_profile_refs": [
+    "software-construction.technology-go-backend"
+  ],
+  "capability_status": "not_assessed",
+  "evaluation_refs": [],
+  "contract_compatibility": [
+    "WorkPackage@1.0.0",
+    "Handoff@1.0.0",
+    "ChangeSet@1.1.0"
+  ],
+  "limitations": [
+    "Draft registry record; profile not operationally validated."
+  ]
+}

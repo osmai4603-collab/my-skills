@@ -1,0 +1,74 @@
+{
+  "plan": {
+    "contract_id": "software-construction.OrchestrationPlan",
+    "contract_version": "1.0.0",
+    "plan_id": "OP-EXAMPLE-001",
+    "plan_version": "1.0.0",
+    "project_context_ref": "PROJECT-EXAMPLE-001",
+    "requested_outcome": "Define an API contract and implement a backend endpoint using the approved contract.",
+    "execution_mode": "plan_only",
+    "project_mode": "greenfield",
+    "scope": {
+      "in_scope": ["API contract definition", "backend endpoint implementation"],
+      "out_of_scope": ["production deployment", "external publication"],
+      "protected_resources": ["production environment"],
+      "allowed_operations": ["read", "coordination_write", "create", "modify", "execute_test"]
+    },
+    "selected_skills": [
+      {
+        "skill_id": "software-construction.api-integration-contract-engineer",
+        "skill_version": "0.1.0",
+        "selection_rationale": "Owns the API and integration contract artifact."
+      },
+      {
+        "skill_id": "software-construction.backend-construction-engineer",
+        "skill_version": "0.1.0",
+        "selection_rationale": "Owns backend implementation against an accepted contract."
+      }
+    ],
+    "work_packages": ["WP-API-001", "WP-BE-001"],
+    "dependency_edges": [
+      {
+        "from": "WP-API-001",
+        "to": "WP-BE-001",
+        "type": "hard",
+        "rationale": "Backend implementation consumes the accepted API contract."
+      }
+    ],
+    "acceptance_policy": [
+      "Backend WorkPackage cannot start before API contract handoff is accepted.",
+      "No deployment or external publication is permitted."
+    ],
+    "qg_routing_refs": ["QUALITY_GATES_INTEGRATION.md"],
+    "status": "validated",
+    "created_by": "example-authorized-planner",
+    "limitations": ["Plan only: no skill adapter is invoked."]
+  },
+  "work_packages": [
+    {
+      "id": "WP-API-001",
+      "skill_id": "software-construction.api-integration-contract-engineer",
+      "skill_version": "0.1.0",
+      "payload": {"goal": "Define the API contract for the requested endpoint."},
+      "operations": ["read", "create"],
+      "write_set": ["artifacts/api-contracts/"],
+      "required": true,
+      "handoff_required": true,
+      "max_attempts": 1,
+      "timeout_seconds": 900
+    },
+    {
+      "id": "WP-BE-001",
+      "skill_id": "software-construction.backend-construction-engineer",
+      "skill_version": "0.1.0",
+      "payload": {"goal": "Implement the endpoint against the accepted API contract."},
+      "operations": ["read", "create", "modify", "execute_test"],
+      "write_set": ["src/backend/", "tests/backend/"],
+      "required": true,
+      "handoff_required": false,
+      "max_attempts": 2,
+      "timeout_seconds": 1800,
+      "requires_verified": false
+    }
+  ]
+}

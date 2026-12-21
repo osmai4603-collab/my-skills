@@ -1,0 +1,73 @@
+{
+  "contract_id": "software-construction.APIContractArtifact",
+  "contract_version": "1.0.0",
+  "artifact_id": "API-SALES-001",
+  "artifact_version": "0.1.0",
+  "status": "proposed",
+  "owner_skill_id": "software-construction.api-integration-contract-engineer",
+  "contract_kind": "http_rest",
+  "specification": {
+    "format": "openapi",
+    "version": "3.2.1",
+    "schema_dialect": "JSON Schema 2020-12",
+    "toolchain_constraints": [
+      "Confirm chosen validator and generator support before adoption"
+    ]
+  },
+  "service_identity": {
+    "name": "Sales API",
+    "purpose": "Expose approved sales use cases",
+    "service_owner": "Sales domain team",
+    "base_path_or_channel_prefix": "/api/v1"
+  },
+  "surface_refs": [
+    {
+      "surface_id": "createOrder",
+      "kind": "operation",
+      "summary": "Create a sales order",
+      "security_ref": "security/schemes.md",
+      "schema_ref": "schemas/order-create.yaml"
+    }
+  ],
+  "requirement_refs": [
+    "REQ-SALES-001"
+  ],
+  "decision_refs": [
+    "ADR-API-001"
+  ],
+  "error_model_ref": "errors/problem-details.md",
+  "compatibility_policy_ref": "compatibility-policy.md",
+  "versioning_policy_ref": "versioning-policy.md",
+  "security_review_ref": "security/review.md",
+  "profile_resolution_ref": "profiles/resolution.json",
+  "source_refs": [
+    "SRC-OAS-001",
+    "SRC-RFC-9457"
+  ],
+  "content_ref": "openapi/sales-api.yaml",
+  "validation_status": "not_assessed",
+  "validation_result_refs": [],
+  "limitations": [
+    "No server implementation or consumer compatibility test has been run"
+  ],
+  "artifact_type": "APIContractArtifact",
+  "producer_skill_version": "0.1.0",
+  "source_context": {
+    "project_ref": "PROJECT-DEMO-001",
+    "workspace_mode": "illustrative_example"
+  },
+  "profile_refs": [
+    "software-construction.product-workload-api-service",
+    "software-construction.environment-local-dev"
+  ],
+  "rule_refs": [
+    "software-construction.api-integration-contract-engineer::contract-authority",
+    "software-construction.api-integration-contract-engineer::protocol-clarity",
+    "software-construction.api-integration-contract-engineer::schema-semantics",
+    "software-construction.api-integration-contract-engineer::error-semantics",
+    "software-construction.api-integration-contract-engineer::compatibility",
+    "software-construction.api-integration-contract-engineer::async-delivery-semantics"
+  ],
+  "validation_scope": [],
+  "evidence_refs": []
+}

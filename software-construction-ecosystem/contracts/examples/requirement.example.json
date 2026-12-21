@@ -1,0 +1,26 @@
+{
+  "contract_version": "1.0.0",
+  "requirement_id": "REQ-SALES-014",
+  "kind": "functional",
+  "title": "Approve sales invoice",
+  "statement": "An authorized approver can approve a validated sales invoice.",
+  "rationale": "Business approval workflow",
+  "priority": "high",
+  "status": "proposed",
+  "source_refs": [
+    "workshop:2026-12-20"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-SALES-014-01",
+      "given": "a validated invoice pending approval",
+      "when": "an authorized approver approves it",
+      "then": "the invoice transitions to approved and the action is recorded",
+      "verification_method": "integration_test"
+    }
+  ],
+  "related_requirement_ids": [],
+  "profile_ids": [
+    "erp"
+  ]
+}

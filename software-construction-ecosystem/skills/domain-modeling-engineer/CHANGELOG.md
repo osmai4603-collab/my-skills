@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.2.0 — 2026-12-20
+- Expanded strategic and tactical DDD coverage.
+- Added profiles, rule metadata, evidence/source governance, security and permissions.
+- Added EventStorming guidance based on the supplied user references.
+- Added complete output/handoff templates, negative/edge scenarios and evaluation plan/rubric.
+- Retained Draft / NOT ASSESSED pending independent behavioral evaluation.
+
+## 0.1.0 — 2026-12-20
+- Initial pilot specification.

@@ -1,0 +1,29 @@
+{
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "1.0.0",
+  "profile_id": "software-construction.api-service-requirements",
+  "profile_version": "1.0.0",
+  "dimension": "product_workload",
+  "owner_skill_id": "software-construction.system-requirements-engineer",
+  "status": "draft",
+  "description": "Requirements profile for API services; consider consumers, contract evolution, error semantics, authentication, rate limits, idempotency, latency and compatibility.",
+  "compatible_with": [],
+  "incompatible_with": [],
+  "composition_effects": [
+    {
+      "mode": "add",
+      "description": "Identify consumer classes, protocol/version, payload and volume ranges, rate/error behavior, auth context and backward-compatibility window."
+    }
+  ],
+  "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+  "mandatory_constraints": [
+    "Identify consumer classes, protocol/version, payload and volume ranges, rate/error behavior, auth context and backward-compatibility window."
+  ],
+  "validation_status": "not_assessed",
+  "source_refs": [
+    "skills/system-requirements-engineer/references/context-profiles.md"
+  ],
+  "limitations": [
+    "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+  ]
+}

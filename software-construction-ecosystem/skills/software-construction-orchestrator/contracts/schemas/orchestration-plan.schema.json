@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:orchestrator:orchestration-plan:1.0.0",
+  "title": "Orchestration Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "plan_id",
+    "plan_version",
+    "project_context_ref",
+    "requested_outcome",
+    "execution_mode",
+    "project_mode",
+    "scope",
+    "selected_skills",
+    "work_packages",
+    "dependency_edges",
+    "acceptance_policy",
+    "status"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.OrchestrationPlan"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^OP-[A-Z0-9-]+$"
+    },
+    "plan_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "project_context_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requested_outcome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_mode": {
+      "enum": [
+        "plan_only",
+        "execute"
+      ]
+    },
+    "project_mode": {
+      "enum": [
+        "greenfield",
+        "brownfield",
+        "unknown"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "in_scope",
+        "out_of_scope",
+        "allowed_operations"
+      ],
+      "properties": {
+        "in_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "protected_resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_operations": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "read",
+              "coordination_write",
+              "create",
+              "modify",
+              "execute_test",
+              "external_or_publish",
+              "deploy",
+              "delete"
+            ]
+          }
+        },
+        "baseline_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "selected_skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "skill_id",
+          "skill_version",
+          "selection_rationale"
+        ],
+        "properties": {
+          "skill_id": {
+            "type": "string"
+          },
+          "skill_version": {
+            "type": "string"
+          },
+          "selection_rationale": {
+            "type": "string"
+          },
+          "registry_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "work_packages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dependency_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "type",
+          "rationale"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "hard",
+              "soft",
+              "synchronization"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "artifact_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "profile_resolution_ref": {
+      "type": "string"
+    },
+    "skill_registry_snapshot_ref": {
+      "type": "string"
+    },
+    "approval_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptance_policy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "qg_routing_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "validated",
+        "awaiting_approval",
+        "approved",
+        "superseded",
+        "cancelled"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

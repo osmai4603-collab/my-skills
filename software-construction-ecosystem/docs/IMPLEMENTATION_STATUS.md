@@ -1,0 +1,218 @@
+# Implementation Status — Software Construction Skills Ecosystem
+
+**Release:** `0.6.0`  
+**Date:** `2026-12-20`  
+**Status:** `13 Specialist Skill Packages + 1 Separate Orchestrator Skill + Runtime v0.1.0 Technical Preview`  
+**Governing standard:** `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not effective)
+
+## Historical baseline — v0.2.0 scope delivered
+
+This release adds four skills while preserving the three foundational pilot skills without modifying or evaluating them in this workstream.
+
+| Skill | Primary Archetype | Version | Package status | Evaluation status |
+|---|---|---:|---|---|
+| `software-construction.data-architecture-engineer` | Design / Specification | `0.1.0` | Draft — Not Approved | `NOT ASSESSED` |
+| `software-construction.api-integration-contract-engineer` | Design / Specification | `0.1.0` | Draft — Not Approved; secondary Authoring only for contract artifacts | `NOT ASSESSED` |
+| `software-construction.backend-construction-engineer` | Construction / Implementation | `0.1.0` | Draft — Not Approved | `NOT ASSESSED` |
+| `software-construction.frontend-construction-engineer` | Construction / Implementation | `0.1.0` | Draft — Not Approved | `NOT ASSESSED` |
+
+Each new skill package contains:
+
+- `SKILL.md`, `README.md`, `VERSION`, `CHANGELOG.md`.
+- Rules catalog, detailed execution workflow, structured Context Profiles, ownership boundaries, reference loading/lifecycle and source register.
+- Threat/permission model, output template, acceptance tests and evaluation plan.
+
+## Historical baseline — v0.2.0 governance and architecture updates
+
+- Copied the supplied `SKL-STD-001 v1.2.0` into `standards/` without changing its content; older standard references remain preserved.
+- Rebased the construction architecture and package contracts on v1.2.0 requirements, including primary Archetype separation, artifact ownership, namespaced IDs, Profile composition and resolution, tool permission tiers, workspace baseline, scope safety, recovery, separate implementation/verification statuses, evaluation plans and reference lifecycle.
+- Updated the construction ownership matrix, architecture decisions, roadmap, contracts overview and v1.2 application matrix.
+- Kept all seven `software-levels` audit skills as independent QG owners. No audit criteria, verdicts, scorecards or shared audit contracts were modified.
+- Kept the existing three pilot skill packages untouched and excluded them from this workstream.
+
+## Historical baseline — v0.2.0 shared contracts
+
+Fourteen JSON Schema Draft 2020-12 contracts are present, including the original contracts and new schemas for:
+
+- `DataArchitectureArtifact` v1.0.0.
+- `APIContractArtifact` v1.0.0.
+- `ImplementationArtifact` v1.0.0.
+- `ContextProfile` v1.0.0.
+- `ProfileResolutionRecord` v1.0.0.
+- `ChangeSet` v1.1.0, retaining the prior v1.0.0 schema for legacy pilot compatibility.
+
+New contract and Profile IDs use the `software-construction.<slug>` namespace. New artifact envelopes carry producer/owner, context, traceability and validation metadata appropriate to their artifact type. Implementation and verification states are separate; a verified artifact/change requires validation result and evidence references.
+
+## Historical baseline — v0.2.0 package validation performed
+
+Executed from the package root:
+
+```bash
+python validation/validate_ecosystem.py
+```
+
+Measured output:
+
+```text
+REQUIRED_FILES=15
+PILOT_SKILLS_PRESERVED=3
+NEW_SKILLS=4
+JSON_SCHEMAS=14
+VALIDATED_EXAMPLES=14
+NEGATIVE_TESTS_PASSED=9
+RULE_IDS=61
+RULE_REF_VALIDATION=PASS
+MARKDOWN_FILES=89
+BROKEN_LINKS=0
+SCHEMA_VALIDATION=PASS
+PROFILE_REGISTRIES=PASS
+TOTAL_ERRORS=0
+```
+
+These results establish structural checks, relative link resolution, JSON Schema meta-validation, positive/negative contract example validation, canonical rule-ID namespacing and resolution of referenced rules in the Data/API/Backend example artifacts. They do not establish skill behavioral quality, domain correctness, security effectiveness or application readiness.
+
+## Historical baseline — v0.2.0 acceptance gates and release decision
+
+| Gate | Status | Reason |
+|---|---|---|
+| G1 — Architectural Approval | `NOT ASSESSED / Draft` | Proposed ownership and boundaries are documented; independent governance/domain approval remains open. |
+| G2 — Specification Approval | `NOT ASSESSED / Draft` | Rules, Profiles and contracts are prepared; domain and integration design review remains pending. |
+| G3 — Implementation Approval | `NOT ASSESSED / Draft` | Skill packages exist; no skill runtime or execution capability has been proven. |
+| G4 — Quality & Evaluation Verification | `NOT ASSESSED` | Acceptance cases are authored but not run against benchmark and real-project cases. |
+| G5 — Ecosystem & Operations Integration | `NOT ASSESSED` | QG mapping and handoff documents exist; no live multi-skill run or runtime operations test was performed. |
+| G6 — Release Approval | `NOT APPROVED` | Governance owner, release approver, independent review and evaluation evidence are pending. |
+
+No skill is `Approved`, `Compliant` or operationally supported by virtue of this package build. The governing standard itself remains Proposed and not effective.
+
+## Historical baseline — v0.2.0 known limitations and open decisions
+
+1. The three foundational pilot skills require a separate v1.2.0 conformance/evaluation workstream.
+2. The four new skills need independent domain review and execution trials on representative Greenfield and Brownfield repositories.
+3. Profile compatibility is declared conservatively; operational support is not established until composition tests pass.
+4. Backend initial technology profile is Go-oriented; Node/Python are not declared validated. Frontend profiles cover Flutter/Dart and React/TypeScript as evaluation targets, not proven universal support.
+5. No Orchestrator runtime is implemented; integration remains contract-driven/manual handoff.
+6. Security review, prompt-injection tests, least-privilege verification and recovery drills remain unexecuted.
+7. Production DB migration, API publication, deployment and external data transfer are excluded from these skill defaults and require action-specific approval.
+8. The Governance Owner and Release Approver are not assigned.
+
+## Historical baseline — v0.2.0 recommended next verification
+
+Run each new skill independently against bounded test repositories and curated benchmark cases; preserve before/after workspace snapshots, exact inputs/outputs, tool versions, ChangeSets and ValidationResults. Then run a vertical-slice integration using Data Architecture + API Contracts → Backend + Frontend, and finally cross-reference the produced evidence with the seven unchanged quality gates. Record every skipped or blocked test. Only after independent review should skill package versions and gate states be reconsidered.
+
+## Current release — Ecosystem v0.3.0 (2026-12-20)
+
+### Scope delivered
+
+Six additional draft packages have been created:
+
+| Skill | Primary Archetype | Rules | Profiles | Evaluation | Release |
+|---|---|---:|---:|---|---|
+| `ux-ui-design-engineer` | Design / Specification | 10 | 7 | `NOT ASSESSED` | Draft — Not Approved |
+| `system-integration-engineer` | Construction / Implementation | 10 | 8 | `NOT ASSESSED` | Draft — Not Approved |
+| `quality-engineering` | Construction / Implementation; secondary Design bounded to test strategy | 10 | 9 | `NOT ASSESSED` | Draft — Not Approved |
+| `security-engineering` | Design / Specification; secondary Construction limited to approved security controls | 11 | 8 | `NOT ASSESSED` | Draft — Not Approved |
+| `platform-delivery-engineering` | Construction / Implementation | 11 | 9 | `NOT ASSESSED` | Draft — Not Approved |
+| `observability-operations-engineering` | Construction / Implementation; secondary Design bounded to SLI/SLO and telemetry design | 12 | 8 | `NOT ASSESSED` | Draft — Not Approved |
+
+### Inventory and governance
+
+- **13 specialist skill folders:** 3 foundational pilots + 4 v0.2.0 additions + 6 v0.3.0 additions.
+- The `software-construction-orchestrator` remains a separate coordination layer and is not counted among the 13 specialist skills.
+- The existing seven `software-levels` audit skills, verdicts and criteria remain unchanged and independent.
+- The canonical observability skill ID is `software-construction.observability-operations-engineering`; the former draft candidate `observability-reliability-engineering` is not a separate skill.
+- No additional shared JSON Schemas were introduced; the six skills reuse the existing artifact envelopes and ChangeSet/ValidationResult/Handoff contracts.
+
+### Verification status
+
+- Package/structural validation: **PASS** (see [`PACKAGE_QA_REPORT-v0.3.0.md`](PACKAGE_QA_REPORT-v0.3.0.md)).
+- Skill behavior and Profile compatibility: `NOT ASSESSED`.
+- Independent evaluation G4, cross-skill integration G5 and release/governance G6: pending.
+- No real application repository was modified; no live external write, production migration or deployment was performed.
+- `SKL-STD-001 v1.2.0` remains `Proposed — For Adoption`; this package is not a conformance certificate.
+
+## Current release — Ecosystem v0.4.0 (2026-12-20)
+
+### Orchestrator package delivered
+
+- Added `software-construction-orchestrator` v0.1.0 with primary Archetype `Orchestration / Workflow`.
+- Added entry point, ownership boundaries, coordination rules, workflow lifecycle, graph/scheduling model, Context Profiles, reference lifecycle, failure/recovery policy, threat/permission model, templates, acceptance tests and evaluation plan.
+- Added local JSON Schema contracts: `OrchestrationPlan` v1.0.0, `WorkflowRun` v1.0.0 and `SkillRegistryEntry` v1.0.0, each with a positive example.
+- Updated ecosystem orchestration specification, architecture, ownership matrix, roadmap, README and this status record.
+
+### Boundary and counts
+
+- The ecosystem remains **13 specialist skills** (3 foundational pilots + 10 expansion skills).
+- The Orchestrator is a **separate coordination skill**, not a fourteenth specialist skill.
+- The Orchestrator owns workflow coordination records only; specialist artifacts and QG verdicts remain with their existing owners.
+
+### Verification and limitations
+
+- Structural and contract validation: see `PACKAGE_QA_REPORT-v0.4.0.md`.
+- Orchestrator behavioral evaluation: `NOT ASSESSED`.
+- Real-project multi-skill execution, concurrency, failure-injection, security review, recovery drills and G4/G5/G6: pending.
+- No executable scheduler/runtime, queue, workflow database or autonomous dispatch engine is included.
+- `SKL-STD-001 v1.2.0` remains `Proposed — For Adoption`; this package is not a conformance certificate.
+
+## Current release — Ecosystem v0.5.0 (2026-12-20)
+
+### Executable Orchestrator Runtime v0.1.0
+
+Added `orchestrator-runtime/` as a separate Go executable component. It includes:
+
+- Authenticated HTTP API for run creation, inspection, event history and cancellation.
+- Core OrchestrationPlan validation, DAG cycle detection, selected skill/version binding and explicit operation-scope enforcement.
+- Trusted local Skill Registry. Dispatch is refused unless the exact skill version is enabled, approved, capability-evaluated and endpoint-configured.
+- Local worker pool, conservative dependency gating, write-set conflict avoidance, adapter timeouts and bounded exponential retry.
+- Append-only JSONL event journal, `fsync` before state projection, startup replay and recovery requeue for in-flight WorkPackages; journal write failure marks the runtime not-ready and blocks new dispatch.
+- HTTP adapter protocol with stable idempotency keys; actual skill execution remains behind adapters.
+
+### Runtime verification performed
+
+- `go test ./...` — PASS.
+- `go test -race ./...` — PASS.
+- `go vet ./...` — PASS.
+- WorkflowRun v2.0.0 schema and example validation — PASS; the v1.0.0 schema remains unchanged.
+- HTTP smoke: `/healthz` 200, `/readyz` 200, plan-only `POST /v1/runs` 201; response schema and payload redaction — PASS.
+- Linux executable build — PASS.
+- Local HTTP adapter end-to-end test covering dependency order, dispatch and persistent state replay — PASS.
+- Windows cross-compilation is performed separately; execution on Windows has not been tested in this environment.
+
+These are implementation and test results for covered code paths, not independent operational approval.
+
+### Runtime limits and open work
+
+- Single process/single data directory only; no distributed workers, PostgreSQL persistence, leader election or cross-host resume.
+- No built-in agent/LLM execution; no actual adapter is connected to the 13 specialist skills.
+- Registry entries for all 13 skills are intentionally `draft` / `not_assessed` / disabled.
+- At-least-once dispatch; adapter-side durable idempotency is required to prevent duplicate side effects after uncertain outcomes.
+- Runtime HTTP responses use a payload-redacted `WorkflowRun@2.0.0` projection; historical `WorkflowRun@1.0.0` remains preserved.
+- Soft dependency early-preparation semantics are not implemented; all edge types are conservatively gated.
+- No approval service, role separation, QG invocation, OpenTelemetry, metrics, journal compaction, automated backup or retention engine.
+- Production deployment is prohibited by this preview's operation allowlist; independent security review, failure injection, soak testing and real multi-skill evaluation remain pending.
+
+### SKL-STD-001 v1.2.0 adoption
+
+An adoption dossier is prepared in `governance/SKL-STD-001-v1.2.0-ADOPTION-RECORD.md`. The standard file itself remains `Proposed — For Adoption`; Governance Owner, Release Approver, formal approval reference and effective date are not assigned. Existing skills remain draft/not assessed; there is no blanket conformance claim.
+
+### Ecosystem boundaries preserved
+
+The ecosystem still contains **13 specialist skill packages plus one separate Orchestrator skill**. The Runtime is a separate executable component, not a fourteenth specialist skill. The seven `software-levels` Quality Gate owners remain independent; the Runtime cannot issue or recalculate their verdicts.
+
+## Current release — Ecosystem v0.6.0 (2026-12-20)
+
+### System Requirements Engineer v0.2.0
+
+The foundational `system-requirements-engineer` pilot was upgraded in three prioritized phases:
+
+1. **Elicitation and analysis:** expanded discovery techniques, stakeholder/authority mapping, requirement taxonomy, atomicity/clarity/consistency checks, measurable quality-attribute/NFR catalogue and authority-bound prioritization model.
+2. **Contracts, Profiles and lifecycle:** added candidate Context Profiles, evidence and reference lifecycle, ownership/permission boundaries, bidirectional traceability, baseline approval/versioning and change-impact workflow. Added `Requirement@2.0.0` (breaking, with v1.0.0 retained unchanged) and `RequirementsBaseline@1.0.0`.
+3. **Evaluation and acceptance:** added 26 acceptance scenarios, expected-output assertions, evaluation plan and scoring rubric. No behavioral evaluation has been executed.
+
+### Release and verification state
+
+- Package/contract validation: see `PACKAGE_QA_REPORT-v0.6.0.md`.
+- Skill package version: `0.2.0`; lifecycle `Draft — Not Approved`; capability `NOT ASSESSED`; registry remains disabled.
+- Profiles are candidate definitions with `NOT ASSESSED` validation; no profile is declared operationally supported.
+- G1/G2/G3 require independent architectural/specification/implementation review; G4 behavioral evaluation, G5 live integration and G6 release approval remain open.
+- The standard `SKL-STD-001 v1.2.0` is unchanged and remains `Proposed — For Adoption`; this release is not a formal conformance certificate or approval.
+- The historical `Requirement@1.0.0` schema/example remain available and unmodified.

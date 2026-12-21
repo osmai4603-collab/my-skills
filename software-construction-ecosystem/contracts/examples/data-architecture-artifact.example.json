@@ -1,0 +1,80 @@
+{
+  "contract_id": "software-construction.DataArchitectureArtifact",
+  "contract_version": "1.0.0",
+  "artifact_id": "DATA-ORDERS-001",
+  "artifact_version": "0.1.0",
+  "status": "proposed",
+  "owner_skill_id": "software-construction.data-architecture-engineer",
+  "data_scope": {
+    "bounded_contexts": [
+      "Sales"
+    ],
+    "data_domains": [
+      "Order",
+      "Customer"
+    ],
+    "systems_of_record": [
+      "sales_db"
+    ],
+    "excluded_domains": [
+      "Identity"
+    ]
+  },
+  "models": [
+    {
+      "model_kind": "logical",
+      "title": "Sales logical model",
+      "content_ref": "models/sales-logical.md"
+    },
+    {
+      "model_kind": "physical",
+      "title": "PostgreSQL physical schema proposal",
+      "content_ref": "models/sales-postgresql.md",
+      "technology_profile": "software-construction.technology-postgresql"
+    }
+  ],
+  "decision_refs": [
+    "ADR-DATA-001"
+  ],
+  "requirement_refs": [
+    "REQ-SALES-001"
+  ],
+  "constraint_summary": [
+    "Order total must be derived from approved line values"
+  ],
+  "integrity_rules_ref": "integrity-rules.md",
+  "transaction_consistency_ref": "transaction-boundaries.md",
+  "migration_strategy_ref": "migration-strategy.md",
+  "indexing_strategy_ref": "indexing-strategy.md",
+  "profile_resolution_ref": "profiles/resolution.json",
+  "source_refs": [
+    "SRC-POSTGRES-001"
+  ],
+  "content_ref": "models/README.md",
+  "validation_status": "not_assessed",
+  "validation_result_refs": [],
+  "limitations": [
+    "No workload benchmark has been run"
+  ],
+  "artifact_type": "DataArchitectureArtifact",
+  "producer_skill_version": "0.1.0",
+  "source_context": {
+    "project_ref": "PROJECT-DEMO-001",
+    "workspace_mode": "illustrative_example"
+  },
+  "profile_refs": [
+    "software-construction.product-workload-api-service",
+    "software-construction.environment-local-dev"
+  ],
+  "rule_refs": [
+    "software-construction.data-architecture-engineer::domain-semantic-authority",
+    "software-construction.data-architecture-engineer::data-ownership",
+    "software-construction.data-architecture-engineer::integrity-enforcement",
+    "software-construction.data-architecture-engineer::type-and-precision-semantics",
+    "software-construction.data-architecture-engineer::index-justification",
+    "software-construction.data-architecture-engineer::transaction-consistency",
+    "software-construction.data-architecture-engineer::schema-evolution"
+  ],
+  "validation_scope": [],
+  "evidence_refs": []
+}

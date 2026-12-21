@@ -1,0 +1,41 @@
+{
+  "resolution_id": "PROFILE-RES-001",
+  "resolver_skill_id": "software-construction.backend-construction-engineer",
+  "selected_profiles": [
+    {
+      "profile_id": "software-construction.product-workload-api-service",
+      "version": "1.0.0",
+      "dimension": "product_workload",
+      "selection_source": "user"
+    },
+    {
+      "profile_id": "software-construction.technology-go-backend",
+      "version": "1.0.0",
+      "dimension": "technology",
+      "selection_source": "inferred"
+    },
+    {
+      "profile_id": "software-construction.environment-local-dev",
+      "version": "1.0.0",
+      "dimension": "environment",
+      "selection_source": "policy"
+    }
+  ],
+  "composition_rules": [
+    "Intersect allowed resource scopes",
+    "Do not weaken security constraints"
+  ],
+  "precedence_decisions": [],
+  "conflicts": [],
+  "unresolved_conflicts": [],
+  "effective_constraints": [
+    "No deployment to production",
+    "Use project Go version from go.mod"
+  ],
+  "not_applicable_rules_with_reason": [],
+  "final_status": "resolved",
+  "decision_owner": "project owner",
+  "resolved_at": "2026-12-20T00:00:00Z",
+  "contract_id": "software-construction.ProfileResolutionRecord",
+  "contract_version": "1.0.0"
+}

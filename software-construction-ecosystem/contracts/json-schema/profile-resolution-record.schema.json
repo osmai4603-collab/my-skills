@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:profile-resolution:1.0.0",
+  "title": "Profile Resolution Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "resolution_id",
+    "resolver_skill_id",
+    "selected_profiles",
+    "composition_rules",
+    "conflicts",
+    "effective_constraints",
+    "final_status"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.ProfileResolutionRecord"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "resolution_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolver_skill_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selected_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile_id",
+          "version",
+          "dimension",
+          "selection_source"
+        ],
+        "properties": {
+          "profile_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+          },
+          "version": {
+            "type": "string"
+          },
+          "dimension": {
+            "enum": [
+              "product_workload",
+              "technology",
+              "architecture",
+              "environment",
+              "assurance_regulation",
+              "scale_constraints"
+            ]
+          },
+          "selection_source": {
+            "enum": [
+              "user",
+              "inferred",
+              "policy"
+            ]
+          }
+        }
+      }
+    },
+    "composition_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "precedence_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "effective_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_applicable_rules_with_reason": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "final_status": {
+      "enum": [
+        "resolved",
+        "partially_resolved",
+        "conflict",
+        "not_determined"
+      ]
+    },
+    "decision_owner": {
+      "type": "string"
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

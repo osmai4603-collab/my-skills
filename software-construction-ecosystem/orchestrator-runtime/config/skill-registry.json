@@ -1,0 +1,121 @@
+{
+  "skills": [
+    {
+      "skill_id": "software-construction.system-requirements-engineer",
+      "skill_version": "0.2.0",
+      "primary_archetype": "Design / Specification",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.domain-modeling-engineer",
+      "skill_version": "0.2.0",
+      "primary_archetype": "Design / Specification",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.solution-architecture-engineer",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Design / Specification",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.data-architecture-engineer",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Design / Specification",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.api-integration-contract-engineer",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Design / Specification",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.ux-ui-design-engineer",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Design / Specification",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.backend-construction-engineer",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Construction / Implementation",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.frontend-construction-engineer",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Construction / Implementation",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.system-integration-engineer",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Construction / Implementation",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.quality-engineering",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Construction / Implementation",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.security-engineering",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Design / Specification",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.platform-delivery-engineering",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Construction / Implementation",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    },
+    {
+      "skill_id": "software-construction.observability-operations-engineering",
+      "skill_version": "0.1.0",
+      "primary_archetype": "Construction / Implementation",
+      "status": "draft",
+      "capability_status": "not_assessed",
+      "endpoint": "",
+      "enabled": false
+    }
+  ]
+}

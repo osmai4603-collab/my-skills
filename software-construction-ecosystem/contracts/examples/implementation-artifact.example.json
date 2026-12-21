@@ -1,0 +1,61 @@
+{
+  "contract_id": "software-construction.ImplementationArtifact",
+  "contract_version": "1.0.0",
+  "artifact_id": "IMPL-BE-ORDERS-001",
+  "artifact_type": "backend_module",
+  "artifact_version": "0.1.0",
+  "owner_skill_id": "software-construction.backend-construction-engineer",
+  "status": "draft",
+  "target_scope": [
+    "internal/orders"
+  ],
+  "location_refs": [
+    "internal/orders/service.go"
+  ],
+  "technology_profile_refs": [
+    "software-construction.technology-go-backend"
+  ],
+  "requirement_refs": [
+    "REQ-ORDERS-001"
+  ],
+  "decision_refs": [
+    "ADR-ARCH-002"
+  ],
+  "api_contract_refs": [
+    "API-SALES-001"
+  ],
+  "data_architecture_refs": [
+    "DATA-ORDERS-001"
+  ],
+  "ux_spec_refs": [],
+  "change_set_ref": "CHG-BE-001",
+  "validation_result_refs": [],
+  "limitations": [
+    "Illustrative contract example; not a claim of a real implementation"
+  ],
+  "producer_skill_version": "0.1.0",
+  "source_context": {
+    "project_ref": "PROJECT-DEMO-001",
+    "workspace_mode": "illustrative_example"
+  },
+  "profile_refs": [
+    "software-construction.product-workload-api-service",
+    "software-construction.technology-go-backend",
+    "software-construction.environment-local-dev"
+  ],
+  "rule_refs": [
+    "software-construction.backend-construction-engineer::baseline-before-change",
+    "software-construction.backend-construction-engineer::upstream-authority",
+    "software-construction.backend-construction-engineer::scope-limited-change",
+    "software-construction.backend-construction-engineer::boundary-preservation",
+    "software-construction.backend-construction-engineer::transaction-correctness",
+    "software-construction.backend-construction-engineer::error-semantics",
+    "software-construction.backend-construction-engineer::test-to-requirement-traceability",
+    "software-construction.backend-construction-engineer::verification-honesty"
+  ],
+  "validation_scope": [],
+  "evidence_refs": [],
+  "content_ref": "internal/orders/service.go",
+  "implementation_status": "Planned",
+  "verification_status": "Not Assessed"
+}

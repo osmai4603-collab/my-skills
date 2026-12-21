@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:v1:requirement-v1",
+  "title": "Requirement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "requirement_id",
+    "kind",
+    "title",
+    "statement",
+    "priority",
+    "status",
+    "source_refs",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "requirement_id": {
+      "type": "string",
+      "pattern": "^REQ-[A-Z0-9][A-Z0-9-]{1,50}$"
+    },
+    "kind": {
+      "enum": [
+        "business",
+        "functional",
+        "non_functional",
+        "constraint",
+        "business_rule",
+        "integration"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "deferred"
+      ]
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "approved",
+        "rejected",
+        "deferred",
+        "implemented",
+        "verified",
+        "blocked"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion_id",
+          "given",
+          "when",
+          "then"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "pattern": "^AC-[A-Z0-9-]+$"
+          },
+          "given": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "then": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification_method": {
+            "type": "string"
+          },
+          "test_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "related_requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "profile_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner": {
+      "type": "string"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
