@@ -1,0 +1,46 @@
+{
+  "register_id": "AUDIT-REFERRAL-TASKFLOW-PILOT-001",
+  "contract_type": "AuditReferralRegister@1.0.0",
+  "project": "pilot-task-tracker",
+  "prepared_by": "delivery-orchestrator",
+  "overall_chain_status": "PENDING_INDEPENDENT_AUDIT",
+  "note": "Real executable pilot artifacts and test results ready for independent QG-1..QG-6 evaluation. Builders do not issue gate verdicts.",
+  "referrals": [
+    {
+      "gate_id": "QG-1",
+      "gate_owner": "level-1-functional-gate",
+      "verdict_status": "NOT ASSESSED",
+      "evidence_refs": ["docs/01-product-brief.md", "docs/02-requirements-rtm.md"]
+    },
+    {
+      "gate_id": "QG-2",
+      "gate_owner": "level-2-architectural-gate",
+      "verdict_status": "NOT ASSESSED",
+      "evidence_refs": ["docs/03-architecture-data-security.md", "contracts/openapi.yaml", "src/backend/migrations/001_init.sql"]
+    },
+    {
+      "gate_id": "QG-3",
+      "gate_owner": "level-3-engineering-gate",
+      "verdict_status": "NOT ASSESSED",
+      "evidence_refs": ["src/backend/repository.py", "src/backend/server.py", "src/frontend/app.js", "tests/test_pilot_app.py"]
+    },
+    {
+      "gate_id": "QG-4",
+      "gate_owner": "level-4-technical-gate",
+      "verdict_status": "NOT ASSESSED",
+      "evidence_refs": ["ops/Dockerfile"]
+    },
+    {
+      "gate_id": "QG-5",
+      "gate_owner": "level-5-operational-gate",
+      "verdict_status": "NOT ASSESSED",
+      "evidence_refs": ["ops/slo-and-alerts.yaml", "src/backend/server.py"]
+    },
+    {
+      "gate_id": "QG-6",
+      "gate_owner": "level-6-security-gate",
+      "verdict_status": "NOT ASSESSED",
+      "evidence_refs": ["docs/03-architecture-data-security.md", "src/backend/security.py", "tests/test_pilot_app.py"]
+    }
+  ]
+}

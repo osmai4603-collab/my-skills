@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — إدارة المهام</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container" aria-labelledby="app-title">
+    <header>
+      <h1 id="app-title">TaskFlow — إدارة المهام التشغيلية</h1>
+      <p class="subtitle">تطبيق تجريبي مبني وفق منظومة الأدوار الـ 16</p>
+    </header>
+
+    <section class="auth-box" aria-label="إعدادات المصادقة">
+      <label for="token-input">رمز الوصول (Bearer Token):</label>
+      <input id="token-input" type="password" value="pilot-dev-token" autocomplete="off" />
+      <button id="refresh-btn" type="button">تحديث القائمة</button>
+    </section>
+
+    <form id="task-form" class="task-form" aria-label="إضافة مهمة جديدة">
+      <label for="title-input" class="sr-only">عنوان المهمة</label>
+      <input id="title-input" type="text" maxlength="120" required placeholder="أدخل عنوان المهمة..." />
+      <button type="submit">إضافة</button>
+    </form>
+
+    <div id="status-banner" role="status" aria-live="polite" class="banner hidden"></div>
+    <ul id="task-list" class="task-list" aria-label="قائمة المهام"></ul>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
