@@ -33,7 +33,6 @@
 - An independent reviewer must approve G4; integration evidence must support G5.
 - Release approval is withheld until applicable gates and governance authorities are resolved.
 
-
 ## Skill-specific probes
 
 - **UX-01 — State and role coverage:** Each reachable state and transition is specified; role permissions trace to approved requirements; no missing-state assumption.

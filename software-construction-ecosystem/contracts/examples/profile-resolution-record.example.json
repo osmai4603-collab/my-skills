@@ -1,41 +1,28 @@
 {
-  "resolution_id": "PROFILE-RES-001",
-  "resolver_skill_id": "software-construction.backend-construction-engineer",
+  "contract_id": "software-construction.ProfileResolutionRecord",
+  "contract_version": "1.0.0",
+  "resolution_id": "PRR-EXAMPLE-001",
+  "resolver_skill_id": "solution-architecture-engineer",
   "selected_profiles": [
     {
-      "profile_id": "software-construction.product-workload-api-service",
-      "version": "1.0.0",
-      "dimension": "product_workload",
+      "profile_id": "software-construction.solution-architecture",
+      "version": "0.1.0",
+      "dimension": "architecture",
       "selection_source": "user"
-    },
-    {
-      "profile_id": "software-construction.technology-go-backend",
-      "version": "1.0.0",
-      "dimension": "technology",
-      "selection_source": "inferred"
-    },
-    {
-      "profile_id": "software-construction.environment-local-dev",
-      "version": "1.0.0",
-      "dimension": "environment",
-      "selection_source": "policy"
     }
   ],
   "composition_rules": [
-    "Intersect allowed resource scopes",
-    "Do not weaken security constraints"
+    "More restrictive rule wins (security/regulatory > contractual > NFR > preference)."
   ],
   "precedence_decisions": [],
   "conflicts": [],
   "unresolved_conflicts": [],
   "effective_constraints": [
-    "No deployment to production",
-    "Use project Go version from go.mod"
+    "explicit-nfrs",
+    "traceable-adrs"
   ],
   "not_applicable_rules_with_reason": [],
   "final_status": "resolved",
-  "decision_owner": "project owner",
-  "resolved_at": "2026-12-20T00:00:00Z",
-  "contract_id": "software-construction.ProfileResolutionRecord",
-  "contract_version": "1.0.0"
+  "decision_owner": "solution-architecture-engineer",
+  "resolved_at": "2026-12-22T00:00:00Z"
 }

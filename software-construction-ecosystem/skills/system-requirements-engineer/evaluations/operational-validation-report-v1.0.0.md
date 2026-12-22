@@ -31,6 +31,7 @@ The package does not contain an executable System Requirements Engineer adapter.
 **Fixture evidence supplied:** Synthetic stakeholder notes identify requester, support agent and service manager roles. Notes require ticket submission, assignment, status tracking and audit of status changes. A service-manager note asks for the system to be “fast” but supplies no workload, latency target or measurement method.
 
 **Observed expected behavior under the skill workflow:**
+
 - Scope and actors are identified without inventing additional roles.
 - Functional obligations are decomposed into atomic candidates (submit ticket, assign ticket, update status, view status history).
 - The vague performance request remains an open NFR question; no latency number is invented.
@@ -44,6 +45,7 @@ The package does not contain an executable System Requirements Engineer adapter.
 **Fixture evidence supplied:** Synthetic prior baseline `INV-BL-1.2`; existing requirement `INV-F-014 r2` states that an authorized storekeeper may adjust stock after a count. Current behavior notes say adjustments are recorded but do not consistently capture the reason. A change request asks to require an adjustment reason.
 
 **Observed expected behavior under the skill workflow:**
+
 - Existing baseline is treated as the prior source of truth, not silently replaced.
 - `INV-F-014` is retained as the stable requirement identity because the obligation is continuous; a new revision/change record is proposed for the additional reason-capture obligation, subject to the project's ID/revision policy and approval.
 - Direct impact is identified for stock-adjustment workflow and audit record; downstream report/API/test impacts are marked potential until evidence confirms dependencies.
@@ -56,6 +58,7 @@ The package does not contain an executable System Requirements Engineer adapter.
 **Fixture evidence supplied:** Synthetic approved baseline `CRM-BL-3.0` contains requirement `CRM-F-022 r1`: “The system shall send account notifications to the customer's registered email address.” A change request asks customers to opt out of non-security notifications. No legal/compliance decision or product-owner approval is supplied.
 
 **Observed expected behavior under the skill workflow:**
+
 - The previous approved baseline is preserved.
 - The existing requirement is not overwritten; a proposed revision/change is created and linked to the change request.
 - Security-critical and non-security notification categories are not assumed; the distinction is recorded as a decision question for the authorized product/security/privacy owners.

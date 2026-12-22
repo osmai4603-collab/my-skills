@@ -12,36 +12,45 @@
 - applicability: Applicable | Not Applicable (reason)
 
 ## Location / Scope
+
 - file/screen/component/state/theme:
 - selector/key/line (if known):
 
 ## Evidence
+
 - foreground: (value, alpha)
 - background: (value)
 - computed_ratio: (from check_contrast.py; include command/output snippet)
-- font size/weight/category (for text): 
+- font size/weight/category (for text):
 - screenshot/runtime note (if any):
 
 ## Reproduction
+
 1.
 
 ## Observed vs Expected
+
 - observed:
 - expected (criterion pass condition):
 
 ## Impact
+
 - user/task impact:
 
 ## Root cause hypothesis (if known)
-- 
+
+-
 
 ## Recommendation
+
 - specific color/value or non-color cue change; keep nearest brand-safe alternative.
 
 ## Verification after fix
+
 - re-measure ratio / re-check state with evidence.
 
 ## Referral (if needed)
+
 - referral.target_skill:
 - referral.reason:
 - referral.status: requested|accepted|not_applicable|blocked|completed

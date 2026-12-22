@@ -33,7 +33,6 @@
 - An independent reviewer must approve G4; integration evidence must support G5.
 - Release approval is withheld until applicable gates and governance authorities are resolved.
 
-
 ## Skill-specific probes
 
 - **QE-01 — Flaky test handling:** Flakiness is recorded and diagnosed; retries do not mask the first failure or convert an unstable test into a pass.

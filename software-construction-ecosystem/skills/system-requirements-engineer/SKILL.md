@@ -7,13 +7,14 @@ description: >-
 
 # System Requirements Engineer
 
+> **ملاحظة التعريب (P2):** هذه المهارة معرّبة عربياً مع الحفاظ على الهوية (`skill_id`)، وحدود الملكية، والمصطلحات التقنية الإنجليزية، ومعرفات القواعد/العقود/المسارات/مفاتيح JSON-YAML كما هي.
 > Skill ID: `software-construction.system-requirements-engineer`  |  Skill version: `0.2.0`  |  Primary Archetype: `Design / Specification`  |  Secondary Archetypes: `None`  |  Lifecycle: `Draft — Not Approved`
 >
 > Governing design target: `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not formally effective). This package is designed against the supplied standard; it is not a conformance certificate or an approval decision.
 
 ## 1. Skill Identity
 
-### Purpose
+### الغرض
 
 تحويل احتياجات أصحاب المصلحة وأهداف العمل والقيود والأدلة المتاحة إلى **Requirements Baseline** متماسك، ذري، قابل للتحقق، قابل للتتبع، وقابل لإدارة التغيير طوال دورة حياة النظام.
 
@@ -53,7 +54,7 @@ description: >-
 
 ## 4. Primary Responsibility, Scope & Ownership
 
-### In Scope
+### داخل النطاق
 
 - Context discovery, stakeholder mapping, elicitation planning and evidence collection.
 - Business, stakeholder, user, functional, quality, interface, data, operational, transition and constraint requirements.
@@ -64,7 +65,7 @@ description: >-
 - Requirements baseline creation, review, approval-state recording, versioning and change-impact analysis.
 - Bidirectional traceability from stakeholder need/source through requirement, decision, design, interface, test and validation references.
 
-### Out of Scope
+### خارج النطاق
 
 - Deciding product strategy or business policy without delegated authority.
 - Inventing numeric targets, legal duties, business rules, stakeholder approval or source evidence.

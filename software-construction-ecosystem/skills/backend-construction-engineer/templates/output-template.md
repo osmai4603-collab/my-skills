@@ -10,7 +10,7 @@
 - Standard baseline: `SKL-STD-001 v1.2.0` (Proposed; not effective)
 - Profile Resolution reference:
 
-## Scope and baseline
+## النطاق and baseline
 
 - User-authorized goal:
 - In-scope resources:
@@ -50,7 +50,7 @@
 | Semantic |  |  |  |  | Not Assessed |  |  |
 | Build/test/runtime/security |  |  |  |  | Not Assessed |  |  |
 
-## Status (must remain separate)
+## الحالة (must remain separate)
 
 - Implementation Status: `Planned | In Progress | Implemented | Partially Implemented | Not Implemented | Blocked | Cancelled`
 - Verification Status: `Not Assessed | Pending | Verified | Partially Verified | Failed | Blocked | Not Applicable`

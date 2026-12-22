@@ -15,9 +15,8 @@
 
 - Initial pilot specification for traceable system requirements and acceptance criteria.
 
-
 ## 0.2.0 — Operational validation addendum
 
 - Added bounded manual Greenfield, Brownfield and Targeted Change walkthrough evidence.
 - Recorded technical checks for ecosystem validation and orchestrator runtime build/test/vet.
-- Retained Draft / NOT ASSESSED / disabled status because no executable adapter or independent reviewer is available.
+- Retained مسودة / NOT ASSESSED / disabled status because no executable adapter or independent reviewer is available.

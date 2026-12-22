@@ -1,0 +1,1 @@
+{"profile_id":"software-construction.solution-architecture.profile.modular-monolith","version":"0.1.0","status":"draft","assessment":"NOT_ASSESSED","dimension":"architecture-style","constraints":["module-boundaries","single-deployable","no-unjustified-distributed-complexity"],"incompatible_with":[]}

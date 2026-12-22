@@ -8,7 +8,7 @@
 
 Own the discovery, analysis, specification, quality review, prioritization support, lifecycle state and traceability of system requirements, and own the versioned Requirements Baseline.
 
-## Owns
+## ما تملكه
 
 - Requirement records and their lifecycle metadata.
 - Requirements Baseline metadata, scope, source/evidence register, stakeholder register, assumptions, open questions, candidate business rules, decision/approval log and change log.
@@ -23,7 +23,7 @@ Own the discovery, analysis, specification, quality review, prioritization suppo
 - Domain, data, API, UX, architecture, security, test and operational artifacts as evidence or constraints.
 - Legal, regulatory, contractual and standards references after applicability and authority have been confirmed by responsible owners.
 
-## Does not own
+## ما لا تملكه
 
 | Domain / artifact | Primary owner | SRE responsibility |
 |---|---|---|

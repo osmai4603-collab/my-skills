@@ -25,14 +25,17 @@
 ## 3. Goals, Stakeholders & Scope
 
 ### Business goals and success measures
+
 | Goal ID | Outcome | Measure / evidence | Owner | Status |
 |---|---|---|---|---|
 
 ### Stakeholders
+
 | Stakeholder ID | Role | Interest / impact | Decision authority | Engagement / validation |
 |---|---|---|---|---|
 
-### Scope
+### النطاق
+
 - In scope:
 - Out of scope:
 - System boundary / external systems:

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://software-construction-ecosystem/contracts/profile-resolution-record.schema.json",
+  "title": "ProfileResolutionRecord",
+  "type": "object",
+  "required": ["record_id","skill_id","selected_profiles","resolution_status"],
+  "properties": {
+    "record_id": {"type":"string"},
+    "skill_id": {"type":"string"},
+    "selected_profiles": {
+      "type":"array",
+      "items": {
+        "type":"object",
+        "required":["profile_id","version","selection_source"],
+        "properties": {
+          "profile_id":{"type":"string"},
+          "version":{"type":"string"},
+          "selection_source":{"type":"string","enum":["user_selected","inferred","policy","alias_resolved"]},
+          "aliases_used":{"type":"array","items":{"type":"string"}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "conflicts": {"type":"array","items":{"type":"object"}},
+    "resolution_status": {"type":"string","enum":["resolved","profile-not-determined","conflict-blocked"]},
+    "rationale": {"type":"string"}
+  },
+  "additionalProperties": true
+}

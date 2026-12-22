@@ -1,0 +1,1 @@
+{"profile_id":"software-construction.domain-modeling.profile.modular-monolith","version":"1.0.0","status":"draft","assessment":"NOT_ASSESSED","dimension":"architecture-style","aliases":["DME-PROFILE-MODULAR-MONOLITH"],"constraints":["semantic-boundaries","dependency-direction","no-package-layout-prescription"],"incompatible_with":[]}

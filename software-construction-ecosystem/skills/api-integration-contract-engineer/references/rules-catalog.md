@@ -228,3 +228,9 @@ Each rule carries an ID, version, requirement type, applicability, expected outc
 - **owner_skill:** `software-construction.api-integration-contract-engineer`
 - **profile_constraints:** Apply only to supported/explicitly resolved Profiles; conflicting Profiles block automatic resolution.
 - **change_policy:** Rule semantics change only through versioned impact analysis and compatibility review.
+
+## P1-03 Normalization Footer
+
+- Canonical required rule fields (v1.2.0): rule_id, rule_version, requirement_type, requirement, applicability, verification_method, evidence_requirements, expected_outcome, limitations, owner_skill, profile_constraints, change_policy.
+- Legacy field names may remain for readability but MUST map to the canonical fields above.
+- Source of truth: this catalog + referenced standards/contracts. No rule may weaken binding security/legal/contractual constraints.

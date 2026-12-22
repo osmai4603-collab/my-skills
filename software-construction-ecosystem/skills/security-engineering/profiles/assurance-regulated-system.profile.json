@@ -1,0 +1,10 @@
+{
+  "profile_id": "software-construction.security-engineering.assurance-regulated-system",
+  "version": "1.0.0",
+  "status": "draft",
+  "assessment": "NOT_ASSESSED",
+  "dimension": "assurance",
+  "constraints": [],
+  "incompatible_with": [],
+  "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review."
+}

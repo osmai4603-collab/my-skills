@@ -3,6 +3,7 @@
 **Version:** 1.0.0 | **Status:** Draft for independent review
 
 ## Primary responsibility
+
 Domain meaning, DDD strategic/tactical models and evidence traceability.
 
 ## Boundary matrix
@@ -21,10 +22,12 @@ Domain meaning, DDD strategic/tactical models and evidence traceability.
 | Event transport/integration | Domain Event semantics only | System Integration Engineer | Referral | System Integration Engineer | Distinguish domain event from integration event |
 
 ## Overlap resolution
+
 - A domain boundary is a semantic proposal; a module/service/deployment boundary is an architecture decision.
 - Invariant meaning is owned here; implementation enforcement mechanism belongs to architecture/construction.
 - Domain Event semantics are owned here; delivery, schema and broker behavior belong to API/integration.
 - Domain acceptance behavior is described here; test execution and quality verdict belong to Quality Engineering.
 
 ## Known gaps
+
 If no domain expert is available, record `Needs Domain Validation`. Do not transfer domain truth ownership to the model or technical team.

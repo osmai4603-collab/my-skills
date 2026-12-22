@@ -1,16 +1,18 @@
-# Solution Architecture Rules Catalog
+# Rules Catalog — solution-architecture-engineer
 
-| Rule ID | Rule | Acceptance condition |
-|---|---|---|
-| ARC-01 | Driver traceability | كل قرار رئيسي مرتبط بمتطلب أو قيد أو خطر. |
-| ARC-02 | Views fit-for-purpose | المناظير تغطي السياقات والمكونات والتبعيات اللازمة. |
-| ARC-03 | Decision records | القرار الحاسم يوثق السياق والبدائل والاختيار والعواقب. |
-| ARC-04 | Quality attribute measurability | QAS يحدد source/stimulus/environment/response/measure. |
-| ARC-05 | Component ownership | لكل مكون مسؤولية وحدود وواجهات واعتماديات واضحة. |
-| ARC-06 | Data ownership | ملكية البيانات والتعديلات والاتساق موضحة. |
-| ARC-07 | Complexity control | التعقيد والمقايضات مبررة مقارنة بالمتطلبات. |
-| ARC-08 | Evolution path | التغيير على نظام قائم يحدد الانتقال والتوافق والتراجع. |
-| ARC-09 | Security handoff | المخاطر الأمنية تمر إلى Security Engineering وQG-6. |
-| ARC-10 | No implementation claims | التصميم يميز بين Proposed وImplemented وVerified. |
+| rule_id | rule_version | requirement_type | requirement | applicability | verification_method | evidence_requirements | expected_outcome | limitations | owner_skill | profile_constraints | change_policy |
+|---|---:|---|---|---|---|---|---|---|---|---|---|
+| ARC-01 | 1.0.0 | Normative | Driver traceability: every major decision must map to requirement/constraint/risk. | all profiles | review+trace matrix | ADR/QAS refs to REQ/constraint IDs | No orphan decision | Trace does not prove decision quality | solution-architecture-engineer | apply selected profile constraints; unresolved conflict blocks | Versioned change; update ADR/trace refs |
+| ARC-02 | 1.0.0 | Normative | Views fit-for-purpose. | all | review | Context/Container/Component views as needed | Views cover required scope | Not all systems need all views | solution-architecture-engineer | profile-selected view depth | Versioned change with rationale |
+| ARC-03 | 1.0.0 | Normative | Decision records for significant decisions. | all | artifact check | ADR with context/options/decision/consequences/status | Significant decisions auditable | ADR not proof of implementation | solution-architecture-engineer | all | Supersede via new ADR/version |
+| ARC-04 | 1.0.0 | Normative | QAS measurability. | when NFR/quality driver exists | review | QAS with stimulus/env/response/measure | QAS testable/reviewable | Measure may need owner confirmation | solution-architecture-engineer | regulated/high-availability require explicit QAS | Versioned update |
+| ARC-05 | 1.0.0 | Normative | Component responsibility & boundaries. | all | review | component map with responsibilities/interfaces/dependencies | Clear boundaries | Not deployment design | solution-architecture-engineer | all | Versioned update |
+| ARC-06 | 1.0.0 | Normative | Data ownership & consistency boundary. | when data shared/persisted | review | data boundary map, owner, consistency mode | No ambiguous ownership | No physical schema | solution-architecture-engineer | data-sensitive/regulated add constraints | Versioned update |
+| ARC-07 | 1.0.0 | Normative | Complexity justified by drivers. | all | review | trade-off/rationale in ADR | Complexity is justified | Subject to review | solution-architecture-engineer | all | Versioned ADR |
+| ARC-08 | 1.0.0 | Normative | Brownfield evolution/compatibility plan. | brownfield_evolution/targeted_change | review | impact/migration/rollback/compatibility notes | Safe evolution path | Requires real baseline evidence | solution-architecture-engineer | brownfield profiles required | Versioned plan |
+| ARC-09 | 1.0.0 | Normative | Security handoff (no SC-05 verdict). | all | review | security constraints/risks handed to security-engineering; no QG verdict | Security concerns routed correctly | Not a security certification | solution-architecture-engineer | regulated/sensitive add controls | Versioned update |
+| ARC-10 | 1.0.0 | Normative | No implementation/verification claims. | all | review | status labels Proposed/NOT ASSESSED; no fake tests | No false claims | N/A | solution-architecture-engineer | all | Versioned update |
+| ARC-11 | 1.0.0 | Normative | Profile resolution recorded. | all | artifact check | ProfileResolutionRecord/conflict log | Context decision auditable | Unknown profile blocks affected decisions | solution-architecture-engineer | unresolved conflict => blocked | Versioned record |
+| ARC-12 | 1.0.0 | Normative | Source/evidence register. | all | artifact check | source-register entries with authority/date/version | Evidence traceable | External sources need project pinning | solution-architecture-engineer | all | Versioned update |
 
-هذه قواعد إنتاج داخلية؛ QG-2 وحده يقيّم AR-01..AR-06، وQG-6 يملك SC-05.
+Notes: Rules are skill-internal production rules. QG-2 owns AR-*audit criteria; QG-6 owns SC-* security criteria.

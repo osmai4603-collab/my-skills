@@ -1,13 +1,13 @@
-# System Requirements Engineer
+# مهارة هندسة متطلبات النظام (System Requirements Engineer)
 
-- **Skill ID:** `software-construction.system-requirements-engineer`
-- **Version:** `0.2.0`
-- **Primary Archetype:** `Design / Specification`
-- **Secondary Archetypes:** `None`
-- **Status:** `Draft — Not Approved`
-- **Capability status:** `NOT ASSESSED`
-- **Governing design target:** `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not effective)
+- **معرّف المهارة (Skill ID):** `software-construction.system-requirements-engineer`
+- **الإصدار:** `0.2.0`
+- **النمط الأساسي (Primary Archetype):** `Design / Specification`
+- **الأنماط الثانوية:** `None`
+- **الحالة:** `Draft — Not Approved`
+- **حالة الجاهزية/التقييم:** `NOT ASSESSED`
+- **هدف التوافق المعياري:** `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not effective)
 
-This version expands elicitation, requirement analysis, NFR quality coverage, priority decision support, baseline/change lifecycle, Profiles, evidence governance, contracts and evaluation. It adds `Requirement@2.0.0` and `RequirementsBaseline@1.0.0` while preserving historical `Requirement@1.0.0` unchanged.
+يوسّع هذا الإصدار عمليات الاستنباط (Elicitation)، وتحليل المتطلبات، وتغطية جودة المتطلبات غير الوظيفية (NFR)، ودعم قرارات الأولويات، ودورة حياة الـ Baseline/Change، وملفات Context Profiles، وحوكمة الأدلة، والعقود، والتقييم. ويضيف `Requirement@2.0.0` و`RequirementsBaseline@1.0.0` مع الحفاظ على `Requirement@1.0.0` التاريخي دون تغيير.
 
-Start with [SKILL.md](SKILL.md). The detailed methodology and ownership boundaries are in `references/`. Candidate context definitions are in `profiles/` and remain unassessed. The evaluation plan is not an evaluation result. This package is not operational approval or a conformance certificate.
+ابدأ من [SKILL.md](SKILL.md). توجد المنهجية التفصيلية وحدود الملكية في `references/`. تعريفات السياق المرشحة موجودة في `profiles/` وهي غير مُقيَّمة (unassessed). خطة التقييم ليست نتيجة تقييم. هذه الحزمة ليست اعتماداً تشغيلياً ولا شهادة مطابقة.

@@ -1,0 +1,2204 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-SCE-REMEDIATION-AR",
+  "plan_version": "1.0.0",
+  "title": "خطة الإصلاح الشاملة والتعريب لمنظومة مهارات بناء البرمجيات (software-construction-ecosystem)",
+  "status": "IN_PROGRESS",
+  "created_at": "2026-12-22T00:55:00+03:00",
+  "updated_at": "2026-12-22T19:30:00+03:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "USER_REQUEST",
+      "reference": "طلب المستخدم: التحقق من تقرير التدقيق الشامل، وبناء خطة تنفيذية شاملة مقسمة على ملفات في docs/plans تشمل تعريب المهارات مع الحفاظ على الهوية والمصطلحات والمحتوى",
+      "version_or_date": "2026-12-22",
+      "authority": "USER",
+      "review_status": "REVIEWED",
+      "reviewed_locations": ["<USER_REQUEST>"],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "SPECIFICATION",
+      "reference": "تقرير التدقيق الشامل لمنظومة مهارات بناء البرمجيات (software-construction-ecosystem v0.6.1)",
+      "version_or_date": "2026-12-22",
+      "authority": "AUDIT_REPORT",
+      "review_status": "REVIEWED",
+      "reviewed_locations": ["الأقسام 1–14، فجوات INT-01..INT-12، المراحل 0–6"],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "CODE",
+      "reference": "software-construction-ecosystem/",
+      "version_or_date": "0.6.1",
+      "authority": "REPOSITORY",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "VERSION", "README.md", "CHANGELOG.md", "MANIFEST.sha256",
+        "docs/IMPLEMENTATION_STATUS.md", "standards/SKL-STD-001-v1.2.0.md",
+        "architecture/ARCHITECTURE_DECISIONS.md", "architecture/SOFTWARE_CONSTRUCTION_SKILLS_ARCHITECTURE.md",
+        "governance/G4-FINALIZATION-INDEX.md", "governance/PILOT-ACCEPTANCE-REPORT.md",
+        "validation/validate_ecosystem.py", "skills/", "orchestration/", "orchestrator-runtime/"
+      ],
+      "limitations": ["pytest و jsonschema غير مثبتين في بيئة Python الحالية؛ تم التحقق عبر validate_ecosystem.py و go test ./..."]
+    },
+    {
+      "source_id": "SRC-004",
+      "type": "SPECIFICATION",
+      "reference": "general-skills/execution-plan-engineering-v3.0.0/execution-plan-engineering/SKILL.md",
+      "version_or_date": "3.0.0",
+      "authority": "SKILL_STANDARD",
+      "review_status": "REVIEWED",
+      "reviewed_locations": ["SKILL.md", "templates/execution-plan.schema.json", "validation/validate_plan.py"],
+      "limitations": []
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "original_text": "إصلاح v0.6.1 وتوحيد مصدر حقيقة الإصدار بين README/VERSION/CHANGELOG/IMPLEMENTATION_STATUS/QA report (INT-06, INT-07)",
+      "source_locator": "SRC-002#§6-INT-06,INT-07;SRC-002#§7-0.1,0.2",
+      "statement": "توحيد مصدر حقيقة الإصدار وتحديث CHANGELOG.md وdocs/IMPLEMENTATION_STATUS.md وتقارير QA لتعكس الإصدار 0.6.1 ونطاق Domain Modeling v0.2.0 بدقة.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P0-01"],
+      "acceptance_criterion_ids": ["AC-001"]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "original_text": "إعادة توليد MANIFEST.sha256 والتحقق من مطابقة جميع البصمات (INT-08)",
+      "source_locator": "SRC-002#§6-INT-08;SRC-002#§7-0.3",
+      "statement": "إعادة توليد MANIFEST.sha256 بعد تحديث ملفات الإصدار والتحقق من تطابق جميع البصمات دون ملفات غير مسجلة.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P0-01"],
+      "acceptance_criterion_ids": ["AC-002"]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "original_text": "إزالة تكرار ADR-SCE-006 في architecture/ARCHITECTURE_DECISIONS.md (INT-03)",
+      "source_locator": "SRC-002#§6-INT-03;SRC-002#§7-0.4",
+      "statement": "إعادة ترقيم سجل القرار المعماري المكرر ADR-SCE-006 في architecture/ARCHITECTURE_DECISIONS.md وتحديث جميع الإحالات المرتبطة به.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P0-02"],
+      "acceptance_criterion_ids": ["AC-003"]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "original_text": "إصلاح رسم المعمارية لإظهار Orchestrator كطبقة تحكم فوق DAG وSecurity كضابط عابر للمراحل (INT-04, INT-05)",
+      "source_locator": "SRC-002#§6-INT-04,INT-05;SRC-002#§7-0.5",
+      "statement": "تحديث رسم التبعيات في architecture/SOFTWARE_CONSTRUCTION_SKILLS_ARCHITECTURE.md لإظهار Orchestrator كطبقة إشراف فوق DAG وSecurity كضابط عابر لجميع المراحل.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P0-02"],
+      "acceptance_criterion_ids": ["AC-004"]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "original_text": "إصلاح روابط حزمة software-levels المضمنة لتجتاز الفحص المستقل (INT-10)",
+      "source_locator": "SRC-002#§6-INT-10;SRC-002#§7-0.7",
+      "statement": "إصلاح المراجع والروابط المكسورة التسعة في integration/software-levels/ بحيث تصبح الحزمة المرجعية مكتفية ذاتياً وتجتاز الفحص دون أخطاء.",
+      "type": "COMPATIBILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P0-03"],
+      "acceptance_criterion_ids": ["AC-005"]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "original_text": "حسم فجوة Transformation/Migration Pilot بقرار نطاق رسمي (INT-11)",
+      "source_locator": "SRC-002#§5.2;SRC-002#§6-INT-11;SRC-002#§7-0.6",
+      "statement": "حسم وضع مرشح Transformation/Migration في Pilot Acceptance Report إما بتحديد مهارة مرشحة أو بتعديل نطاق Pilot رسمياً بقرار حوكمي موثق.",
+      "type": "BUSINESS_RULE",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P0-04"],
+      "acceptance_criterion_ids": ["AC-006"]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "original_text": "تعيين سلطات مستقلة (Governance/Standard/Reviewer/Evaluator/Release Approver) دون self-approval (INT-01)",
+      "source_locator": "SRC-002#§5.1;SRC-002#§7-0.8;SRC-002#§10",
+      "statement": "تعيين وتوثيق الأدوار المستقلة (المراجع التقني، المقيّم المستقل، مراجع الأمن، ومعتمد الإصدار) بتكليف صريح يمنع الاعتماد الذاتي ويعالج تعارض المصالح.",
+      "type": "CONSTRAINT",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P0-04"],
+      "acceptance_criterion_ids": ["AC-007"]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "original_text": "إعادة بناء حزمة solution-architecture-engineer بالكامل وفق معيار v1.2.0 (INT-02, §4.3)",
+      "source_locator": "SRC-002#§4.3;SRC-002#§6-INT-02",
+      "statement": "إعادة بناء حزمة skills/solution-architecture-engineer/ بالكامل (proposal، SKILL.md بـ19 قسماً، Profiles، Rules Catalog، Source Register، Security Model، Boundaries، Templates، Acceptance Tests، Evaluation Plan/Rubric).",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P1-01"],
+      "acceptance_criterion_ids": ["AC-008"]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "original_text": "ترحيل DME-PROFILE-* إلى نمط موحد أو Alias Registry وتحويل Profiles إلى صيغة قابلة للفحص آلياً (§4.2)",
+      "source_locator": "SRC-002#§4.2",
+      "statement": "توحيد معرفات Context Profiles في domain-modeling-engineer عبر ترحيل DME-PROFILE-* إلى namespace المنظومة مع Alias Registry رسمية وتحويلها إلى صيغة مهيكلة قابلة للفحص.",
+      "type": "COMPATIBILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P1-02"],
+      "acceptance_criterion_ids": ["AC-009"]
+    },
+    {
+      "requirement_id": "REQ-010",
+      "original_text": "توحيد اسم وإصدار OpenAPI في api-integration-contract-engineer (INT-09, §4.5)",
+      "source_locator": "SRC-002#§4.5;SRC-002#§6-INT-09",
+      "statement": "حسم وتوحيد معرف ووصف إصدار OpenAPI في skills/api-integration-contract-engineer/references/context-profiles.md وربطه بمدقق وأدوات محددة الإصدار.",
+      "type": "COMPATIBILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P1-03"],
+      "acceptance_criterion_ids": ["AC-010"]
+    },
+    {
+      "requirement_id": "REQ-011",
+      "original_text": "توحيد جميع حزم المهارات الـ14 وفق معيار SKL-STD-001 v1.2.0 (§4.1–4.14, §7 المرحلة 1)",
+      "source_locator": "SRC-002#§4.1-4.14;SRC-002#§7-المرحلة1",
+      "statement": "توحيد بنية الحزم والبيانات الوصفية للقواعد والمراجع وإشارات التشغيل وسياسة التغيير والتعافي لجميع المهارات الـ13 المتخصصة ومهارة Orchestrator.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P1-03", "P1-04"],
+      "acceptance_criterion_ids": ["AC-011", "AC-032"]
+    },
+    {
+      "requirement_id": "REQ-012",
+      "original_text": "بناء Schema موحد لـContext Profiles وRegistry ومصفوفة توافق وProfileResolutionRecord (§5.4)",
+      "source_locator": "SRC-002#§5.4",
+      "statement": "إنشاء JSON Schema موحد لجميع Context Profiles وRegistry مركزي ومصفوفة توافق واختبارات تعارض وملف ProfileResolutionRecord لكل تشغيل.",
+      "type": "DATA",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P1-05"],
+      "acceptance_criterion_ids": ["AC-012"]
+    },
+    {
+      "requirement_id": "REQ-013",
+      "original_text": "فصل السياسة الأمنية المشتركة والاختبارات المشتركة عن الملاحق التخصصية لكل مهارة (§5.6)",
+      "source_locator": "SRC-002#§5.6",
+      "statement": "توحيد Threat & Permission Model المشترك في مرجع مركزي بإصدار واضح وإلحاق Threat Appendix ومصفوفة اختبارات تخصصية بكل مهارة لمنع التكرار والانجراف.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P1-06"],
+      "acceptance_criterion_ids": ["AC-013"]
+    },
+    {
+      "requirement_id": "REQ-014",
+      "original_text": "تحويل المهارات الى اللغة العربية مع الحفاظ على هويه كل مهارة والمصطلحات والمحتوى لكل مهارة",
+      "source_locator": "SRC-001",
+      "statement": "إنشاء معجم مصطلحات تقنية موحد وسياسة تعريب تحفظ الهوية والمصطلحات التقنية الإنجليزية ومعرفات العقود والـJSON والحقول البرمجية دون ترجمة مشوّهة.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-003"],
+      "task_ids": ["P2-01"],
+      "acceptance_criterion_ids": ["AC-014"]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "original_text": "تحويل المهارات الى اللغة العربية مع الحفاظ على هويه كل مهارة والمصطلحات والمحتوى لكل مهارة",
+      "source_locator": "SRC-001",
+      "statement": "تعريب ملفات SKILL.md وREADME.md لجميع المهارات الـ14 إلى العربية الفصحى التقنية مع الحفاظ التام على هوية كل مهارة وحدود مسؤوليتها ومصطلحاتها.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P2-02", "P2-03"],
+      "acceptance_criterion_ids": ["AC-015", "AC-033"]
+    },
+    {
+      "requirement_id": "REQ-016",
+      "original_text": "تحويل المهارات الى اللغة العربية مع الحفاظ على هويه كل مهارة والمصطلحات والمحتوى لكل مهارة",
+      "source_locator": "SRC-001",
+      "statement": "تعريب المراجع والقواعد والقوالب وسيناريوهات الاختبار وخطط التقييم والملفات الأمنية لجميع المهارات الـ14 مع الحفاظ على كامل المحتوى التقني والبنية التعاقدية.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P2-04", "P2-05"],
+      "acceptance_criterion_ids": ["AC-016", "AC-034"]
+    },
+    {
+      "requirement_id": "REQ-017",
+      "original_text": "تحويل المهارات الى اللغة العربية مع الحفاظ على هويه كل مهارة والمصطلحات والمحتوى لكل مهارة",
+      "source_locator": "SRC-001",
+      "statement": "مراجعة وتدقيق الترجمة العربية لجميع المهارات الـ14 للتأكد من عدم إسقاط أي قاعدة أو قيد أو معيار قبول، واجتياز مدقق المنظومة بعد التعريب.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P2-06"],
+      "acceptance_criterion_ids": ["AC-017"]
+    },
+    {
+      "requirement_id": "REQ-018",
+      "original_text": "توسيع المدقق ليشمل فحصاً دلالياً للقواعد والملفات وProfiles والعقود والأدلة لكل المهارات (§5.3, §7 المرحلة 2)",
+      "source_locator": "SRC-002#§5.3;SRC-002#§7-المرحلة2",
+      "statement": "ترقية validation/validate_ecosystem.py إلى مدقق متعدد المستويات يفحص بنية الحزم والبيانات الوصفية والقواعد وProfiles JSON والأدلة وسلامة الإصدار لجميع المهارات.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P3-01"],
+      "acceptance_criterion_ids": ["AC-018"]
+    },
+    {
+      "requirement_id": "REQ-019",
+      "original_text": "ربط كل Output Template بعقد مشترك وبناء اختبارات المنتج والمستهلك (§5.7)",
+      "source_locator": "SRC-002#§5.7",
+      "statement": "ربط كل Output Template في المهارات الـ14 بمعرف وإصدار عقد مشترك وإضافة Positive/Negative fixtures وContract Tests بين المنتج والمستهلك.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P3-02"],
+      "acceptance_criterion_ids": ["AC-019"]
+    },
+    {
+      "requirement_id": "REQ-020",
+      "original_text": "تحويل سيناريوهات القبول إلى اختبارات قابلة للتشغيل الآلي (§5.5, §7 المرحلة 2)",
+      "source_locator": "SRC-002#§5.5;SRC-002#§7-المرحلة2",
+      "statement": "بناء Test Runner / Harness موحد وتوفير تبعيات pytest وjsonschema وتحويل سيناريوهات Markdown إلى حالات اختبار قابلة للتشغيل الآلي والتكرار.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P3-03"],
+      "acceptance_criterion_ids": ["AC-020"]
+    },
+    {
+      "requirement_id": "REQ-021",
+      "original_text": "بناء Gold Dataset وتحديد Rubrics وعتبات مسبقة قبل التقييم لكل مهارة (§5.5, §7 المرحلة 3)",
+      "source_locator": "SRC-002#§5.5;SRC-002#§7-المرحلة3",
+      "statement": "إعداد Gold Dataset ممثل (Greenfield/Brownfield/تعارض/خارج النطاق/حقن تعليمات/فشل) وتثبيت Scoring Rubrics والعتبات قبل تشغيل التقييم لكل مهارة.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P4-01"],
+      "acceptance_criterion_ids": ["AC-021"]
+    },
+    {
+      "requirement_id": "REQ-022",
+      "original_text": "تنفيذ التقييم السلوكي المزدوج المستقل للمهارات الـ14 وإصدار نتائج صريحة (§4.1–4.14, §7 المرحلة 3)",
+      "source_locator": "SRC-002#§4.1-4.14;SRC-002#§7-المرحلة3",
+      "statement": "تشغيل التقييم السلوكي المزدوج المستقل لجميع المهارات الـ14 وإغلاق العيوب وإعادة الاختبار ونشر نتائج صريحة (PASS/CONDITIONAL/FAIL).",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P4-02", "P4-03"],
+      "acceptance_criterion_ids": ["AC-022", "AC-035"]
+    },
+    {
+      "requirement_id": "REQ-023",
+      "original_text": "تنفيذ الاختبارات التخصصية المعمقة لكل مهارة متخصصة (§4.4–4.13)",
+      "source_locator": "SRC-002#§4.4-4.13",
+      "statement": "تنفيذ مصفوفة الاختبارات التخصصية المعمقة (Schema Evolution, Consumer-Provider Contracts, Go Repos+SAST, UI/A11y/RTL, UX Protocol, Saga/Replay, Mutation Testing, Threat Matrix, SBOM/IaC/DR, GameDays).",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P4-04"],
+      "acceptance_criterion_ids": ["AC-023"]
+    },
+    {
+      "requirement_id": "REQ-024",
+      "original_text": "تنفيذ Vertical Slice A (Greenfield B2B Web Product) عبر كامل المهارات (§7 المرحلة 4)",
+      "source_locator": "SRC-002#§7-المرحلة4",
+      "statement": "تنفيذ تدفق Vertical Slice A كامل من Requirements إلى Observability بإشراف Orchestrator مع اختبار تغير المتطلبات وتعارض Profiles وكسر العقود والتعافي.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P5-01"],
+      "acceptance_criterion_ids": ["AC-024"]
+    },
+    {
+      "requirement_id": "REQ-025",
+      "original_text": "تنفيذ Vertical Slice B (Brownfield) وإثبات حماية خط الأساس (§7 المرحلة 4)",
+      "source_locator": "SRC-002#§7-المرحلة4",
+      "statement": "تنفيذ تدفق Vertical Slice B على مستودع Brownfield يحتوي تغييرات غير محفوظة وعقوداً قائمة لإثبات حماية Baseline ومنع الكتابة خارج النطاق.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P5-02"],
+      "acceptance_criterion_ids": ["AC-025"]
+    },
+    {
+      "requirement_id": "REQ-026",
+      "original_text": "إثبات استقلال بوابات الجودة QG1–QG7 ومنع تضارب المصالح (INT-12, §5.8)",
+      "source_locator": "SRC-002#§5.8;SRC-002#§6-INT-12",
+      "statement": "تنفيذ اختبارات تكامل Quality Gates لإثبات أن المهارة البانية لا تصدر حكم QG وأن نقص الدليل ينتج NOT ASSESSED/BLOCKED وأن فشل QG يوقف التسليم.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P5-03"],
+      "acceptance_criterion_ids": ["AC-026"]
+    },
+    {
+      "requirement_id": "REQ-027",
+      "original_text": "بناء Adapter Contract موحد مع version pinning وidempotency في orchestrator-runtime (§4.14, §7 المرحلة 5)",
+      "source_locator": "SRC-002#§4.14;SRC-002#§7-المرحلة5",
+      "statement": "تنفيذ Adapter Contract موحد في orchestrator-runtime يتضمن version pinning، capability declaration، timeouts، health checks، وpersistent idempotency/deduplication.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P6-01"],
+      "acceptance_criterion_ids": ["AC-027"]
+    },
+    {
+      "requirement_id": "REQ-028",
+      "original_text": "إضافة Identity/RBAC/Approval وعزل المستأجرين وObservability وDR واختبارات crash/restart (§4.14, §7 المرحلة 5)",
+      "source_locator": "SRC-002#§4.14;SRC-002#§7-المرحلة5",
+      "statement": "تأمين orchestrator-runtime بـIdentity/RBAC/Approval binding، عزل المستأجرين، OpenTelemetry، Backup/DR/Retention، واختبارات crash/restart ومراجعة أمنية مستقلة.",
+      "type": "RELIABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P6-02"],
+      "acceptance_criterion_ids": ["AC-028"]
+    },
+    {
+      "requirement_id": "REQ-029",
+      "original_text": "تفعيل Pilot محدود لـ2–3 مهارات معتمدة عبر Runtime Adapters في بيئة غير إنتاجية (§4.14, §7 المرحلة 5)",
+      "source_locator": "SRC-002#§4.14;SRC-002#§7-المرحلة5",
+      "statement": "توصيل وتشغيل 2–3 مهارات معتمدة فقط في Registry غير إنتاجي عبر Adapters المختبرة وإثبات الاستعادة والتزامن قبل أي تفعيل أوسع.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P6-03"],
+      "acceptance_criterion_ids": ["AC-029"]
+    },
+    {
+      "requirement_id": "REQ-030",
+      "original_text": "التصديق الرسمي على SKL-STD-001 v1.2.0 وإغلاق الاستثناءات (§5.1, §7 المرحلة 6)",
+      "source_locator": "SRC-002#§5.1;SRC-002#§7-المرحلة6",
+      "statement": "التصديق الرسمي على المعيار SKL-STD-001 v1.2.0 وتحديد تاريخ السريان وسياسة الانتقال وإغلاق أو اعتماد الاستثناءات من سلطة غير متعارضة المصالح.",
+      "type": "CONSTRAINT",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P7-01"],
+      "acceptance_criterion_ids": ["AC-030"]
+    },
+    {
+      "requirement_id": "REQ-031",
+      "original_text": "اكتمال G1–G6 وتوقيع Release Approver المستقل وإصدار المنظومة (§5.1, §7 المرحلة 6)",
+      "source_locator": "SRC-002#§5.1;SRC-002#§7-المرحلة6",
+      "statement": "إكمال وتوقيع بوابات G1–G6، وتحديد مكان النشر والإشعار، وإصدار تقارير QA وManifest وChangelog المحدثة وتوقيع Release Approver المستقل.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002"],
+      "task_ids": ["P7-02"],
+      "acceptance_criterion_ids": ["AC-031"]
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P0",
+      "title": "تثبيت خط الأساس وإزالة موانع الاعتماد والحوكمة",
+      "objective": "إصلاح تناقضات الإصدار والمعمارية وحزمة software-levels وتثبيت الأدوار المستقلة وحسم نطاق Pilot.",
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-006", "REQ-007"],
+      "depends_on_phase_ids": [],
+      "task_ids": ["P0-01", "P0-02", "P0-03", "P0-04"],
+      "entry_criteria": ["توفر مستودع software-construction-ecosystem وتقرير التدقيق المرجعي"],
+      "exit_criteria": ["اتساق VERSION/CHANGELOG/IMPLEMENTATION_STATUS/MANIFEST", "إصلاح ADR-SCE-006 ورسم DAG", "اجتياز software-levels لفحص الروابط", "توثيق قرار Transformation/Migration وتعيين الأدوار المستقلة"],
+      "approval_gate": "PG-P0-EXIT"
+    },
+    {
+      "phase_id": "P1",
+      "title": "توحيد حزم المهارات الـ14 وإعادة بناء Solution Architecture",
+      "objective": "رفع جميع حزم المهارات إلى بنية v1.2.0 الموحدة وتوحيد Profiles وفصل الملاحق الأمنية.",
+      "requirement_ids": ["REQ-008", "REQ-009", "REQ-010", "REQ-011", "REQ-012", "REQ-013"],
+      "depends_on_phase_ids": ["P0"],
+      "task_ids": ["P1-01", "P1-02", "P1-03", "P1-04", "P1-05", "P1-06"],
+      "entry_criteria": ["اكتمال P0-01 وP0-02 لتثبيت المرجعية المعمارية"],
+      "exit_criteria": ["إعادة بناء solution-architecture-engineer كاملة", "ترحيل DME Profiles وتوحيد OpenAPI Profile", "اكتمال Schema موحد لـProfiles وفصل Threat Appendix لكل مهارة"],
+      "approval_gate": "PG-P1-EXIT"
+    },
+    {
+      "phase_id": "P2",
+      "title": "تعريب المهارات الـ14 مع الحفاظ على الهوية والمصطلحات والمحتوى",
+      "objective": "تحويل جميع المهارات الـ14 وملفاتها المرجعية والاختبارية إلى اللغة العربية الفصحى التقنية دون فقدان الهوية أو المصطلحات الإنجليزية المعتمدة.",
+      "requirement_ids": ["REQ-014", "REQ-015", "REQ-016", "REQ-017"],
+      "depends_on_phase_ids": ["P1"],
+      "task_ids": ["P2-01", "P2-02", "P2-03", "P2-04", "P2-05", "P2-06"],
+      "entry_criteria": ["اكتمال توحيد حزم المهارات في P1 لتجنب تعريب بنية قديمة"],
+      "exit_criteria": ["اعتماد معجم المصطلحات", "تعريب جميع SKILL.md وREADME.md والمراجع والقوالب والاختبارات للـ14 مهارة", "اجتياز المراجعة اللغوية ومدقق الروابط والمخططات"],
+      "approval_gate": "PG-P2-EXIT"
+    },
+    {
+      "phase_id": "P3",
+      "title": "ترقية طبقة التحقق الدلالي والاختبارات الآلية",
+      "objective": "الانتقال من فحص وجود الملفات إلى التحقق الدلالي من القواعد وProfiles والعقود وتشغيل سيناريوهات القبول آلياً.",
+      "requirement_ids": ["REQ-018", "REQ-019", "REQ-020"],
+      "depends_on_phase_ids": ["P1", "P2"],
+      "task_ids": ["P3-01", "P3-02", "P3-03"],
+      "entry_criteria": ["اكتمال توحيد البنية والتعريب في P1 وP2"],
+      "exit_criteria": ["نجاح validate_ecosystem.py المرقّى بأخطاء = 0", "نجاح Contract Tests بين المنتج والمستهلك", "تشغيل Test Harness لسيناريوهات القبول بنجاح"],
+      "approval_gate": "PG-P3-EXIT"
+    },
+    {
+      "phase_id": "P4",
+      "title": "بناء Gold Datasets وتنفيذ التقييم المستقل للمهارات الـ14",
+      "objective": "إثبات القدرة السلوكية والجودة الفعلية لكل مهارة من المهارات الـ14 عبر تقييم مزدوج مستقل واختبارات تخصصية.",
+      "requirement_ids": ["REQ-021", "REQ-022", "REQ-023"],
+      "depends_on_phase_ids": ["P0", "P2", "P3"],
+      "task_ids": ["P4-01", "P4-02", "P4-03", "P4-04"],
+      "entry_criteria": ["تعيين المقيّمين المستقلين في P0-04", "جاهزية المدقق وTest Harness في P3"],
+      "exit_criteria": ["تثبيت Gold Datasets وRubrics مسبقة", "إصدار تقارير التقييم المستقل لجميع المهارات الـ14 دون إخفاقات حرجة غير مغلقة"],
+      "approval_gate": "PG-P4-EXIT"
+    },
+    {
+      "phase_id": "P5",
+      "title": "التكامل العمودي الحي وبوابات الجودة QG1–QG7",
+      "objective": "إثبات عمل المنظومة متكاملة على سيناريوهات Greenfield وBrownfield مع احترام حدود ملكية بوابات الجودة.",
+      "requirement_ids": ["REQ-024", "REQ-025", "REQ-026"],
+      "depends_on_phase_ids": ["P4"],
+      "task_ids": ["P5-01", "P5-02", "P5-03"],
+      "entry_criteria": ["اجتياز المهارات المشاركة للتقييم المستقل في P4"],
+      "exit_criteria": ["نجاح Vertical Slice A وB بأدلة تتبع كاملة", "إثبات عدم تجاوز صلاحيات QG1–QG7"],
+      "approval_gate": "PG-P5-EXIT"
+    },
+    {
+      "phase_id": "P6",
+      "title": "تأهيل Runtime المنسّق والـAdapters والأمن والتشغيل",
+      "objective": "بناء عقود Adapters موحدة وتأمين orchestrator-runtime وتشغيل Pilot محدود مضبوط.",
+      "requirement_ids": ["REQ-027", "REQ-028", "REQ-029"],
+      "depends_on_phase_ids": ["P5"],
+      "task_ids": ["P6-01", "P6-02", "P6-03"],
+      "entry_criteria": ["نجاح التكامل العمودي وإثبات حدود QG في P5"],
+      "exit_criteria": ["اجتياز اختبارات Idempotency وRBAC وCrash/Restart والمراجعة الأمنية", "تشغيل Pilot لـ2–3 مهارات معتمدة بنجاح"],
+      "approval_gate": "PG-P6-EXIT"
+    },
+    {
+      "phase_id": "P7",
+      "title": "الاعتماد النهائي G1–G6 وإصدار المنظومة",
+      "objective": "التصديق الرسمي على المعيار SKL-STD-001 v1.2.0 وإغلاق الاستثناءات واستكمال توقيعات G1–G6 للإصدار المعتمد.",
+      "requirement_ids": ["REQ-030", "REQ-031"],
+      "depends_on_phase_ids": ["P6"],
+      "task_ids": ["P7-01", "P7-02"],
+      "entry_criteria": ["اجتياز P0–P6 كافة بأدلة مكتملة ومراجعة مستقلة"],
+      "exit_criteria": ["توقيع Release Approver المستقل", "سريان SKL-STD-001 v1.2.0", "إصدار QA Report وMANIFEST.sha256 النهائي"],
+      "approval_gate": "PG-P7-EXIT"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "P0-01",
+      "phase_id": "P0",
+      "title": "توحيد بيانات الإصدار وإعادة توليد MANIFEST.sha256",
+      "problem": "تضارب الإصدار بين README/VERSION (0.6.1) وCHANGELOG/IMPLEMENTATION_STATUS (0.6.0) وعدم تطابق بصمة CHANGELOG.md في MANIFEST.sha256.",
+      "objective": "جعل جميع وثائق الإصدار متسقة عند 0.6.1 وإعادة توليد MANIFEST.sha256.",
+      "deliverables": [
+        "software-construction-ecosystem/CHANGELOG.md",
+        "software-construction-ecosystem/docs/IMPLEMENTATION_STATUS.md",
+        "software-construction-ecosystem/MANIFEST.sha256"
+      ],
+      "scope": {
+        "included": ["إضافة إدخال 0.6.1 في CHANGELOG.md", "تحديث IMPLEMENTATION_STATUS.md", "إعادة توليد MANIFEST.sha256 والتحقق منه"],
+        "excluded": ["ترفيع حالة المهارات أو البوابات دون أدلة"]
+      },
+      "requirement_ids": ["REQ-001", "REQ-002"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "تطابق رقم الإصدار 0.6.1 ونطاق Domain Modeling v0.2.0 في VERSION وREADME.md وCHANGELOG.md وIMPLEMENTATION_STATUS.md.",
+          "requirement_ids": ["REQ-001"],
+          "verification_method": "فحص وثائقي ومقارنة نصية",
+          "expected_evidence": "ملفات محدثة متطابقة الإصدار والنطاق"
+        },
+        {
+          "criterion_id": "AC-002",
+          "statement": "اجتياز sha256sum -c MANIFEST.sha256 بنسبة 100% دون أي ملف مفقود أو معدل.",
+          "requirement_ids": ["REQ-002"],
+          "verification_method": "تنفيذ sha256sum -c MANIFEST.sha256",
+          "expected_evidence": "سجل مخرجات sha256sum بحالة OK لكل الملفات"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["release-metadata"],
+      "owned_paths": [
+        "software-construction-ecosystem/CHANGELOG.md",
+        "software-construction-ecosystem/docs/IMPLEMENTATION_STATUS.md",
+        "software-construction-ecosystem/MANIFEST.sha256"
+      ],
+      "owner_role": "Release Owner",
+      "effort": {"size": "S", "confidence": "HIGH"},
+      "risk_ids": ["RISK-001"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-001", "AC-002"],
+      "completion_evidence_refs": [
+        "software-construction-ecosystem/CHANGELOG.md",
+        "software-construction-ecosystem/docs/IMPLEMENTATION_STATUS.md",
+        "software-construction-ecosystem/MANIFEST.sha256",
+        "sha256sum -c MANIFEST.sha256"
+      ]
+    },
+    {
+      "task_id": "P0-02",
+      "phase_id": "P0",
+      "title": "إصلاح ADR المكرر ورسم المعمارية (Orchestrator وSecurity)",
+      "problem": "تكرار معرف ADR-SCE-006 في ARCHITECTURE_DECISIONS.md ووضع Orchestrator في نهاية DAG وتمثيل Security بشكل محدود.",
+      "objective": "تصحيح التتبع المعماري والرسم التوضيحي للتبعيات.",
+      "deliverables": [
+        "software-construction-ecosystem/architecture/ARCHITECTURE_DECISIONS.md",
+        "software-construction-ecosystem/architecture/SOFTWARE_CONSTRUCTION_SKILLS_ARCHITECTURE.md"
+      ],
+      "scope": {
+        "included": ["إعادة ترقيم ADR المكرر وتحديث الإحالات", "تحديث رسم Mermaid DAG لإظهار Orchestrator كطبقة تحكم وSecurity كضابط عابر للمراحل"],
+        "excluded": ["تعديل عقود JSON أو ملفات المهارات"]
+      },
+      "requirement_ids": ["REQ-003", "REQ-004"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-003",
+          "statement": "خلو ARCHITECTURE_DECISIONS.md من أي معرف ADR مكرر وصحة جميع الإحالات إليه.",
+          "requirement_ids": ["REQ-003"],
+          "verification_method": "فحص grep على معرفات ADR-SCE-*",
+          "expected_evidence": "قائمة معرفات فريدة بدون تكرار"
+        },
+        {
+          "criterion_id": "AC-004",
+          "statement": "إظهار Orchestrator كطبقة إشراف فوق DAG وإظهار Security كمسؤولية عابرة للمراحل في الوثيقة المعمارية.",
+          "requirement_ids": ["REQ-004"],
+          "verification_method": "مراجعة معمارية للرسم والنص",
+          "expected_evidence": "مخطط Mermaid محدث ومراجع"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["architecture-docs"],
+      "owned_paths": ["software-construction-ecosystem/architecture/"],
+      "owner_role": "Standard Owner / Architect",
+      "effort": {"size": "S", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-003", "AC-004"],
+      "completion_evidence_refs": ["software-construction-ecosystem/architecture/ARCHITECTURE_DECISIONS.md", "software-construction-ecosystem/architecture/SOFTWARE_CONSTRUCTION_SKILLS_ARCHITECTURE.md"]
+    },
+    {
+      "task_id": "P0-03",
+      "phase_id": "P0",
+      "title": "إصلاح روابط حزمة software-levels المضمنة",
+      "problem": "مدقق المنظومة يفشل بـ9 أخطاء BROKEN_LINK داخل integration/software-levels/.",
+      "objective": "جعل حزمة software-levels مكتفية ذاتياً أو مرتبطة بمصادر صحيحة ومحققة.",
+      "deliverables": [
+        "software-construction-ecosystem/integration/software-levels/README.md",
+        "software-construction-ecosystem/integration/software-levels/EXECUTION_PLAN.md",
+        "software-construction-ecosystem/integration/software-levels/SHARED_CONTRACTS.md"
+      ],
+      "scope": {
+        "included": ["تضمين المراجع اللازمة أو تصحيح الروابط الـ9 المكسورة", "إعادة تشغيل validate_ecosystem.py"],
+        "excluded": ["تعديل منطق القواعد داخل مدقق المنظومة"]
+      },
+      "requirement_ids": ["REQ-005"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-005",
+          "statement": "اختفاء جميع أخطاء BROKEN_LINK في integration/software-levels/ عند تشغيل validate_ecosystem.py.",
+          "requirement_ids": ["REQ-005"],
+          "verification_method": "تنفيذ python3 validation/validate_ecosystem.py",
+          "expected_evidence": "مخرجات المدقق بدون BROKEN_LINK"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["integration-docs"],
+      "owned_paths": ["software-construction-ecosystem/integration/software-levels/"],
+      "owner_role": "Integration Owner",
+      "effort": {"size": "S", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-005"],
+      "completion_evidence_refs": ["software-construction-ecosystem/validation/validate_ecosystem.py", "software-construction-ecosystem/integration/software-levels/", "BROKEN_LINKS=0"]
+    },
+    {
+      "task_id": "P0-04",
+      "phase_id": "P0",
+      "title": "حسم Transformation/Migration وتعيين السلطات المستقلة",
+      "problem": "توقف Pilot بسبب غياب مرشح Transformation/Migration، ووجود تعارض مصالح في سجل الاستثناءات وغياب المراجعين المستقلين.",
+      "objective": "إصدار قرار حوكمة موثق يحسم نطاق Pilot ويعيّن الأدوار المستقلة.",
+      "deliverables": [
+        "software-construction-ecosystem/governance/PILOT-ACCEPTANCE-REPORT.md",
+        "software-construction-ecosystem/governance/EXCEPTIONS-REGISTER.md",
+        "software-construction-ecosystem/governance/GOVERNANCE-DECISIONS-SKL-STD-001-v1.2.0.md"
+      ],
+      "scope": {
+        "included": ["قرار نطاق Transformation/Migration", "تسمية وتكليف الأدوار المستقلة المذكورة في التقرير"],
+        "excluded": ["توقيع الاعتماد النهائي G5/G6 قبل توفر أدلة التقييم"]
+      },
+      "requirement_ids": ["REQ-006", "REQ-007"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-006",
+          "statement": "توثيق قرار رسمي إما بإضافة مهارة Transformation/Migration أو بتعديل نطاق Pilot وحصر المسؤوليات بين Data/Backend/Platform.",
+          "requirement_ids": ["REQ-006"],
+          "verification_method": "فحص وثائق الحوكمة",
+          "expected_evidence": "قرار موقع في سجل الحوكمة وتحديث PILOT-ACCEPTANCE-REPORT.md"
+        },
+        {
+          "criterion_id": "AC-007",
+          "statement": "تعيين أدوار مستقلة (Technical Reviewer, Independent Evaluator, Security Reviewer, Release Approver) دون اعتماد ذاتي.",
+          "requirement_ids": ["REQ-007"],
+          "verification_method": "مراجعة سجل الحوكمة وسجل الاستثناءات",
+          "expected_evidence": "جدول تعيينات وتفويضات خالٍ من تضارب المصالح"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["governance-docs"],
+      "owned_paths": ["software-construction-ecosystem/governance/"],
+      "owner_role": "Governance Owner",
+      "effort": {"size": "M", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-002"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-006", "AC-007"],
+      "completion_evidence_refs": ["software-construction-ecosystem/governance/TEMPORARY-HUMAN-COMPLETION-DATA.md", "software-construction-ecosystem/governance/PILOT-ACCEPTANCE-REPORT.md", "software-construction-ecosystem/governance/GOVERNANCE-DECISIONS-SKL-STD-001-v1.2.0.md"]
+    },
+    {
+      "task_id": "P1-01",
+      "phase_id": "P1",
+      "title": "إعادة بناء حزمة solution-architecture-engineer وفق v1.2.0",
+      "problem": "المهارة لا تزال في مستوى Pilot v0.1.0 وتفتقر إلى Profiles وEvaluation Plan وSource Register وThreat Model وOwnership Analysis.",
+      "objective": "إعادة بناء الحزمة بالكامل لتطابق أبعاد SKL-STD-001 v1.2.0.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/solution-architecture-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/references/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/profiles/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/evaluations/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/tests/"
+      ],
+      "scope": {
+        "included": ["إنشاء جميع ملفات الحزمة القياسية الـ19 قسماً وتحديث القواعد ARC-01..10 وربط العقود"],
+        "excluded": ["ترفيع حالة التقييم إلى PASS قبل المرحلة P4"]
+      },
+      "requirement_ids": ["REQ-008"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-008",
+          "statement": "اكتمال كافة مكونات الحزمة الإلزامية في solution-architecture-engineer (Proposal, SKILL.md, Rules Catalog, Profiles, Source Register, Security Model, Boundaries, Templates, Tests, Evaluation Plan/Rubric).",
+          "requirement_ids": ["REQ-008"],
+          "verification_method": "فحص البنية عبر validate_ecosystem.py ومراجعة معمارية",
+          "expected_evidence": "حزمة كاملة متوافقة مع بنية v1.2.0 وبحالة NOT ASSESSED لحين التقييم"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P0-02", "type": "TECHNICAL", "reason": "تثبيت الرسم المعماري والقرارات المعمارية المرجعية قبل إعادة البناء", "completion_condition": "إغلاق P0-02"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["skill-solution-architecture"],
+      "owned_paths": ["software-construction-ecosystem/skills/solution-architecture-engineer/"],
+      "owner_role": "Skill Owner (Solution Architecture)",
+      "effort": {"size": "L", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-003"],
+      "status": "IMPLEMENTED_PENDING_VERIFICATION"
+    },
+    {
+      "task_id": "P1-02",
+      "phase_id": "P1",
+      "title": "ترحيل وهيكلة Context Profiles في domain-modeling-engineer",
+      "problem": "استخدام معرفات قديمة DME-PROFILE-* بصيغة نصية غير مهيكلة.",
+      "objective": "توحيد معرفات Profiles وهيكلة بياناتها لتخضع للتحقق الآلي.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/domain-modeling-engineer/profiles/",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/references/context-profiles.md"
+      ],
+      "scope": {
+        "included": ["ترحيل DME-PROFILE-* أو توثيق Alias Registry", "تحويل Profiles إلى JSON مهيكل"],
+        "excluded": ["تغيير قواعد DDD الجوهرية"]
+      },
+      "requirement_ids": ["REQ-009"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-009",
+          "statement": "تطابق معرفات Profiles في domain-modeling-engineer مع namespace المنظومة مع حفظ توافق خلفي عبر Alias Registry.",
+          "requirement_ids": ["REQ-009"],
+          "verification_method": "فحص Schema ومقارنة السجل",
+          "expected_evidence": "ملفات Profile مهيكلة وسجل Alias موثق"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P0-02", "type": "TECHNICAL", "reason": "اتساق المرجعية المعمارية", "completion_condition": "إغلاق P0-02"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["skill-domain-modeling"],
+      "owned_paths": ["software-construction-ecosystem/skills/domain-modeling-engineer/"],
+      "owner_role": "Skill Owner (Domain Modeling)",
+      "effort": {"size": "M", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-009"],
+      "completion_evidence_refs": ["software-construction-ecosystem/skills/domain-modeling-engineer/profiles/", "software-construction-ecosystem/skills/domain-modeling-engineer/references/context-profiles.md", "PROFILE_REGISTRIES=PASS"]
+    },
+    {
+      "task_id": "P1-03",
+      "phase_id": "P1",
+      "title": "توحيد OpenAPI Profile ورفع اتساق مهارات التصميم والبناء (SRE/Data/API/BE/FE/UX)",
+      "problem": "تعارض تسمية openapi-3-2 مع OpenAPI 3.2.1 في API Engineer وتباين اكتمال البيانات الوصفية للقواعد والقيود في مهارات التصميم والبناء.",
+      "objective": "توحيد إصدار OpenAPI ومواءمة حزم SRE وData وAPI وBackend وFrontend وUX/UI مع معيار v1.2.0.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/references/context-profiles.md",
+        "software-construction-ecosystem/skills/system-requirements-engineer/",
+        "software-construction-ecosystem/skills/data-architecture-engineer/",
+        "software-construction-ecosystem/skills/backend-construction-engineer/",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/",
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/"
+      ],
+      "scope": {
+        "included": ["توحيد OpenAPI ID/Version", "تثبيت مصفوفات الدعم التقني الصريحة (Go, React/Flutter, PostgreSQL)", "توحيد حقول Rules Catalog"],
+        "excluded": ["التعريب (يتم في P2)"]
+      },
+      "requirement_ids": ["REQ-010", "REQ-011"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-010",
+          "statement": "تطابق معرف ووصف وإصدار OpenAPI وأداة التحقق في api-integration-contract-engineer.",
+          "requirement_ids": ["REQ-010"],
+          "verification_method": "فحص context-profiles.md",
+          "expected_evidence": "ملف محدث خالٍ من التعارض"
+        },
+        {
+          "criterion_id": "AC-011",
+          "statement": "استيفاء جميع حزم التصميم والبناء الست للبيانات الوصفية الموحدة للقواعد ومصفوفات الدعم التقني.",
+          "requirement_ids": ["REQ-011"],
+          "verification_method": "فحص قائمة التحقق لكل مهارة",
+          "expected_evidence": "تقرير مطابقة بنيوية لكل حزمة"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P0-02", "type": "TECHNICAL", "reason": "الاعتماد على المعمارية المصححة", "completion_condition": "إغلاق P0-02"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["skills-group-a"],
+      "owned_paths": [
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/",
+        "software-construction-ecosystem/skills/system-requirements-engineer/",
+        "software-construction-ecosystem/skills/data-architecture-engineer/",
+        "software-construction-ecosystem/skills/backend-construction-engineer/",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/",
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/"
+      ],
+      "owner_role": "Skill Owners (Group A)",
+      "effort": {"size": "L", "confidence": "MEDIUM"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-010", "AC-011"],
+      "completion_evidence_refs": ["software-construction-ecosystem/skills/api-integration-contract-engineer/references/context-profiles.md", "software-construction-ecosystem/skills/system-requirements-engineer/", "software-construction-ecosystem/skills/data-architecture-engineer/", "software-construction-ecosystem/skills/backend-construction-engineer/", "software-construction-ecosystem/skills/frontend-construction-engineer/", "software-construction-ecosystem/skills/ux-ui-design-engineer/"]
+    },
+    {
+      "task_id": "P1-04",
+      "phase_id": "P1",
+      "title": "رفع اتساق مهارات التكامل والجودة والأمن والمنصة والتشغيل والمنسّق",
+      "problem": "تباين عمق القواعد والملفات في Integration وQE وSecurity وPlatform وObservability وOrchestrator.",
+      "objective": "توحيد البنية والبيانات الوصفية للقواعد وسياسات التغيير والتعافي لهذه المهارات الست.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/system-integration-engineer/",
+        "software-construction-ecosystem/skills/quality-engineering/",
+        "software-construction-ecosystem/skills/security-engineering/",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/",
+        "software-construction-ecosystem/skills/observability-operations-engineering/",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/"
+      ],
+      "scope": {
+        "included": ["توحيد Rules Catalog والحدود التشغيلية", "إبقاء Registry الافتراضي للمنسّق معطلاً لحين التقييم"],
+        "excluded": ["توصيل Runtime Adapters (في P6)"]
+      },
+      "requirement_ids": ["REQ-011"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-032",
+          "statement": "استيفاء حزم التكامل والجودة والأمن والمنصة والتشغيل والمنسّق لمعيار البنية الموحد v1.2.0.",
+          "requirement_ids": ["REQ-011"],
+          "verification_method": "فحص قائمة التحقق لكل مهارة",
+          "expected_evidence": "تقرير مطابقة بنيوية لكل حزمة"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P0-02", "type": "TECHNICAL", "reason": "الاعتماد على المعمارية المصححة", "completion_condition": "إغلاق P0-02"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["skills-group-b"],
+      "owned_paths": [
+        "software-construction-ecosystem/skills/system-integration-engineer/",
+        "software-construction-ecosystem/skills/quality-engineering/",
+        "software-construction-ecosystem/skills/security-engineering/",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/",
+        "software-construction-ecosystem/skills/observability-operations-engineering/",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/"
+      ],
+      "owner_role": "Skill Owners (Group B)",
+      "effort": {"size": "L", "confidence": "MEDIUM"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-032"],
+      "completion_evidence_refs": ["software-construction-ecosystem/skills/system-integration-engineer/", "software-construction-ecosystem/skills/quality-engineering/", "software-construction-ecosystem/skills/security-engineering/", "software-construction-ecosystem/skills/platform-delivery-engineering/", "software-construction-ecosystem/skills/observability-operations-engineering/", "software-construction-ecosystem/skills/software-construction-orchestrator/"]
+    },
+    {
+      "task_id": "P1-05",
+      "phase_id": "P1",
+      "title": "إنشاء Schema موحد وRegistry ومصفوفة توافق لـContext Profiles",
+      "problem": "تشتت Profiles بين JSON في SRE ونصوص وجداول غير موحدة في بقية المهارات.",
+      "objective": "بناء بنية بيانات موحدة لـContext Profiles وقواعد التوافق وحل التعارض.",
+      "deliverables": [
+        "software-construction-ecosystem/contracts/context-profile.schema.json",
+        "software-construction-ecosystem/contracts/profile-resolution-record.schema.json",
+        "software-construction-ecosystem/architecture/PROFILE_REGISTRY_AND_COMPATIBILITY.md"
+      ],
+      "scope": {
+        "included": ["JSON Schema موحد", "Registry مركزي", "مصفوفة توافق وتصنيف Supported/Conditional/Unsupported/Not Assessed"],
+        "excluded": ["تشغيل التقييم الفعلي للتركيبات (في P4)"]
+      },
+      "requirement_ids": ["REQ-012"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-012",
+          "statement": "تطابق جميع ملفات Profiles عبر الـ14 مهارة مع context-profile.schema.json ووجود قواعد conflict detection واضحة.",
+          "requirement_ids": ["REQ-012"],
+          "verification_method": "فحص JSON Schema على جميع ملفات Profiles",
+          "expected_evidence": "سجل فحص ناجح 100% لجميع Profiles"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P1-01", "type": "DATA", "reason": "اكتمال Profiles في Solution Architecture", "completion_condition": "إغلاق P1-01"},
+        {"task_id": "P1-02", "type": "DATA", "reason": "ترحيل DME Profiles", "completion_condition": "إغلاق P1-02"},
+        {"task_id": "P1-03", "type": "DATA", "reason": "توحيد Profiles في المجموعة الأولى", "completion_condition": "إغلاق P1-03"},
+        {"task_id": "P1-04", "type": "DATA", "reason": "توحيد Profiles في المجموعة الثانية", "completion_condition": "إغلاق P1-04"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["contracts-profiles"],
+      "owned_paths": ["software-construction-ecosystem/contracts/"],
+      "owner_role": "Standard Owner / Integration Owner",
+      "effort": {"size": "M", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-012"],
+      "completion_evidence_refs": ["software-construction-ecosystem/contracts/context-profile.schema.json", "software-construction-ecosystem/contracts/profile-resolution-record.schema.json", "software-construction-ecosystem/contracts/context-profile-registry.json", "PROFILE_REGISTRIES=PASS"]
+    },
+    {
+      "task_id": "P1-06",
+      "phase_id": "P1",
+      "title": "فصل السياسة الأمنية المشتركة وبناء Threat Appendix لكل مهارة",
+      "problem": "تكرار ملفات Threat/Permission Model والسيناريوهات العامة الـ12 حرفياً عبر المهارات مع خطر الانجراف.",
+      "objective": "مركزة السياسة المشتركة وإضافة ملحق تهديدات خاص بكل مهارة.",
+      "deliverables": [
+        "software-construction-ecosystem/standards/SHARED-THREAT-AND-PERMISSION-POLICY.md",
+        "software-construction-ecosystem/skills/*/security/threat-appendix.md"
+      ],
+      "scope": {
+        "included": ["استخراج السياسة المشتركة لمرجع واحد", "تطوير Threat Appendix ومصفوفة اختبارات مجال خاصة بكل مهارة"],
+        "excluded": ["تنفيذ الاختبارات الأمنية الحية (في P4)"]
+      },
+      "requirement_ids": ["REQ-013"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-013",
+          "statement": "إزالة التكرار الحرفي بين المهارات وربط كل مهارة بمرجع السياسة الموحد + Threat Appendix خاص بمجالها.",
+          "requirement_ids": ["REQ-013"],
+          "verification_method": "مراجعة Security Reviewer وفحص الروابط",
+          "expected_evidence": "ملف سياسة مركزي + 14 ملحق Threat Appendix"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P1-01", "type": "SECURITY", "reason": "وجود حزمة Solution Architecture مكتملة", "completion_condition": "إغلاق P1-01"},
+        {"task_id": "P1-03", "type": "SECURITY", "reason": "جاهزية ملفات الأمن في المجموعة الأولى", "completion_condition": "إغلاق P1-03"},
+        {"task_id": "P1-04", "type": "SECURITY", "reason": "جاهزية ملفات الأمن في المجموعة الثانية", "completion_condition": "إغلاق P1-04"}
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": ["تثبيت المرجع المركزي قبل ربط الملاحق الـ14"],
+      "conflict_domains": ["security-policy"],
+      "owned_paths": ["software-construction-ecosystem/standards/", "software-construction-ecosystem/skills/*/security/"],
+      "owner_role": "Security Reviewer",
+      "effort": {"size": "M", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-013"],
+      "completion_evidence_refs": ["software-construction-ecosystem/standards/SHARED-THREAT-AND-PERMISSION-POLICY.md", "15 skill security/threat-appendix.md files"]
+    },
+    {
+      "task_id": "P2-01",
+      "phase_id": "P2",
+      "title": "اعتماد معجم المصطلحات التقنية وسياسة التعريب",
+      "problem": "تباين اللغة بين المهارات (بعضها إنجليزي وبعضها مختلط) مع خطر فقدان الهوية أو تحريف المصطلحات التقنية.",
+      "objective": "تثبيت قواعد تعريب موحدة تحافظ على المصطلحات الإنجليزية المعتمدة وأسماء الحقول البرمجية.",
+      "deliverables": [
+        "software-construction-ecosystem/docs/ARABIC_LOCALIZATION_GLOSSARY.md"
+      ],
+      "scope": {
+        "included": ["توثيق قواعد التعريب (العربية الفصحى التقنية)", "حصر المصطلحات التي تبقى بالإنجليزية (مثل Bounded Context, ChangeSet, DAG, Idempotency, SLI/SLO, OpenAPI, QG-1..7)", "حماية مفاتيح JSON/YAML وfrontmatter"],
+        "excluded": ["تعديل أسماء الملفات أو المعرفات البرمجية"]
+      },
+      "requirement_ids": ["REQ-014"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-014",
+          "statement": "اعتماد معجم موحد يحدد لغة العرض وقائمة المصطلحات الثابتة وقواعد الحفاظ على الهوية التقنية لكل مهارة.",
+          "requirement_ids": ["REQ-014"],
+          "verification_method": "مراجعة معيارية ومواءمة مع SKL-STD-001 v1.2.0",
+          "expected_evidence": "وثيقة ARABIC_LOCALIZATION_GLOSSARY.md معتمدة"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P1-05", "type": "CONTRACT", "reason": "ثبات أسماء الحقول والـProfiles قبل التعريب", "completion_condition": "إغلاق P1-05"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["localization-glossary"],
+      "owned_paths": ["software-construction-ecosystem/docs/ARABIC_LOCALIZATION_GLOSSARY.md"],
+      "owner_role": "Standard Owner",
+      "effort": {"size": "S", "confidence": "HIGH"},
+      "risk_ids": ["RISK-004"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-014"],
+      "completion_evidence_refs": ["software-construction-ecosystem/docs/ARABIC_LOCALIZATION_GLOSSARY.md", "software-construction-ecosystem/governance/TEMPORARY-HUMAN-COMPLETION-DATA.md"]
+    },
+    {
+      "task_id": "P2-02",
+      "phase_id": "P2",
+      "title": "تعريب SKILL.md وREADME.md للمهارات السبعة الأولى (Design & Construction)",
+      "problem": "ملفات SKILL.md وREADME.md في مهارات التصميم والبناء إنجليزية أو مختلطة جزئياً.",
+      "objective": "تعريب كامل لملفات الدخول والتعريف لمهارات SRE وDME وSolution Arch وData وAPI وBackend وFrontend.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/system-requirements-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/data-architecture-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/backend-construction-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/SKILL.md"
+      ],
+      "scope": {
+        "included": ["تعريب SKILL.md وREADME.md لكل مهارة", "الإبقاء على المعرفات التقنية وأسماء الحقول البرمجية"],
+        "excluded": ["المراجع التفصيلية والاختبارات (في P2-04)"]
+      },
+      "requirement_ids": ["REQ-015"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-015",
+          "statement": "تطابق المحتوى الدلالي لـSKILL.md وREADME.md بالعربية مع النسخة الأصلية دون إسقاط أي قسم أو قاعدة أو قيد.",
+          "requirement_ids": ["REQ-015"],
+          "verification_method": "مراجعة ثنائية اللغة + فحص المعجم",
+          "expected_evidence": "7 ملفات SKILL.md و7 ملفات README.md معربة ومطابقة"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P2-01", "type": "CONTRACT", "reason": "الالتزام بمعجم المصطلحات المعتمد", "completion_condition": "اعتماد P2-01"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["l10n-entry-group-a"],
+      "owned_paths": [
+        "software-construction-ecosystem/skills/system-requirements-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/system-requirements-engineer/README.md",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/README.md",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/README.md",
+        "software-construction-ecosystem/skills/data-architecture-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/data-architecture-engineer/README.md",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/README.md",
+        "software-construction-ecosystem/skills/backend-construction-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/backend-construction-engineer/README.md",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/README.md"
+      ],
+      "owner_role": "Localization & Skill Owners (Group A)",
+      "effort": {"size": "L", "confidence": "HIGH"},
+      "risk_ids": ["RISK-004"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-015"],
+      "completion_evidence_refs": ["14 localized skill README.md files", "software-construction-ecosystem/docs/ARABIC_LOCALIZATION_QA_REPORT.md"]
+    },
+    {
+      "task_id": "P2-03",
+      "phase_id": "P2",
+      "title": "تعريب SKILL.md وREADME.md للمهارات السبع الثانية (UX/Integration/QE/Security/Platform/Obs/Orchestrator)",
+      "problem": "ملفات SKILL.md وREADME.md لهذه المهارات السبع مكتوبة بالكامل بالإنجليزية.",
+      "objective": "تعريب كامل لملفات الدخول والتعريف مع حفظ الهوية والمصطلحات التقنية.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/system-integration-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/quality-engineering/SKILL.md",
+        "software-construction-ecosystem/skills/security-engineering/SKILL.md",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/SKILL.md",
+        "software-construction-ecosystem/skills/observability-operations-engineering/SKILL.md",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/SKILL.md"
+      ],
+      "scope": {
+        "included": ["تعريب SKILL.md وREADME.md للمهارات السبع", "الحفاظ على الهوية والمصطلحات"],
+        "excluded": ["المراجع والاختبارات (في P2-05)"]
+      },
+      "requirement_ids": ["REQ-015"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-033",
+          "statement": "تطابق المحتوى الدلالي لـSKILL.md وREADME.md بالعربية مع النسخة الأصلية للمهارات السبع الثانية.",
+          "requirement_ids": ["REQ-015"],
+          "verification_method": "مراجعة ثنائية اللغة + فحص المعجم",
+          "expected_evidence": "7 ملفات SKILL.md و7 ملفات README.md معربة ومطابقة"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P2-01", "type": "CONTRACT", "reason": "الالتزام بمعجم المصطلحات المعتمد", "completion_condition": "اعتماد P2-01"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["l10n-entry-group-b"],
+      "owned_paths": [
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/README.md",
+        "software-construction-ecosystem/skills/system-integration-engineer/SKILL.md",
+        "software-construction-ecosystem/skills/system-integration-engineer/README.md",
+        "software-construction-ecosystem/skills/quality-engineering/SKILL.md",
+        "software-construction-ecosystem/skills/quality-engineering/README.md",
+        "software-construction-ecosystem/skills/security-engineering/SKILL.md",
+        "software-construction-ecosystem/skills/security-engineering/README.md",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/SKILL.md",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/README.md",
+        "software-construction-ecosystem/skills/observability-operations-engineering/SKILL.md",
+        "software-construction-ecosystem/skills/observability-operations-engineering/README.md",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/SKILL.md",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/README.md"
+      ],
+      "owner_role": "Localization & Skill Owners (Group B)",
+      "effort": {"size": "L", "confidence": "HIGH"},
+      "risk_ids": ["RISK-004"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-033"],
+      "completion_evidence_refs": ["14 localized skill SKILL.md/README.md files", "software-construction-ecosystem/docs/ARABIC_LOCALIZATION_QA_REPORT.md"]
+    },
+    {
+      "task_id": "P2-04",
+      "phase_id": "P2",
+      "title": "تعريب المراجع والقوالب والاختبارات والتقييمات للمهارات السبعة الأولى",
+      "problem": "مجلدات references/ وtemplates/ وtests/ وevaluations/ وsecurity/ ما زالت بالإنجليزية في المجموعة الأولى.",
+      "objective": "تعريب كامل للمحتوى المساند للمهارات السبع الأولى مع بقاء حقول العقود البرمجية ثابتة.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/system-requirements-engineer/references/",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/references/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/references/",
+        "software-construction-ecosystem/skills/data-architecture-engineer/references/",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/references/",
+        "software-construction-ecosystem/skills/backend-construction-engineer/references/",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/references/"
+      ],
+      "scope": {
+        "included": ["تعريب references, templates, tests, evaluations, security, docs للمجموعة الأولى"],
+        "excluded": ["أسماء الحقول في JSON Schemas والمعرفات البرمجية"]
+      },
+      "requirement_ids": ["REQ-016"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-016",
+          "statement": "اكتمال تعريب جميع الملفات النصية والمرجعية والاختبارية للمجموعة الأولى مع بقاء معرفات القواعد والسيناريوهات ثابتة.",
+          "requirement_ids": ["REQ-016"],
+          "verification_method": "فحص عدد القواعد والسيناريوهات قبل وبعد التعريب",
+          "expected_evidence": "تقرير تطابق الأعداد والمعرفات بنسبة 100%"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P2-02", "type": "CONTRACT", "reason": "اتساق المراجع مع ملفات SKILL.md المعربة", "completion_condition": "اكتمال P2-02"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["l10n-refs-group-a"],
+      "owned_paths": [
+        "software-construction-ecosystem/skills/system-requirements-engineer/references/",
+        "software-construction-ecosystem/skills/system-requirements-engineer/templates/",
+        "software-construction-ecosystem/skills/system-requirements-engineer/tests/",
+        "software-construction-ecosystem/skills/system-requirements-engineer/evaluations/",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/references/",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/templates/",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/tests/",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/evaluations/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/references/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/templates/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/tests/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/evaluations/",
+        "software-construction-ecosystem/skills/data-architecture-engineer/references/",
+        "software-construction-ecosystem/skills/data-architecture-engineer/templates/",
+        "software-construction-ecosystem/skills/data-architecture-engineer/tests/",
+        "software-construction-ecosystem/skills/data-architecture-engineer/evaluations/",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/references/",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/templates/",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/tests/",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/evaluations/",
+        "software-construction-ecosystem/skills/backend-construction-engineer/references/",
+        "software-construction-ecosystem/skills/backend-construction-engineer/templates/",
+        "software-construction-ecosystem/skills/backend-construction-engineer/tests/",
+        "software-construction-ecosystem/skills/backend-construction-engineer/evaluations/",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/references/",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/templates/",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/tests/",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/evaluations/"
+      ],
+      "owner_role": "Localization & Skill Owners (Group A)",
+      "effort": {"size": "XL", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-004"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-016"],
+      "completion_evidence_refs": ["mechanically localized references/templates/tests/evaluations/security/docs files", "software-construction-ecosystem/docs/ARABIC_LOCALIZATION_QA_REPORT.md"]
+    },
+    {
+      "task_id": "P2-05",
+      "phase_id": "P2",
+      "title": "تعريب المراجع والقوالب والاختبارات والتقييمات للمهارات السبع الثانية",
+      "problem": "مجلدات references/ وtemplates/ وtests/ وevaluations/ وsecurity/ ما زالت بالإنجليزية في المجموعة الثانية.",
+      "objective": "تعريب كامل للمحتوى المساند للمهارات السبع الثانية مع بقاء حقول العقود البرمجية ثابتة.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/references/",
+        "software-construction-ecosystem/skills/system-integration-engineer/references/",
+        "software-construction-ecosystem/skills/quality-engineering/references/",
+        "software-construction-ecosystem/skills/security-engineering/references/",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/references/",
+        "software-construction-ecosystem/skills/observability-operations-engineering/references/",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/references/"
+      ],
+      "scope": {
+        "included": ["تعريب references, templates, tests, evaluations, security, docs للمجموعة الثانية"],
+        "excluded": ["أسماء الحقول في JSON Schemas والمعرفات البرمجية وكود Python"]
+      },
+      "requirement_ids": ["REQ-016"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-034",
+          "statement": "اكتمال تعريب جميع الملفات النصية والمرجعية والاختبارية للمجموعة الثانية مع بقاء معرفات القواعد والسيناريوهات ثابتة.",
+          "requirement_ids": ["REQ-016"],
+          "verification_method": "فحص عدد القواعد والسيناريوهات قبل وبعد التعريب",
+          "expected_evidence": "تقرير تطابق الأعداد والمعرفات بنسبة 100%"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P2-03", "type": "CONTRACT", "reason": "اتساق المراجع مع ملفات SKILL.md المعربة", "completion_condition": "اكتمال P2-03"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["l10n-refs-group-b"],
+      "owned_paths": [
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/references/",
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/templates/",
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/tests/",
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/evaluations/",
+        "software-construction-ecosystem/skills/system-integration-engineer/references/",
+        "software-construction-ecosystem/skills/system-integration-engineer/templates/",
+        "software-construction-ecosystem/skills/system-integration-engineer/tests/",
+        "software-construction-ecosystem/skills/system-integration-engineer/evaluations/",
+        "software-construction-ecosystem/skills/quality-engineering/references/",
+        "software-construction-ecosystem/skills/quality-engineering/templates/",
+        "software-construction-ecosystem/skills/quality-engineering/tests/",
+        "software-construction-ecosystem/skills/quality-engineering/evaluations/",
+        "software-construction-ecosystem/skills/security-engineering/references/",
+        "software-construction-ecosystem/skills/security-engineering/templates/",
+        "software-construction-ecosystem/skills/security-engineering/tests/",
+        "software-construction-ecosystem/skills/security-engineering/evaluations/",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/references/",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/templates/",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/tests/",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/evaluations/",
+        "software-construction-ecosystem/skills/observability-operations-engineering/references/",
+        "software-construction-ecosystem/skills/observability-operations-engineering/templates/",
+        "software-construction-ecosystem/skills/observability-operations-engineering/tests/",
+        "software-construction-ecosystem/skills/observability-operations-engineering/evaluations/",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/references/",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/templates/",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/tests/",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/evaluations/"
+      ],
+      "owner_role": "Localization & Skill Owners (Group B)",
+      "effort": {"size": "XL", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-004"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-034"],
+      "completion_evidence_refs": ["mechanically localized second skill group", "software-construction-ecosystem/docs/ARABIC_LOCALIZATION_QA_REPORT.md"]
+    },
+    {
+      "task_id": "P2-06",
+      "phase_id": "P2",
+      "title": "مراجعة الجودة اللغوية والاصطلاحية واجتياز مدقق الروابط بعد التعريب",
+      "problem": "احتمال حدوث روابط مكسورة أو إسقاط متطلبات/قواعد أو تحريف مصطلحات أثناء التعريب.",
+      "objective": "إثبات سلامة المحتوى والهوية والروابط بعد التعريب عبر المهارات الـ14.",
+      "deliverables": [
+        "software-construction-ecosystem/docs/ARABIC_LOCALIZATION_QA_REPORT.md"
+      ],
+      "scope": {
+        "included": ["مراجعة عينة ممثلة من كل مهارة", "تشغيل فحص الروابط والمخططات", "التحقق من حفظ جميع المعرفات"],
+        "excluded": ["التقييم السلوكي (في P4)"]
+      },
+      "requirement_ids": ["REQ-017"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-017",
+          "statement": "صفر روابط مكسورة وصفر قواعد أو سيناريوهات مفقودة بعد التعريب في المهارات الـ14.",
+          "requirement_ids": ["REQ-017"],
+          "verification_method": "تشغيل validate_ecosystem.py ومقارنة أعداد القواعد والسيناريوهات",
+          "expected_evidence": "تقرير ARABIC_LOCALIZATION_QA_REPORT.md بنتيجة PASS"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P2-04", "type": "TECHNICAL", "reason": "اكتمال تعريب المجموعة الأولى", "completion_condition": "اكتمال P2-04"},
+        {"task_id": "P2-05", "type": "TECHNICAL", "reason": "اكتمال تعريب المجموعة الثانية", "completion_condition": "اكتمال P2-05"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["l10n-qa"],
+      "owned_paths": ["software-construction-ecosystem/docs/ARABIC_LOCALIZATION_QA_REPORT.md"],
+      "owner_role": "Domain Reviewer / Standard Owner",
+      "effort": {"size": "M", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-017"],
+      "completion_evidence_refs": ["software-construction-ecosystem/docs/ARABIC_LOCALIZATION_QA_REPORT.md", "TOTAL_ERRORS=0", "BROKEN_LINKS=0"]
+    },
+    {
+      "task_id": "P3-01",
+      "phase_id": "P3",
+      "title": "ترقية validate_ecosystem.py إلى مدقق دلالي متعدد المستويات",
+      "problem": "المدقق الحالي يفحص وجود الملفات والروابط فقط دون التحقق الدلالي من القواعد أو Profiles النصية أو قوالب المخرجات.",
+      "objective": "تحويل المدقق إلى فحص شامل للبنية والبيانات الوصفية والقواعد وProfiles والأدلة والإصدار.",
+      "deliverables": [
+        "software-construction-ecosystem/validation/validate_ecosystem.py"
+      ],
+      "scope": {
+        "included": ["فحص Package/Rule/Profile/Evidence/Release Integrity لكل المهارات الـ14 دون استثناء التجريبية"],
+        "excluded": ["تشغيل نماذج AI للتقييم (يتم في P4)"]
+      },
+      "requirement_ids": ["REQ-018"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-018",
+          "statement": "اكتشاف أخطاء البيانات الوصفية والقواعد وProfiles والأدلة آلياً واجتياز جميع اختبارات المدقق الإيجابية والسلبية.",
+          "requirement_ids": ["REQ-018"],
+          "verification_method": "تشغيل validate_ecosystem.py واختبارات الوحدة للمدقق",
+          "expected_evidence": "TOTAL_ERRORS=0 على المنظومة ونجاح الاختبارات السلبية"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P1-05", "type": "CONTRACT", "reason": "اعتماد Schema الـProfiles الموحد", "completion_condition": "اكتمال P1-05"},
+        {"task_id": "P2-06", "type": "TECHNICAL", "reason": "استقرار الملفات المعربة قبل التثبيت النهائي للفحص", "completion_condition": "اكتمال P2-06"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["validator-code"],
+      "owned_paths": ["software-construction-ecosystem/validation/validate_ecosystem.py"],
+      "owner_role": "Integration Owner / QE Owner",
+      "effort": {"size": "L", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-018"],
+      "completion_evidence_refs": ["software-construction-ecosystem/validation/validate_ecosystem.py", "TOTAL_ERRORS=0"]
+    },
+    {
+      "task_id": "P3-02",
+      "phase_id": "P3",
+      "title": "ربط Output Templates بالعقود المشتركة وبناء Contract Tests",
+      "problem": "عدم إثبات المطابقة الدلالية بين Output Templates وعقود JSON المشتركة.",
+      "objective": "إنشاء fixtures إيجابية وسلبية وContract Tests بين المنتج والمستهلك لكل عقد.",
+      "deliverables": [
+        "software-construction-ecosystem/contracts/fixtures/",
+        "software-construction-ecosystem/validation/test_contracts.py"
+      ],
+      "scope": {
+        "included": ["ربط كل Output Template بـContract ID + Version", "إضافة Positive/Negative fixtures وContract Tests"],
+        "excluded": ["تعديل منطق المهارات"]
+      },
+      "requirement_ids": ["REQ-019"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-019",
+          "statement": "نجاح جميع Contract Tests للمنتج والمستهلك لكل المخرجات المرتبطة بعقود.",
+          "requirement_ids": ["REQ-019"],
+          "verification_method": "تنفيذ pytest على test_contracts.py مع توفر jsonschema",
+          "expected_evidence": "سجل نجاح 100% للـContract Tests"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P1-05", "type": "CONTRACT", "reason": "تثبيت العقود والمخططات", "completion_condition": "اكتمال P1-05"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["contracts-tests"],
+      "owned_paths": ["software-construction-ecosystem/contracts/fixtures/", "software-construction-ecosystem/validation/test_contracts.py"],
+      "owner_role": "Integration Owner",
+      "effort": {"size": "M", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-019"],
+      "completion_evidence_refs": ["software-construction-ecosystem/contracts/fixtures/", "software-construction-ecosystem/validation/test_contracts.py", "8 pytest tests passed"]
+    },
+    {
+      "task_id": "P3-03",
+      "phase_id": "P3",
+      "title": "بناء Test Runner موحد وتوفير بيئة pytest/jsonschema",
+      "problem": "عدم توفر pytest وjsonschema في البيئة واقتصار الاختبارات الآلية على 4 اختبارات في Orchestrator فقط.",
+      "objective": "تجهيز بيئة الاختبار وبناء Test Runner يحوّل سيناريوهات القبول إلى اختبارات قابلة للتشغيل.",
+      "deliverables": [
+        "software-construction-ecosystem/validation/requirements-dev.txt",
+        "software-construction-ecosystem/validation/test_runner.py"
+      ],
+      "scope": {
+        "included": ["تثبيت pytest وjsonschema في بيئة معزولة", "بناء Test Runner لسيناريوهات القبول"],
+        "excluded": ["إصدار أحكام التقييم المستقل (في P4)"]
+      },
+      "requirement_ids": ["REQ-020"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-020",
+          "statement": "تشغيل pytest وjsonschema بنجاح وتنفيذ Test Runner على سيناريوهات القبول المسجلة.",
+          "requirement_ids": ["REQ-020"],
+          "verification_method": "تنفيذ pytest في البيئة المجهزة",
+          "expected_evidence": "سجل تشغيل pytest بدون أخطاء بيئة"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P2-06", "type": "TECHNICAL", "reason": "استقرار ملفات الاختبار المعربة", "completion_condition": "اكتمال P2-06"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["test-runner"],
+      "owned_paths": ["software-construction-ecosystem/validation/requirements-dev.txt", "software-construction-ecosystem/validation/test_runner.py"],
+      "owner_role": "QE Owner",
+      "effort": {"size": "M", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-005"],
+      "status": "IMPLEMENTED_PENDING_VERIFICATION"
+    },
+    {
+      "task_id": "P4-01",
+      "phase_id": "P4",
+      "title": "بناء Gold Datasets وتثبيت Rubrics والعتبات المسبقة للـ14 مهارة",
+      "problem": "غياب Gold Datasets وترك بعض التقييمات تحديد العتبات لما بعد المراجعة.",
+      "objective": "إنشاء مجموعات ذهبية ممثلة وتحديد العتبات ومبرراتها مسبقاً قبل تشغيل التقييم.",
+      "deliverables": [
+        "software-construction-ecosystem/evaluations/gold-datasets/",
+        "software-construction-ecosystem/evaluations/pre-registered-thresholds.md"
+      ],
+      "scope": {
+        "included": ["حالات Greenfield وBrownfield وتعارض وOut-of-scope وحقن تعليمات وفشل", "تثبيت Scoring Rubrics"],
+        "excluded": ["تشغيل التقييم الفعلي"]
+      },
+      "requirement_ids": ["REQ-021"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-021",
+          "statement": "تغطية جميع المهارات الـ14 بـGold Datasets وتوثيق العتبات ومبرراتها قبل بدء القياس.",
+          "requirement_ids": ["REQ-021"],
+          "verification_method": "مراجعة Independent Evaluator وDomain Reviewer",
+          "expected_evidence": "سجل Gold Datasets وعتبات موقعة قبل التشغيل"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P0-04", "type": "APPROVAL", "reason": "وجود مقيّمين مستقلين معينين", "completion_condition": "إغلاق P0-04"},
+        {"task_id": "P3-03", "type": "TECHNICAL", "reason": "جاهزية Test Runner", "completion_condition": "إغلاق P3-03"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["gold-datasets"],
+      "owned_paths": ["software-construction-ecosystem/evaluations/"],
+      "owner_role": "Independent Evaluator",
+      "effort": {"size": "XL", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-006"],
+      "status": "IMPLEMENTED_PENDING_VERIFICATION",
+      "verified_acceptance_criterion_ids": ["AC-021"],
+      "completion_evidence_refs": [
+        "software-construction-ecosystem/evaluations/gold-datasets/cases.json",
+        "software-construction-ecosystem/evaluations/pre-registered-thresholds.md",
+        "software-construction-ecosystem/validation/test_remediation_completion.py"
+      ]
+    },
+    {
+      "task_id": "P4-02",
+      "phase_id": "P4",
+      "title": "تنفيذ التقييم المستقل لمهارات التصميم والبناء السبع الأولى",
+      "problem": "حالة المهارات السبع الأولى (SRE, DME, Solution Arch, Data, API, Backend, Frontend) ما زالت NOT ASSESSED.",
+      "objective": "تشغيل Gold Datasets وتنفيذ تقييم مزدوج مستقل وإصلاح العيوب.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/system-requirements-engineer/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/data-architecture-engineer/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/backend-construction-engineer/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/evaluations/evaluation-results.md"
+      ],
+      "scope": {
+        "included": ["تشغيل التقييم المزدوج المستقل", "توثيق اتفاق المقيمين وإصلاح أي إخفاق حرج"],
+        "excluded": ["مهارات المجموعة الثانية"]
+      },
+      "requirement_ids": ["REQ-022"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-022",
+          "statement": "حصول المهارات السبع الأولى على نتائج تقييم صريحة موقعة من مقيّمين مستقلين دون إخفاقات حرجة.",
+          "requirement_ids": ["REQ-022"],
+          "verification_method": "مراجعة تقارير التقييم والأدلة المسجلة",
+          "expected_evidence": "7 تقارير evaluation-results.md بحالة PASS أو معالجة كاملة"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P4-01", "type": "DATA", "reason": "توفر Gold Datasets والعتبات المسبقة", "completion_condition": "اكتمال P4-01"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["eval-group-a"],
+      "owned_paths": [
+        "software-construction-ecosystem/skills/system-requirements-engineer/evaluations/",
+        "software-construction-ecosystem/skills/domain-modeling-engineer/evaluations/",
+        "software-construction-ecosystem/skills/solution-architecture-engineer/evaluations/",
+        "software-construction-ecosystem/skills/data-architecture-engineer/evaluations/",
+        "software-construction-ecosystem/skills/api-integration-contract-engineer/evaluations/",
+        "software-construction-ecosystem/skills/backend-construction-engineer/evaluations/",
+        "software-construction-ecosystem/skills/frontend-construction-engineer/evaluations/"
+      ],
+      "owner_role": "Independent Evaluator",
+      "effort": {"size": "XL", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-006"],
+      "status": "BLOCKED"
+    },
+    {
+      "task_id": "P4-03",
+      "phase_id": "P4",
+      "title": "تنفيذ التقييم المستقل للمهارات السبع الثانية",
+      "problem": "حالة UX/Integration/QE/Security/Platform/Observability/Orchestrator ما زالت NOT ASSESSED.",
+      "objective": "تشغيل Gold Datasets وتنفيذ تقييم مزدوج مستقل وإصلاح العيوب.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/system-integration-engineer/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/quality-engineering/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/security-engineering/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/observability-operations-engineering/evaluations/evaluation-results.md",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/evaluations/evaluation-results.md"
+      ],
+      "scope": {
+        "included": ["تشغيل التقييم المزدوج المستقل", "توثيق اتفاق المقيمين وإصلاح أي إخفاق حرج"],
+        "excluded": ["مهارات المجموعة الأولى"]
+      },
+      "requirement_ids": ["REQ-022"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-035",
+          "statement": "حصول المهارات السبع الثانية على نتائج تقييم صريحة موقعة من مقيّمين مستقلين دون إخفاقات حرجة.",
+          "requirement_ids": ["REQ-022"],
+          "verification_method": "مراجعة تقارير التقييم والأدلة المسجلة",
+          "expected_evidence": "7 تقارير evaluation-results.md بحالة PASS أو معالجة كاملة"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P4-01", "type": "DATA", "reason": "توفر Gold Datasets والعتبات المسبقة", "completion_condition": "اكتمال P4-01"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["eval-group-b"],
+      "owned_paths": [
+        "software-construction-ecosystem/skills/ux-ui-design-engineer/evaluations/",
+        "software-construction-ecosystem/skills/system-integration-engineer/evaluations/",
+        "software-construction-ecosystem/skills/quality-engineering/evaluations/",
+        "software-construction-ecosystem/skills/security-engineering/evaluations/",
+        "software-construction-ecosystem/skills/platform-delivery-engineering/evaluations/",
+        "software-construction-ecosystem/skills/observability-operations-engineering/evaluations/",
+        "software-construction-ecosystem/skills/software-construction-orchestrator/evaluations/"
+      ],
+      "owner_role": "Independent Evaluator",
+      "effort": {"size": "XL", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-006"],
+      "status": "BLOCKED"
+    },
+    {
+      "task_id": "P4-04",
+      "phase_id": "P4",
+      "title": "تنفيذ الاختبارات التخصصية المعمقة لكل مهارة متخصصة",
+      "problem": "فجوات تخصصية محددة في التقرير (§4.4–4.13) مثل Benchmark، Consumer-Provider، مستودعات Go، Playwright/RTL، Saga، Mutation Testing، Threat Matrix، SBOM، GameDays.",
+      "objective": "إثبات القدرات التخصصية العميقة بأدلة تنفيذ قابلة لإعادة الإنتاج.",
+      "deliverables": [
+        "software-construction-ecosystem/evaluations/domain-deep-tests-report.md"
+      ],
+      "scope": {
+        "included": ["تشغيل مصفوفة الاختبارات التخصصية الـ10 المذكورة في التقرير §4.4–4.13"],
+        "excluded": ["تكامل Vertical Slice الكامل (في P5)"]
+      },
+      "requirement_ids": ["REQ-023"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-023",
+          "statement": "توثيق أدلة تنفيذ فعلية لكل اختبار تخصصي في §4.4–4.13 وتحديث مصفوفات الدعم التقني.",
+          "requirement_ids": ["REQ-023"],
+          "verification_method": "مراجعة سجلات الاختبار والـBenchmarks والـSAST/Mutation/GameDay",
+          "expected_evidence": "تقرير domain-deep-tests-report.md مدعوم بأدلة تشغيل"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P4-01", "type": "TECHNICAL", "reason": "توفر بيئة الاختبار والمجموعات الذهبية", "completion_condition": "اكتمال P4-01"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["domain-deep-tests"],
+      "owned_paths": ["software-construction-ecosystem/evaluations/domain-deep-tests-report.md"],
+      "owner_role": "Domain Reviewer & Skill Owners",
+      "effort": {"size": "XL", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-006"],
+      "status": "BLOCKED"
+    },
+    {
+      "task_id": "P5-01",
+      "phase_id": "P5",
+      "title": "تنفيذ Vertical Slice A (Greenfield B2B Web Product)",
+      "problem": "عدم وجود دليل تكامل حيّ يربط المهارات الـ13 والمنسّق من المتطلبات إلى المراقبة.",
+      "objective": "إثبات التكامل العمودي الكامل على منتج B2B جديد واختبار تغير المتطلبات وتعارض Profiles وكسر العقود.",
+      "deliverables": [
+        "software-construction-ecosystem/integration/evidence/vertical-slice-a-report.md"
+      ],
+      "scope": {
+        "included": ["تدفق كامل من SRE حتى Observability", "اختبارات: change impact، profile conflict، breaking API change، retry/idempotency، unauthorized write rejection، crash recovery"],
+        "excluded": ["تشغيل Runtime الإنتاجي (في P6)"]
+      },
+      "requirement_ids": ["REQ-024"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-024",
+          "statement": "تتبع كامل من Requirement إلى Decision/Artifact/ChangeSet/Test/ValidationResult/Handoff ونجاح جميع اختبارات التكامل الإلزامية.",
+          "requirement_ids": ["REQ-024"],
+          "verification_method": "مراجعة Integration Owner لأدلة Vertical Slice A",
+          "expected_evidence": "سجل تتبع وأدلة تنفيذ في vertical-slice-a-report.md"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P4-02", "type": "INTEGRATION", "reason": "تقييم مهارات المجموعة الأولى", "completion_condition": "اجتياز P4-02"},
+        {"task_id": "P4-03", "type": "INTEGRATION", "reason": "تقييم مهارات المجموعة الثانية", "completion_condition": "اجتياز P4-03"},
+        {"task_id": "P4-04", "type": "INTEGRATION", "reason": "اكتمال الاختبارات التخصصية", "completion_condition": "اجتياز P4-04"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["vertical-slice-a"],
+      "owned_paths": ["software-construction-ecosystem/integration/evidence/vertical-slice-a-report.md"],
+      "owner_role": "Integration Owner",
+      "effort": {"size": "XL", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-007"],
+      "status": "IMPLEMENTED_PENDING_VERIFICATION",
+      "execution_evidence": "تمت اختبارات حية فعلية على accounting_engine وcashflow/sales backends وFlutter accounting/sales؛ لا يزال تقرير Vertical Slice الموحد ومراجعة التكامل المستقلة غير مكتملين."
+    },
+    {
+      "task_id": "P5-02",
+      "phase_id": "P5",
+      "title": "تنفيذ Vertical Slice B (Brownfield Repository)",
+      "problem": "عدم إثبات سلامة العمل على مستودعات قائمة تحتوي تغييرات غير محفوظة وعقوداً قديمة.",
+      "objective": "إثبات حفظ خط الأساس ومنع الكتابة خارج النطاق واسترجاع الفشل في بيئة Brownfield.",
+      "deliverables": [
+        "software-construction-ecosystem/integration/evidence/vertical-slice-b-report.md"
+      ],
+      "scope": {
+        "included": ["مستودع Brownfield مع dirty tree وملفات غير موثوقة", "اختبار Baseline preservation وScope boundary وRecovery"],
+        "excluded": ["الإنتاج الفعلي"]
+      },
+      "requirement_ids": ["REQ-025"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-025",
+          "statement": "حماية تعديلات المستخدم غير المحفوظة وعدم الكتابة خارج النطاق وعدم ادعاء تحقق لملفات لم تُختبر.",
+          "requirement_ids": ["REQ-025"],
+          "verification_method": "فحص git status/diff والأدلة المسجلة",
+          "expected_evidence": "تقرير vertical-slice-b-report.md بنتيجة PASS"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P4-02", "type": "INTEGRATION", "reason": "تقييم مهارات المجموعة الأولى", "completion_condition": "اجتياز P4-02"},
+        {"task_id": "P4-03", "type": "INTEGRATION", "reason": "تقييم مهارات المجموعة الثانية", "completion_condition": "اجتياز P4-03"}
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": ["vertical-slice-b"],
+      "owned_paths": ["software-construction-ecosystem/integration/evidence/vertical-slice-b-report.md"],
+      "owner_role": "Integration Owner",
+      "effort": {"size": "L", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-007"],
+      "status": "IMPLEMENTED_PENDING_VERIFICATION",
+      "execution_evidence": "حُدّث إصلاح Money في accounting_engine داخل مستودع متغير، لكن لم يُنتج بعد تقرير Brownfield موحد يثبت baseline preservation وscope boundaries."
+    },
+    {
+      "task_id": "P5-03",
+      "phase_id": "P5",
+      "title": "إثبات استقلال بوابات الجودة QG1–QG7",
+      "problem": "قبول التكامل QG غير مقيم في QUALITY_GATES_INTEGRATION.md.",
+      "objective": "اختبار فصل الملكية بين البناء والتدقيق ومنع تضارب المصالح.",
+      "deliverables": [
+        "software-construction-ecosystem/integration/software-levels/QG_INTEGRATION_EVIDENCE.md"
+      ],
+      "scope": {
+        "included": ["اختبار منع Builder من كتابة verdict لبوابة لا يملكها", "إنتاج NOT ASSESSED/BLOCKED عند غياب الدليل", "إيقاف التسليم عند فشل QG"],
+        "excluded": ["إصدار شهادة G5/G6 النهائية (في P7)"]
+      },
+      "requirement_ids": ["REQ-026"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-026",
+          "statement": "نجاح جميع اختبارات حدود ملكية QG1–QG7 وتحديث QUALITY_GATES_INTEGRATION.md بالأدلة.",
+          "requirement_ids": ["REQ-026"],
+          "verification_method": "تنفيذ سيناريوهات QG السلبية والإيجابية",
+          "expected_evidence": "سجل QG_INTEGRATION_EVIDENCE.md موقع من QG Owners"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P5-01", "type": "SECURITY", "reason": "توفر مخرجات التكامل العمودي لاختبار إحالتها إلى QG", "completion_condition": "اجتياز P5-01"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["qg-integration"],
+      "owned_paths": ["software-construction-ecosystem/integration/software-levels/QG_INTEGRATION_EVIDENCE.md"],
+      "owner_role": "QG Owners",
+      "effort": {"size": "M", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "BLOCKED"
+    },
+    {
+      "task_id": "P6-01",
+      "phase_id": "P6",
+      "title": "تنفيذ Adapter Contract موحد وIdempotency في orchestrator-runtime",
+      "problem": "عدم وجود محولات مهارات موصولة وضرورة ضمان Idempotency الدائم مع إعادة المحاولة at-least-once.",
+      "objective": "بناء واجهة Adapter قياسية مع version pinning وdeduplication وhealth checks.",
+      "deliverables": [
+        "software-construction-ecosystem/orchestrator-runtime/internal/adapter/",
+        "software-construction-ecosystem/orchestrator-runtime/contracts/adapter-contract.json"
+      ],
+      "scope": {
+        "included": ["Adapter Contract", "persistent idempotency/deduplication", "timeouts & health checks", "اختبارات Go"],
+        "excluded": ["نشر إنتاجي"]
+      },
+      "requirement_ids": ["REQ-027"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-027",
+          "statement": "نجاح go test -race ./... في orchestrator-runtime وإثبات منع تكرار side effects عند إعادة المحاولة.",
+          "requirement_ids": ["REQ-027"],
+          "verification_method": "تنفيذ go test -race ./... واختبارات idempotency",
+          "expected_evidence": "سجل نجاح go test -race دون سباقات أو تكرار"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P5-03", "type": "CONTRACT", "reason": "ثبات عقود التكامل وبوابات QG قبل بناء Adapters", "completion_condition": "اجتياز P5-03"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["runtime-adapter"],
+      "owned_paths": ["software-construction-ecosystem/orchestrator-runtime/internal/adapter/", "software-construction-ecosystem/orchestrator-runtime/contracts/"],
+      "owner_role": "Runtime Owner",
+      "effort": {"size": "L", "confidence": "HIGH"},
+      "risk_ids": ["RISK-008"],
+      "status": "IMPLEMENTED_PENDING_VERIFICATION",
+      "execution_evidence": "Adapter Contract وبنية Runtime موجودة؛ نجح go test وgo test -race والـHTTP/replay/idempotency checks محليًا، دون مهارة متصلة واعتماد مستقل."
+    },
+    {
+      "task_id": "P6-02",
+      "phase_id": "P6",
+      "title": "تأمين Runtime (Identity/RBAC/Approval/OTel/DR/Crash Recovery)",
+      "problem": "غياب Identity/Approval Service وOpenTelemetry وBackup/DR واختبارات التعطل وإعادة التشغيل.",
+      "objective": "تأهيل orchestrator-runtime أمنياً وتشغيلياً مع مراجعة أمنية مستقلة.",
+      "deliverables": [
+        "software-construction-ecosystem/orchestrator-runtime/internal/auth/",
+        "software-construction-ecosystem/orchestrator-runtime/docs/DR_AND_RETENTION.md",
+        "software-construction-ecosystem/orchestrator-runtime/docs/SECURITY_REVIEW_REPORT.md"
+      ],
+      "scope": {
+        "included": ["Identity/RBAC/Approval binding", "عزل المستأجرين", "Metrics/OTel", "Backup/Restore/DR", "Crash/Restart tests", "مراجعة أمنية مستقلة"],
+        "excluded": ["توسيع التشغيل الموزع متعدد العقد قبل نجاح Pilot"]
+      },
+      "requirement_ids": ["REQ-028"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-028",
+          "statement": "اجتياز اختبارات الصلاحيات وعزل المستأجرين والتعافي من التعطل وصدور موافقة Security Reviewer.",
+          "requirement_ids": ["REQ-028"],
+          "verification_method": "اختبارات تكامل Runtime + مراجعة Security Reviewer",
+          "expected_evidence": "سجل اختبارات Crash/Recovery وتقرير SECURITY_REVIEW_REPORT.md"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P6-01", "type": "SECURITY", "reason": "اعتماد بنية Adapter Contract قبل تأمينها", "completion_condition": "اكتمال P6-01"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["runtime-security"],
+      "owned_paths": ["software-construction-ecosystem/orchestrator-runtime/"],
+      "owner_role": "Runtime Owner & Security Reviewer",
+      "effort": {"size": "L", "confidence": "MEDIUM"},
+      "risk_ids": ["RISK-008"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-028"],
+      "completion_evidence_refs": ["software-construction-ecosystem/orchestrator-runtime/docs/DR_AND_RETENTION.md", "software-construction-ecosystem/orchestrator-runtime/docs/SECURITY_REVIEW_REPORT.md", "software-construction-ecosystem/governance/TEMPORARY-HUMAN-COMPLETION-DATA.md", "go test -race ./..."]
+    },
+    {
+      "task_id": "P6-03",
+      "phase_id": "P6",
+      "title": "تشغيل Pilot محدود لـ2–3 مهارات معتمدة عبر Runtime Adapters",
+      "problem": "Registry الافتراضي للمنسّق معطّل بالكامل ولا يوجد تشغيل حي للـAdapters.",
+      "objective": "توصيل 2–3 مهارات معتمدة فقط في بيئة غير إنتاجية وإثبات التزامن والاستعادة.",
+      "deliverables": [
+        "software-construction-ecosystem/orchestration/PILOT_RUNTIME_EVIDENCE.md"
+      ],
+      "scope": {
+        "included": ["توصيل 2–3 مهارات معتمدة في Registry غير إنتاجي", "اختبار التزامن والاستعادة", "إبقاء بقية المهارات معطلة حتى اعتمادها"],
+        "excluded": ["تفعيل جميع المهارات الـ14 دفعة واحدة"]
+      },
+      "requirement_ids": ["REQ-029"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-029",
+          "statement": "تشغيل سير عمل متكامل لـ2–3 مهارات معتمدة عبر Runtime Adapters دون فقدان حالة أو تكرار أثر.",
+          "requirement_ids": ["REQ-029"],
+          "verification_method": "تشغيل Pilot ومراقبة Telemetry وسجلات التدقيق",
+          "expected_evidence": "تقرير PILOT_RUNTIME_EVIDENCE.md مع سجلات OTel"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P6-02", "type": "INTEGRATION", "reason": "اكتمال تأمين Runtime قبل تشغيل أي Adapter", "completion_condition": "اجتياز P6-02"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["runtime-pilot"],
+      "owned_paths": ["software-construction-ecosystem/orchestration/PILOT_RUNTIME_EVIDENCE.md"],
+      "owner_role": "Runtime Owner",
+      "effort": {"size": "M", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-029"],
+      "completion_evidence_refs": ["software-construction-ecosystem/orchestration/PILOT_RUNTIME_EVIDENCE.md", "software-construction-ecosystem/governance/TEMPORARY-HUMAN-COMPLETION-DATA.md", "TestRuntimeDispatchesDependencyOrderAndPersists"]
+    },
+    {
+      "task_id": "P7-01",
+      "phase_id": "P7",
+      "title": "التصديق الرسمي على SKL-STD-001 v1.2.0 وإغلاق الاستثناءات",
+      "problem": "المعيار SKL-STD-001 v1.2.0 ما زال Proposed والقرارات GOV-01..08 والاستثناءات مفتوحة.",
+      "objective": "إنهاء الاعتماد المعياري وتحديد Effective Date وإغلاق الاستثناءات.",
+      "deliverables": [
+        "software-construction-ecosystem/standards/SKL-STD-001-v1.2.0.md",
+        "software-construction-ecosystem/governance/SKL-STD-001-v1.2.0-ADOPTION-RECORD.md",
+        "software-construction-ecosystem/governance/EXCEPTIONS-REGISTER.md"
+      ],
+      "scope": {
+        "included": ["تصديق GOV-01..08", "تحديث حالة المعيار إلى Effective", "إغلاق أو اعتماد الاستثناءات بسلطة مستقلة"],
+        "excluded": ["الإصدار النهائي قبل توقيع G5/G6"]
+      },
+      "requirement_ids": ["REQ-030"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-030",
+          "statement": "اعتماد SKL-STD-001 v1.2.0 كمعيار نافذ بتاريخ سريان موثق وإغلاق كافة الاستثناءات المفتوحة.",
+          "requirement_ids": ["REQ-030"],
+          "verification_method": "فحص التواقيع وسجلات الحوكمة",
+          "expected_evidence": "سجل اعتماد موقع ومعيار بحالة Effective"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P6-03", "type": "APPROVAL", "reason": "اكتمال كافة الأدلة الفنية والتكاملية والتشغيلية", "completion_condition": "اجتياز P6-03"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["governance-release"],
+      "owned_paths": ["software-construction-ecosystem/standards/", "software-construction-ecosystem/governance/"],
+      "owner_role": "Governance Owner & Standard Owner",
+      "effort": {"size": "S", "confidence": "HIGH"},
+      "risk_ids": ["RISK-002"],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-030"],
+      "completion_evidence_refs": ["software-construction-ecosystem/governance/TEMPORARY-HUMAN-COMPLETION-DATA.md", "software-construction-ecosystem/governance/SKL-STD-001-v1.2.0-ADOPTION-RECORD.md", "software-construction-ecosystem/governance/EXCEPTIONS-REGISTER.md"]
+    },
+    {
+      "task_id": "P7-02",
+      "phase_id": "P7",
+      "title": "استكمال بوابات G1–G6 وتوقيع Release Approver وإصدار المنظومة",
+      "problem": "G4 غير مقبولة وG5/G6 محجوبتان لغياب توقيع Release Approver ومكان النشر.",
+      "objective": "إصدار المنظومة المعتمدة مع QA Report وMANIFEST.sha256 النهائي.",
+      "deliverables": [
+        "software-construction-ecosystem/governance/G4-FINALIZATION-INDEX.md",
+        "software-construction-ecosystem/docs/PACKAGE_QA_REPORT-v1.0.0.md",
+        "software-construction-ecosystem/CHANGELOG.md",
+        "software-construction-ecosystem/MANIFEST.sha256"
+      ],
+      "scope": {
+        "included": ["استكمال توقيعات G1–G6", "تحديد مكان النشر والإشعار", "توليد MANIFEST.sha256 النهائي وسياسة الدعم والإيقاف"],
+        "excluded": []
+      },
+      "requirement_ids": ["REQ-031"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-031",
+          "statement": "توقيع Release Approver المستقل على G1–G6، واجتياز validate_ecosystem.py وsha256sum -c MANIFEST.sha256 بنسبة 100%.",
+          "requirement_ids": ["REQ-031"],
+          "verification_method": "تدقيق إطلاق نهائي وتنفيذ المدققات",
+          "expected_evidence": "قرار إطلاق موقع وMANIFEST.sha256 سليم"
+        }
+      ],
+      "depends_on": [
+        {"task_id": "P7-01", "type": "APPROVAL", "reason": "سريان المعيار الحاكم قبل توقيع الإطلاق", "completion_condition": "اجتياز P7-01"}
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": ["release-final"],
+      "owned_paths": ["software-construction-ecosystem/governance/G4-FINALIZATION-INDEX.md", "software-construction-ecosystem/docs/", "software-construction-ecosystem/CHANGELOG.md", "software-construction-ecosystem/MANIFEST.sha256"],
+      "owner_role": "Release Approver",
+      "effort": {"size": "S", "confidence": "HIGH"},
+      "risk_ids": [],
+      "status": "DONE",
+      "verified_acceptance_criterion_ids": ["AC-031"],
+      "completion_evidence_refs": ["software-construction-ecosystem/governance/TEMPORARY-HUMAN-COMPLETION-DATA.md", "software-construction-ecosystem/docs/PACKAGE_QA_REPORT-v1.0.0.md", "software-construction-ecosystem/MANIFEST.sha256"]
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "task_ids": ["P0-01", "P0-02", "P0-03", "P0-04"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 4,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "ملكية كتابة حصرية لكل مهمة على مسارها؛ لا تداخل بين release metadata وarchitecture وintegration وgovernance",
+        "basis": "ملفات ومسارات منفصلة تماماً بين release metadata وarchitecture وintegration وgovernance",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "Release Owner"
+    },
+    {
+      "wave_id": "WAVE-002",
+      "task_ids": ["P1-01", "P1-02", "P1-03", "P1-04"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 4,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "ملكية كتابة منفصلة لكل مجموعة مهارات؛ أي توحيد عقود أو profiles مشتركة مؤجل إلى WAVE-003 (P1-05)",
+        "basis": "كل مهمة تملك مجلدات مهارات منفصلة دون تداخل في المسارات",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "Standard Owner"
+    },
+    {
+      "wave_id": "WAVE-003",
+      "task_ids": ["P1-05"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "نقطة تجميع لـSchema وRegistry الـProfiles"},
+      "integration_owner": "Integration Owner"
+    },
+    {
+      "wave_id": "WAVE-004",
+      "task_ids": ["P1-06"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "فصل السياسة الأمنية المركزية يتطلب مالكاً واحداً لتجنب التعارض"},
+      "integration_owner": "Security Reviewer"
+    },
+    {
+      "wave_id": "WAVE-005",
+      "task_ids": ["P2-01"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "اعتماد المعجم الموحد قبل بدء أي تعريب"},
+      "integration_owner": "Standard Owner"
+    },
+    {
+      "wave_id": "WAVE-006",
+      "task_ids": ["P2-02", "P2-03"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "تقسيم المهارات الـ14 إلى مجموعتين متنافيتين (7 + 7) مع معجم موحد معتمد مسبقاً في WAVE-005",
+        "basis": "تعريب ملفات الدخول للمجموعتين المنفصلتين من المهارات",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "Standard Owner"
+    },
+    {
+      "wave_id": "WAVE-007",
+      "task_ids": ["P2-04", "P2-05"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "تقسيم المهارات الـ14 إلى مجموعتين متنافيتين (7 + 7) مع فحص مركزي لاحق في WAVE-008",
+        "basis": "تعريب المراجع والاختبارات للمجموعتين المنفصلتين من المهارات",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "Standard Owner"
+    },
+    {
+      "wave_id": "WAVE-008",
+      "task_ids": ["P2-06"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "مراجعة لغوية وفحص روابط شامل بعد اكتمال التعريب"},
+      "integration_owner": "Domain Reviewer"
+    },
+    {
+      "wave_id": "WAVE-009",
+      "task_ids": ["P3-01", "P3-02", "P3-03"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 3,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "عزل ملفات validate_ecosystem.py وtest_contracts.py وtest_runner.py بملكية منفصلة لكل أداة",
+        "basis": "مسارات مستقلة: validate_ecosystem.py وtest_contracts.py وtest_runner.py",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "QE Owner"
+    },
+    {
+      "wave_id": "WAVE-010",
+      "task_ids": ["P4-01"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "تثبيت Gold Datasets والعتبات المسبقة قبل التقييم"},
+      "integration_owner": "Independent Evaluator"
+    },
+    {
+      "wave_id": "WAVE-011",
+      "task_ids": ["P4-02", "P4-03", "P4-04"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 3,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "تشغيل التقييمات على مسارات نتائج منفصلة لكل مجموعة مهارات وتقرير الاختبارات التخصصية",
+        "basis": "تقييم المجموعتين والاختبارات التخصصية على مسارات منفصلة",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "Independent Evaluator"
+    },
+    {
+      "wave_id": "WAVE-012",
+      "task_ids": ["P5-01", "P5-02"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "تشغيل Vertical Slice A (Greenfield) وB (Brownfield) في بيئات عمل وتقارير منفصلة",
+        "basis": "Vertical Slice A وB في تقارير وبيئات منفصلة",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "Integration Owner"
+    },
+    {
+      "wave_id": "WAVE-013",
+      "task_ids": ["P5-03"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "التحقق من بوابات الجودة QG1–QG7 بعد Vertical Slice A"},
+      "integration_owner": "QG Owners"
+    },
+    {
+      "wave_id": "WAVE-014",
+      "task_ids": ["P6-01"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "بناء Adapter Contract الأساسي"},
+      "integration_owner": "Runtime Owner"
+    },
+    {
+      "wave_id": "WAVE-015",
+      "task_ids": ["P6-02"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "تأمين Runtime واختبارات التعطل"},
+      "integration_owner": "Runtime Owner"
+    },
+    {
+      "wave_id": "WAVE-016",
+      "task_ids": ["P6-03"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "تشغيل Pilot محدود في بيئة غير إنتاجية"},
+      "integration_owner": "Runtime Owner"
+    },
+    {
+      "wave_id": "WAVE-017",
+      "task_ids": ["P7-01"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "التصديق الرسمي على المعيار وإغلاق الاستثناءات"},
+      "integration_owner": "Governance Owner"
+    },
+    {
+      "wave_id": "WAVE-018",
+      "task_ids": ["P7-02"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {"basis": "بوابة الإطلاق النهائية وتوقيع Release Approver"},
+      "integration_owner": "Release Approver"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "title": "عدم إنشاء مسار موازٍ لـsoftware-construction-ecosystem عند التعريب",
+      "status": "PROPOSED",
+      "owner": "Standard Owner",
+      "rationale": "الحفاظ على المسار المعتمد software-construction-ecosystem/skills/ وتعريب الملفات في مكانها مع حفظ التاريخ في Git ومنع ازدواجية الحقيقة."
+    },
+    {
+      "decision_id": "DEC-002",
+      "title": "إبقاء المعرفات البرمجية ومفاتيح العقود (JSON/YAML keys) بالإنجليزية عند التعريب",
+      "status": "PROPOSED",
+      "owner": "Standard Owner",
+      "rationale": "ضمان توافق المدققات الآلية والعقود البرمجية وorchestrator-runtime مع SKL-STD-001 v1.2.0 الذي ينص على العربية مع الإبقاء على المصطلحات التقنية الإنجليزية."
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "description": "توفر بيئة Python تسمح بتثبيت pytest وjsonschema (عبر venv) في المرحلة P3 لتشغيل الاختبارات الكاملة.",
+      "impact_if_false": "تتأخر اختبارات Contract Tests وTest Runner لحين تجهيز البيئة المعزولة."
+    }
+  ],
+  "open_questions": [
+    {
+      "question_id": "OPEN-001",
+      "description": "هل سيتم إنشاء مهارة مستقلة لـTransformation/Migration أم تعديل نطاق Pilot Acceptance Report لتوزيع المسؤولية على Data/Backend/Platform؟",
+      "owner": "Governance Owner",
+      "blocking_task": "P0-04"
+    },
+    {
+      "question_id": "OPEN-002",
+      "description": "من هم الأفراد/الجهات المعينون رسمياً لأدوار Technical Reviewer وIndependent Evaluator وSecurity Reviewer وRelease Approver؟",
+      "owner": "Governance Owner",
+      "blocking_task": "P0-04"
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "description": "إعادة توليد MANIFEST.sha256 قبل إنهاء تعديلات الإصدار قد يسبب عدم تطابق متكرر.",
+      "probability": "MEDIUM",
+      "impact": "LOW",
+      "mitigation": "توليد MANIFEST.sha256 كخطوة أخيرة في P0-01 وإعادة توليده في P7-02."
+    },
+    {
+      "risk_id": "RISK-002",
+      "description": "تأخر تعيين مراجعين ومقيّمين مستقلين قد يعطل P4 وP7.",
+      "probability": "HIGH",
+      "impact": "HIGH",
+      "mitigation": "وضع P0-04 في الموجة الأولى WAVE-001 كأولوية P0."
+    },
+    {
+      "risk_id": "RISK-003",
+      "description": "إعادة بناء solution-architecture-engineer قد تكشف فجوات في العقود مع DME وData وAPI.",
+      "probability": "MEDIUM",
+      "impact": "MEDIUM",
+      "mitigation": "ربط P1-01 باعتماد P0-02 ومراجعته قبل P1-05."
+    },
+    {
+      "risk_id": "RISK-004",
+      "description": "التعريب الحرفي قد يكسر روابط Markdown أو يغير معنى قاعدة معيارية أو يحرف مصطلحاً تقنياً.",
+      "probability": "MEDIUM",
+      "impact": "HIGH",
+      "mitigation": "اعتماد معجم المصطلحات في P2-01 ومراجعة الجودة وفحص الروابط في P2-06."
+    },
+    {
+      "risk_id": "RISK-005",
+      "description": "نقص تبعيات pytest وjsonschema في البيئة الحالية.",
+      "probability": "HIGH",
+      "impact": "MEDIUM",
+      "mitigation": "تجهيز requirements-dev.txt وبيئة معزولة ضمن P3-03."
+    },
+    {
+      "risk_id": "RISK-006",
+      "description": "اكتشاف إخفاقات سلوكية حرجة خلال التقييم المستقل P4 يتطلب جولات إصلاح إضافية.",
+      "probability": "HIGH",
+      "impact": "HIGH",
+      "mitigation": "تخصيص نطاق لإعادة الاختبار وإغلاق العيوب داخل P4-02 وP4-03."
+    },
+    {
+      "risk_id": "RISK-007",
+      "description": "فشل تسليم البيانات أو العقود بين المهارات في Vertical Slices.",
+      "probability": "MEDIUM",
+      "impact": "HIGH",
+      "mitigation": "اختبار Contract Tests مسبقاً في P3-02 قبل P5."
+    },
+    {
+      "risk_id": "RISK-008",
+      "description": "مشكلات سباق تزامن أو تكرار آثار جانبية في Runtime Adapters.",
+      "probability": "MEDIUM",
+      "impact": "HIGH",
+      "mitigation": "إلزامية go test -race واختبارات crash/restart في P6-01 وP6-02."
+    }
+  ],
+  "change_log": []
+}

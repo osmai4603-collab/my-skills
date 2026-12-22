@@ -31,3 +31,10 @@ Profiles represent independent dimensions and may be composed only through an ex
 ## Validation status
 
 All Profiles are draft definitions. Do not report any as operationally supported until the skill evaluation plan has executed compatible, incompatible and edge-case compositions with evidence.
+
+## Declared support matrix (P1-03)
+
+- **Language/runtime (declared):** Go (primary). Other runtimes (Node/Python/Java/etc.) = NOT ASSESSED / unsupported until evaluated.
+- **Architecture:** modular monolith / service-based (as declared profiles only).
+- **DB interaction:** via approved contracts/migrations owned by Data Architecture; no direct prod mutation.
+- Any undeclared stack => `profile-not-determined` / NOT SUPPORTED.

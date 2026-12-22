@@ -1,0 +1,15 @@
+{
+  "profile_id": "software-construction.transformation-migration.profile.legacy-cutover",
+  "version": "0.1.0",
+  "status": "draft",
+  "assessment": "NOT_ASSESSED",
+  "dimension": "lifecycle",
+  "constraints": [
+    "cutover-window",
+    "fallback-plan",
+    "data-reconciliation",
+    "approval-gate"
+  ],
+  "incompatible_with": [],
+  "notes": "Candidate profile for DEC-003; NOT ASSESSED."
+}

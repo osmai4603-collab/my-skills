@@ -6,7 +6,7 @@
 
 The skill owns the system requirements knowledge product: Requirement records, Requirements Baseline, acceptance criteria, decision/assumption/open-question logs and traceability. This is distinct from domain modeling, architecture, UX, API/data design, security-control design and testing. Its independent value is the cross-domain translation of stakeholder intent into verifiable system obligations and controlled baseline evolution.
 
-## Primary archetype
+## النمط الأساسي (Archetype)
 
 `Design / Specification`. No secondary archetype is declared. Machine-readable JSON is a representation of a specification artifact, not executable construction.
 

@@ -58,7 +58,6 @@ Use `Exclusive`, `Shared Context`, `Primary + Contributing`, `Referral`, `Gap` o
 
 Canonical namespace IDs are used for new skills. The three initial pilot slugs retain their original identifiers for compatibility until a separately approved ID migration is performed.
 
-
 ## 0.3.0 — Additional overlap decisions
 
 | Concern | Accountable owner | Contributor | Boundary decision | Escalation condition |
@@ -72,7 +71,6 @@ Canonical namespace IDs are used for new skills. The three initial pilot slugs r
 | Telemetry and operational runbooks | Observability & Operations Engineering | Backend, Frontend, Integration, Platform | Observability owns telemetry/runbook assets; service owners approve SLOs and incident authority. | Production operation or QG-5 verdict requested. |
 
 The canonical observability skill slug is `observability-operations-engineering`. `observability-reliability-engineering` is a superseded draft label, not an additional skill.
-
 
 ## 6. Orchestrator contract boundary
 

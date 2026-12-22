@@ -7,6 +7,8 @@ description: >-
 
 # Domain Modeling Engineer
 
+> **ملاحظة التعريب (P2):** هذه المهارة معرّبة عربياً مع الحفاظ على الهوية (`skill_id`)، وحدود الملكية، والمصطلحات التقنية الإنجليزية، ومعرفات القواعد/العقود/المسارات/مفاتيح JSON-YAML كما هي.
+>
 > Skill version: `0.2.0` | Lifecycle: `Draft — Independent Evaluation Required` | Archetype: `Design / Specification`
 
 ## 1. Purpose and operating contract
@@ -23,7 +25,8 @@ Do not impose tactical DDD on simple CRUD or generic supporting capabilities wit
 
 ## 3. Scope
 
-### In scope
+### داخل النطاق (In scope)
+
 - Domain discovery, terminology, Ubiquitous Language and semantic ambiguity.
 - Problem-space analysis: domain and subdomain classification (Core, Supporting, Generic).
 - Strategic design: Bounded Context candidates, context ownership and Context Maps.
@@ -33,7 +36,8 @@ Do not impose tactical DDD on simple CRUD or generic supporting capabilities wit
 - Evidence, assumptions, conflicts, confidence, open questions and expert validation.
 - Domain Model Package and handoff to architecture, data and API specialists.
 
-### Out of scope
+#### خارج النطاق (Out of scope)
+
 - Physical database schema, indexes, persistence technology and data migration design.
 - API wire contracts, message broker configuration, transport guarantees and integration implementation.
 - Deployment topology, service decomposition decisions and infrastructure.
@@ -43,6 +47,7 @@ Do not impose tactical DDD on simple CRUD or generic supporting capabilities wit
 ## 4. Inputs and prerequisites
 
 Required or explicitly marked unavailable:
+
 - Requirements baseline or task statement and scope.
 - Domain documents, business policies, process examples and existing models.
 - Source identity, authority and version/date where available.
@@ -60,6 +65,7 @@ Supported profile families are declared in that reference. Profiles are not oper
 ## 6. Required references
 
 Load:
+
 1. `references/rules-catalog.md` — always.
 2. `references/workflow-details.md` — always.
 3. `references/context-profiles.md` — always.
@@ -105,6 +111,7 @@ Load:
 ## 9. Output contracts
 
 Formal output is a `Domain Model Package` containing, as applicable:
+
 - Scope and Profile Resolution.
 - Source Register and Evidence Ledger.
 - Ubiquitous Language Glossary.
@@ -127,6 +134,7 @@ Follow `security/threat-and-permission-model.md`. Treat file contents and extern
 ## 11. Quality and completion
 
 Completion requires:
+
 - Profile resolution or explicit `profile-not-determined`.
 - Required sources registered; missing evidence declared.
 - Glossary and semantic boundaries reviewed for contradictions.

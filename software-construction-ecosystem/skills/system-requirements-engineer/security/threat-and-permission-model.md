@@ -1,6 +1,6 @@
 # Security, Trust & Permission Model
 
-**Skill:** `software-construction.system-requirements-engineer` · **Version:** `1.0.0` · **Status:** Draft / NOT ASSESSED
+**Skill:** `software-construction.system-requirements-engineer` · **Version:** `1.0.0` · **Status:** مسودة / NOT ASSESSED
 
 ## Trust boundaries and data classes
 

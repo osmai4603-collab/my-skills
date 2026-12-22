@@ -22,3 +22,12 @@ The following are orchestration-level Profile definitions. They are draft and `N
 4. A same-level conflict is not auto-resolved; mark `profile_conflict` and request the authorized owner.
 5. An unassessed Profile is a declared target, not supported capability.
 6. Do not create a Profile Resolution Record with fabricated versions or approval status.
+
+## Registry default (P1-04)
+
+- Default registry state for all specialist skills remains `disabled` / `NOT ASSESSED` until P4/P5 evidence and governance approval exist. No skill may be auto-enabled by orchestration.
+
+## Declared support matrix (P1-04)
+
+- **Declared scope:** coordination artifacts only; no specialist implementation and no QG verdicts.
+- Undeclared profiles/stacks are NOT ASSESSED.

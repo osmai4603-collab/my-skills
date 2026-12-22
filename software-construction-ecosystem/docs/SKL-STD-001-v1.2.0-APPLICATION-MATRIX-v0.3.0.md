@@ -47,7 +47,6 @@ This matrix traces the six new skill packages to the supplied `SKL-STD-001 v1.2.
 - No skill was operationally tested on a real application repository in this workstream.
 - Structural checks, if passed, do not establish semantic correctness, operational conformance, security approval or production readiness.
 
-
 ## v0.4.0 — Orchestrator application traceability
 
 | Standard clauses | Orchestrator package response | Evidence status |

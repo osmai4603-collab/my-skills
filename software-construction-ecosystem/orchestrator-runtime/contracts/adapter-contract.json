@@ -1,0 +1,30 @@
+{
+  "contract_id": "software-construction.AdapterContract",
+  "contract_version": "1.0.0",
+  "transport": "http",
+  "idempotency": {
+    "header": "X-Idempotency-Key",
+    "scope": "WorkflowRunID + WorkPackageID + AttemptGeneration",
+    "required": true
+  },
+  "timeouts": {
+    "connect_seconds": 5,
+    "request_seconds_field": "timeout_seconds",
+    "default_seconds": 900
+  },
+  "health_checks": [
+    "GET /healthz",
+    "GET /readyz"
+  ],
+  "required_declarations": [
+    "skill_id",
+    "skill_version",
+    "capability_status",
+    "endpoint",
+    "enabled"
+  ],
+  "persistent_deduplication": true,
+  "delivery_model": "at-least-once",
+  "approval_binding_required": true,
+  "sensitive_data_redaction_required": true
+}

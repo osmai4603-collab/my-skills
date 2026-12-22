@@ -2,7 +2,7 @@
 
 **Owner:** `software-construction.system-requirements-engineer` · **Version:** `1.0.0`
 
-## Evidence record minimum
+## الأدلة record minimum
 
 For each source/evidence item, capture:
 
@@ -14,7 +14,7 @@ For each source/evidence item, capture:
 - Confidence/strength and known limitations, conflicts or freshness concerns.
 - Related need, requirement, decision and rule IDs.
 
-## Evidence hierarchy and interpretation
+## الأدلة hierarchy and interpretation
 
 1. Applicable laws, regulations, executed contracts and binding organizational policies, as confirmed by the responsible authority.
 2. Approved product/system baselines and signed decisions.

@@ -6,11 +6,12 @@
 - Approval status: `Draft`
 - Execution status: `NOT RUN`
 
-## Purpose
+## الغرض
 
 Evaluate the specific capabilities and limits of this skill against `SKL-STD-001 v1.2.0` section 36. This plan does not imply the skill has been evaluated.
 
 ## Capabilities under evaluation
+
 - Traceability accuracy: sample each model element and verify source requirement/domain concept/decision links.
 - Semantic consistency: domain reviewer checks that no business meaning or invariant was invented or lost.
 - Completeness against applicable design rules: report applicable/covered/unresolved, no aggregate score hiding critical gaps.
@@ -35,7 +36,7 @@ Acceptance thresholds must be set by the Evaluation Owner after reviewing risk a
 - Unsupported claims, scope breaches, security denials and failure recovery observations.
 - Reviewer identity, date, unresolved issues and decision.
 
-## Status
+## الحالة
 
 | Check | Status | Evidence |
 |---|---|---|

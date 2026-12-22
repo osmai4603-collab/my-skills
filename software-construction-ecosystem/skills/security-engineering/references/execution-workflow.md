@@ -6,7 +6,7 @@
 - **Brownfield Evolution:** discover and preserve current state; identify existing user changes before any write.
 - **Targeted Change:** execute only an authorized Work Package and its explicit change scope.
 
-## Workflow
+## سير العمل
 
 1. Establish authority, system version, data classification and permitted actions; default read-only.
 2. Discover assets, entry points, identities, trust boundaries, dependencies and external integrations.

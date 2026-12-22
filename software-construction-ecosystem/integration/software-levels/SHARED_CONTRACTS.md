@@ -8,7 +8,7 @@
 | Version | `1.0.0` |
 | Status | `Normative` |
 | Date | `2026-12-20` |
-| Normative Basis | `SWL-QG-001` ([SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md)) |
+| Normative Basis | `SWL-QG-001` ([SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md)) |
 
 هذا المستند هو المرجع الحاكم المشترك لجميع مهارات `software-levels/`. أي مهارة بوابة (`QG-1..QG-7`) **MUST** أن تلتزم به دون تعديل محلي متعارض.
 

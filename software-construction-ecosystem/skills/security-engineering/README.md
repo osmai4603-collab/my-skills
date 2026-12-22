@@ -1,19 +1,19 @@
-# Security Engineering
+# مهارة هندسة الأمن (Security Engineering)
 
-**Skill ID:** `software-construction.security-engineering`  
-**Version:** `0.1.0`  
-**Status:** `Draft — Not Approved`  
-**Primary Archetype:** `Design / Specification`  
-**Evaluation:** `NOT ASSESSED`
+- **معرّف المهارة (Skill ID):** `software-construction.security-engineering`  
+- **الإصدار:** `0.1.0`  
+- **الحالة:** `Draft — Not Approved`  
+- **النمط الأساسي (Primary Archetype):** `Design / Specification`  
+- **التقييم:** `NOT ASSESSED`
 
-## Purpose
+## الغرض
 
-Owns threat models, security requirements and control design; may implement approved security-specific shared controls within bounded scope.
+تملك نمذجة التهديدات (Threat Modeling)، ومتطلبات الأمن، وتصميم الضوابط؛ ويمكنها تنفيذ ضوابط أمنية مشتركة معتمدة ضمن نطاق محدود.
 
-## Entry point
+## نقطة الدخول
 
-Read [`SKILL.md`](SKILL.md) first. The `references/` directory contains the rule catalog, execution workflow, Profile registry, source register, ownership boundaries and reference lifecycle. The `security/`, `templates/`, `tests/` and `evaluations/` directories define permissions, output structure, acceptance scenarios and calibration.
+اقرأ [`SKILL.md`](SKILL.md) أولاً. يضم مجلد `references/` كتالوج القواعد، وسير العمل، وسجل Context Profiles، وسجل المصادر، وحدود الملكية، ودورة حياة المراجع. وتحدد مجلدات `security/` و`templates/` و`tests/` و`evaluations/` الصلاحيات، وبنية المخرجات، وسيناريوهات القبول، والمعايرة.
 
-## Important limitation
+## قيد مهم
 
-This package is a specification draft. File creation and structural validation do not establish behavioral correctness, technology support, standard conformance or production readiness.
+هذه الحزمة مسودة مواصفة. إنشاء الملفات والتحقق البنيوي لا يثبت صحة السلوك، ولا دعم التقنيات، ولا المطابقة للمعيار، ولا الجاهزية للإنتاج.

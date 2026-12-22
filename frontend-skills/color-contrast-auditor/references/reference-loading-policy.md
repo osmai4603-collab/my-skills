@@ -13,4 +13,5 @@ Load the minimum needed per stage. Do not issue a verdict before required refere
 | `tests/acceptance-tests.md` | Optional (QA) | When validating skill/package behavior | QA | Expected pass/fail/FP-FN behavior |
 
 ## Missing reference rule
+
 If a required reference or required tool output is missing, mark affected criterion as `Blocked` or `Needs Verification` (state which) and do not guess.

@@ -5,6 +5,8 @@ description: تصميم وإنتاج عقود واجهات وتكامل قابل
 
 # API & Integration Contract Engineer
 
+> **ملاحظة التعريب (P2):** هذه المهارة معرّبة عربياً مع الحفاظ على الهوية (`skill_id`)، وحدود الملكية، والمصطلحات التقنية الإنجليزية، ومعرفات القواعد/العقود/المسارات/مفاتيح JSON-YAML كما هي.
+
 ## 1. Skill Identity
 
 - **Skill ID:** `software-construction.api-integration-contract-engineer`
@@ -39,7 +41,7 @@ When a request belongs to another owner, preserve relevant context and submit a 
 
 امتلاك تعريف wire-level contract للواجهات المتزامنة وغير المتزامنة: العمليات والرسائل والمخططات والأخطاء والأمن المعلن والإصدار والتوافق وأمثلة التبادل، وتسليمها كعقود ذات إصدارات قابلة للتحقق.
 
-### In Scope
+### داخل النطاق
 
 - HTTP REST API contract design and OpenAPI documents
 - Async messaging, event and webhook contracts using AsyncAPI or agreed format
@@ -51,7 +53,7 @@ When a request belongs to another owner, preserve relevant context and submit a 
 - Versioning, compatibility, deprecation and consumer impact policies
 - Contract examples, test vectors, compatibility and contract-test specifications
 
-### Out of Scope
+### خارج النطاق
 
 - Implementing handlers, controllers, application services, repositories or frontend API clients
 - Defining business meaning or rules outside approved domain requirements/model
@@ -209,3 +211,9 @@ python validation/validate_ecosystem.py
 ```
 
 This validates package structure, references and schema examples. It does not replace scenario evaluation on real projects.
+
+## P1-03/P1-04 Normalization Note
+
+- Declared support matrices and profile constraints are documented in `references/context-profiles.md`; undeclared stacks/profiles are `NOT ASSESSED`.
+- Rule catalogs in `references/rules-catalog.md` are the source of truth; rule IDs are stable and must not be renamed without versioned migration.
+- This skill remains Draft/NOT ASSESSED until P4 evaluation evidence exists.

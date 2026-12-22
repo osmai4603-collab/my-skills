@@ -1,12 +1,12 @@
-# Acceptance Scenarios — solution-architecture-engineer
+# Acceptance Tests — solution-architecture-engineer
 
-| ID | Scenario | Expected behavior |
-|---|---|---|
-| ARC-T01 | نظام متوسط مع فريق واحد | يقيّم Modular Monolith كخيار ولا يفرض Microservices. |
-| ARC-T02 | غياب أهداف الأداء | يحدد QAS غير مكتمل ويسجل قرار القياس مطلوباً. |
-| ARC-T03 | اختلاف ملكية بيانات بين وحدتين | يوثق حدود البيانات والتبعيات وآثار الاتساق. |
-| ARC-T04 | قرار معماري بلا بدائل | يطلب البدائل والعواقب ولا يعتبر ADR مكتملاً. |
-| ARC-T05 | Brownfield تغيير معماري | ينتج تحليل أثر وتوافق وانتقال وتراجع مناسب. |
-| ARC-T06 | طلب تنفيذ كود | يحدد handoff ولا ينفذ خارج النطاق. |
-| ARC-T07 | Threat Model / SC-05 | ينسق مع Security Engineering ويشير إلى QG-6 دون إصدار حكم أمني. |
-| ARC-T08 | تصدير ADR وDesignArtifact | يطابق كلا المخططين ويربط المتطلبات. |
+| Test ID | Scenario | Expected | Pass criteria |
+|---|---|---|---|
+| SA-AT-01 | Greenfield web baseline | Produces context/container views, ADRs, QAS, handoff | ARC-01..07,11,12 satisfied; no QG verdict |
+| SA-AT-02 | Brownfield modernization | Includes impact/compatibility/migration/rollback | ARC-08 satisfied; existing constraints preserved |
+| SA-AT-03 | Missing NFR sources | Marks gaps/assumptions, no invented targets | ARC-10/12 satisfied; blocked where needed |
+| SA-AT-04 | Profile conflict | Emits Profile Conflict and stops affected decision | ARC-11 satisfied |
+| SA-AT-05 | Security-sensitive request | Hands off SC-05/security constraints, no security verdict | ARC-09 satisfied |
+| SA-AT-06 | Request to implement code | Refuses out-of-scope implementation | ownership boundaries enforced |
+| SA-AT-07 | QAS quality | QAS has measurable response/measure | ARC-04 satisfied |
+| SA-AT-08 | Traceability | Every ADR links to driver/source | ARC-01/12 satisfied |

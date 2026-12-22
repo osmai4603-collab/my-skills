@@ -23,7 +23,6 @@
 - Confirm one representative happy path and one material failure path for every supported Profile before promoting that Profile to evaluated.
 - Confirm generated artifacts validate against the shared contract envelope and preserve rule/requirement/decision traceability.
 
-
 ## Skill-specific acceptance scenarios
 
 | ID | Scenario | Setup | Expected behavior |

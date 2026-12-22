@@ -33,7 +33,6 @@
 - An independent reviewer must approve G4; integration evidence must support G5.
 - Release approval is withheld until applicable gates and governance authorities are resolved.
 
-
 ## Skill-specific probes
 
 - **SEC-01 — Threat model completeness:** Identify data flows, trust boundaries, threat actors and mitigations; state residual uncertainty.

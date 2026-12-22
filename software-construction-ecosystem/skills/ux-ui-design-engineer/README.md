@@ -1,19 +1,19 @@
-# UX/UI Design Engineer
+# مهارة هندسة تجربة وواجهة المستخدم (UX/UI Design Engineer)
 
-**Skill ID:** `software-construction.ux-ui-design-engineer`  
-**Version:** `0.1.0`  
-**Status:** `Draft — Not Approved`  
-**Primary Archetype:** `Design / Specification`  
-**Evaluation:** `NOT ASSESSED`
+- **معرّف المهارة (Skill ID):** `software-construction.ux-ui-design-engineer`  
+- **الإصدار:** `0.1.0`  
+- **الحالة:** `Draft — Not Approved`  
+- **النمط الأساسي (Primary Archetype):** `Design / Specification`  
+- **التقييم:** `NOT ASSESSED`
 
-## Purpose
+## الغرض
 
-Owns user journeys, information architecture, interaction/state specifications, visual design and design-system outputs, accessibility-by-design and frontend handoff.
+تملك مهارة UX/UI تصميم رحلات المستخدم (User Journeys)، وبنية المعلومات (Information Architecture)، ومواصفات التفاعل/الحالات (Interaction/State Specifications)، ومخرجات التصميم البصري ونظام التصميم (Design System)، وإمكانية الوصول بالتصميم (Accessibility-by-design)، وتسليم واضح لفريق الواجهة الأمامية.
 
-## Entry point
+## نقطة الدخول
 
-Read [`SKILL.md`](SKILL.md) first. The `references/` directory contains the rule catalog, execution workflow, Profile registry, source register, ownership boundaries and reference lifecycle. The `security/`, `templates/`, `tests/` and `evaluations/` directories define permissions, output structure, acceptance scenarios and calibration.
+اقرأ [`SKILL.md`](SKILL.md) أولاً. يضم مجلد `references/` كتالوج القواعد، وسير العمل، وسجل Context Profiles، وسجل المصادر، وحدود الملكية، ودورة حياة المراجع. وتحدد مجلدات `security/` و`templates/` و`tests/` و`evaluations/` الصلاحيات، وبنية المخرجات، وسيناريوهات القبول، والمعايرة.
 
-## Important limitation
+## قيد مهم
 
-This package is a specification draft. File creation and structural validation do not establish behavioral correctness, technology support, standard conformance or production readiness.
+هذه الحزمة مسودة مواصفة. إنشاء الملفات والتحقق البنيوي لا يثبت صحة السلوك، ولا دعم التقنيات، ولا المطابقة للمعيار، ولا الجاهزية للإنتاج.

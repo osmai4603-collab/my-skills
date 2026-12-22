@@ -4,7 +4,7 @@
 
 إنشاء وتعديل أصول واجهة المستخدم ضمن نطاق معلوم: application shell, routes, pages/screens, components, state and data flow, API client integration, forms, interaction states, responsive/adaptive layouts, localization and UI tests.
 
-## Owns
+## ما تملكه
 
 - Frontend application structure and composition within approved architecture
 - Pages/screens, reusable components, navigation/routing and presentation logic

@@ -10,13 +10,13 @@
 | Effective Date | `2026-12-20` |
 | Language | العربية، مع الإبقاء على المصطلحات التقنية الإنجليزية |
 | Normative Keywords | `MUST` / `SHOULD` / `MAY` |
-| Companion Research | [SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md](file:///home/osm/my-skills/docs/analysis/SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md) |
+| Companion Research | [SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md](../analysis/SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md) |
 
 ---
 
 ## 1. الغرض وآلية الاستخدام
 
-تحوّل هذه الوثيقة الدراسة المرجعية للمستويات السبعة ([SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md](file:///home/osm/my-skills/docs/analysis/SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md)) إلى **إطار تدقيق وتقييم تنفيذي** يعتمد على:
+تحوّل هذه الوثيقة الدراسة المرجعية للمستويات السبعة ([SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md](../analysis/SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md)) إلى **إطار تدقيق وتقييم تنفيذي** يعتمد على:
 
 1. **قوائم تحقق قابلة للقياس (`Actionable Checklists`)** مرتبطة بأدلة تحقق ملموسة (`Required Evidence`).
 2. **بوابات جودة (`Quality Gates`)** تحدد شروط الانتقال الآمن بين مراحل دورة حياة البرمجيات (`SDLC`).

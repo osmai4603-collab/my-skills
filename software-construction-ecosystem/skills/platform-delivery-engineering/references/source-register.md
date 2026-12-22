@@ -7,11 +7,11 @@ The skill must inspect the official source at execution time, record its title, 
 
 | Source | Official URL | Authority/status | Use and limitations | Lifecycle action |
 | --- | --- | --- | --- | --- |
-| SLSA Specification | https://slsa.dev/spec/ | Candidate reference; not automatically binding | Supply-chain security framework; select target level and exact version deliberately. | Review official source/version at execution; record retrieval date and pinned version. |
-| Open Container Initiative | https://opencontainers.org/ | Candidate reference; not automatically binding | Container image/runtime/distribution standards; pin relevant OCI specifications. | Review official source/version at execution; record retrieval date and pinned version. |
-| Kubernetes Documentation | https://kubernetes.io/docs/ | Candidate reference; not automatically binding | Only applicable when Kubernetes is in the resolved platform profile. | Review official source/version at execution; record retrieval date and pinned version. |
-| NIST SP 800-218 SSDF | https://csrc.nist.gov/pubs/sp/800/218/final | Candidate reference; not automatically binding | Secure build/release lifecycle practices. | Review official source/version at execution; record retrieval date and pinned version. |
-| OpenSSF Best Practices | https://bestpractices.coreinfrastructure.org/ | Candidate reference; not automatically binding | Optional project hygiene reference; record badge/version/status if used. | Review official source/version at execution; record retrieval date and pinned version. |
+| SLSA Specification | <https://slsa.dev/spec/> | Candidate reference; not automatically binding | Supply-chain security framework; select target level and exact version deliberately. | Review official source/version at execution; record retrieval date and pinned version. |
+| Open Container Initiative | <https://opencontainers.org/> | Candidate reference; not automatically binding | Container image/runtime/distribution standards; pin relevant OCI specifications. | Review official source/version at execution; record retrieval date and pinned version. |
+| Kubernetes Documentation | <https://kubernetes.io/docs/> | Candidate reference; not automatically binding | Only applicable when Kubernetes is in the resolved platform profile. | Review official source/version at execution; record retrieval date and pinned version. |
+| NIST SP 800-218 SSDF | <https://csrc.nist.gov/pubs/sp/800/218/final> | Candidate reference; not automatically binding | Secure build/release lifecycle practices. | Review official source/version at execution; record retrieval date and pinned version. |
+| OpenSSF Best Practices | <https://bestpractices.coreinfrastructure.org/> | Candidate reference; not automatically binding | Optional project hygiene reference; record badge/version/status if used. | Review official source/version at execution; record retrieval date and pinned version. |
 
 ## Source precedence
 

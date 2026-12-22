@@ -11,7 +11,6 @@
 - Denied external publication, production deployment and destructive delete operations.
 - Added tests for dispatch ordering, persistence, registry gating, cycle rejection and denied operations.
 
-
 ## 0.1.0 (technical preview) — contract alignment
 
 - Added a payload-redacted `WorkflowRun@2.0.0` HTTP response projection; retained the historical `WorkflowRun@1.0.0` schema unchanged.

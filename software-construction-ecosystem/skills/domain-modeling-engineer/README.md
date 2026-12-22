@@ -1,17 +1,20 @@
-# Domain Modeling Engineer
+# مهارة هندسة نمذجة المجال (Domain Modeling Engineer)
 
-- **Skill ID:** `software-construction.domain-modeling-engineer`
-- **Package:** `domain-modeling-engineer`
-- **Version:** `0.2.0`
-- **Status:** `Draft — Independent Evaluation Required`
-- **Archetype:** `Design / Specification`
-- **Governing standard:** `SKL-STD-001 v1.2.0`
+- **معرّف المهارة (Skill ID):** `software-construction.domain-modeling-engineer`
+- **الحزمة:** `domain-modeling-engineer`
+- **الإصدار:** `0.2.0`
+- **الحالة:** `Draft — Independent Evaluation Required`
+- **النمط (Archetype):** `Design / Specification`
+- **المعيار الحاكم:** `SKL-STD-001 v1.2.0`
 
-## Purpose
-Evidence-grounded strategic and tactical domain modeling, including Ubiquitous Language, subdomains, Bounded Contexts, Context Maps, domain concepts, invariants, processes and events.
+## الغرض
 
-## References
-Start with `SKILL.md`; use `docs/skill-proposal.md`, `docs/ownership-and-overlap-analysis.md`, `references/`, `security/`, `templates/`, `tests/` and `evaluations/`.
+نمذجة مجال قائمة على الأدلة (Evidence-grounded) على المستويين الاستراتيجي والتكتيكي، بما يشمل Ubiquitous Language، وتصنيف Subdomains، وBounded Contexts، وContext Maps، ومفاهيم المجال، والـ Invariants، والعمليات والأحداث.
 
-## Status integrity
-The package structure and documentation have been expanded against the supplied standard. This is not a conformance certificate or operational capability assessment. Registry remains disabled and `NOT ASSESSED` until independent evidence is produced.
+## المراجع
+
+ابدأ من `SKILL.md`؛ ثم استخدم `docs/skill-proposal.md` و`docs/ownership-and-overlap.md` و`references/` و`security/` و`templates/` و`tests/` و`evaluations/`.
+
+## سلامة الحالة
+
+تم توسيع بنية الحزمة والوثائق وفق المعيار المرفق. هذا **ليس** شهادة مطابقة ولا تقييماً للقدرة التشغيلية. يبقى السجل (Registry) معطلاً والحالة `NOT ASSESSED` حتى تتوفر أدلة تقييم مستقلة.

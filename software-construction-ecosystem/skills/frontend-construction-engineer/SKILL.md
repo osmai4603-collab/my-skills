@@ -5,6 +5,8 @@ description: تنفيذ تطبيقات وواجهات Frontend قابلة للا
 
 # Frontend Construction Engineer
 
+> **ملاحظة التعريب (P2):** هذه المهارة معرّبة عربياً مع الحفاظ على الهوية (`skill_id`)، وحدود الملكية، والمصطلحات التقنية الإنجليزية، ومعرفات القواعد/العقود/المسارات/مفاتيح JSON-YAML كما هي.
+
 ## 1. Skill Identity
 
 - **Skill ID:** `software-construction.frontend-construction-engineer`
@@ -40,7 +42,7 @@ When a request belongs to another owner, preserve relevant context and submit a 
 
 إنشاء وتعديل أصول واجهة المستخدم ضمن نطاق معلوم: application shell, routes, pages/screens, components, state and data flow, API client integration, forms, interaction states, responsive/adaptive layouts, localization and UI tests.
 
-### In Scope
+### داخل النطاق
 
 - Frontend application structure and composition within approved architecture
 - Pages/screens, reusable components, navigation/routing and presentation logic
@@ -53,7 +55,7 @@ When a request belongs to another owner, preserve relevant context and submit a 
 - Component, widget, integration and UI-flow tests
 - Frontend build, lint, type checks and accessibility checks where available
 
-### Out of Scope
+### خارج النطاق
 
 - Creating UX strategy, user journeys or authoritative visual design system; UX/UI Design owns design decisions
 - Changing API payload or endpoint semantics; API Contract Engineer owns wire contract
@@ -222,3 +224,9 @@ python validation/validate_ecosystem.py
 ```
 
 This validates package structure, references and schema examples. It does not replace scenario evaluation on real projects.
+
+## P1-03/P1-04 Normalization Note
+
+- Declared support matrices and profile constraints are documented in `references/context-profiles.md`; undeclared stacks/profiles are `NOT ASSESSED`.
+- Rule catalogs in `references/rules-catalog.md` are the source of truth; rule IDs are stable and must not be renamed without versioned migration.
+- This skill remains Draft/NOT ASSESSED until P4 evaluation evidence exists.

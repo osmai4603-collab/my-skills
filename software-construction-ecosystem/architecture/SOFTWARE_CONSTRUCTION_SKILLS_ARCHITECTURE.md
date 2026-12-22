@@ -60,7 +60,6 @@ Implements server-side code, use-case orchestration, handlers, persistence adapt
 
 Implements frontend application shell, routes, screens, components, state, API client integration, interaction states, responsive/adaptive behavior and UI tests. It consumes UX specifications and API contracts but does not own UX strategy or backend enforcement.
 
-
 ### 4.5 UX/UI Design Engineer
 
 Owns experience specifications: journeys, task flows, information architecture, interaction/state matrices, visual system and design tokens, responsive behavior, accessibility-by-design and implementation handoff. It consumes requirements/domain/API context and does not implement frontend code or issue independent usability/accessibility audit verdicts.
@@ -89,37 +88,74 @@ Builds telemetry instrumentation, SLI/SLO definitions, dashboards, alerts, runbo
 
 ```mermaid
 flowchart TD
-  REQ[Requirements] --> DOM[Domain Modeling]
-  REQ --> ARC[Solution Architecture]
-  DOM --> ARC
-  ARC --> DA[Data Architecture]
-  DOM --> DA
-  ARC --> API[API Contracts]
-  DOM --> API
-  REQ --> API
-  UX[UX/UI Design] --> FE[Frontend Construction]
-  API --> FE
-  ARC --> FE
-  API --> BE[Backend Construction]
-  DA --> BE
-  DOM --> BE
-  ARC --> BE
-  REQ --> BE
-  BE --> INT[System Integration]
-  FE --> INT
-  API --> INT
-  INT --> QE[Quality Engineering]
-  BE --> QE
-  FE --> QE
-  SEC[Security Engineering] --> BE
-  SEC --> FE
-  QE --> DEL[Platform Delivery]
-  BE --> DEL
-  FE --> DEL
-  DEL --> OBS[Observability & Operations]
-  BE --> OBS
-  OBS --> ORCH[Orchestrator]
+  subgraph CONTROL["طبقة التحكم / Control Plane"]
+    ORCH[Orchestrator
+Workflow Coordination]
+  end
+
+  subgraph DAG["سلسلة قيمة بناء البرمجيات / Software Construction DAG"]
+    REQ[Requirements] --> DOM[Domain Modeling]
+    REQ --> ARC[Solution Architecture]
+    DOM --> ARC
+    ARC --> DA[Data Architecture]
+    DOM --> DA
+    ARC --> API[API Contracts]
+    DOM --> API
+    REQ --> API
+    REQ --> UX[UX/UI Design]
+    DOM --> UX
+    ARC --> UX
+    UX --> FE[Frontend Construction]
+    API --> FE
+    ARC --> FE
+    API --> BE[Backend Construction]
+    DA --> BE
+    DOM --> BE
+    ARC --> BE
+    REQ --> BE
+    BE --> INT[System Integration]
+    FE --> INT
+    API --> INT
+    BE --> QE[Quality Engineering]
+    FE --> QE
+    INT --> QE
+    BE --> DEL[Platform Delivery]
+    FE --> DEL
+    QE --> DEL
+    BE --> OBS[Observability & Operations]
+    DEL --> OBS
+  end
+
+  SEC[Security Engineering
+Cross-cutting Constraint] -. governs .-> REQ
+  SEC -. governs .-> DOM
+  SEC -. governs .-> ARC
+  SEC -. governs .-> DA
+  SEC -. governs .-> API
+  SEC -. governs .-> UX
+  SEC -. governs .-> BE
+  SEC -. governs .-> FE
+  SEC -. governs .-> INT
+  SEC -. governs .-> QE
+  SEC -. governs .-> DEL
+  SEC -. governs .-> OBS
+
+  ORCH -. schedules/coordinates .-> REQ
+  ORCH -. schedules/coordinates .-> DOM
+  ORCH -. schedules/coordinates .-> ARC
+  ORCH -. schedules/coordinates .-> DA
+  ORCH -. schedules/coordinates .-> API
+  ORCH -. schedules/coordinates .-> UX
+  ORCH -. schedules/coordinates .-> BE
+  ORCH -. schedules/coordinates .-> FE
+  ORCH -. schedules/coordinates .-> INT
+  ORCH -. schedules/coordinates .-> QE
+  ORCH -. schedules/coordinates .-> DEL
+  ORCH -. schedules/coordinates .-> OBS
+  ORCH -. schedules/coordinates .-> SEC
 ```
+
+> **قراءة الرسم (INT-04/INT-05):** `Orchestrator` طبقة تحكم/تنسيق فوق DAG (لا يملك مخرجات تخصصية ولا يحقق بوابات QG). `Security Engineering` ضابط عابر (`cross-cutting`) يفرض قيوداً وأدلة على جميع المراحل؛ الأسهم المتقطعة تمثل الحوكمة/القيد لا تبعية تسليم artifact أحادية.
 
 The graph represents dependencies, not a mandatory serial process. Independent design tasks may run in parallel after their inputs are stable. Any changed upstream artifact invalidates dependent outputs according to traceability and workflow policy.
 

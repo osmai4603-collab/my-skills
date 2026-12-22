@@ -28,3 +28,8 @@ A conflict is any incompatible value, authority, source version or constraint ac
 4. Conflicting requirements are `requires_review`; the skill must stop the affected work until the authorized owner resolves them.
 5. `replace`/override composition requires explicit authority, target Profile and documented rationale; no silent precedence.
 6. Mark unsupported or untested combinations `NOT ASSESSED`, not supported.
+
+## Declared support matrix (P1-04)
+
+- **Declared scope:** test strategy/plans/automation assets; no independent QG verdict ownership.
+- Undeclared profiles/stacks are NOT ASSESSED.

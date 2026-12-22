@@ -1,4 +1,4 @@
-# Operational Signals & Audit Trail
+# إشارات التشغيل (Operational Signals) & Audit Trail
 
 **Owner:** `software-construction.system-requirements-engineer` · **Version:** `1.0.0`
 

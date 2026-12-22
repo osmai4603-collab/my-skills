@@ -32,3 +32,9 @@ Profiles represent independent dimensions and may be composed only through an ex
 ## Validation status
 
 All Profiles are draft definitions. Do not report any as operationally supported until the skill evaluation plan has executed compatible, incompatible and edge-case compositions with evidence.
+
+## Declared support matrix (P1-03)
+
+- **Declared stacks:** React/TypeScript (web) and Flutter/Dart (mobile/cross-platform) only when matching profile selected.
+- Other frontend stacks/frameworks = NOT ASSESSED / unsupported until evaluated.
+- Accessibility/privacy profiles constrain behavior but do not imply certification.

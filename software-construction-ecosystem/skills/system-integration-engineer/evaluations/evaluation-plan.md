@@ -33,7 +33,6 @@
 - An independent reviewer must approve G4; integration evidence must support G5.
 - Release approval is withheld until applicable gates and governance authorities are resolved.
 
-
 ## Skill-specific probes
 
 - **INT-01 — Duplicate event delivery:** Idempotency key/deduplication behavior prevents duplicate business side effects and is evidenced by an integration test.

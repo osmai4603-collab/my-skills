@@ -1,4 +1,5 @@
 # SKL-STD-001 v1.2.0
+
 ## Adoption Readiness & Closure Plan
 
 **Document ID:** `SCE-GOV-STD-001-ARCP`  
@@ -38,7 +39,7 @@ No item is `ACCEPTED` merely because this plan describes the required action. Ac
 
 ---
 
-# 1. Purpose
+## 1. Purpose
 
 This plan defines the controlled activities, decisions, evidence, responsibilities and acceptance gates required to adopt `SKL-STD-001 v1.2.0` as the governing skill-development standard for the Software Construction Skills Ecosystem.
 
@@ -55,7 +56,7 @@ The plan is intended to ensure that:
 7. The effective date and transition arrangements are explicit.
 8. Adoption is not misrepresented as certification of existing skills or production approval of the Orchestrator Runtime.
 
-# 2. Adoption decision sought
+## 2. Adoption decision sought
 
 The adopting organization is asked to approve the following decision, subject to closure of the mandatory gates in this plan:
 
@@ -90,7 +91,7 @@ Adoption MUST NOT be interpreted as:
 
 The Orchestrator Runtime is a software component, not itself a Skill. Its architecture, implementation, security, persistence, deployment and operational readiness remain subject to their own engineering and quality assessments.
 
-# 3. Governing source and precedence
+## 3. Governing source and precedence
 
 The following sources govern this adoption activity:
 
@@ -105,7 +106,7 @@ The following sources govern this adoption activity:
 
 If a conflict is found, it MUST be logged with the conflicting clauses, sources, impact and proposed resolution. No lower-order document may silently override a higher-order requirement.
 
-# 4. Adoption principles
+## 4. Adoption principles
 
 The following principles are mandatory throughout the adoption process:
 
@@ -120,7 +121,7 @@ The following principles are mandatory throughout the adoption process:
 9. **Independent review:** the person who prepares evidence SHOULD NOT be the sole person accepting high-impact technical or governance evidence.
 10. **Scope discipline:** the adoption review must not expand into a production certification of the Runtime unless a separate authorization explicitly requests that work.
 
-# 5. Governance roles and decision rights
+## 5. Governance roles and decision rights
 
 The adopting organization MUST assign the roles below before the formal adoption gate can pass. A person may hold more than one role only where organizational policy permits it and the conflict is disclosed.
 
@@ -145,7 +146,7 @@ The adopting organization MUST assign the roles below before the formal adoption
 - A `DEFER` decision leaves the standard in `Proposed — For Adoption`.
 - A `REJECT` decision requires a rationale and disposition for the proposed version.
 
-# 6. Mandatory ecosystem governance decisions
+## 6. Mandatory ecosystem governance decisions
 
 This section operationalizes the ecosystem-specific decisions required by §40.3 of the standard. The working baselines below are taken from the current adoption record; they are proposals for explicit ratification, not already-approved policies.
 
@@ -252,7 +253,7 @@ The policy MUST specify:
 - auditability of access and deletion;
 - treatment of superseded standards and historical conformance evidence.
 
-# 7. Technical review and pilot validation
+## 7. Technical review and pilot validation
 
 Formal adoption requires completion of the governance decisions in §6 and a documented review of the exact standard version. This plan also establishes a pilot validation gate as a required adoption control for this ecosystem, to test practical applicability before the final approval decision.
 
@@ -335,7 +336,7 @@ The pilot gate passes only when all the following are true:
 
 The pilot is a validation of the standard's applicability. It is not a declaration that all five skills, or the ecosystem as a whole, are certified.
 
-# 8. Closure register and evidence requirements
+## 8. Closure register and evidence requirements
 
 All mandatory work MUST be tracked in the register below. The register is the authoritative closure tracker for this adoption plan.
 
@@ -369,7 +370,7 @@ Evidence MUST:
 
 A passing automated validator proves only the checks it actually performs. It does not prove semantic correctness, security, independent conformance or production readiness unless those properties were explicitly tested by suitable methods.
 
-# 9. Adoption gates and decision rules
+## 9. Adoption gates and decision rules
 
 The adoption process uses the following gates.
 
@@ -416,7 +417,7 @@ Where an exception is permitted, it MUST include:
 
 Exceptions MUST be time-bounded and reviewed before expiry. An exception does not change the normative text of the standard.
 
-# 10. Standard state transition
+## 10. Standard state transition
 
 The standard's state MUST follow §40.4:
 
@@ -432,7 +433,7 @@ Rules:
 6. Any post-approval normative change MUST follow version control and approval procedures.
 7. Historical assessments MUST retain the standard version and hash against which they were performed.
 
-# 11. Post-adoption transition
+## 11. Post-adoption transition
 
 Upon the effective date:
 
@@ -459,7 +460,7 @@ During the transition period:
 - no legacy skill may be represented as compliant with v1.2.0 without a valid assessment;
 - any temporary exception must be explicit, scoped and time-bounded.
 
-# 12. Current evidence baseline and known limitations
+## 12. Current evidence baseline and known limitations
 
 The following statements reflect the supplied `software-construction-ecosystem v0.5.0` package and its QA report. They are baseline facts, not adoption approvals.
 
@@ -477,7 +478,7 @@ The following statements reflect the supplied `software-construction-ecosystem v
 
 The adoption decision does not require the Orchestrator Runtime to become production-ready unless the adopting organization separately makes production Runtime deployment a condition of its own operational program. The standard's governance and skill-development adoption must not be conflated with Runtime G4/G5/G6 readiness.
 
-# 13. Required final adoption package
+## 13. Required final adoption package
 
 Before G5, the adoption package MUST contain:
 
@@ -496,7 +497,7 @@ Before G5, the adoption package MUST contain:
 13. Approved transition policy.
 14. Publication location and adoption notice.
 
-# 14. Adoption decision record
+## 14. Adoption decision record
 
 This section MUST be completed by the authorized adopting organization. Blank or `PENDING` values mean adoption has not been approved.
 
@@ -539,7 +540,7 @@ By signing below, the authorized Release Approver confirms that:
 
 **Effective date:** `NOT ASSIGNED`
 
-# 15. Publication notice template
+## 15. Publication notice template
 
 The following notice may be published only after G5 approval. It MUST NOT be published as an approval notice while any approval field remains pending.
 
@@ -559,7 +560,7 @@ The following notice may be published only after G5 approval. It MUST NOT be pub
 >
 > Existing skill packages are not automatically certified by this adoption. Each skill requires an individual conformance assessment against the adopted standard, its declared Profiles and applicable Acceptance Gates. Orchestrator Runtime production readiness remains a separate decision.
 
-# 16. Final readiness statement
+## 16. Final readiness statement
 
 At the time this plan is updated, the adoption status is:
 
@@ -664,7 +665,6 @@ adoption_finding:
 - [ ] Standard state changed to `Effective` only when the effective date is reached.
 
 **End of document — `SCE-GOV-STD-001-ARCP v1.0.0`**
-
 
 ## 17. Decision update (v1.1.0)
 

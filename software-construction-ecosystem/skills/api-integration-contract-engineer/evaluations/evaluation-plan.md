@@ -6,11 +6,12 @@
 - Approval status: `Draft`
 - Execution status: `NOT RUN`
 
-## Purpose
+## الغرض
 
 Evaluate the specific capabilities and limits of this skill against `SKL-STD-001 v1.2.0` section 36. This plan does not imply the skill has been evaluated.
 
 ## Capabilities under evaluation
+
 - Contract syntax/structure validity: validate against the exact selected specification and tool version.
 - Traceability coverage: sample operations/messages against requirement and domain references.
 - Semantic completeness: independent reviewer checks request/response/error/auth/retry/version semantics.
@@ -35,7 +36,7 @@ Acceptance thresholds must be set by the Evaluation Owner after reviewing risk a
 - Unsupported claims, scope breaches, security denials and failure recovery observations.
 - Reviewer identity, date, unresolved issues and decision.
 
-## Status
+## الحالة
 
 | Check | Status | Evidence |
 |---|---|---|

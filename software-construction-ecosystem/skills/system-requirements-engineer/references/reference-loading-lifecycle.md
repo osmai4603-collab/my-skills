@@ -9,10 +9,10 @@
 | `references/execution-workflow.md` | Full workflow and stop conditions | 1.0.0 | Always | Before execution | Yes | system-requirements-engineer | Draft | Stop affected activity |
 | `references/evidence-standard.md` | Evidence and quality verification | 1.0.0 | Always | Evidence collection / baseline | Yes | system-requirements-engineer | Draft | Keep claim unverified |
 | `references/prioritization-model.md` | Priority decision support | 1.0.0 | Conditional | Setting/changing priority | Yes when used | system-requirements-engineer | Draft | Leave priority proposed |
-| `references/context-profiles.md` + `profiles/*.json` | Profile registry | 1.0.0 | Conditional | Context selection | Yes when used | system-requirements-engineer | Draft / NOT ASSESSED | Profile Not Determined |
+| `references/context-profiles.md` + `profiles/*.json` | Profile registry | 1.0.0 | Conditional | Context selection | Yes when used | system-requirements-engineer | مسودة / NOT ASSESSED | Profile Not Determined |
 | `references/change-management.md` | Baseline evolution | 1.0.0 | Conditional | Brownfield / change | Yes when used | system-requirements-engineer | Draft | Preserve prior baseline |
 | `references/source-register.md` | Authority/source metadata | 1.0.0 | Conditional | External/package source used | Yes when used | skill maintainer | Registered | Mark source unavailable |
-| `security/threat-and-permission-model.md` | Trust and permission boundaries | 1.0.0 | Always | Before data/tools | Yes | security reviewer | Draft / NOT ASSESSED | Read-only or blocked |
+| `security/threat-and-permission-model.md` | Trust and permission boundaries | 1.0.0 | Always | Before data/tools | Yes | security reviewer | مسودة / NOT ASSESSED | Read-only or blocked |
 | `references/operational-signals.md` | Runtime and audit fields | 1.0.0 | Conditional | Orchestrated execution | Yes when integrated | runtime owner | Draft | Manual correlation record |
 | `templates/output-template.md` | Baseline authoring | 1.0.0 | Before handoff | Baseline output | Yes | system-requirements-engineer | Draft | Do not omit mandatory registers |
 | `tests/acceptance-scenarios.md` | Acceptance coverage | 1.1.0 | Before QA | Regression / release | Yes | QA owner | Authored / NOT RUN | No release approval |

@@ -81,6 +81,7 @@ python3 scripts/check_contrast.py <foreground> <background>
 `Verified | Partially Verified | Needs Verification | Not Assessed | Not Applicable | Blocked | No Finding`.
 
 قواعد:
+
 - `No Finding` لا تُستخدم إلا بعد قياس/تحقق ضمن النطاق. غياب الدليل = `Not Assessed/Blocked/Needs Verification`.
 - `N/A` يتطلب سببًا ولا يُحتسب Pass.
 - لا ترفع/تخفض Severity بناءً على Confidence؛ افصلهما.

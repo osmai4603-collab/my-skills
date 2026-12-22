@@ -19,7 +19,6 @@
 
 **Decision:** Retain skill status `Draft — Not Approved`, capability status `NOT ASSESSED`, and registry `enabled=false`.
 
-
 ## Addendum — bounded operational walkthrough (2026-12-20)
 
 A controlled manual walkthrough was completed for Greenfield, Brownfield and Targeted Change cases. The result is **PARTIAL PASS — NOT APPROVED**. This was not executed through a registered skill adapter; the orchestrator does not execute Markdown skill instructions without an adapter. See `operational-validation-report-v1.0.0.md` for cases, scoring, technical checks and blockers. Formal capability remains `NOT ASSESSED`; registry remains disabled.

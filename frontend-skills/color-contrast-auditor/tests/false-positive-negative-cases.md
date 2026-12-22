@@ -1,6 +1,7 @@
 # False Positive / False Negative Guards
 
 ## False Positives to avoid
+
 - Flagging disabled/inactive components as 1.4.11 failures.
 - Flagging decorative icons/logotypes.
 - Claiming 1.4.3 failure without knowing text is large/bold (threshold misapplied).
@@ -8,6 +9,7 @@
 - Reporting WCAG failure from APCA advisory value.
 
 ## False Negatives to avoid
+
 - Ignoring hover/focus/selected/error states.
 - Ignoring placeholder/helper text and dark-mode pairs.
 - Treating screenshot-only guess as pass when numeric ratio required.

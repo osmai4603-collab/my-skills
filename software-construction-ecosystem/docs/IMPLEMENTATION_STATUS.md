@@ -1,9 +1,11 @@
 # Implementation Status — Software Construction Skills Ecosystem
 
-**Release:** `0.6.0`  
-**Date:** `2026-12-20`  
-**Status:** `13 Specialist Skill Packages + 1 Separate Orchestrator Skill + Runtime v0.1.0 Technical Preview`  
-**Governing standard:** `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not effective)
+**Release:** `0.6.1`  
+**Date:** `2026-12-22`  
+**Status:** `13 Specialist Skill Packages + 1 Separate Orchestrator Skill + Runtime v0.1.0 Technical Preview (remediation baseline in progress)`  
+**Skill construction standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`; no operational or Runtime approval implied)
+
+> **Remediation note (2026-12-22):** P0 package and governance gaps are recorded, P3 automated validation passes, P6 Runtime race tests pass, and P4/P5/P7 evidence frameworks are present. Independent evaluators, live vertical slices, formal adoption and G6 release approval remain external blockers; no capability or production approval is claimed.
 
 ## Historical baseline — v0.2.0 scope delivered
 
@@ -197,6 +199,15 @@ An adoption dossier is prepared in `governance/SKL-STD-001-v1.2.0-ADOPTION-RECOR
 ### Ecosystem boundaries preserved
 
 The ecosystem still contains **13 specialist skill packages plus one separate Orchestrator skill**. The Runtime is a separate executable component, not a fourteenth specialist skill. The seven `software-levels` Quality Gate owners remain independent; the Runtime cannot issue or recalculate their verdicts.
+
+## Current release — Ecosystem v0.6.1 (2026-12-22) — Remediation Baseline (P0)
+
+- Version truth aligned to `0.6.1` across `VERSION/README/CHANGELOG/IMPLEMENTATION_STATUS`.
+- `ADR-SCE-006` duplication removed (observability identity renumbered to `ADR-SCE-011`).
+- Architecture DAG corrected: Orchestrator shown as control/supervision layer; Security shown as cross-cutting constraint.
+- `integration/software-levels/` broken links fixed; SWL reference sources vendored into `docs/guides/` and `docs/analysis/` for self-contained validation.
+- `MANIFEST.sha256` regenerated.
+- Governance: OPEN-001/OPEN-002 recorded provisionally (see `governance/` updates). No skill promoted to assessed/approved.
 
 ## Current release — Ecosystem v0.6.0 (2026-12-20)
 

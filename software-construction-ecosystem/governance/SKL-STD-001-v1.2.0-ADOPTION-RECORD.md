@@ -4,7 +4,7 @@
 **Record version:** `1.1.0`  
 **Target standard:** `SKL-STD-001 v1.2.0`  
 **Adopting organization:** `osm-developer`  
-**Record status:** `Governance Decisions Consolidated — Formal Approval Pending`
+**Record status:** `TEMPORARY LOCAL COMPLETION — NOT EXTERNAL RATIFICATION`
 
 ## 1. Proposed adoption decision
 
@@ -51,8 +51,22 @@ No final G2/G3/G5 acceptance may be signed solely by the conflicted role-holder.
 
 ## 7. Current adoption status
 
-G0: conditionally recorded; G1: decisions selected, ratification pending; G2: preliminary internal review only, independent review pending; G3: incomplete and blocked because no Transformation skill candidate exists in v0.5.0 and the other four candidates are not fully assessed; G4: partial; G5/G6: open.
+- G0: recorded with a disclosed dual-role conflict; formal countersignature pending.
+- G1: package governance decisions are selected and the ecosystem validator is automated.
+- G2: automated package/contract validation passes; independent technical review remains pending.
+- G3: capability evidence is incomplete; both independent evaluator records remain `NOT ASSESSED`.
+- G4: partial; requires independent evaluation and finalization evidence.
+- G5: vertical-slice and QG independence evidence remain incomplete.
+- G6: release approval and named approver signature remain unavailable.
 
-**Decision:** `DEFER — NOT READY FOR FORMAL APPROVAL`.
+Automated evidence completed in remediation:
+
+- Ecosystem validator: `TOTAL_ERRORS=0`.
+- Contract tests: `2 passed`.
+- Runtime: `go test -race ./...` passed.
+- Markdown links: `BROKEN_LINKS=0`.
+- Package manifest regeneration is pending the final file set.
+
+**Decision:** `DEFER — AUTOMATED PACKAGE QA PASS, FORMAL APPROVAL BLOCKED`.
 
 The standard file remains `Status: Proposed — For Adoption`, `Approval Date: Not assigned`, `Effective Date: Upon formal adoption; not effective yet`. This record does not change the normative standard text.

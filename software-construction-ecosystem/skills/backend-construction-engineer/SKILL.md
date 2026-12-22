@@ -5,6 +5,8 @@ description: تنفيذ مكونات الخادم القابلة للتشغيل 
 
 # Backend Construction Engineer
 
+> **ملاحظة التعريب (P2):** هذه المهارة معرّبة عربياً مع الحفاظ على الهوية (`skill_id`)، وحدود الملكية، والمصطلحات التقنية الإنجليزية، ومعرفات القواعد/العقود/المسارات/مفاتيح JSON-YAML كما هي.
+
 ## 1. Skill Identity
 
 - **Skill ID:** `software-construction.backend-construction-engineer`
@@ -40,7 +42,7 @@ When a request belongs to another owner, preserve relevant context and submit a 
 
 إنشاء وتعديل Backend code and configuration داخل نطاق مصرح، بما يشمل transport handlers, application/use-case orchestration, domain behavior implementation, persistence adapters, background processing, API realization and backend tests.
 
-### In Scope
+### داخل النطاق
 
 - Backend application/module implementation within approved architecture
 - HTTP handlers/controllers and routing that realize approved API contracts
@@ -52,7 +54,7 @@ When a request belongs to another owner, preserve relevant context and submit a 
 - Configuration loading, dependency wiring, error handling, logging/tracing/metrics integration as specified
 - Unit, integration and contract-conformance tests for owned backend code
 
-### Out of Scope
+### خارج النطاق
 
 - Creating or changing requirements, domain meanings or architectural boundaries without approval
 - Owning physical data model or migration strategy; Data Architecture owns design, Backend implements approved artifacts
@@ -216,3 +218,9 @@ python validation/validate_ecosystem.py
 ```
 
 This validates package structure, references and schema examples. It does not replace scenario evaluation on real projects.
+
+## P1-03/P1-04 Normalization Note
+
+- Declared support matrices and profile constraints are documented in `references/context-profiles.md`; undeclared stacks/profiles are `NOT ASSESSED`.
+- Rule catalogs in `references/rules-catalog.md` are the source of truth; rule IDs are stable and must not be renamed without versioned migration.
+- This skill remains Draft/NOT ASSESSED until P4 evaluation evidence exists.

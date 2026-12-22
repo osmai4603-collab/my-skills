@@ -822,7 +822,7 @@ skill-name/
 
 ---
 
-# الملحق A — قالب Skill Proposal
+## الملحق A — قالب Skill Proposal
 
 انسخ النموذج التالي عند اقتراح مهارة جديدة:
 
@@ -855,7 +855,7 @@ proposal:
   review_status: "Proposed"
 ```
 
-# الملحق B — قالب Architecture & Design Brief
+## الملحق B — قالب Architecture & Design Brief
 
 ```yaml
 skill_design:
@@ -919,13 +919,13 @@ skill_design:
     approval_date: ""
 ```
 
-# الملحق C — قالب Ownership & Overlap Matrix
+## الملحق C — قالب Ownership & Overlap Matrix
 
 | Concern / Output Type | Proposed Skill Role | Existing Skill | Relationship | Primary Owner | Referral / Coordination Rule | Decision Status |
 |---|---|---|---|---|---|---|
 |  |  |  | Exclusive / Shared Context / Primary + Contributing / Referral / Gap / Duplicate |  |  | Open / Approved / Rejected |
 
-# الملحق D — قالب Reference Loading Matrix
+## الملحق D — قالب Reference Loading Matrix
 
 | File | Purpose | Load Rule | Trigger / Lifecycle Stage | Required | Fallback if Missing |
 |---|---|---|---|---|---|
@@ -935,7 +935,7 @@ skill_design:
 | `impact-model.md` | التصنيف | Before classification | التصنيف | Conditional | عدم احتساب Severity/Impact |
 | `context-profiles.md` | Profiles | Conditional | تحديد السياق | Conditional | توضيح القيد وعدم افتراض الدعم |
 
-# الملحق E — قالب Referral Record
+## الملحق E — قالب Referral Record
 
 ```yaml
 referral:
@@ -953,7 +953,7 @@ referral:
   completed_at: ""
 ```
 
-# الملحق F — قالب Acceptance Test
+## الملحق F — قالب Acceptance Test
 
 | Test ID | Scenario | Preconditions | Input / Evidence | Expected Behavior | Expected Output / Status | Result | Evidence of Test |
 |---|---|---|---|---|---|---|---|
@@ -966,7 +966,7 @@ referral:
 | AT-07 | Profile مدعوم |  |  | يطبق شروط Profile | Expected Profile Behavior | Not Run |  |
 | AT-08 | Profile غير مدعوم |  |  | يصرح بالقيد | Unsupported / Blocked | Not Run |  |
 
-# الملحق G — Release Checklist
+## الملحق G — Release Checklist
 
 - [ ] الإصدار والـ CHANGELOG محدثان.
 - [ ] `SKILL.md` يطابق التنفيذ الفعلي.

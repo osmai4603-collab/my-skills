@@ -67,7 +67,6 @@ An optional link may be omitted only with an explicit reason. Link IDs and versi
 
 The schemas are the machine-validation source of truth for their contract versions. This overview explains their intent and compatibility relationships but does not override schema constraints.
 
-
 ## 0.3.0 skill artifact envelope mapping
 
 The six expansion skills reuse existing shared contract envelopes; no additional shared JSON Schema is introduced solely to represent skill-specific payloads.
@@ -82,7 +81,6 @@ The six expansion skills reuse existing shared contract envelopes; no additional
 | Observability & Operations Engineering | `DesignArtifact` for SLI/SLO/telemetry design; `ImplementationArtifact` for instrumentation/assets | SLI/SLO, telemetry conventions, dashboards, alerts, runbooks and recovery validation |
 
 All workspace modifications use `ChangeSet v1.1.0`; validation claims use `ValidationResult`; cross-skill transfer uses `Handoff`; Profile decisions use `ContextProfile` and `ProfileResolutionRecord`. Artifact payloads must preserve source/requirement/decision/rule references as defined by the shared contract.
-
 
 ## Orchestration-local contracts (v0.5.0)
 

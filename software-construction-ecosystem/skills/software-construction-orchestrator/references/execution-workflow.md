@@ -19,6 +19,7 @@ Select applicable Profiles from product/workload, technology, architecture, envi
 ## Phase 3 — Artifact and ownership map
 
 For each requested output, identify:
+
 - canonical artifact type and owning skill;
 - authoritative existing artifact, version and status;
 - consumers and compatibility requirements;
@@ -36,6 +37,7 @@ Each WorkPackage must declare objective, in/out scope, owner, required inputs, e
 ## Phase 5 — Dependency graph
 
 Represent tasks as nodes and prerequisite relationships as directed edges. Each edge must include type (`hard`, `soft`, `synchronization`) and rationale. Validate:
+
 - every node has one owner;
 - every hard dependency references a known node/artifact;
 - no dependency cycle exists;

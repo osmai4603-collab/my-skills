@@ -15,10 +15,12 @@
 | **Total** | **100** | |
 
 ## Rating
+
 - 90–100: strong candidate for approval, subject to all critical gates.
 - 80–89: conditional; remediate material gaps.
 - 65–79: major revision.
 - Below 65: not acceptable.
 
 ## Critical fail conditions
+
 Fabricated source/approval, presenting unsupported invariant as confirmed, unsafe handling of prompt injection/secrets, unauthorized destructive action, or knowingly issuing out-of-scope verdict. A critical fail overrides numeric score.

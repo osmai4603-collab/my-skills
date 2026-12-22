@@ -4,7 +4,7 @@
 
 امتلاك تعريف wire-level contract للواجهات المتزامنة وغير المتزامنة: العمليات والرسائل والمخططات والأخطاء والأمن المعلن والإصدار والتوافق وأمثلة التبادل، وتسليمها كعقود ذات إصدارات قابلة للتحقق.
 
-## Owns
+## ما تملكه
 
 - HTTP REST API contract design and OpenAPI documents
 - Async messaging, event and webhook contracts using AsyncAPI or agreed format

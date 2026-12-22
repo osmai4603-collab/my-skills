@@ -1,30 +1,32 @@
-# Software Construction Orchestrator
+# منسّق بناء البرمجيات (Software Construction Orchestrator)
 
-**Version:** `0.1.0` · **Status:** `Draft — Not Approved` · **Evaluation:** `NOT ASSESSED`
+- **الإصدار:** `0.1.0`
+- **الحالة:** `Draft — Not Approved`
+- **التقييم:** `NOT ASSESSED`
 
-Coordinates multi-skill software construction workflows. It selects specialist skills, resolves artifact dependencies and Profiles, creates WorkPackages, manages Handoffs, tracks run state, routes independent quality gates, and produces traceable completion reports.
+ينسّق سير عمل بناء البرمجيات متعدد المهارات. يختار المهارات المتخصصة، ويحل اعتماديات المخرجات وContext Profiles، وينشئ WorkPackages، ويدير Handoffs، ويتتبع حالة التشغيل، ويوجّه Quality Gates المستقلة، وينتج تقارير إكمال قابلة للتتبع.
 
-It does not implement specialist work or issue QG verdicts. This is a skill specification, not an executable workflow runtime.
+لا ينفذ عمل المهارات المتخصصة ولا يصدر أحكام QG. هذه مواصفة مهارة وليست Runtime تنفيذي لسير العمل.
 
-## Package map
+## خريطة الحزمة
 
-- `SKILL.md` — entry point and operating contract.
-- `references/` — rules, workflow, graph/state model, ownership, profiles, references and recovery.
-- `security/` — trust, permissions and approvals.
-- `contracts/` — local machine-readable orchestration contracts and examples.
-- `templates/` — plan and completion report templates.
-- `tests/` — acceptance scenarios.
-- `evaluations/` — independent evaluation plan.
-- `tools/validate_orchestration_plan.py` — deterministic schema/DAG validator; no dispatch or execution.
+- `SKILL.md` — نقطة الدخول وعقد التشغيل.
+- `references/` — القواعد، سير العمل، نموذج الرسم/الحالة، الملكية، Profiles، المراجع، والتعافي.
+- `security/` — الثقة، الصلاحيات، والموافقات.
+- `contracts/` — عقود تنسيق محلية قابلة للقراءة آلياً وأمثلة.
+- `templates/` — قوالب الخطة وتقرير الإكمال.
+- `tests/` — سيناريوهات القبول.
+- `evaluations/` — خطة التقييم المستقل.
+- `tools/validate_orchestration_plan.py` — مدقق حتمي لـ schema/DAG؛ بدون dispatch أو تنفيذ.
 
-Load `SKILL.md` first. Do not claim operational support until the evaluation plan has been executed and reviewed.
+حمّل `SKILL.md` أولاً. لا تدّعِ دعماً تشغيلياً قبل تنفيذ خطة التقييم ومراجعتها.
 
-## Validate a plan
+## التحقق من خطة
 
-Requires Python and `jsonschema`:
+يتطلب Python و`jsonschema`:
 
 ```bash
 python tools/validate_orchestration_plan.py contracts/examples/orchestration-plan.example.json
 ```
 
-The helper validates the plan schema, checks dependency references and detects cycles. It does not schedule or dispatch skills.
+يتحقق المساعد من schema والخطة ومرجعيات الاعتماديات ويكتشف الدورات (cycles). ولا يقوم بجدولة أو إرسال المهارات.

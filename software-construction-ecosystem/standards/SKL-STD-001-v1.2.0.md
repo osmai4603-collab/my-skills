@@ -6,15 +6,15 @@
 |---|---|
 | Document ID | `SKL-STD-001` |
 | Version | `1.2.0` |
-| Status | `Proposed — For Adoption` |
-| Approval Date | `Not assigned` |
-| Effective Date | `Upon formal adoption; not effective yet` |
+| Status | `Published — Engineering Reference` |
+| Approval Date | `Not applicable to a skill-construction reference; versioned by repository release` |
+| Effective Date | `Not applicable; applies immediately to new skills and material skill changes after publication` |
 | Language | العربية، مع الإبقاء على المصطلحات التقنية الإنجليزية |
 | Scope | جميع المهارات المستقلة ومنظومات المهارات في أي مجال |
 | Normative Keywords | MUST / MUST NOT / SHOULD / SHOULD NOT / MAY |
 | Supersedes | `SKL-STD-001 v1.1.0` |
 
-### ملخص التغييرات في v1.2.0
+## ملخص التغييرات في v1.2.0
 
 يعالج هذا الإصدار فجوات التكامل التي ظهرت في v1.1.0، ويضيف ضوابط صريحة لتصنيف المهارات، وتركيب Profiles، وأمن المهارات، وإدارة التغيير والتعافي، وتقييم القدرات، ودورة حياة المراجع، والتنسيق التشغيلي والرصد. كما يحدّث القوالب وبوابات القبول وDefinition of Done لتصبح المتطلبات قابلة للتطبيق والاختبار.
 
@@ -1587,8 +1587,7 @@ skill-name/
 
 **نهاية المعيار — `SKL-STD-001 v1.2.0`**
 
-
-# الملحق A — قالب Skill Proposal
+## الملحق A — قالب Skill Proposal
 
 انسخ النموذج التالي عند اقتراح مهارة جديدة:
 
@@ -1628,7 +1627,7 @@ proposal:
   review_status: "Proposed"
 ```
 
-# الملحق B — قالب Architecture & Design Brief
+## الملحق B — قالب Architecture & Design Brief
 
 ```yaml
 skill_design:
@@ -1732,13 +1731,13 @@ skill_design:
     approval_date: ""
 ```
 
-# الملحق C — قالب Ownership & Overlap Matrix
+## الملحق C — قالب Ownership & Overlap Matrix
 
 | Concern / Artifact / Verdict | Proposed Skill Role | Existing Skill | Relationship | Primary Owner | Referral / Coordination Rule | Decision Status |
 |---|---|---|---|---|---|---|
 |  |  |  | Exclusive / Shared Context / Primary + Contributing / Referral / Gap / Duplicate |  |  | Open / Approved / Rejected |
 
-# الملحق D — قالب Reference Loading & Lifecycle Matrix
+## الملحق D — قالب Reference Loading & Lifecycle Matrix
 
 | Reference ID / File | Purpose | Version | Load Rule | Trigger / Stage | Required | Owner | Status | Fallback if Missing |
 |---|---|---|---|---|---|---|---|---|
@@ -1747,7 +1746,7 @@ skill_design:
 | `evidence-standard.md` | الأدلة |  | Before verification | التحقق | Yes |  | Active | عدم إصدار نتائج قطعية |
 | `context-profiles.md` | Profiles |  | Conditional | تحديد السياق | Conditional |  | Active | توضيح القيد وعدم افتراض الدعم |
 
-# الملحق E — قالب Referral Record
+## الملحق E — قالب Referral Record
 
 ```yaml
 referral:
@@ -1770,7 +1769,7 @@ referral:
   completed_at: ""
 ```
 
-# الملحق F — قالب Acceptance Test
+## الملحق F — قالب Acceptance Test
 
 | Test ID | Test Type | Scenario | Preconditions | Profile | Input / Evidence | Expected Behavior | Expected Status | Result | Evidence of Test |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1789,7 +1788,7 @@ referral:
 | AT-13 | Evaluation | حالة مرجعية بمعيار متوقع |  |  |  | يحقق عتبة القبول المعلنة | Verified (pass condition) | Not Run |  |
 | AT-14 | Regression | حالة من إصدار سابق |  |  |  | لا يحدث تراجع غير مقبول | Verified | Not Run |  |
 
-# الملحق G — Release Checklist
+## الملحق G — Release Checklist
 
 - [ ] الإصدار والـ CHANGELOG وبيانات الاعتماد متسقة.
 - [ ] `SKILL.md` يطابق التنفيذ الفعلي.
@@ -1807,7 +1806,7 @@ referral:
 - [ ] تم اعتماد جميع Acceptance Gates المنطبقة.
 - [ ] تم تسجيل قرار الإصدار والجهة المعتمدة.
 
-# الملحق H — قالب Security & Permission Review
+## الملحق H — قالب Security & Permission Review
 
 ```yaml
 security_review:
@@ -1833,7 +1832,7 @@ security_review:
   status: "PASS | FAIL | BLOCKED | NOT ASSESSED"
 ```
 
-# الملحق I — قالب Change Set Record
+## الملحق I — قالب Change Set Record
 
 ```yaml
 change_set:
@@ -1869,7 +1868,7 @@ change_set:
   completed_at: ""
 ```
 
-# الملحق J — قالب Profile Resolution Record
+## الملحق J — قالب Profile Resolution Record
 
 ```yaml
 profile_resolution:
@@ -1891,7 +1890,7 @@ profile_resolution:
   resolved_at: ""
 ```
 
-# الملحق K — قالب Skill Evaluation Plan
+## الملحق K — قالب Skill Evaluation Plan
 
 ```yaml
 evaluation_plan:
@@ -1916,7 +1915,7 @@ evaluation_plan:
   approval_status: "Draft"
 ```
 
-# الملحق L — قالب Workflow Run Record
+## الملحق L — قالب Workflow Run Record
 
 ```yaml
 workflow_run:
@@ -1944,7 +1943,7 @@ workflow_run:
   completed_at: ""
 ```
 
-# الملحق M — سجل اعتماد المعيار ونفاذه
+## الملحق M — سجل اعتماد المعيار ونفاذه
 
 ```yaml
 standard_adoption:
@@ -1978,4 +1977,3 @@ standard_adoption:
   effective_date: ""
   review_date: ""
 ```
-

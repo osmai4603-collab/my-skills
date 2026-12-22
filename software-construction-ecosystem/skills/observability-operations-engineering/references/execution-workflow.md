@@ -6,7 +6,7 @@
 - **Brownfield Evolution:** discover and preserve current state; identify existing user changes before any write.
 - **Targeted Change:** execute only an authorized Work Package and its explicit change scope.
 
-## Workflow
+## سير العمل
 
 1. Discover service boundaries, owners, critical journeys, dependencies and current telemetry coverage.
 2. Identify operational risks, failure modes, support model, data sensitivity and production access boundary.

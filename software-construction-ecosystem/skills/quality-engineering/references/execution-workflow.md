@@ -6,7 +6,7 @@
 - **Brownfield Evolution:** discover and preserve current state; identify existing user changes before any write.
 - **Targeted Change:** execute only an authorized Work Package and its explicit change scope.
 
-## Workflow
+## سير العمل
 
 1. Discover test inventory, CI and baseline without modifying files.
 2. Confirm requirements, acceptance criteria, invariants, contracts and risk assumptions; flag ambiguity.

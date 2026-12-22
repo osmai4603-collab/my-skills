@@ -26,3 +26,9 @@ A conflict is any incompatible value, authority, source version or constraint ac
 4. Conflicting requirements are `requires_review`; the skill must stop the affected work until the authorized owner resolves them.
 5. `replace`/override composition requires explicit authority, target Profile and documented rationale; no silent precedence.
 6. Mark unsupported or untested combinations `NOT ASSESSED`, not supported.
+
+## Declared support matrix (P1-03)
+
+- **Declared scope:** UX/UI design specifications, flows, IA, interaction states, design tokens/handoff artifacts.
+- Not a frontend implementation skill; no production code ownership.
+- Accessibility is "design-targeted" only (NOT ASSESSED as certification/compliance).

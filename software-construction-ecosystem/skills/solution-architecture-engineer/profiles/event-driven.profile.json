@@ -1,0 +1,1 @@
+{"profile_id":"software-construction.solution-architecture.profile.event-driven","version":"0.1.0","status":"draft","assessment":"NOT_ASSESSED","dimension":"architecture-style","constraints":["delivery-semantics","idempotency","ordering-or-compensation","dlq-strategy"],"incompatible_with":[]}

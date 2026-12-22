@@ -51,7 +51,6 @@
 - **Decision:** New skills use `software-construction.<skill-slug>`; the initial three pilot slugs retain legacy IDs to avoid silent identity and consumer breakage.
 - **Consequence:** A future migration requires explicit impact analysis and alias/deprecation policy.
 
-
 ## ADR-SCE-009 — Namespaced profile and contract identifiers
 
 - **Status:** Accepted for this draft baseline
@@ -66,8 +65,7 @@
 - **Reason:** A reusable Profile definition and a particular runtime resolution are different artifacts with different owners and lifecycles.
 - **Consequence:** Both contracts have independent schemas and must be validated at handoff boundaries.
 
-
-## ADR-SCE-006 — Canonical Observability Skill Identity
+## ADR-SCE-011 — Canonical Observability Skill Identity
 
 - **Status:** Accepted for ecosystem draft v0.3.0; pending governance approval.
 - **Decision:** Use `software-construction.observability-operations-engineering` as the canonical skill ID.

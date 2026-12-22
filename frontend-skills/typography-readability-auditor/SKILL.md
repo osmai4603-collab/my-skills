@@ -178,6 +178,7 @@ If a required reference is missing, mark affected stage `Blocked` or `Needs Veri
 ## Finding Contract & Verification
 
 Use shared contract: `../SHARED_CONTRACTS.md`. Verification states: `Verified | Partially Verified | Needs Verification | Not Assessed | Not Applicable | Blocked | No Finding`.
+
 - No Finding only after scoped verification.
 - N/A requires reason and is excluded from pass totals.
 - Separate Severity (impact), Priority (fix order), Confidence (evidence).

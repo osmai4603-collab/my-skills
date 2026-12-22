@@ -1,5 +1,18 @@
 # Changelog — Software Construction Skills Ecosystem
 
+## 0.6.1 — 2026-12-22
+
+- Baseline remediation (PLAN-SCE-REMEDIATION-AR / P0): unified version truth across VERSION/README/CHANGELOG/IMPLEMENTATION_STATUS.
+- Fixed ADR duplication (`ADR-SCE-006` observability identity renumbered to `ADR-SCE-011`; `ADR-SCE-006` remains the unique Profile Composition decision).
+- Corrected architecture diagram to show Orchestrator as a control/supervision layer above the DAG and Security as a cross-cutting constraint (INT-04/INT-05).
+- Fixed 9 broken relative links in `integration/software-levels/` and vendored the referenced SWL-QG-001 framework/research sources under `docs/guides/` and `docs/analysis/` to keep the embedded package self-contained.
+- Regenerated `MANIFEST.sha256` after P0 changes.
+- Governance (P0-04, provisional): recorded OPEN-001 decision (create `transformation-migration-engineer` candidate skill; scope change CR) and provisional independent role assignments with explicit no-self-approval rule. Formal named appointments remain required before G6.
+- Remediation P3: installed an isolated Python environment, upgraded the semantic validator, and confirmed `TOTAL_ERRORS=0`, `BROKEN_LINKS=0`, contract test pass and JSON Schema validation pass.
+- Remediation P4/P5/P6: added versioned Gold Dataset and independent-evaluation records, live-slice evidence matrices, QG independence evidence, adapter contract, DR/security/pilot reports, and retained them in `NOT ASSESSED`/`BLOCKED` status until independent execution and signatures exist.
+- Runtime P6: confirmed `go test -race ./...`, idempotency retry, durable restart recovery and write/dependency behavior through executable tests; production approval remains blocked.
+- Remediation P7: added adoption, package-QA and release-blocker records. Formal adoption, effective date and G6 release approval remain external decisions and are not claimed by automation.
+
 ## 0.6.0 — 2026-12-20
 
 - Upgraded `system-requirements-engineer` from pilot v0.1.0 to specification v0.2.0 in three prioritized phases: elicitation/analysis, contracts/Profiles/lifecycle, and evaluation/acceptance.

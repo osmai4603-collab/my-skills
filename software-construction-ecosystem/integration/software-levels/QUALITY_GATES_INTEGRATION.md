@@ -47,7 +47,6 @@ Backend/Frontend may implement approved controls and provide evidence. Security 
 
 **Integration validation status:** `NOT ASSESSED` — mapping is documented; no cross-skill execution test was run in this workstream.
 
-
 ## Construction ecosystem v0.3.0 — additional evidence producers
 
 | Construction skill | Evidence it may provide | Independent audit owner (unchanged) | Prohibited action |

@@ -1,10 +1,10 @@
-# Data Architecture Engineer
+# مهارة هندسة معمارية البيانات (Data Architecture Engineer)
 
-- **Skill ID:** `software-construction.data-architecture-engineer`
-- **Version:** `0.1.0`
-- **Primary Archetype:** `Design / Specification`
-- **Secondary Archetype:** `None declared`
-- **Status:** `Draft — Not Approved`
-- **Governing baseline:** `SKL-STD-001 v1.2.0` (the standard itself is `Proposed — For Adoption`, not yet effective).
+- **معرّف المهارة (Skill ID):** `software-construction.data-architecture-engineer`
+- **الإصدار:** `0.1.0`
+- **النمط الأساسي (Primary Archetype):** `Design / Specification`
+- **النمط الثانوي:** `None declared`
+- **الحالة:** `Draft — Not Approved`
+- **خط الأساس الحاكم:** `SKL-STD-001 v1.2.0` (المعيار نفسه `Proposed — For Adoption` ولم يصبح نافذاً بعد).
 
-Start with [SKILL.md](SKILL.md). Load only the references required by its Reference Loading Policy. This is a specification package, not evidence that the skill has passed real-workspace evaluation.
+ابدأ من [SKILL.md](SKILL.md). حمّل فقط المراجع المطلوبة وفق سياسة تحميل المراجع (Reference Loading Policy). هذه حزمة مواصفة/تصميم، وليست دليلاً على اجتياز المهارة تقييماً في بيئة عمل حقيقية.

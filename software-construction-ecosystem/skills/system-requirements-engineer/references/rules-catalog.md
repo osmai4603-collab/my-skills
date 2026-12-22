@@ -276,7 +276,6 @@ Each rule record includes the SKL-STD-001 v1.2.0 §9.2 minimum fields. Verificat
   - **profile_constraints:** `All Profiles unless a narrower constraint is explicitly stated.`
   - **change_policy:** `Version rule/catalog changes, assess affected requirement records and rerun relevant acceptance/evaluation cases; retain historical rule versions.`
 
-
 ## Rule nature and interpretation
 
 - `Normative`: mandatory requirement of this skill specification.
@@ -285,3 +284,9 @@ Each rule record includes the SKL-STD-001 v1.2.0 §9.2 minimum fields. Verificat
 - `Project-Specific Rule`: becomes applicable only when recorded and approved in project context.
 
 These rules are not replacements for QG-1 (`FN-*`) or for legal/industry standards. QG verdicts remain with the designated gate owner.
+
+## P1-03 Normalization Footer
+
+- Canonical required rule fields (v1.2.0): rule_id, rule_version, requirement_type, requirement, applicability, verification_method, evidence_requirements, expected_outcome, limitations, owner_skill, profile_constraints, change_policy.
+- Legacy field names may remain for readability but MUST map to the canonical fields above.
+- Source of truth: this catalog + referenced standards/contracts. No rule may weaken binding security/legal/contractual constraints.

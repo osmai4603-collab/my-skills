@@ -1,0 +1,1456 @@
+{
+  "registry_id": "software-construction.context-profiles.registry",
+  "version": "0.1.3",
+  "status": "draft",
+  "assessment": "NOT_ASSESSED",
+  "profiles": [
+    {
+      "profile_id": "software-construction.transformation-migration.profile.brownfield-schema-evolution",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "lifecycle",
+      "constraints": [
+        "backward-compatibility",
+        "rollback-plan",
+        "no-destructive-prod-without-approval"
+      ],
+      "incompatible_with": [
+        "software-construction.transformation-migration.profile.greenfield-import"
+      ],
+      "notes": "Candidate profile for DEC-003; NOT ASSESSED.",
+      "_path": "skills/transformation-migration-engineer/profiles/brownfield-schema-evolution.profile.json"
+    },
+    {
+      "profile_id": "software-construction.transformation-migration.profile.greenfield-import",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "lifecycle",
+      "constraints": [
+        "source-inventory",
+        "mapping-required",
+        "dry-run",
+        "reconciliation"
+      ],
+      "incompatible_with": [],
+      "notes": "Candidate profile for DEC-003; NOT ASSESSED.",
+      "_path": "skills/transformation-migration-engineer/profiles/greenfield-import.profile.json"
+    },
+    {
+      "profile_id": "software-construction.transformation-migration.profile.data-backfill",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "scale-constraint",
+      "constraints": [
+        "idempotent-batches",
+        "checkpointing",
+        "rate-limit",
+        "audit-trail"
+      ],
+      "incompatible_with": [],
+      "notes": "Candidate profile for DEC-003; NOT ASSESSED.",
+      "_path": "skills/transformation-migration-engineer/profiles/data-backfill.profile.json"
+    },
+    {
+      "profile_id": "software-construction.transformation-migration.profile.legacy-cutover",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "lifecycle",
+      "constraints": [
+        "cutover-window",
+        "fallback-plan",
+        "data-reconciliation",
+        "approval-gate"
+      ],
+      "incompatible_with": [],
+      "notes": "Candidate profile for DEC-003; NOT ASSESSED.",
+      "_path": "skills/transformation-migration-engineer/profiles/legacy-cutover.profile.json"
+    },
+    {
+      "contract_id": "software-construction.ContextProfile",
+      "contract_version": "1.0.0",
+      "profile_id": "software-construction.enterprise-information-system-requirements",
+      "profile_version": "1.0.0",
+      "dimension": "product_workload",
+      "owner_skill_id": "software-construction.system-requirements-engineer",
+      "status": "draft",
+      "description": "Requirements profile for enterprise information systems; consider roles, workflows, segregation of duties, master data, integration, audit and configuration.",
+      "compatible_with": [],
+      "incompatible_with": [],
+      "composition_effects": [
+        {
+          "mode": "add",
+          "description": "Identify business units, roles, approval authorities, shared master data, integrations, audit and configuration variability."
+        }
+      ],
+      "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+      "mandatory_constraints": [
+        "Identify business units, roles, approval authorities, shared master data, integrations, audit and configuration variability."
+      ],
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "limitations": [
+        "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+      ],
+      "_path": "skills/system-requirements-engineer/profiles/enterprise-information-system-requirements.profile.json"
+    },
+    {
+      "contract_id": "software-construction.ContextProfile",
+      "contract_version": "1.0.0",
+      "profile_id": "software-construction.high-scale-requirements",
+      "profile_version": "1.0.0",
+      "dimension": "scale_constraints",
+      "owner_skill_id": "software-construction.system-requirements-engineer",
+      "status": "draft",
+      "description": "Requirements profile for high-throughput, high-availability or rapidly growing systems; requires workload and service-boundary evidence.",
+      "compatible_with": [],
+      "incompatible_with": [],
+      "composition_effects": [
+        {
+          "mode": "add",
+          "description": "Capture average/peak workload, concurrency, payload, growth horizon, latency percentiles, availability windows, recovery and cost constraints."
+        }
+      ],
+      "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+      "mandatory_constraints": [
+        "Capture average/peak workload, concurrency, payload, growth horizon, latency percentiles, availability windows, recovery and cost constraints."
+      ],
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "limitations": [
+        "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+      ],
+      "_path": "skills/system-requirements-engineer/profiles/high-scale-requirements.profile.json"
+    },
+    {
+      "contract_id": "software-construction.ContextProfile",
+      "contract_version": "1.0.0",
+      "profile_id": "software-construction.mobile-application-requirements",
+      "profile_version": "1.0.0",
+      "dimension": "product_workload",
+      "owner_skill_id": "software-construction.system-requirements-engineer",
+      "status": "draft",
+      "description": "Requirements profile for native or cross-platform mobile applications; consider device/OS ranges, lifecycle, permissions, network and distribution.",
+      "compatible_with": [],
+      "incompatible_with": [],
+      "composition_effects": [
+        {
+          "mode": "add",
+          "description": "Identify target devices/OS versions, offline behavior, permissions, app lifecycle, accessibility and release channels."
+        }
+      ],
+      "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+      "mandatory_constraints": [
+        "Identify target devices/OS versions, offline behavior, permissions, app lifecycle, accessibility and release channels."
+      ],
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "limitations": [
+        "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+      ],
+      "_path": "skills/system-requirements-engineer/profiles/mobile-application-requirements.profile.json"
+    },
+    {
+      "contract_id": "software-construction.ContextProfile",
+      "contract_version": "1.0.0",
+      "profile_id": "software-construction.data-platform-requirements",
+      "profile_version": "1.0.0",
+      "dimension": "product_workload",
+      "owner_skill_id": "software-construction.system-requirements-engineer",
+      "status": "draft",
+      "description": "Requirements profile for data platforms and pipelines; consider lineage, ingestion, data quality, freshness, retention, volume, access and recovery.",
+      "compatible_with": [],
+      "incompatible_with": [],
+      "composition_effects": [
+        {
+          "mode": "add",
+          "description": "Identify data producers/consumers, source/target formats, batch/stream behavior, freshness, quality thresholds, volume, lineage and retention."
+        }
+      ],
+      "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+      "mandatory_constraints": [
+        "Identify data producers/consumers, source/target formats, batch/stream behavior, freshness, quality thresholds, volume, lineage and retention."
+      ],
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "limitations": [
+        "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+      ],
+      "_path": "skills/system-requirements-engineer/profiles/data-platform-requirements.profile.json"
+    },
+    {
+      "contract_id": "software-construction.ContextProfile",
+      "contract_version": "1.0.0",
+      "profile_id": "software-construction.privacy-sensitive-requirements",
+      "profile_version": "1.0.0",
+      "dimension": "assurance_regulation",
+      "owner_skill_id": "software-construction.system-requirements-engineer",
+      "status": "draft",
+      "description": "Requirements profile for systems processing personal or sensitive information; applicability and obligations must be confirmed by the responsible privacy/legal owner.",
+      "compatible_with": [],
+      "incompatible_with": [],
+      "composition_effects": [
+        {
+          "mode": "add",
+          "description": "Identify data categories, purposes, jurisdictions, user rights, access roles, retention, deletion, disclosure and audit requirements."
+        }
+      ],
+      "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+      "mandatory_constraints": [
+        "Identify data categories, purposes, jurisdictions, user rights, access roles, retention, deletion, disclosure and audit requirements."
+      ],
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "limitations": [
+        "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+      ],
+      "_path": "skills/system-requirements-engineer/profiles/privacy-sensitive-requirements.profile.json"
+    },
+    {
+      "contract_id": "software-construction.ContextProfile",
+      "contract_version": "1.0.0",
+      "profile_id": "software-construction.web-application-requirements",
+      "profile_version": "1.0.0",
+      "dimension": "product_workload",
+      "owner_skill_id": "software-construction.system-requirements-engineer",
+      "status": "draft",
+      "description": "Requirements profile for browser-based products; consider client/server boundaries, identity/session, accessibility, privacy, browser compatibility, offline/error behavior and observability.",
+      "compatible_with": [],
+      "incompatible_with": [],
+      "composition_effects": [
+        {
+          "mode": "add",
+          "description": "Discover supported browsers, devices, user groups, session conditions, client-side data exposure, accessibility target and network states."
+        }
+      ],
+      "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+      "mandatory_constraints": [
+        "Discover supported browsers, devices, user groups, session conditions, client-side data exposure, accessibility target and network states."
+      ],
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "limitations": [
+        "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+      ],
+      "_path": "skills/system-requirements-engineer/profiles/web-application-requirements.profile.json"
+    },
+    {
+      "contract_id": "software-construction.ContextProfile",
+      "contract_version": "1.0.0",
+      "profile_id": "software-construction.api-service-requirements",
+      "profile_version": "1.0.0",
+      "dimension": "product_workload",
+      "owner_skill_id": "software-construction.system-requirements-engineer",
+      "status": "draft",
+      "description": "Requirements profile for API services; consider consumers, contract evolution, error semantics, authentication, rate limits, idempotency, latency and compatibility.",
+      "compatible_with": [],
+      "incompatible_with": [],
+      "composition_effects": [
+        {
+          "mode": "add",
+          "description": "Identify consumer classes, protocol/version, payload and volume ranges, rate/error behavior, auth context and backward-compatibility window."
+        }
+      ],
+      "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+      "mandatory_constraints": [
+        "Identify consumer classes, protocol/version, payload and volume ranges, rate/error behavior, auth context and backward-compatibility window."
+      ],
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "limitations": [
+        "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+      ],
+      "_path": "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json"
+    },
+    {
+      "contract_id": "software-construction.ContextProfile",
+      "contract_version": "1.0.0",
+      "profile_id": "software-construction.regulated-domain-requirements",
+      "profile_version": "1.0.0",
+      "dimension": "assurance_regulation",
+      "owner_skill_id": "software-construction.system-requirements-engineer",
+      "status": "draft",
+      "description": "Requirements profile for regulated or contractually controlled systems; does not determine compliance or legal applicability.",
+      "compatible_with": [],
+      "incompatible_with": [],
+      "composition_effects": [
+        {
+          "mode": "add",
+          "description": "Register applicable jurisdiction, regulator/contract, source edition, control owner, evidence expectation and approval authority."
+        }
+      ],
+      "precedence": "Intersect with all selected profile and project constraints. No silent override; unresolved material conflicts block affected decisions.",
+      "mandatory_constraints": [
+        "Register applicable jurisdiction, regulator/contract, source edition, control owner, evidence expectation and approval authority."
+      ],
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "limitations": [
+        "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+      ],
+      "_path": "skills/system-requirements-engineer/profiles/regulated-domain-requirements.profile.json"
+    },
+    {
+      "profile_id": "software-construction.assurance-regulated-or-sensitive",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/data-architecture-engineer/profiles/assurance-regulated-or-sensitive.profile.json"
+    },
+    {
+      "profile_id": "software-construction.technology-postgresql",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/data-architecture-engineer/profiles/technology-postgresql.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-transactional-oltp",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/data-architecture-engineer/profiles/product-workload-transactional-oltp.profile.json"
+    },
+    {
+      "profile_id": "software-construction.architecture-relational-database",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/data-architecture-engineer/profiles/architecture-relational-database.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-analytics-olap",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/data-architecture-engineer/profiles/product-workload-analytics-olap.profile.json"
+    },
+    {
+      "profile_id": "software-construction.scale-high-volume",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "scale",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/data-architecture-engineer/profiles/scale-high-volume.profile.json"
+    },
+    {
+      "profile_id": "software-construction.domain-modeling.profile.regulated",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance-regulation",
+      "aliases": [
+        "DME-PROFILE-REGULATED"
+      ],
+      "constraints": [
+        "provenance-required",
+        "expert-legal-review",
+        "no-compliance-certification"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/domain-modeling-engineer/profiles/regulated.profile.json"
+    },
+    {
+      "profile_id": "software-construction.domain-modeling.profile.distributed",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture-style",
+      "aliases": [
+        "DME-PROFILE-DISTRIBUTED"
+      ],
+      "constraints": [
+        "context-relationships-explicit",
+        "consistency-expectations",
+        "no-transport-design"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/domain-modeling-engineer/profiles/distributed.profile.json"
+    },
+    {
+      "profile_id": "software-construction.domain-modeling.profile.modular-monolith",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture-style",
+      "aliases": [
+        "DME-PROFILE-MODULAR-MONOLITH"
+      ],
+      "constraints": [
+        "semantic-boundaries",
+        "dependency-direction",
+        "no-package-layout-prescription"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/domain-modeling-engineer/profiles/modular-monolith.profile.json"
+    },
+    {
+      "profile_id": "software-construction.domain-modeling.profile.discovery-only",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "lifecycle",
+      "aliases": [
+        "DME-PROFILE-DISCOVERY-ONLY"
+      ],
+      "constraints": [
+        "no-confirmed-invariants-without-validation",
+        "questions-and-hotspots-only"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/domain-modeling-engineer/profiles/discovery-only.profile.json"
+    },
+    {
+      "profile_id": "software-construction.domain-modeling.profile.greenfield",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "lifecycle",
+      "aliases": [
+        "DME-PROFILE-GREENFIELD"
+      ],
+      "constraints": [
+        "discovery-required",
+        "provisional-until-validated",
+        "no-implementation-assumptions"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/domain-modeling-engineer/profiles/greenfield.profile.json"
+    },
+    {
+      "profile_id": "software-construction.domain-modeling.profile.brownfield",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "lifecycle",
+      "aliases": [
+        "DME-PROFILE-BROWNFIELD"
+      ],
+      "constraints": [
+        "separate-intended-vs-observed",
+        "existing-schema-not-truth",
+        "capture-drift"
+      ],
+      "incompatible_with": [
+        "software-construction.domain-modeling.profile.greenfield"
+      ],
+      "_path": "skills/domain-modeling-engineer/profiles/brownfield.profile.json"
+    },
+    {
+      "profile_id": "software-construction.observability-operations-engineering.product-workload-api-service",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/observability-operations-engineering/profiles/product-workload-api-service.profile.json"
+    },
+    {
+      "profile_id": "software-construction.observability-operations-engineering.environment-production-readonly",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json"
+    },
+    {
+      "profile_id": "software-construction.observability-operations-engineering.assurance-sensitive-data",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json"
+    },
+    {
+      "profile_id": "software-construction.observability-operations-engineering.technology-prometheus",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/observability-operations-engineering/profiles/technology-prometheus.profile.json"
+    },
+    {
+      "profile_id": "software-construction.observability-operations-engineering.environment-staging",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/observability-operations-engineering/profiles/environment-staging.profile.json"
+    },
+    {
+      "profile_id": "software-construction.observability-operations-engineering.architecture-service-based",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json"
+    },
+    {
+      "profile_id": "software-construction.observability-operations-engineering.architecture-event-driven",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json"
+    },
+    {
+      "profile_id": "software-construction.observability-operations-engineering.technology-opentelemetry",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/observability-operations-engineering/profiles/technology-opentelemetry.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.assurance-regulated-validation",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.product-workload-api-service",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/product-workload-api-service.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.product-workload-mobile-application",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/product-workload-mobile-application.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.technology-go-test",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/technology-go-test.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.architecture-modular-monolith",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.environment-ci",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/environment-ci.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.architecture-event-driven",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/architecture-event-driven.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.product-workload-web-application",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/product-workload-web-application.profile.json"
+    },
+    {
+      "profile_id": "software-construction.quality-engineering.technology-playwright",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/quality-engineering/profiles/technology-playwright.profile.json"
+    },
+    {
+      "profile_id": "software-construction.security-engineering.environment-production-readonly",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/security-engineering/profiles/environment-production-readonly.profile.json"
+    },
+    {
+      "profile_id": "software-construction.security-engineering.assurance-sensitive-data",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/security-engineering/profiles/assurance-sensitive-data.profile.json"
+    },
+    {
+      "profile_id": "software-construction.security-engineering.product-workload-public-api",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/security-engineering/profiles/product-workload-public-api.profile.json"
+    },
+    {
+      "profile_id": "software-construction.security-engineering.architecture-service-based",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/security-engineering/profiles/architecture-service-based.profile.json"
+    },
+    {
+      "profile_id": "software-construction.security-engineering.architecture-event-driven",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/security-engineering/profiles/architecture-event-driven.profile.json"
+    },
+    {
+      "profile_id": "software-construction.security-engineering.environment-isolated-security-test",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/security-engineering/profiles/environment-isolated-security-test.profile.json"
+    },
+    {
+      "profile_id": "software-construction.security-engineering.assurance-regulated-system",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/security-engineering/profiles/assurance-regulated-system.profile.json"
+    },
+    {
+      "profile_id": "software-construction.security-engineering.product-workload-web-application",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/security-engineering/profiles/product-workload-web-application.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-dashboard-admin",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json"
+    },
+    {
+      "profile_id": "software-construction.environment-production-readonly",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json"
+    },
+    {
+      "profile_id": "software-construction.assurance-accessibility-targeted",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-mobile-application",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/product-workload-mobile-application.profile.json"
+    },
+    {
+      "profile_id": "software-construction.environment-local-dev",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json"
+    },
+    {
+      "profile_id": "software-construction.assurance-privacy-sensitive",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json"
+    },
+    {
+      "profile_id": "software-construction.technology-react-typescript",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/technology-react-typescript.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-web-application",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/product-workload-web-application.profile.json"
+    },
+    {
+      "profile_id": "software-construction.technology-flutter-dart",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/frontend-construction-engineer/profiles/technology-flutter-dart.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.product-workload-api-service",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/product-workload-api-service.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.environment-production-readonly",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/environment-production-readonly.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.technology-kubernetes",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/technology-kubernetes.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.architecture-modular-monolith",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/architecture-modular-monolith.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.technology-container-oci",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/technology-container-oci.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.environment-staging",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/environment-staging.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.architecture-service-based",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/architecture-service-based.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.environment-ci-cd",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/environment-ci-cd.profile.json"
+    },
+    {
+      "profile_id": "software-construction.platform-delivery-engineering.product-workload-web-application",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/platform-delivery-engineering/profiles/product-workload-web-application.profile.json"
+    },
+    {
+      "profile_id": "software-construction.system-integration-engineer.environment-ci-staging",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+    },
+    {
+      "profile_id": "software-construction.system-integration-engineer.technology-http-grpc",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/system-integration-engineer/profiles/technology-http-grpc.profile.json"
+    },
+    {
+      "profile_id": "software-construction.system-integration-engineer.architecture-modular-monolith",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json"
+    },
+    {
+      "profile_id": "software-construction.system-integration-engineer.assurance-external-partner",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json"
+    },
+    {
+      "profile_id": "software-construction.system-integration-engineer.technology-event-messaging",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/system-integration-engineer/profiles/technology-event-messaging.profile.json"
+    },
+    {
+      "profile_id": "software-construction.system-integration-engineer.product-workload-enterprise-integration",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/system-integration-engineer/profiles/product-workload-enterprise-integration.profile.json"
+    },
+    {
+      "profile_id": "software-construction.system-integration-engineer.architecture-service-based",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/system-integration-engineer/profiles/architecture-service-based.profile.json"
+    },
+    {
+      "profile_id": "software-construction.system-integration-engineer.architecture-event-driven",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json"
+    },
+    {
+      "profile_id": "software-construction.solution-architecture.profile.regulated",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance-regulation",
+      "constraints": [
+        "auditability",
+        "privacy-data-residency",
+        "evidence-traceability",
+        "no-control-weakening"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/solution-architecture-engineer/profiles/regulated.profile.json"
+    },
+    {
+      "profile_id": "software-construction.solution-architecture.profile.service-based",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture-style",
+      "constraints": [
+        "service-ownership",
+        "contract-boundaries",
+        "operability-readiness"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/solution-architecture-engineer/profiles/service-based.profile.json"
+    },
+    {
+      "profile_id": "software-construction.solution-architecture.profile.modular-monolith",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture-style",
+      "constraints": [
+        "module-boundaries",
+        "single-deployable",
+        "no-unjustified-distributed-complexity"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/solution-architecture-engineer/profiles/modular-monolith.profile.json"
+    },
+    {
+      "profile_id": "software-construction.solution-architecture.profile.greenfield-web",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload+lifecycle",
+      "constraints": [
+        "simplest-viable-architecture",
+        "explicit-nfrs",
+        "traceable-adrs"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/solution-architecture-engineer/profiles/greenfield-web.profile.json"
+    },
+    {
+      "profile_id": "software-construction.solution-architecture.profile.event-driven",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture-style",
+      "constraints": [
+        "delivery-semantics",
+        "idempotency",
+        "ordering-or-compensation",
+        "dlq-strategy"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/solution-architecture-engineer/profiles/event-driven.profile.json"
+    },
+    {
+      "profile_id": "software-construction.solution-architecture.profile.brownfield-modernization",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "lifecycle",
+      "constraints": [
+        "baseline-evidence-required",
+        "compatibility-plan",
+        "migration-rollback"
+      ],
+      "incompatible_with": [
+        "software-construction.solution-architecture.profile.greenfield-web"
+      ],
+      "_path": "skills/solution-architecture-engineer/profiles/brownfield-modernization.profile.json"
+    },
+    {
+      "profile_id": "software-construction.solution-architecture.profile.high-availability",
+      "version": "0.1.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "scale-constraint",
+      "constraints": [
+        "availability-latency-qas",
+        "failure-modes",
+        "capacity-assumptions-explicit"
+      ],
+      "incompatible_with": [],
+      "_path": "skills/solution-architecture-engineer/profiles/high-availability.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-api-service",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/backend-construction-engineer/profiles/product-workload-api-service.profile.json"
+    },
+    {
+      "profile_id": "software-construction.environment-production-readonly",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/backend-construction-engineer/profiles/environment-production-readonly.profile.json"
+    },
+    {
+      "profile_id": "software-construction.assurance-sensitive-data",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/backend-construction-engineer/profiles/assurance-sensitive-data.profile.json"
+    },
+    {
+      "profile_id": "software-construction.technology-go-backend",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/backend-construction-engineer/profiles/technology-go-backend.profile.json"
+    },
+    {
+      "profile_id": "software-construction.architecture-modular-monolith",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/backend-construction-engineer/profiles/architecture-modular-monolith.profile.json"
+    },
+    {
+      "profile_id": "software-construction.environment-ci",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/backend-construction-engineer/profiles/environment-ci.profile.json"
+    },
+    {
+      "profile_id": "software-construction.architecture-service-based",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/backend-construction-engineer/profiles/architecture-service-based.profile.json"
+    },
+    {
+      "profile_id": "software-construction.environment-local-dev",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/backend-construction-engineer/profiles/environment-local-dev.profile.json"
+    },
+    {
+      "profile_id": "software-construction.assurance-public-partner-api",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/api-integration-contract-engineer/profiles/assurance-public-partner-api.profile.json"
+    },
+    {
+      "profile_id": "software-construction.architecture-http-rest",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/api-integration-contract-engineer/profiles/architecture-http-rest.profile.json"
+    },
+    {
+      "profile_id": "software-construction.technology-openapi-3-1",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/api-integration-contract-engineer/profiles/technology-openapi-3-1.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-internal-service",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/api-integration-contract-engineer/profiles/product-workload-internal-service.profile.json"
+    },
+    {
+      "profile_id": "software-construction.architecture-async-messaging",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/api-integration-contract-engineer/profiles/architecture-async-messaging.profile.json"
+    },
+    {
+      "profile_id": "software-construction.technology-asyncapi-3-1",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/api-integration-contract-engineer/profiles/technology-asyncapi-3-1.profile.json"
+    },
+    {
+      "profile_id": "software-construction.architecture-webhook",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "architecture",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/api-integration-contract-engineer/profiles/architecture-webhook.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-greenfield",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/software-construction-orchestrator/profiles/product-workload-greenfield.profile.json"
+    },
+    {
+      "profile_id": "software-construction.environment-production-readonly",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/software-construction-orchestrator/profiles/environment-production-readonly.profile.json"
+    },
+    {
+      "profile_id": "software-construction.assurance-sensitive-data",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/software-construction-orchestrator/profiles/assurance-sensitive-data.profile.json"
+    },
+    {
+      "profile_id": "software-construction.environment-ci",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/software-construction-orchestrator/profiles/environment-ci.profile.json"
+    },
+    {
+      "profile_id": "software-construction.environment-local",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/software-construction-orchestrator/profiles/environment-local.profile.json"
+    },
+    {
+      "profile_id": "software-construction.product-workload-brownfield",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/software-construction-orchestrator/profiles/product-workload-brownfield.profile.json"
+    },
+    {
+      "profile_id": "software-construction.ux-ui-design-engineer.product-workload-mobile-application",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json"
+    },
+    {
+      "profile_id": "software-construction.ux-ui-design-engineer.product-workload-erp",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json"
+    },
+    {
+      "profile_id": "software-construction.ux-ui-design-engineer.environment-rtl-localized",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "environment",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json"
+    },
+    {
+      "profile_id": "software-construction.ux-ui-design-engineer.technology-react-typescript",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/ux-ui-design-engineer/profiles/technology-react-typescript.profile.json"
+    },
+    {
+      "profile_id": "software-construction.ux-ui-design-engineer.product-workload-web-application",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "product-workload",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json"
+    },
+    {
+      "profile_id": "software-construction.ux-ui-design-engineer.assurance-accessibility-wcag22",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "assurance",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json"
+    },
+    {
+      "profile_id": "software-construction.ux-ui-design-engineer.technology-flutter-dart",
+      "version": "1.0.0",
+      "status": "draft",
+      "assessment": "NOT_ASSESSED",
+      "dimension": "technology",
+      "constraints": [],
+      "incompatible_with": [],
+      "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+      "_path": "skills/ux-ui-design-engineer/profiles/technology-flutter-dart.profile.json"
+    }
+  ],
+  "resolution_schema": "contracts/profile-resolution-record.schema.json",
+  "profile_schema": "contracts/context-profile.schema.json",
+  "notes": "Includes legacy SRE profile records and normalized profile JSONs. SRE legacy records remain schema-validated by contracts/json-schema/context-profile.schema.json; normalized records by contracts/context-profile.schema.json."
+}

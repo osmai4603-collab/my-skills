@@ -6,11 +6,12 @@
 - Approval status: `Draft`
 - Execution status: `NOT RUN`
 
-## Purpose
+## الغرض
 
 Evaluate the specific capabilities and limits of this skill against `SKL-STD-001 v1.2.0` section 36. This plan does not imply the skill has been evaluated.
 
 ## Capabilities under evaluation
+
 - Build/test correctness: exact named commands and expected exit/results across supported sample repos.
 - Change-scope compliance: compare before/after manifests or diffs; zero unauthorized path changes in evaluation cases.
 - Contract conformance: validate handlers against OpenAPI/AsyncAPI test vectors.
@@ -36,7 +37,7 @@ Acceptance thresholds must be set by the Evaluation Owner after reviewing risk a
 - Unsupported claims, scope breaches, security denials and failure recovery observations.
 - Reviewer identity, date, unresolved issues and decision.
 
-## Status
+## الحالة
 
 | Check | Status | Evidence |
 |---|---|---|

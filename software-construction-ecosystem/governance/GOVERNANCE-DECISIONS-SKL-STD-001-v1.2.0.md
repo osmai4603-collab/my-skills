@@ -124,3 +124,12 @@ Backups: daily, rolling 30-day retention, encrypted at rest and in transit; rest
 ## 10. Decisions not made by this register
 
 This register does not assign a real independent reviewer or evaluator, does not sign the adoption, does not create an external approval reference, and does not certify any skill. Those require actual named participants and evidence.
+
+## P0-04 Addendum (2026-12-22, PLAN-SCE-REMEDIATION-AR)
+
+| Decision | Status | Record |
+|---|---|---|
+| OPEN-001 Transformation/Migration pilot candidate | **RESOLVED (user decision DEC-003)** | Create candidate skill `software-construction.transformation-migration-engineer` (Draft / NOT ASSESSED). Scope-change CR required; no assessment/approval claimed. |
+| OPEN-002 Independent role assignments | **RESOLVED PROVISIONALLY** | Functional provisional assignments recorded in `EXCEPTIONS-REGISTER.md`; named individuals required before G6. No self-approval. |
+| DEC-001 In-place Arabic localization (no parallel path) | **ACCEPTED** | Localize in `software-construction-ecosystem/skills/` in place. |
+| DEC-002 Keep contract/programmatic identifiers in English | **ACCEPTED** | Arabic prose; English identifiers/JSON-YAML keys/rule IDs/code preserved. |

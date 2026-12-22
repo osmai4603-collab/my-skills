@@ -1,19 +1,19 @@
-# Quality Engineering
+# مهارة هندسة الجودة (Quality Engineering)
 
-**Skill ID:** `software-construction.quality-engineering`  
-**Version:** `0.1.0`  
-**Status:** `Draft — Not Approved`  
-**Primary Archetype:** `Construction / Implementation`  
-**Evaluation:** `NOT ASSESSED`
+- **معرّف المهارة (Skill ID):** `software-construction.quality-engineering`  
+- **الإصدار:** `0.1.0`  
+- **الحالة:** `Draft — Not Approved`  
+- **النمط الأساسي (Primary Archetype):** `Construction / Implementation`  
+- **التقييم:** `NOT ASSESSED`
 
-## Purpose
+## الغرض
 
-Owns risk-based test strategy and test architecture as bounded design outputs, and constructs automated test suites, fixtures, test data, CI test jobs and execution evidence.
+تملك استراتيجية الاختبار القائمة على المخاطر (Risk-based) ومعمارية الاختبار كمخرجات تصميم محدودة النطاق، كما تبني أتمتة الاختبارات، والـ Fixtures، وبيانات الاختبار، ووظائف اختبار CI، وأدلة التنفيذ.
 
-## Entry point
+## نقطة الدخول
 
-Read [`SKILL.md`](SKILL.md) first. The `references/` directory contains the rule catalog, execution workflow, Profile registry, source register, ownership boundaries and reference lifecycle. The `security/`, `templates/`, `tests/` and `evaluations/` directories define permissions, output structure, acceptance scenarios and calibration.
+اقرأ [`SKILL.md`](SKILL.md) أولاً. يضم مجلد `references/` كتالوج القواعد، وسير العمل، وسجل Context Profiles، وسجل المصادر، وحدود الملكية، ودورة حياة المراجع. وتحدد مجلدات `security/` و`templates/` و`tests/` و`evaluations/` الصلاحيات، وبنية المخرجات، وسيناريوهات القبول، والمعايرة.
 
-## Important limitation
+## قيد مهم
 
-This package is a specification draft. File creation and structural validation do not establish behavioral correctness, technology support, standard conformance or production readiness.
+هذه الحزمة مسودة مواصفة. إنشاء الملفات والتحقق البنيوي لا يثبت صحة السلوك، ولا دعم التقنيات، ولا المطابقة للمعيار، ولا الجاهزية للإنتاج.

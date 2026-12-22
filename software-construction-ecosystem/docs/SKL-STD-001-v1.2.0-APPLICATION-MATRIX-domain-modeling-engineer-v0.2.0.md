@@ -27,4 +27,5 @@
 | §38–39 Orchestration/operations | Handoff semantics and registry pinning; no adapter claimed | Handoff template, registry | Live adapter, operational controls and integration tests |
 
 ## Status and limitations
+
 The package has been structurally expanded to address the standard. This matrix records design-level application only. It does not claim full conformance, independent approval, operational capability or certified Profile support. `SKL-STD-001 v1.2.0` itself remains `Proposed — For Adoption` in the ecosystem. The skill registry intentionally remains `draft`, `not_assessed`, disabled and without an endpoint until independent evaluation and approval.

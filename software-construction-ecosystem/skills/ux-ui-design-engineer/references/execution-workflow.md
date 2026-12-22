@@ -6,7 +6,7 @@
 - **Brownfield Evolution:** discover and preserve current state; identify existing user changes before any write.
 - **Targeted Change:** execute only an authorized Work Package and its explicit change scope.
 
-## Workflow
+## سير العمل
 
 1. Capture project context, mode, authority and existing design-system baseline.
 2. Confirm requirements, domain terms, user roles, workflows and API capability; record gaps.

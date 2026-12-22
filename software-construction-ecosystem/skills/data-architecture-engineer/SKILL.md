@@ -5,6 +5,8 @@ description: تحويل Domain Model والمتطلبات وقرارات الم�
 
 # Data Architecture Engineer
 
+> **ملاحظة التعريب (P2):** هذه المهارة معرّبة عربياً مع الحفاظ على الهوية (`skill_id`)، وحدود الملكية، والمصطلحات التقنية الإنجليزية، ومعرفات القواعد/العقود/المسارات/مفاتيح JSON-YAML كما هي.
+
 ## 1. Skill Identity
 
 - **Skill ID:** `software-construction.data-architecture-engineer`
@@ -39,7 +41,7 @@ When a request belongs to another owner, preserve relevant context and submit a 
 
 إنتاج Data Architecture Baseline يحدد نماذج البيانات وتوزيعها وحدود التخزين والتكامل والقيود والفهارس والمعاملات ودورة حياة البيانات وخطة الترحيل، مع التتبع إلى المتطلبات وقرارات الحل.
 
-### In Scope
+### داخل النطاق
 
 - Conceptual, Logical and Physical Data Models
 - اختيار نمط التخزين وتبريره وفق طبيعة الاستخدام والقيود
@@ -52,7 +54,7 @@ When a request belongs to another owner, preserve relevant context and submit a 
 - Multi-tenancy and isolation design when required
 - Schema evolution, migration sequencing, compatibility and recovery design
 
-### Out of Scope
+### خارج النطاق
 
 - إعادة تعريف معنى Domain Entities أو Business Invariants؛ Domain Modeling owns semantic meaning
 - اختيار حدود الخدمات أو نمط النظام العام؛ Solution Architecture owns system-level decisions
@@ -212,3 +214,9 @@ python validation/validate_ecosystem.py
 ```
 
 This validates package structure, references and schema examples. It does not replace scenario evaluation on real projects.
+
+## P1-03/P1-04 Normalization Note
+
+- Declared support matrices and profile constraints are documented in `references/context-profiles.md`; undeclared stacks/profiles are `NOT ASSESSED`.
+- Rule catalogs in `references/rules-catalog.md` are the source of truth; rule IDs are stable and must not be renamed without versioned migration.
+- This skill remains Draft/NOT ASSESSED until P4 evaluation evidence exists.

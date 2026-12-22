@@ -8,9 +8,9 @@
 | Version | `1.0.0` |
 | Status | `Executing — Deliverables Built` |
 | Date | `2026-12-20` |
-| Reference Standard | [FRONTEND_SKILL_DEVELOPMENT_STANDARD.md](file:///home/osm/my-skills/docs/guides/FRONTEND_SKILL_DEVELOPMENT_STANDARD.md) (`FSD-STD-001`) |
-| Quality Gates Basis | [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](file:///home/osm/my-skills/docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md) (`SWL-QG-001`) |
-| Shared Governance | [SHARED_CONTRACTS.md](file:///home/osm/my-skills/frontend-skills/SHARED_CONTRACTS.md) |
+| Reference Standard | [FRONTEND_SKILL_DEVELOPMENT_STANDARD.md](../guides/FRONTEND_SKILL_DEVELOPMENT_STANDARD.md) (`FSD-STD-001`) |
+| Quality Gates Basis | [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md) (`SWL-QG-001`) |
+| Shared Governance | [SHARED_CONTRACTS.md](../../frontend-skills/SHARED_CONTRACTS.md) |
 
 ---
 
@@ -73,8 +73,8 @@ flowchart LR
 ### المرحلة 4: التكامل الحوكمي والتحقق الآلي (`Governance & Validation`)
 
 * **المخرجات:**
-  1. تحديث [SHARED_CONTRACTS.md](file:///home/osm/my-skills/frontend-skills/SHARED_CONTRACTS.md) لإدراج المهارات الثلاث في مصفوفة الملكية (`§3`) ومصفوفة توجيه الحدود (`§5`).
-  2. تشغيل [validate_packages.py](file:///home/osm/my-skills/frontend-skills/validate_packages.py) للتحقق من سلامة كافة الروابط والمراجع (`TOTAL_BROKEN=0`).
+  1. تحديث [SHARED_CONTRACTS.md](../../frontend-skills/SHARED_CONTRACTS.md) لإدراج المهارات الثلاث في مصفوفة الملكية (`§3`) ومصفوفة توجيه الحدود (`§5`).
+  2. تشغيل [validate_packages.py](../../frontend-skills/validate_packages.py) للتحقق من سلامة كافة الروابط والمراجع (`TOTAL_BROKEN=0`).
 
 ---
 

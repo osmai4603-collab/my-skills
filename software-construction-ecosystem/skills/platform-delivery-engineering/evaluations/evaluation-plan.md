@@ -33,7 +33,6 @@
 - An independent reviewer must approve G4; integration evidence must support G5.
 - Release approval is withheld until applicable gates and governance authorities are resolved.
 
-
 ## Skill-specific probes
 
 - **PLAT-01 — Reproducible build inputs:** Resolve and pin inputs; capture provenance, toolchain and artifact digest.

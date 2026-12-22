@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://software-construction-ecosystem/contracts/context-profile.schema.json",
+  "title": "ContextProfile",
+  "type": "object",
+  "required": ["profile_id","version","status","assessment","dimension","constraints","incompatible_with"],
+  "properties": {
+    "profile_id": {"type":"string","minLength":3},
+    "version": {"type":"string","minLength":1},
+    "status": {"type":"string","enum":["draft","active","deprecated"]},
+    "assessment": {"type":"string","enum":["NOT_ASSESSED","ASSESSED","SUPPORTED","CONDITIONAL","UNSUPPORTED"]},
+    "dimension": {"type":"string","minLength":1},
+    "aliases": {"type":"array","items":{"type":"string"}},
+    "constraints": {"type":"array","items":{"type":"string"}},
+    "incompatible_with": {"type":"array","items":{"type":"string"}},
+    "notes": {"type":"string"}
+  },
+  "additionalProperties": true
+}

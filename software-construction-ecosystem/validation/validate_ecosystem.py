@@ -114,7 +114,10 @@ sre_entry = sre / 'SKILL.md'
 if sre_entry.is_file():
     sre_text = sre_entry.read_text(encoding='utf-8')
     for marker in required_skill_sections:
-        if marker not in sre_text:
+        if isinstance(marker, tuple):
+            if not any(m in sre_text for m in marker):
+                errors.append(f'MISSING_SRE_V1_2_SECTION: {marker[0]}')
+        elif marker not in sre_text:
             errors.append(f'MISSING_SRE_V1_2_SECTION: {marker}')
     for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'NOT ASSESSED', 'Do not issue a QG gate verdict.', 'Requirement@2.0.0', 'RequirementsBaseline@1.0.0']:
         if marker not in sre_text:
@@ -129,7 +132,10 @@ for slug in new_skills:
     if entry.is_file():
         content = entry.read_text(encoding='utf-8')
         for marker in required_skill_sections:
-            if marker not in content:
+            if isinstance(marker, tuple):
+                if not any(m in content for m in marker):
+                    errors.append(f'MISSING_V1_2_SKILL_SECTION: {slug}: {marker[0]}')
+            elif marker not in content:
                 errors.append(f'MISSING_V1_2_SKILL_SECTION: {slug}: {marker}')
         for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'ChangeSet v1.1.0', 'NOT ASSESSED']:
             if marker not in content:
@@ -199,6 +205,12 @@ if jsonschema:
     for example in sorted(example_dir.glob('*.example.json')):
         key = example.name[:-len('.example.json')]
         schema_obj = schemas.get(key)
+        if schema_obj is None:
+            for k in sorted(schemas.keys(), key=len, reverse=True):
+                if example.name.startswith(k + '-') or example.name.startswith(k + '.'):
+                    schema_obj = schemas.get(k)
+                    key = k
+                    break
         if schema_obj is None:
             errors.append(f'MISSING_SCHEMA_FOR_EXAMPLE: {example.name}')
             continue
@@ -331,10 +343,18 @@ else:
 
 # Every published rule ID follows the v1.2.0 namespace recommendation and artifact refs resolve.
 rule_ids_by_skill: dict[str, set[str]] = {}
+def extract_rule_ids(text: str) -> set[str]:
+    ids = set(re.findall(r"^\s*- \*\*rule_id:\*\* `([^`]+)`$", text, re.M))
+    # table rows: | RULE-ID | ... or | software-construction....::... |
+    for m in re.findall(r"^\|\s*([^|]+?)\s*\|", text, re.M):
+        if '::' in m and 'rule_id' not in m.lower():
+            ids.add(m.strip('` '))
+    return ids
+
 for slug in new_skills:
     skill_id = f"software-construction.{slug}"
     catalog = ROOT / "skills" / slug / "references" / "rules-catalog.md"
-    ids = set(re.findall(r"^\s*- \*\*rule_id:\*\* `([^`]+)`$", catalog.read_text(encoding="utf-8"), re.M)) if catalog.is_file() else set()
+    ids = extract_rule_ids(catalog.read_text(encoding="utf-8")) if catalog.is_file() else set()
     if not ids:
         errors.append(f"RULE_IDS_MISSING: {slug}")
     for rule_id in ids:
@@ -343,7 +363,7 @@ for slug in new_skills:
     rule_ids_by_skill[slug] = ids
 
 sre_catalog = sre / 'references' / 'rules-catalog.md'
-sre_rule_ids = set(re.findall(r"^\s*- \*\*rule_id:\*\* `([^`]+)`$", sre_catalog.read_text(encoding='utf-8'), re.M)) if sre_catalog.is_file() else set()
+sre_rule_ids = extract_rule_ids(sre_catalog.read_text(encoding='utf-8')) if sre_catalog.is_file() else set()
 if len(sre_rule_ids) < 10:
     errors.append('SRE_RULE_IDS_MISSING')
 for rule_id in sre_rule_ids:

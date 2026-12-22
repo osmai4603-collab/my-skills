@@ -8,15 +8,15 @@
 | Version | `1.0.0` |
 | Status | `Ready for Execution` |
 | Date | `2026-12-20` |
-| Target Directory | `/home/osm/my-skills/software-levels/` |
-| Normative Basis | [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](file:///home/osm/my-skills/docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md) (`SWL-QG-001`) |
-| Research Basis | [SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md](file:///home/osm/my-skills/docs/analysis/SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md) |
+| Target Directory | `software-levels/` |
+| Normative Basis | [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md) (`SWL-QG-001`) |
+| Research Basis | [SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md](../../docs/analysis/SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md) |
 
 ---
 
 ## 1. الهدف التنفيذي ونطاق العمل
 
-بناء منظومة مهارات مستقلة داخل [software-levels/](file:///home/osm/my-skills/software-levels/) تضم **7 مهارات متخصصة ومستقلة تمامًا** — مهارة واحدة لكل مستوى وبوابة جودة (`QG-1` إلى `QG-7`) وفق وثيقة [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](file:///home/osm/my-skills/docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md) (`SWL-QG-001`) — بحيث:
+بناء منظومة مهارات مستقلة داخل `software-levels/` (المجلد المرجعي على مستوى المستودع) تضم **7 مهارات متخصصة ومستقلة تمامًا** — مهارة واحدة لكل مستوى وبوابة جودة (`QG-1` إلى `QG-7`) وفق وثيقة [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md) (`SWL-QG-001`) — بحيث:
 
 1. تعمل كل مهارة **بشكل مستقل** لتدقيق بوابتها وإصدار حكم (`PASS` / `CONDITIONAL PASS` / `FAIL`) مع درجة نضج (`0–3`).
 2. تتكامل المهارات السبع عبر **عقد حوكمة مشترك** (`SHARED_CONTRACTS.md`) يمنع التداخل بين الحدود ويعالج نقاط التقاطع في دورة الحياة (`SDLC`) مثل `SC-05` في التصميم و`OP-01/PR-05` في الإنتاج.
@@ -191,8 +191,8 @@ software-levels/<skill-name>/
 
 تُعد الخطة مكتملة ومقبولة عند تحقق جميع الشروط التالية:
 
-1. وجود جميع المجلدات السبع المستقلة داخل `/home/osm/my-skills/software-levels/` بالهيكل القياسي الكامل (10 ملفات لكل مهارة).
-2. تطابق جميع المعرفات (`FN-01..06`, `AR-01..06`, `EN-01..06`, `TC-01..06`, `OP-01..06`, `SC-01..06`, `PR-01..05`) ومستويات الإلزام (`MUST`/`SHOULD`) 100% مع [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](file:///home/osm/my-skills/docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md).
+1. وجود جميع المجلدات السبع المستقلة داخل `software-levels/` بالهيكل القياسي الكامل (10 ملفات لكل مهارة).
+2. تطابق جميع المعرفات (`FN-01..06`, `AR-01..06`, `EN-01..06`, `TC-01..06`, `OP-01..06`, `SC-01..06`, `PR-01..05`) ومستويات الإلزام (`MUST`/`SHOULD`) 100% مع [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md).
 3. وجود فصل واضح للحدود في `SHARED_CONTRACTS.md` يمنع ازدواجية احتساب النتائج بين البوابات المتقاطعة.
 4. اجتياز أداة `python3 software-levels/validate_packages.py` بنتيجة `TOTAL_BROKEN=0` و`exit code 0`.
 5. جاهزية قالب البطاقة الجامعة (`seven-level-scorecard-template.md`) لإصدار القرار النهائي (`APPROVED` / `BLOCKED`).

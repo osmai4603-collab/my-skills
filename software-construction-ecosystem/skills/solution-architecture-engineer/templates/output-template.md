@@ -1,33 +1,53 @@
-# Architecture Baseline Template
+# Architecture Baseline Output Template
 
-## Context & Drivers
-- Project Context Ref:
-- Requirements Refs:
-- Domain Model Ref:
-- Constraints:
+## 1. Metadata
 
-## Architecture Views
-| View | Purpose | Artifact Ref | Status |
-|---|---|---|---|
+- skill_id, version, date, status, owner, lifecycle_mode
 
-## Component Boundaries
-| Component | Responsibility | Data Ownership | Dependencies | Exposed Contracts |
-|---|---|---|---|---|
+## 2. Scope & Context
 
-## ADR Register
-| ADR ID | Decision | Status | Requirements | Consequences |
-|---|---|---|---|---|
+- problem statement, in/out of scope, assumptions, gaps
 
-## Quality Attribute Scenarios
-| QAS ID | Source | Stimulus | Environment | Response | Measure / Target | Status |
-|---|---|---|---|---|---|---|
+## 3. Profile Resolution
 
-## Risks & Trade-offs
-| Risk | Impact | Mitigation | Owner | Open Decision |
-|---|---|---|---|---|---|
+- selected profiles, versions, rationale, conflicts, ProfileResolutionRecord ref
 
-## Handoffs
-- To Data Architecture:
-- To API/Integration Contracts:
-- To Backend/Frontend Construction:
-- To Security Engineering / QG-6:
+## 4. Drivers & Constraints
+
+- ASRs/NFRs, regulatory/security/operational constraints, source refs
+
+## 5. Architecture Views
+
+- Context view
+- Container view
+- Component view (as needed)
+
+## 6. Component/Responsibility Map
+
+| Component | Responsibility | Interfaces | Dependencies | Owner |
+
+## 7. Data Boundary Map
+
+| Data domain/entity | Owner | Writers/Readers | Consistency | Notes |
+
+## 8. ADRs
+
+Use ADR template (id, status, context, options, decision, consequences, refs).
+
+## 9. Quality Attribute Scenarios
+
+| QAS ID | Attribute | Stimulus | Environment | Response | Measure | Source |
+
+## 10. Cross-cutting Constraints
+
+- security / observability / resilience / config / deployment (constraints only)
+
+## 11. Risks, Trade-offs, Open Questions
+
+## 12. Handoff
+
+- to Data/API/Backend/Frontend/Security/Platform/QE with artifact refs
+
+## 13. Validation & Evidence
+
+- rule checks, traceability summary, ValidationResult ref, NOT ASSESSED items

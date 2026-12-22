@@ -1,0 +1,1 @@
+{"profile_id":"software-construction.solution-architecture.profile.high-availability","version":"0.1.0","status":"draft","assessment":"NOT_ASSESSED","dimension":"scale-constraint","constraints":["availability-latency-qas","failure-modes","capacity-assumptions-explicit"],"incompatible_with":[]}

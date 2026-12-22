@@ -61,8 +61,8 @@ python3 software-levels/validate_packages.py
 
 ## المراجع المعيارية
 
-- [SWL-QG-001 Framework](../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md)
-- [Software Construction Levels Research](../docs/analysis/SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md)
+- [SWL-QG-001 Framework](../../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md)
+- [Software Construction Levels Research](../../docs/analysis/SOFTWARE_CONSTRUCTION_LEVELS_RESEARCH.md)
 
 ## SKL-STD-001 alignment
 

@@ -1,9 +1,11 @@
 # Domain Modeling Workflow Details
 
-## Evidence and source handling
+## الأدلة and source handling
+
 Start from approved requirements, business policies, process examples, domain documents and domain-owner interviews. Register each source and each material claim. Distinguish intended business rule from observed implementation.
 
 ## Modeling sequence
+
 1. Frame scope, stakeholders, outcomes and exclusions.
 2. Resolve context profiles.
 3. Register sources and conflicts.
@@ -20,6 +22,7 @@ Start from approved requirements, business policies, process examples, domain do
 14. Package, contract-check and hand off.
 
 ## Validation prompts
+
 - Does each term have one meaning inside its context?
 - Are context boundaries based on semantic evidence?
 - Does each Aggregate protect a real invariant?

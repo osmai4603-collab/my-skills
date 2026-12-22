@@ -7,11 +7,11 @@ The skill must inspect the official source at execution time, record its title, 
 
 | Source | Official URL | Authority/status | Use and limitations | Lifecycle action |
 | --- | --- | --- | --- | --- |
-| ISO/IEC/IEEE 29119-1:2022 | https://www.iso.org/standard/81291.html | Candidate reference; not automatically binding | Software testing concepts and vocabulary; verify the current edition and project access. | Review official source/version at execution; record retrieval date and pinned version. |
-| NIST SP 800-218 SSDF | https://csrc.nist.gov/pubs/sp/800/218/final | Candidate reference; not automatically binding | Secure software development practices; quality engineering consumes security test requirements without taking Security ownership. | Review official source/version at execution; record retrieval date and pinned version. |
-| Go testing package | https://pkg.go.dev/testing | Candidate reference; not automatically binding | Go test framework reference when Go Profile is resolved. | Review official source/version at execution; record retrieval date and pinned version. |
-| Playwright documentation | https://playwright.dev/docs/intro | Candidate reference; not automatically binding | Browser automation reference when selected. | Review official source/version at execution; record retrieval date and pinned version. |
-| Google Testing Blog | https://testing.googleblog.com/ | Candidate reference; not automatically binding | Non-normative testing strategy and engineering practice. | Review official source/version at execution; record retrieval date and pinned version. |
+| ISO/IEC/IEEE 29119-1:2022 | <https://www.iso.org/standard/81291.html> | Candidate reference; not automatically binding | Software testing concepts and vocabulary; verify the current edition and project access. | Review official source/version at execution; record retrieval date and pinned version. |
+| NIST SP 800-218 SSDF | <https://csrc.nist.gov/pubs/sp/800/218/final> | Candidate reference; not automatically binding | Secure software development practices; quality engineering consumes security test requirements without taking Security ownership. | Review official source/version at execution; record retrieval date and pinned version. |
+| Go testing package | <https://pkg.go.dev/testing> | Candidate reference; not automatically binding | Go test framework reference when Go Profile is resolved. | Review official source/version at execution; record retrieval date and pinned version. |
+| Playwright documentation | <https://playwright.dev/docs/intro> | Candidate reference; not automatically binding | Browser automation reference when selected. | Review official source/version at execution; record retrieval date and pinned version. |
+| Google Testing Blog | <https://testing.googleblog.com/> | Candidate reference; not automatically binding | Non-normative testing strategy and engineering practice. | Review official source/version at execution; record retrieval date and pinned version. |
 
 ## Source precedence
 

@@ -1,0 +1,10 @@
+{
+  "profile_id": "software-construction.product-workload-transactional-oltp",
+  "version": "1.0.0",
+  "status": "draft",
+  "assessment": "NOT_ASSESSED",
+  "dimension": "product-workload",
+  "constraints": [],
+  "incompatible_with": [],
+  "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review."
+}

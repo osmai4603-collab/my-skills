@@ -7,11 +7,11 @@ The skill must inspect the official source at execution time, record its title, 
 
 | Source | Official URL | Authority/status | Use and limitations | Lifecycle action |
 | --- | --- | --- | --- | --- |
-| OpenTelemetry Specifications | https://opentelemetry.io/docs/specs/ | Candidate reference; not automatically binding | Telemetry APIs/SDKs/protocol conventions; pin spec, SDK and exporter versions. | Review official source/version at execution; record retrieval date and pinned version. |
-| OpenTelemetry Semantic Conventions | https://opentelemetry.io/docs/specs/semconv/ | Candidate reference; not automatically binding | Common telemetry attributes; pin semantic convention version. | Review official source/version at execution; record retrieval date and pinned version. |
-| Prometheus Documentation | https://prometheus.io/docs/ | Candidate reference; not automatically binding | Metrics, query and alerting reference when selected. | Review official source/version at execution; record retrieval date and pinned version. |
-| Google SRE Book | https://sre.google/sre-book/table-of-contents/ | Candidate reference; not automatically binding | Non-normative SRE practices, SLIs/SLOs and incident management. | Review official source/version at execution; record retrieval date and pinned version. |
-| W3C Trace Context | https://www.w3.org/TR/trace-context/ | Candidate reference; not automatically binding | Trace context propagation across system boundaries. | Review official source/version at execution; record retrieval date and pinned version. |
+| OpenTelemetry Specifications | <https://opentelemetry.io/docs/specs/> | Candidate reference; not automatically binding | Telemetry APIs/SDKs/protocol conventions; pin spec, SDK and exporter versions. | Review official source/version at execution; record retrieval date and pinned version. |
+| OpenTelemetry Semantic Conventions | <https://opentelemetry.io/docs/specs/semconv/> | Candidate reference; not automatically binding | Common telemetry attributes; pin semantic convention version. | Review official source/version at execution; record retrieval date and pinned version. |
+| Prometheus Documentation | <https://prometheus.io/docs/> | Candidate reference; not automatically binding | Metrics, query and alerting reference when selected. | Review official source/version at execution; record retrieval date and pinned version. |
+| Google SRE Book | <https://sre.google/sre-book/table-of-contents/> | Candidate reference; not automatically binding | Non-normative SRE practices, SLIs/SLOs and incident management. | Review official source/version at execution; record retrieval date and pinned version. |
+| W3C Trace Context | <https://www.w3.org/TR/trace-context/> | Candidate reference; not automatically binding | Trace context propagation across system boundaries. | Review official source/version at execution; record retrieval date and pinned version. |
 
 ## Source precedence
 

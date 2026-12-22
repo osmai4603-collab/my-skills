@@ -4,7 +4,7 @@
 
 إنشاء وتعديل Backend code and configuration داخل نطاق مصرح، بما يشمل transport handlers, application/use-case orchestration, domain behavior implementation, persistence adapters, background processing, API realization and backend tests.
 
-## Owns
+## ما تملكه
 
 - Backend application/module implementation within approved architecture
 - HTTP handlers/controllers and routing that realize approved API contracts

@@ -1,0 +1,16 @@
+{
+  "profile_id": "software-construction.transformation-migration.profile.brownfield-schema-evolution",
+  "version": "0.1.0",
+  "status": "draft",
+  "assessment": "NOT_ASSESSED",
+  "dimension": "lifecycle",
+  "constraints": [
+    "backward-compatibility",
+    "rollback-plan",
+    "no-destructive-prod-without-approval"
+  ],
+  "incompatible_with": [
+    "software-construction.transformation-migration.profile.greenfield-import"
+  ],
+  "notes": "Candidate profile for DEC-003; NOT ASSESSED."
+}

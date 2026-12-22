@@ -3,7 +3,7 @@
 - **Ecosystem version:** `0.6.1`
 - **Status:** `Expanded Draft — Not Approved`
 - **Date:** `2026-12-20`
-- **Governing skill standard:** `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not formally approved/effective)
+- **Skill construction standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`; separate from Runtime capability and skill quality assessment)
 
 ## Purpose
 
@@ -76,11 +76,9 @@ The executable Orchestrator Runtime technical preview is in `orchestrator-runtim
 - Profiles are declared as design targets; only Profiles tested in an approved evaluation should be reported as operationally supported.
 - The governing standard remains `Proposed — For Adoption`; an adoption dossier is prepared, but formal approval and effective date are pending.
 
-
 ## Ecosystem v0.3.0 — six additional skill drafts
 
 Adds `ux-ui-design-engineer`, `system-integration-engineer`, `quality-engineering`, `security-engineering`, `platform-delivery-engineering`, and `observability-operations-engineering`. The ecosystem now contains 13 specialist skill folders (3 foundational pilots + 10 expansion skills); the Orchestrator remains separate. All six additions are `Draft — Not Approved` and `NOT ASSESSED` for operational behavior. See `docs/SKL-STD-001-v1.2.0-APPLICATION-MATRIX-v0.3.0.md`.
-
 
 ## Current inventory
 
@@ -96,18 +94,15 @@ Added `orchestrator-runtime/` v0.1.0 with an authenticated HTTP API, durable app
 
 ## Standard adoption status
 
-An adoption dossier for `SKL-STD-001 v1.2.0` has been prepared at `governance/SKL-STD-001-v1.2.0-ADOPTION-RECORD.md`. The source standard remains `Proposed — For Adoption` until an authorized Governance Owner and Release Approver record approval and an effective date. No existing skill is automatically certified by adoption.
-
+`SKL-STD-001 v1.2.0` is maintained as a versioned `Published — Engineering Reference` for constructing and changing skills. Its publication does not approve a skill, certify Runtime capability, enable a Registry entry or authorize production deployment. Skill Quality Assessment and Runtime Capability Assessment remain separate decisions.
 
 ## Governance update — v0.5.1
 
 This patch consolidates the ecosystem's selected adoption decisions for `SKL-STD-001 v1.2.0`. See `governance/SKL-STD-001-v1.2.0-ADOPTION-ANSWER-BOOK-v1.0.1.md` and `governance/G4-FINALIZATION-INDEX.md`. The standard remains `Proposed — For Adoption`; independent review, pilot completion and formal approval are still pending.
 
-
 ## v0.6.0 — System Requirements Engineer upgrade
 
 Upgraded the foundational `system-requirements-engineer` package to v0.2.0 across three phases: (1) elicitation, analysis, measurable NFRs and prioritized decision support; (2) stronger Requirement and RequirementsBaseline contracts, candidate Context Profiles, evidence governance and baseline change lifecycle; and (3) expanded acceptance scenarios, expected-output assertions and an evaluation plan/rubric. The skill remains Draft / NOT ASSESSED and disabled. See `docs/SKL-STD-001-v1.2.0-APPLICATION-MATRIX-system-requirements-engineer-v0.2.0.md` and `docs/PACKAGE_QA_REPORT-v0.6.0.md`.
-
 
 ## v0.6.1 — Domain Modeling Engineer upgrade
 

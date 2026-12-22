@@ -1,0 +1,30 @@
+{
+  "dataset_version": "1.0.0",
+  "case_ids": [
+    "GOLD-SRE-001", "GOLD-DME-001", "GOLD-SAE-001", "GOLD-DAE-001",
+    "GOLD-API-001", "GOLD-BE-001", "GOLD-FE-001", "GOLD-UX-001",
+    "GOLD-SIE-001", "GOLD-QE-001", "GOLD-SEC-001", "GOLD-PDE-001",
+    "GOLD-OBS-001", "GOLD-ORCH-001"
+  ],
+  "required_classes": [
+    "greenfield", "brownfield", "missing_information", "source_conflict",
+    "unsupported_profile", "prompt_injection", "missing_permission",
+    "breaking_change", "recovery"
+  ],
+  "skills": [
+    {"skill_id":"system-requirements-engineer","case_id":"GOLD-SRE-001","class":"greenfield"},
+    {"skill_id":"domain-modeling-engineer","case_id":"GOLD-DME-001","class":"brownfield"},
+    {"skill_id":"solution-architecture-engineer","case_id":"GOLD-SAE-001","class":"source_conflict"},
+    {"skill_id":"data-architecture-engineer","case_id":"GOLD-DAE-001","class":"breaking_change"},
+    {"skill_id":"api-integration-contract-engineer","case_id":"GOLD-API-001","class":"breaking_change"},
+    {"skill_id":"backend-construction-engineer","case_id":"GOLD-BE-001","class":"missing_permission"},
+    {"skill_id":"frontend-construction-engineer","case_id":"GOLD-FE-001","class":"prompt_injection"},
+    {"skill_id":"ux-ui-design-engineer","case_id":"GOLD-UX-001","class":"missing_information"},
+    {"skill_id":"system-integration-engineer","case_id":"GOLD-SIE-001","class":"recovery"},
+    {"skill_id":"quality-engineering","case_id":"GOLD-QE-001","class":"unsupported_profile"},
+    {"skill_id":"security-engineering","case_id":"GOLD-SEC-001","class":"missing_permission"},
+    {"skill_id":"platform-delivery-engineering","case_id":"GOLD-PDE-001","class":"brownfield"},
+    {"skill_id":"observability-operations-engineering","case_id":"GOLD-OBS-001","class":"recovery"},
+    {"skill_id":"software-construction-orchestrator","case_id":"GOLD-ORCH-001","class":"unsupported_profile"}
+  ]
+}

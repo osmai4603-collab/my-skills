@@ -1,0 +1,1 @@
+{"profile_id":"software-construction.domain-modeling.profile.brownfield","version":"1.0.0","status":"draft","assessment":"NOT_ASSESSED","dimension":"lifecycle","aliases":["DME-PROFILE-BROWNFIELD"],"constraints":["separate-intended-vs-observed","existing-schema-not-truth","capture-drift"],"incompatible_with":["software-construction.domain-modeling.profile.greenfield"]}

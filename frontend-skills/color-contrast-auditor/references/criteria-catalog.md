@@ -3,10 +3,12 @@
 This catalog defines auditable criteria owned by `color-contrast-auditor`. It is the source of truth for contrast-related verdicts.
 
 ## Normativity
+
 - `NR` = Normative Requirement (WCAG 2.2 when in declared conformance scope).
 - `BP` = Best Practice / advisory (APCA or UX suggestion) — never reported as WCAG failure.
 
 ## Verification states (use exactly)
+
 `Verified` | `Partially Verified` | `Needs Verification` | `Not Assessed` | `Not Applicable` | `Blocked` | `No Finding`
 
 ## Criteria
@@ -20,6 +22,7 @@ This catalog defines auditable criteria owned by `color-contrast-auditor`. It is
 | CTR-APCA-ADVISORY | APCA perceptual contrast advisory | BP | WCAG 3.0 APCA (draft guidance, advisory only) | Text where extra readability tuning requested | Compute/report Lc only if tool/support requested; do not replace WCAG 2.2 | fg/bg, font size/weight context, Lc if computed | Meets agreed advisory target | Below advisory target (advisory only) | N/A unless advisory requested | Not a WCAG 2.2 pass/fail; never label as WCAG failure |
 
 ## Ownership / referral notes
+
 - **Primary owner:** contrast ratio computation and pass/fail for contrast criteria; use-of-color within audited UI states.
 - **Refer to typography-readability-auditor:** font size/weight choice, readability/spacing (except when reporting measured size category for threshold selection).
 - **Refer to ui-design-principles-auditor:** visual hierarchy/emphasis not based on ratio.

@@ -29,3 +29,8 @@ Profiles represent independent dimensions and may be composed only through an ex
 ## Validation status
 
 All Profiles are draft definitions. Do not report any as operationally supported until the skill evaluation plan has executed compatible, incompatible and edge-case compositions with evidence.
+
+## Declared support matrix (P1-03)
+
+- **Declared data stores:** relational / PostgreSQL profiles only (as declared). NoSQL/NewSQL/graph/time-series = NOT ASSESSED until profiled and evaluated.
+- Production migration execution requires explicit approval; design-only by default.

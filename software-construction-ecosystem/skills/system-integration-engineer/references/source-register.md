@@ -7,12 +7,12 @@ The skill must inspect the official source at execution time, record its title, 
 
 | Source | Official URL | Authority/status | Use and limitations | Lifecycle action |
 | --- | --- | --- | --- | --- |
-| OpenAPI Specification | https://spec.openapis.org/oas/latest.html | Candidate reference; not automatically binding | HTTP API description; resolve exact version used by the contract. | Review official source/version at execution; record retrieval date and pinned version. |
-| AsyncAPI Specification | https://www.asyncapi.com/docs/reference/specification/latest | Candidate reference; not automatically binding | Asynchronous API description; resolve exact version and bindings. | Review official source/version at execution; record retrieval date and pinned version. |
-| CloudEvents | https://github.com/cloudevents/spec | Candidate reference; not automatically binding | Event envelope interoperability; pin released spec version and selected bindings. | Review official source/version at execution; record retrieval date and pinned version. |
-| RFC 9110 HTTP Semantics | https://www.rfc-editor.org/rfc/rfc9110 | Candidate reference; not automatically binding | HTTP semantics and method/status behavior. | Review official source/version at execution; record retrieval date and pinned version. |
-| RFC 9457 Problem Details | https://www.rfc-editor.org/rfc/rfc9457 | Candidate reference; not automatically binding | HTTP API error representation. | Review official source/version at execution; record retrieval date and pinned version. |
-| W3C Trace Context | https://www.w3.org/TR/trace-context/ | Candidate reference; not automatically binding | Distributed trace context propagation. | Review official source/version at execution; record retrieval date and pinned version. |
+| OpenAPI Specification | <https://spec.openapis.org/oas/latest.html> | Candidate reference; not automatically binding | HTTP API description; resolve exact version used by the contract. | Review official source/version at execution; record retrieval date and pinned version. |
+| AsyncAPI Specification | <https://www.asyncapi.com/docs/reference/specification/latest> | Candidate reference; not automatically binding | Asynchronous API description; resolve exact version and bindings. | Review official source/version at execution; record retrieval date and pinned version. |
+| CloudEvents | <https://github.com/cloudevents/spec> | Candidate reference; not automatically binding | Event envelope interoperability; pin released spec version and selected bindings. | Review official source/version at execution; record retrieval date and pinned version. |
+| RFC 9110 HTTP Semantics | <https://www.rfc-editor.org/rfc/rfc9110> | Candidate reference; not automatically binding | HTTP semantics and method/status behavior. | Review official source/version at execution; record retrieval date and pinned version. |
+| RFC 9457 Problem Details | <https://www.rfc-editor.org/rfc/rfc9457> | Candidate reference; not automatically binding | HTTP API error representation. | Review official source/version at execution; record retrieval date and pinned version. |
+| W3C Trace Context | <https://www.w3.org/TR/trace-context/> | Candidate reference; not automatically binding | Distributed trace context propagation. | Review official source/version at execution; record retrieval date and pinned version. |
 
 ## Source precedence
 
