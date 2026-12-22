@@ -1,4 +1,8 @@
 # Changelog
+## 1.0.1 — 2026-12-22
+
+- Aligned the draft greenfield Profile incompatibility with the shared registry and incremented its pre-activation patch version; no operational support claim.
+
 
 ## 0.2.0 — 2026-12-20
 

@@ -1,0 +1,1751 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-SCE-ROLE-REBUILD",
+  "plan_version": "1.0.0",
+  "title": "إعادة بناء منظومة بناء البرمجيات وفق نموذج الأدوار الهندسية (v0.6.1 -> v2.0.0)",
+  "status": "BASELINED",
+  "created_at": "2026-12-22T04:28:00+03:00",
+  "updated_at": "2026-12-22T04:50:00+03:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "SPECIFICATION",
+      "reference": "software-construction-ecosystem/docs/analysis/ROLE_BASED_ECOSYSTEM_ARCHITECTURE_ANALYSIS.md",
+      "version_or_date": "1.0.0 (2026-12-22)",
+      "authority": "Primary Architectural Analysis",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Sections 1-10"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "SPECIFICATION",
+      "reference": "software-construction-ecosystem/standards/SKL-STD-001-v1.2.0.md",
+      "version_or_date": "1.2.0",
+      "authority": "Governing Skill Standard",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Sections 1-2.4"
+      ],
+      "limitations": [
+        "Proposed engineering reference; not formally adopted yet"
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "ADR",
+      "reference": "software-construction-ecosystem/architecture/ARCHITECTURE_DECISIONS.md",
+      "version_or_date": "0.3.0",
+      "authority": "Ecosystem ADRs (ADR-SCE-001..011)",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Lines 1-74"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-004",
+      "type": "API_CONTRACT",
+      "reference": "software-construction-ecosystem/contracts/CONTRACTS_OVERVIEW.md",
+      "version_or_date": "1.2.0",
+      "authority": "Shared Contracts Specification",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Lines 1-91"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-005",
+      "type": "CODE",
+      "reference": "software-construction-ecosystem/validation/validate_ecosystem.py",
+      "version_or_date": "0.6.1",
+      "authority": "Automated Package Validator",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Lines 1-200"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-006",
+      "type": "CODE",
+      "reference": "software-construction-ecosystem/orchestrator-runtime/README.md",
+      "version_or_date": "0.1.0",
+      "authority": "Go Runtime Boundary Spec",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Lines 1-80"
+      ],
+      "limitations": [
+        "Internal Go packages not fully read line-by-line"
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "type": "USER_REQUEST",
+      "reference": "User Prompt (2026-12-22)",
+      "version_or_date": "2026-12-22",
+      "authority": "Requester / Company Owner",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Full request"
+      ],
+      "limitations": []
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "statement": "تحديد واعتماد مخطط JSON Schema رسمي لتعريف الدور الهندسي (role-manifest.schema.json) يغطي الهوية، الطبقة، نمط Team Topologies، مستوى SFIA، الصلاحيات، حدود الكتابة، وأنماط التفاعل.",
+      "type": "DATA",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "task_ids": [
+        "P1-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "statement": "توسيع معيار SKL-STD-001 v1.2.0 بملحق معماري رسمي (ROLE-PACKAGE-STANDARD.md) يحدد البنية الداخلية القياسية لمجلد الدور وعلاقته بالمهارات الفرعية.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P1-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "statement": "إضافة عقد ProductBrief@1.0.0 بصيغة JSON Schema Draft 2020-12 لربط مخرجات Product Manager مع Requirements Analyst مع الحفاظ على العقود الـ 14 القائمة.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-004"
+      ],
+      "task_ids": [
+        "P1-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-003"
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "statement": "إنشاء قوالب معيارية موحدة (ROLE.yaml, _index.yaml, SOPs, consumes.yaml, produces.yaml, handoffs.md) لتوليد حزم الأدوار الستة عشر باتساق تام.",
+      "type": "ENABLER",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "task_ids": [
+        "P1-04"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004"
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "statement": "تأسيس دور delivery-orchestrator في roles/delivery-orchestrator/ بـ 5 مهارات فرعية تغطي الاستقبال، DAG وWorkPackages، التسليمات، إدارة WIP وBaseline، وتوجيه التدقيق.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-005"
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "statement": "استحداث دور product-manager في roles/product-manager/ بـ 4 مهارات فرعية تغطي رؤية المنتج وPRD، تجزئة الدفعات الصغيرة، تطور Backlog، والقبول التجاري للإصدار.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P2-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-006"
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "statement": "إعادة هيكلة requirements-analyst وux-ui-designer في roles/ مع تجزئة مهاراتهما إلى مهارات فرعية ذرية (4 لكل دور) وإضافة أساليب Greenfield/Brownfield/Evolution.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P2-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-007"
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "statement": "إعادة هيكلة أدوار طبقة المعمارية والتصميم (domain-architect, solution-architect, data-architect, api-contract-architect) في roles/ بحيث يمتلك كل دور الحد الأدنى الكافي من المهارات الفرعية (3-4 مهارات لكل دور).",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P2-04"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-008"
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "statement": "إعادة هيكلة أدوار طبقة البناء والتكامل (backend-engineer, frontend-engineer, system-integrator) وتفعيل migration-evolution-engineer بـ 4 مهارات لكل دور تغطي البناء والتعديل والترحيل.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P2-05"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-009"
+      ]
+    },
+    {
+      "requirement_id": "REQ-010",
+      "statement": "إعادة هيكلة أدوار طبقة المنصة والتمكين (quality-engineer, security-engineer, platform-engineer, sre-observability-engineer) بـ 3-4 مهارات لكل دور متوافقة مع NIST SSDF وGoogle SRE وDORA.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P2-06"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-010"
+      ]
+    },
+    {
+      "requirement_id": "REQ-011",
+      "statement": "تزويد جميع الأدوار الـ 16 بملفات الأساليب المعيارية (sop-greenfield.md, sop-brownfield.md, sop-feature-evolution.md, sop-blocker-escalation.md) وعقود التسليم والسياسات الأمنية.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "task_ids": [
+        "P2-07"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-011"
+      ]
+    },
+    {
+      "requirement_id": "REQ-012",
+      "statement": "تحديث سجل المهارات في orchestrator-runtime/ ليدعم RoleRegistryEntry وقراءة خصائص الدور (write_scope, interaction_modes, sfia_level) من ROLE.yaml.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P3-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-012"
+      ]
+    },
+    {
+      "requirement_id": "REQ-013",
+      "statement": "تحديث محرك العزل والتزامن في orchestrator-runtime/ لفرض حدود write_scope الخاصة بالدور ومنع تعارض الكتابة بين الأدوار المتوازية.",
+      "type": "RELIABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P3-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-013"
+      ]
+    },
+    {
+      "requirement_id": "REQ-014",
+      "statement": "تحديث مدقق المنظومة (validation/validate_ecosystem.py) للتحقق من بنية roles/، صلاحية ROLE.yaml، اكتمال المهارات الفرعية، وسلامة الروابط والعقود.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P3-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-015",
+      "statement": "إثبات عمل المنظومة في مسار بناء نظام جديد (Greenfield Vertical Slice) عبر تتبع تسليمات الأدوار من ProductBrief حتى Evidence لبوابات QG-1..QG-6.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P4-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-015"
+      ]
+    },
+    {
+      "requirement_id": "REQ-016",
+      "statement": "إثبات عمل المنظومة في مساري التعديل على نظام قائم (Brownfield) وإضافة ميزات (Feature Evolution) مع التحقق من Workspace Baseline وخطط التراجع (Rollback).",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P4-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-016"
+      ]
+    },
+    {
+      "requirement_id": "REQ-017",
+      "statement": "الحفاظ على استقلالية بوابات الجودة السبع (software-levels QG-1..QG-7) ومنع أي دور بناء أو تنسيق من إصدار أحكام الجودة.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-003"
+      ],
+      "task_ids": [
+        "P2-07",
+        "P4-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-017",
+        "AC-019"
+      ]
+    },
+    {
+      "requirement_id": "REQ-018",
+      "statement": "توفير طبقة توافق مرحلية لمجلد skills/ القديم مع علامات الإيقاف التدريجي (Deprecation Aliases) وتحديث الوثائق المعمارية الرئيسية وMANIFEST.sha256.",
+      "type": "COMPATIBILITY",
+      "priority": "SHOULD",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-003"
+      ],
+      "task_ids": [
+        "P5-01",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-018",
+        "AC-020"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "title": "تأسيس العقود والمعايير وقوالب الأدوار",
+      "objective": "بناء الأساس المعياري والتعاقدي لهيكلة الأدوار (role-manifest.schema.json, ProductBrief, Role Package Standard, Templates) دون المساس بالمنظومة القائمة.",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004"
+      ],
+      "depends_on_phase_ids": [],
+      "task_ids": [
+        "P1-01",
+        "P1-02",
+        "P1-03",
+        "P1-04"
+      ],
+      "entry_criteria": [
+        "اعتماد تحليل ROLE_BASED_ECOSYSTEM_ARCHITECTURE_ANALYSIS.md"
+      ],
+      "exit_criteria": [
+        "صلاحية جميع مخططات JSON Schema الجديدة ضد Draft 2020-12",
+        "جاهزية قوالب توليد الأدوار"
+      ],
+      "approval_gate": "G1/G2 Schema & Standard Gate"
+    },
+    {
+      "phase_id": "P2",
+      "title": "بناء مجلدات الأدوار الـ 16 وترحيل وتجزئة المهارات",
+      "objective": "إنشاء مجلدات roles/<role-slug>/ لجميع الأدوار الـ 16 وتزويد كل دور بالحد الأدنى الكافي من المهارات الفرعية والأساليب (SOPs) والعقود والسياسات.",
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-017"
+      ],
+      "depends_on_phase_ids": [
+        "P1"
+      ],
+      "task_ids": [
+        "P2-01",
+        "P2-02",
+        "P2-03",
+        "P2-04",
+        "P2-05",
+        "P2-06",
+        "P2-07"
+      ],
+      "entry_criteria": [
+        "اكتمال قوالب المرحلة P1 ومخطط role-manifest.schema.json"
+      ],
+      "exit_criteria": [
+        "وجود 16 مجلد دور مكتمل البنية",
+        "تحقق مصفوفة الحد الأدنى للمهارات لكل دور"
+      ],
+      "approval_gate": "Role Completeness & Boundary Review"
+    },
+    {
+      "phase_id": "P3",
+      "title": "تكامل محرك التشغيل (Runtime) والمدقق الآلي",
+      "objective": "ربط orchestrator-runtime/ وvalidate_ecosystem.py بهيكلة roles/ الجديدة وفرض حدود write_scope وصلاحية العقود آليًا.",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-014"
+      ],
+      "depends_on_phase_ids": [
+        "P1",
+        "P2"
+      ],
+      "task_ids": [
+        "P3-01",
+        "P3-02",
+        "P3-03"
+      ],
+      "entry_criteria": [
+        "توفر ROLE.yaml للأدوار الـ 16"
+      ],
+      "exit_criteria": [
+        "نجاح go test -race ./...",
+        "نجاح validate_ecosystem.py بأخطاء = 0"
+      ],
+      "approval_gate": "Runtime & Validator Automated Gate"
+    },
+    {
+      "phase_id": "P4",
+      "title": "التحقق الرأسي الشامل عبر السيناريوهات التشغيلية الثلاثة",
+      "objective": "اختبار تكامل الأدوار عبر محاكاة ثلاثية: Greenfield وBrownfield وFeature Evolution والتحقق من استقلالية QG-1..QG-7.",
+      "requirement_ids": [
+        "REQ-015",
+        "REQ-016",
+        "REQ-017"
+      ],
+      "depends_on_phase_ids": [
+        "P2",
+        "P3"
+      ],
+      "task_ids": [
+        "P4-01",
+        "P4-02",
+        "P4-03"
+      ],
+      "entry_criteria": [
+        "جاهزية الأدوار الـ 16 ونجاح اختبارات Runtime والمدقق"
+      ],
+      "exit_criteria": [
+        "نجاح اختبارات العقود والتسليمات في السيناريوهات الثلاثة",
+        "إثبات عدم إصدار أي دور بناء لحكم QG"
+      ],
+      "approval_gate": "G4/G5 Integration & Audit Independence Gate"
+    },
+    {
+      "phase_id": "P5",
+      "title": "الإيقاف التدريجي للهيكل المسطح وتحديث المرجعيات",
+      "objective": "إضافة طبقة التوافق لمجلد skills/ القديم، تحديث الوثائق المعمارية الرئيسية، وتوليد MANIFEST.sha256 للإصدار v2.0.0.",
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "depends_on_phase_ids": [
+        "P4"
+      ],
+      "task_ids": [
+        "P5-01",
+        "P5-02"
+      ],
+      "entry_criteria": [
+        "نجاح التحقق الرأسي في المرحلة P4"
+      ],
+      "exit_criteria": [
+        "عدم وجود روابط مكسورة",
+        "تحديث حالة الإصدار وتوقيع MANIFEST.sha256"
+      ],
+      "approval_gate": "G6 Release Readiness Gate"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "P1-01",
+      "phase_id": "P1",
+      "title": "تصميم واعتماد مخطط role-manifest.schema.json",
+      "problem": "لا يوجد مخطط آلي يضبط خصائص الدور (SFIA, Topology, Permissions, Write-Scope).",
+      "objective": "إنشاء contracts/json-schema/role-manifest.schema.json ومثال إيجابي وسلبي لاختباره.",
+      "deliverables": [
+        "software-construction-ecosystem/contracts/json-schema/role-manifest.schema.json",
+        "software-construction-ecosystem/contracts/examples/role-manifest.example.json"
+      ],
+      "scope": {
+        "included": [
+          "تعريف الحقول الإلزامية في ROLE.yaml وفق التحليل المعماري"
+        ],
+        "excluded": [
+          "تعديل المخططات الـ 14 القائمة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "يجتاز role-manifest.schema.json التحقق البنيوي لـ JSON Schema Draft 2020-12 وينجح المثال الإيجابي ويفشل المثال السلبي.",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "verification_method": "اختبار JSON Schema آلي",
+          "expected_evidence": "مخرجات jsonschema Draft202012Validator بدون أخطاء"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/contracts/json-schema/role-manifest.schema.json",
+        "software-construction-ecosystem/contracts/examples/role-manifest.example.json"
+      ],
+      "owner_role": "solution-architect",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P1-02",
+      "phase_id": "P1",
+      "title": "إصدار ملحق معيار حزم الأدوار (ROLE-PACKAGE-STANDARD)",
+      "problem": "معيار SKL-STD-001 v1.2.0 يعرّف المهارة الفردية ولا يعرّف غلاف الدور المجمع.",
+      "objective": "توثيق قواعد بنية roles/<role-slug>/ وعلاقة الدور بالمهارات الفرعية والأساليب.",
+      "deliverables": [
+        "software-construction-ecosystem/standards/ROLE-PACKAGE-STANDARD-v1.0.0.md"
+      ],
+      "scope": {
+        "included": [
+          "مواصفة هيكل المجلد، قواعد _index.yaml، وفصل الدور عن المهارة"
+        ],
+        "excluded": [
+          "تعديل نص SKL-STD-001-v1.2.0.md نفسه"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-002",
+          "statement": "يوثق المعيار كافة مكونات Role Package Blueprint الواردة في القسم 5 من التحليل المرجعي.",
+          "requirement_ids": [
+            "REQ-002"
+          ],
+          "verification_method": "مراجعة معمارية وثائقية",
+          "expected_evidence": "ملف standards/ROLE-PACKAGE-STANDARD-v1.0.0.md مكتمل ومراجع"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/standards/ROLE-PACKAGE-STANDARD-v1.0.0.md"
+      ],
+      "owner_role": "solution-architect",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P1-03",
+      "phase_id": "P1",
+      "title": "إنشاء عقد ProductBrief@1.0.0",
+      "problem": "يبدأ التدفق الحالي بالمتطلبات مباشرة دون عقد رسمي لمدير المنتج.",
+      "objective": "إضافة product-brief.schema.json وتحديث CONTRACTS_OVERVIEW.md.",
+      "deliverables": [
+        "software-construction-ecosystem/contracts/json-schema/product-brief.schema.json",
+        "software-construction-ecosystem/contracts/examples/product-brief.example.json",
+        "software-construction-ecosystem/contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "scope": {
+        "included": [
+          "مخطط ProductBrief وربطه بعقد Requirement@2.0.0"
+        ],
+        "excluded": [
+          "تعديل Requirement@1.0.0 أو Requirement@2.0.0"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-003",
+          "statement": "يجتاز product-brief.schema.json التحقق من Draft 2020-12 ويرتبط بحقول المخرجات نحو requirements-analyst.",
+          "requirement_ids": [
+            "REQ-003"
+          ],
+          "verification_method": "اختبار JSON Schema آلي",
+          "expected_evidence": "نتيجة validate_ecosystem.py لقسم العقود"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "تحديث CONTRACTS_OVERVIEW.md يتم في هذه المهمة فقط لمنع تعارض الكتابة"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/contracts/json-schema/product-brief.schema.json",
+        "software-construction-ecosystem/contracts/examples/product-brief.example.json",
+        "software-construction-ecosystem/contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "owner_role": "api-contract-architect",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P1-04",
+      "phase_id": "P1",
+      "title": "بناء حزمة القوالب المعيارية للأدوار",
+      "problem": "إنشاء 16 دورًا يدويًا دون قوالب موحدة يسبب تباينًا في الهيكل والخصائص.",
+      "objective": "توفير قوالب ROLE.yaml و_index.yaml وSOPs وcontracts/ في مجلد templates/roles/.",
+      "deliverables": [
+        "software-construction-ecosystem/templates/roles/ROLE.template.yaml",
+        "software-construction-ecosystem/templates/roles/skills-index.template.yaml",
+        "software-construction-ecosystem/templates/roles/sop-templates/"
+      ],
+      "scope": {
+        "included": [
+          "قوالب الملفات القياسية لكل دور"
+        ],
+        "excluded": [
+          "ملء محتوى الأدوار الـ 16 الفعلية"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-004",
+          "statement": "تطابق القوالب جميع الحقول الإلزامية في role-manifest.schema.json ومعيار ROLE-PACKAGE-STANDARD.",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "verification_method": "فحص تطابق القوالب مع المخطط",
+          "expected_evidence": "اجتياز فحص القالب ضد role-manifest.schema.json"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-01",
+          "type": "CONTRACT",
+          "reason": "القالب يجب أن يطابق الحقول المعتمدة في role-manifest.schema.json.",
+          "completion_condition": "اعتماد وصلاحية role-manifest.schema.json"
+        },
+        {
+          "task_id": "P1-02",
+          "type": "TECHNICAL",
+          "reason": "هيكل القالب يتبع مواصفة ROLE-PACKAGE-STANDARD.",
+          "completion_condition": "اكتمال standards/ROLE-PACKAGE-STANDARD-v1.0.0.md"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "owned_paths": [
+        "software-construction-ecosystem/templates/roles/"
+      ],
+      "owner_role": "delivery-orchestrator",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P2-01",
+      "phase_id": "P2",
+      "title": "بناء دور delivery-orchestrator بـ 5 مهارات فرعية",
+      "problem": "المهارة الحالية software-construction-orchestrator مجمعة في ملف واحد ولا تفصل إدارة WIP وBaseline.",
+      "objective": "إنشاء roles/delivery-orchestrator/ مع 5 مهارات فرعية واضحة.",
+      "deliverables": [
+        "software-construction-ecosystem/roles/delivery-orchestrator/ROLE.yaml",
+        "software-construction-ecosystem/roles/delivery-orchestrator/skills/"
+      ],
+      "scope": {
+        "included": [
+          "intake-and-scope-framing",
+          "dag-planning-and-workpackages",
+          "handoff-and-dependency-control",
+          "wip-and-baseline-governance",
+          "audit-routing-and-reporting"
+        ],
+        "excluded": [
+          "تعديل كود Go في orchestrator-runtime/"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-005",
+          "statement": "يمتلك الدور المهارات الخمس المذكورة في _index.yaml مع منع إصدار أحكام QG في ROLE.yaml.",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "verification_method": "فحص بنيوي لمجلد الدور",
+          "expected_evidence": "ملف ROLE.yaml صالح و5 مجلدات مهارات فرعية مكتملة"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-04",
+          "type": "TECHNICAL",
+          "reason": "يعتمد على القوالب المعيارية للأدوار.",
+          "completion_condition": "جاهزية templates/roles/"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/roles/delivery-orchestrator/"
+      ],
+      "owner_role": "delivery-orchestrator",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P2-02",
+      "phase_id": "P2",
+      "title": "استحداث دور product-manager بـ 4 مهارات فرعية",
+      "problem": "لا يوجد دور يحول رؤية صاحب الشركة إلى PRD مقسم إلى دفعات صغيرة.",
+      "objective": "إنشاء roles/product-manager/ وربطه بعقد ProductBrief@1.0.0.",
+      "deliverables": [
+        "software-construction-ecosystem/roles/product-manager/ROLE.yaml",
+        "software-construction-ecosystem/roles/product-manager/skills/"
+      ],
+      "scope": {
+        "included": [
+          "product-vision-and-prd",
+          "feature-slicing-and-batching",
+          "feedback-and-backlog-evolution",
+          "business-acceptance-and-release-signoff"
+        ],
+        "excluded": [
+          "تصميم المعمارية أو كتابة المتطلبات الهندسية التفصيلية"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-006",
+          "statement": "يمتلك product-manager المهارات الأربع وينتج ProductBrief@1.0.0 في contracts/produces.yaml.",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "verification_method": "فحص بنيوي وتعاقدي",
+          "expected_evidence": "roles/product-manager/ROLE.yaml وcontracts/produces.yaml"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-03",
+          "type": "CONTRACT",
+          "reason": "ينتج عقد ProductBrief@1.0.0.",
+          "completion_condition": "صلاحية product-brief.schema.json"
+        },
+        {
+          "task_id": "P1-04",
+          "type": "TECHNICAL",
+          "reason": "يستخدم قوالب الأدوار.",
+          "completion_condition": "جاهزية templates/roles/"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/roles/product-manager/"
+      ],
+      "owner_role": "product-manager",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P2-03",
+      "phase_id": "P2",
+      "title": "تجزئة وبناء أدوار المنتج والاكتشاف (Requirements & UX/UI)",
+      "problem": "تحتاج أدوار المتطلبات وتجربة المستخدم إلى تجزئة مهاراتها وإضافة تحليل الأثر ومراجعة الدقة.",
+      "objective": "إنشاء roles/requirements-analyst/ وroles/ux-ui-designer/ بـ 4 مهارات لكل منهما.",
+      "deliverables": [
+        "software-construction-ecosystem/roles/requirements-analyst/",
+        "software-construction-ecosystem/roles/ux-ui-designer/"
+      ],
+      "scope": {
+        "included": [
+          "ترحيل system-requirements-engineer وux-ui-design-engineer وتجزئة مهاراتهما"
+        ],
+        "excluded": [
+          "حذف الملفات الأصلية في skills/"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-007",
+          "statement": "يمتلك كل من الدورين 4 مهارات فرعية تغطي الاكتشاف والتوصيف والتتبع/الأثر أو المراجعة.",
+          "requirement_ids": [
+            "REQ-007"
+          ],
+          "verification_method": "فحص بنيوي لمجلدات الأدوار",
+          "expected_evidence": "سجلات _index.yaml وROLE.yaml صالحة للدورين"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-04",
+          "type": "TECHNICAL",
+          "reason": "يعتمد على القوالب المعيارية.",
+          "completion_condition": "جاهزية templates/roles/"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/roles/requirements-analyst/",
+        "software-construction-ecosystem/roles/ux-ui-designer/"
+      ],
+      "owner_role": "requirements-analyst",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P2-04",
+      "phase_id": "P2",
+      "title": "بناء أدوار طبقة المعمارية والتصميم الأربعة",
+      "problem": "تحتاج أدوار النطاق والحلول والبيانات والعقود إلى هيكلة موحدة وتغطية اكتشاف Brownfield.",
+      "objective": "إنشاء roles/domain-architect/, solution-architect/, data-architect/, api-contract-architect/.",
+      "deliverables": [
+        "software-construction-ecosystem/roles/domain-architect/",
+        "software-construction-ecosystem/roles/solution-architect/",
+        "software-construction-ecosystem/roles/data-architect/",
+        "software-construction-ecosystem/roles/api-contract-architect/"
+      ],
+      "scope": {
+        "included": [
+          "ترحيل وتجزئة المهارات المعمارية الأربع مع مهارات Brownfield Discovery وTech Governance"
+        ],
+        "excluded": [
+          "تنفيذ الكود أو الترحيلات الفعلية"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-008",
+          "statement": "يمتلك كل دور معماري 3-4 مهارات فرعية متكاملة ولا يتداخل مع أدوار البناء.",
+          "requirement_ids": [
+            "REQ-008"
+          ],
+          "verification_method": "فحص بنيوي ومصفوفة حدود الملكية",
+          "expected_evidence": "ملفات ROLE.yaml وownership-boundaries.md للأدوار الأربعة"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-04",
+          "type": "TECHNICAL",
+          "reason": "يعتمد على القوالب المعيارية.",
+          "completion_condition": "جاهزية templates/roles/"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/roles/domain-architect/",
+        "software-construction-ecosystem/roles/solution-architect/",
+        "software-construction-ecosystem/roles/data-architect/",
+        "software-construction-ecosystem/roles/api-contract-architect/"
+      ],
+      "owner_role": "solution-architect",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P2-05",
+      "phase_id": "P2",
+      "title": "بناء أدوار طبقة البناء والتكامل وتفعيل دور الترحيل",
+      "problem": "تحتاج أدوار البناء والتكامل إلى تجزئة مهاراتها وتفعيل دور migration-evolution-engineer من مسودة 0.1.0.",
+      "objective": "إنشاء roles/backend-engineer/, frontend-engineer/, system-integrator/, migration-evolution-engineer/ بـ 4 مهارات لكل دور.",
+      "deliverables": [
+        "software-construction-ecosystem/roles/backend-engineer/",
+        "software-construction-ecosystem/roles/frontend-engineer/",
+        "software-construction-ecosystem/roles/system-integrator/",
+        "software-construction-ecosystem/roles/migration-evolution-engineer/"
+      ],
+      "scope": {
+        "included": [
+          "تجزئة مهارات البناء وتفعيل مهارات الترحيل وStrangler Fig وRollback"
+        ],
+        "excluded": [
+          "إصدار أحكام QG-3 أو تنفيذ تغييرات إنتاجية"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-009",
+          "statement": "يمتلك كل دور بناء وتكامل 4 مهارات فرعية مع عزل write_scope واضح في ROLE.yaml.",
+          "requirement_ids": [
+            "REQ-009"
+          ],
+          "verification_method": "فحص بنيوي والتحقق من write_scope",
+          "expected_evidence": "4 مجلدات أدوار مكتملة مع مهارات فرعية موثقة"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-04",
+          "type": "TECHNICAL",
+          "reason": "يعتمد على القوالب المعيارية.",
+          "completion_condition": "جاهزية templates/roles/"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/roles/backend-engineer/",
+        "software-construction-ecosystem/roles/frontend-engineer/",
+        "software-construction-ecosystem/roles/system-integrator/",
+        "software-construction-ecosystem/roles/migration-evolution-engineer/"
+      ],
+      "owner_role": "backend-engineer",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P2-06",
+      "phase_id": "P2",
+      "title": "بناء أدوار طبقة المنصة والجودة والأمن والاعتمادية",
+      "problem": "تحتاج أدوار التمكين إلى مواءمة صريحة مع NIST SSDF وGoogle SRE وDORA Golden Paths.",
+      "objective": "إنشاء roles/quality-engineer/, security-engineer/, platform-engineer/, sre-observability-engineer/.",
+      "deliverables": [
+        "software-construction-ecosystem/roles/quality-engineer/",
+        "software-construction-ecosystem/roles/security-engineer/",
+        "software-construction-ecosystem/roles/platform-engineer/",
+        "software-construction-ecosystem/roles/sre-observability-engineer/"
+      ],
+      "scope": {
+        "included": [
+          "تجزئة مهارات الجودة والأمن والمنصة والاعتمادية مع مهارات الأداء وSBOM والبيئات"
+        ],
+        "excluded": [
+          "إصدار أحكام QG-3, QG-4, QG-5, QG-6"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-010",
+          "statement": "يمتلك كل دور تمكيني 3-4 مهارات فرعية متوافقة مع المعايير الرسمية ومع تصريح can_issue_verdict: false.",
+          "requirement_ids": [
+            "REQ-010"
+          ],
+          "verification_method": "فحص بنيوي وأمني",
+          "expected_evidence": "4 مجلدات أدوار مكتملة مع threat-appendix.md"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-04",
+          "type": "TECHNICAL",
+          "reason": "يعتمد على القوالب المعيارية.",
+          "completion_condition": "جاهزية templates/roles/"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/roles/quality-engineer/",
+        "software-construction-ecosystem/roles/security-engineer/",
+        "software-construction-ecosystem/roles/platform-engineer/",
+        "software-construction-ecosystem/roles/sre-observability-engineer/"
+      ],
+      "owner_role": "platform-engineer",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P2-07",
+      "phase_id": "P2",
+      "title": "استكمال الأساليب (SOPs) وعقود التكامل والسياسات عبر الأدوار الـ 16",
+      "problem": "يجب ضمان اتساق روابط التسليم (consumes/produces) بين جميع الأدوار الـ 16 دون حلقات مفرغة أو تضارب ملكية.",
+      "objective": "مراجعة وإغلاق مصفوفة العقود والتفاعل والأساليب الثلاثة عبر جميع مجلدات roles/.",
+      "deliverables": [
+        "software-construction-ecosystem/architecture/ROLE_INTERACTION_MATRIX.md",
+        "software-construction-ecosystem/roles/*/methods/",
+        "software-construction-ecosystem/roles/*/contracts/"
+      ],
+      "scope": {
+        "included": [
+          "التحقق العرضي بين جميع الأدوار الـ 16 وتحديث مصفوفة الملكية"
+        ],
+        "excluded": [
+          "تعديل بوابات software-levels"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-011",
+        "REQ-017"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-011",
+          "statement": "كل عقد في produces.yaml له مستهلك مطابق، وكل دور يضم ملفات SOPs الثلاثة وقواعد منع أحكام QG.",
+          "requirement_ids": [
+            "REQ-011"
+          ],
+          "verification_method": "فحص تكاملي آلي ويدوي",
+          "expected_evidence": "مصفوفة ROLE_INTERACTION_MATRIX.md وتقرير التطابق"
+        },
+        {
+          "criterion_id": "AC-017",
+          "statement": "جميع ملفات ROLE.yaml الـ 16 تضبط can_issue_verdict: false وتصرح بحدود عدم التداخل مع QG-1..QG-7.",
+          "requirement_ids": [
+            "REQ-017"
+          ],
+          "verification_method": "فحص آلي لحقول ROLE.yaml",
+          "expected_evidence": "0 انتهاكات لحقل can_issue_verdict"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-01",
+          "type": "INTEGRATION",
+          "reason": "يحتاج اكتمال دور المنسق",
+          "completion_condition": "اكتمال P2-01"
+        },
+        {
+          "task_id": "P2-02",
+          "type": "INTEGRATION",
+          "reason": "يحتاج اكتمال دور مدير المنتج",
+          "completion_condition": "اكتمال P2-02"
+        },
+        {
+          "task_id": "P2-03",
+          "type": "INTEGRATION",
+          "reason": "يحتاج اكتمال أدوار المنتج والاكتشاف",
+          "completion_condition": "اكتمال P2-03"
+        },
+        {
+          "task_id": "P2-04",
+          "type": "INTEGRATION",
+          "reason": "يحتاج اكتمال أدوار المعمارية",
+          "completion_condition": "اكتمال P2-04"
+        },
+        {
+          "task_id": "P2-05",
+          "type": "INTEGRATION",
+          "reason": "يحتاج اكتمال أدوار البناء",
+          "completion_condition": "اكتمال P2-05"
+        },
+        {
+          "task_id": "P2-06",
+          "type": "INTEGRATION",
+          "reason": "يحتاج اكتمال أدوار المنصة والتمكين",
+          "completion_condition": "اكتمال P2-06"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "owned_paths": [
+        "software-construction-ecosystem/architecture/ROLE_INTERACTION_MATRIX.md"
+      ],
+      "owner_role": "delivery-orchestrator",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P3-01",
+      "phase_id": "P3",
+      "title": "تحديث سجل محرك التشغيل (Runtime Registry) لدعم الأدوار",
+      "problem": "سجل Go الحالي (config/skill-registry.json) يقرأ قائمة مسطحة بـ 13 مهارة فقط.",
+      "objective": "دعم RoleRegistryEntry وقراءة ROLE.yaml مع الإبقاء على الحالة الافتراضية الآمنة (disabled/draft).",
+      "deliverables": [
+        "software-construction-ecosystem/orchestrator-runtime/config/role-registry.json",
+        "software-construction-ecosystem/orchestrator-runtime/internal/registry/"
+      ],
+      "scope": {
+        "included": [
+          "توسيع بنية السجل في Go لقراءة خصائص الدور الـ 16"
+        ],
+        "excluded": [
+          "تفعيل التنفيذ الإنتاجي أو ربط LLM خارجي"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-012"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-012",
+          "statement": "يحمل المحرك سجل الأدوار الـ 16 ويفشل بأمان عند أي معرف دور غير صالح أو غير مرخص.",
+          "requirement_ids": [
+            "REQ-012"
+          ],
+          "verification_method": "اختبار وحدة وتكامل Go",
+          "expected_evidence": "نجاح go test ./internal/registry/..."
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-07",
+          "type": "CONTRACT",
+          "reason": "تثبيت معرفات الأدوار الـ 16 وعقودها قبل برمجة السجل.",
+          "completion_condition": "اكتمال P2-07"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/orchestrator-runtime/config/role-registry.json",
+        "software-construction-ecosystem/orchestrator-runtime/internal/registry/"
+      ],
+      "owner_role": "backend-engineer",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P3-02",
+      "phase_id": "P3",
+      "title": "فرض عزل write_scope ومنع تعارض الكتابة في Runtime",
+      "problem": "يجب أن يترجم المحرك حدود write_scope في ROLE.yaml إلى قواعد منع تداخل فعلية.",
+      "objective": "تحديث المجدول في orchestrator-runtime/ لفرض write_scope لكل دور أثناء التوازي.",
+      "deliverables": [
+        "software-construction-ecosystem/orchestrator-runtime/internal/scheduler/",
+        "software-construction-ecosystem/orchestrator-runtime/internal/scheduler/write_scope_test.go"
+      ],
+      "scope": {
+        "included": [
+          "فحص تقاطع write_scope بين المهام المتوازية في Go"
+        ],
+        "excluded": [
+          "تغيير بروتوكول HTTP Adapter الخارجي"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-013"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-013",
+          "statement": "تمنع اختبارات السباق جدولة دورين بمسارات write_scope متقاطعة في نفس الوقت وتنجح go test -race ./...",
+          "requirement_ids": [
+            "REQ-013"
+          ],
+          "verification_method": "go test -race ./... && go vet ./...",
+          "expected_evidence": "سجل نجاح go test -race وgo vet"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-01",
+          "type": "TECHNICAL",
+          "reason": "يعتمد المجدول على بيانات الدور المحملة من السجل.",
+          "completion_condition": "اكتمال P3-01"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "owned_paths": [
+        "software-construction-ecosystem/orchestrator-runtime/internal/scheduler/"
+      ],
+      "owner_role": "backend-engineer",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P3-03",
+      "phase_id": "P3",
+      "title": "تحديث مدقق المنظومة (validate_ecosystem.py) لهيكلة الأدوار",
+      "problem": "المدقق الحالي يفحص skills/ المسطحة ولا يتحقق من roles/ أو ROLE.yaml أو _index.yaml.",
+      "objective": "إضافة فحوص roles/ وROLE.yaml وProductBrief وSOPs إلى validate_ecosystem.py.",
+      "deliverables": [
+        "software-construction-ecosystem/validation/validate_ecosystem.py",
+        "software-construction-ecosystem/validation/test_roles_ecosystem.py"
+      ],
+      "scope": {
+        "included": [
+          "فحص وجود 16 دورًا، صلاحية ROLE.yaml، الحد الأدنى للمهارات، والروابط"
+        ],
+        "excluded": [
+          "إزالة فحوص المهارات القديمة قبل المرحلة P5"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-014"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-014",
+          "statement": "يعمل python validation/validate_ecosystem.py بنجاح مع TOTAL_ERRORS=0 على الهيكلة الجديدة.",
+          "requirement_ids": [
+            "REQ-014"
+          ],
+          "verification_method": "تشغيل المدقق الآلي",
+          "expected_evidence": "مخرجات validate_ecosystem.py تحتوي TOTAL_ERRORS=0"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-07",
+          "type": "TECHNICAL",
+          "reason": "المدقق يفحص مجلدات roles/ بعد اكتمال بنائها.",
+          "completion_condition": "اكتمال P2-07"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/validation/validate_ecosystem.py",
+        "software-construction-ecosystem/validation/test_roles_ecosystem.py"
+      ],
+      "owner_role": "quality-engineer",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P4-01",
+      "phase_id": "P4",
+      "title": "اختبار المحاكاة الرأسية لمسار البناء الجديد (Greenfield Slice)",
+      "problem": "الوجود الهيكلي للأدوار لا يثبت صلاحية تسليم العقود عبر السلسلة الكاملة.",
+      "objective": "تنفيذ تجربة محاكاة كاملة من ProductBrief إلى ImplementationArtifact وEvidence في بيئة اختبار.",
+      "deliverables": [
+        "software-construction-ecosystem/tests/vertical-slices/greenfield-slice-report.md",
+        "software-construction-ecosystem/tests/vertical-slices/greenfield-fixtures/"
+      ],
+      "scope": {
+        "included": [
+          "تتبع العقود والـ Handoffs عبر الطبقات 0-4 لنظام تجريبي مصغر"
+        ],
+        "excluded": [
+          "النشر الإنتاجي الفعلي"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-015"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-015",
+          "statement": "تمر جميع العقود المنتجة عبر السلسلة بالتحقق من JSON Schema مع توثيق كل Handoff.",
+          "requirement_ids": [
+            "REQ-015"
+          ],
+          "verification_method": "اختبار تكامل عمودي (Vertical Slice)",
+          "expected_evidence": "تقرير greenfield-slice-report.md ونتائج ValidationResult"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-02",
+          "type": "INTEGRATION",
+          "reason": "يستخدم جدولة المحرك المحدث",
+          "completion_condition": "اكتمال P3-02"
+        },
+        {
+          "task_id": "P3-03",
+          "type": "INTEGRATION",
+          "reason": "يتطلب اجتياز المدقق الآلي أولًا",
+          "completion_condition": "اكتمال P3-03"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/tests/vertical-slices/greenfield-slice-report.md",
+        "software-construction-ecosystem/tests/vertical-slices/greenfield-fixtures/"
+      ],
+      "owner_role": "quality-engineer",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P4-02",
+      "phase_id": "P4",
+      "title": "اختبار المحاكاة الرأسية لمساري التعديل (Brownfield) وتطوير الميزات (Evolution)",
+      "problem": "يجب إثبات قدرة المنظومة على حماية الأنظمة القائمة وإدارة الترحيل وتطوير الميزات بأمان.",
+      "objective": "تنفيذ محاكاة Brownfield (مع Baseline وRollback) وFeature Evolution (مع Backward Compatibility).",
+      "deliverables": [
+        "software-construction-ecosystem/tests/vertical-slices/brownfield-evolution-report.md",
+        "software-construction-ecosystem/tests/vertical-slices/brownfield-fixtures/"
+      ],
+      "scope": {
+        "included": [
+          "اختبار تدخل solution-architect وmigration-evolution-engineer وproduct-manager"
+        ],
+        "excluded": [
+          "تعديل مستودع إنتاجي خارجي"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-016"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-016",
+          "statement": "يثبت الاختبار رفض التعديل عند غياب Workspace Baseline ونجاح خطة Rollback والتوافق الخلفي.",
+          "requirement_ids": [
+            "REQ-016"
+          ],
+          "verification_method": "اختبار تكامل عمودي وسلبي",
+          "expected_evidence": "تقرير brownfield-evolution-report.md"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-02",
+          "type": "INTEGRATION",
+          "reason": "يستخدم جدولة المحرك المحدث",
+          "completion_condition": "اكتمال P3-02"
+        },
+        {
+          "task_id": "P3-03",
+          "type": "INTEGRATION",
+          "reason": "يتطلب اجتياز المدقق الآلي أولًا",
+          "completion_condition": "اكتمال P3-03"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "owned_paths": [
+        "software-construction-ecosystem/tests/vertical-slices/brownfield-evolution-report.md",
+        "software-construction-ecosystem/tests/vertical-slices/brownfield-fixtures/"
+      ],
+      "owner_role": "migration-evolution-engineer",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P4-03",
+      "phase_id": "P4",
+      "title": "التحقق من استقلالية بوابات الجودة السبع (QG-1..QG-7)",
+      "problem": "يجب إثبات أن الأدوار الـ 16 تسلم أدلة صالحة دون تجاوز صلاحيات software-levels.",
+      "objective": "مطابقة مخرجات الأدلة في P4-01 وP4-02 مع متطلبات QG-1..QG-7.",
+      "deliverables": [
+        "software-construction-ecosystem/tests/vertical-slices/qg-independence-audit.md"
+      ],
+      "scope": {
+        "included": [
+          "فحص توجيه الأدلة وتأكيد عدم إصدار أي verdict من البناة"
+        ],
+        "excluded": [
+          "تعديل مهارات software-levels"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-017"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-019",
+          "statement": "تطابق جميع حزم الأدلة متطلبات التوجيه في SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX دون أي حكم ذاتي.",
+          "requirement_ids": [
+            "REQ-017"
+          ],
+          "verification_method": "مراجعة استقلالية التدقيق",
+          "expected_evidence": "تقرير qg-independence-audit.md بحالة PASS"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-01",
+          "type": "SECURITY",
+          "reason": "يفحص أدلة مسار البناء الجديد",
+          "completion_condition": "اكتمال P4-01"
+        },
+        {
+          "task_id": "P4-02",
+          "type": "SECURITY",
+          "reason": "يفحص أدلة مساري التعديل والتطوير",
+          "completion_condition": "اكتمال P4-02"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "owned_paths": [
+        "software-construction-ecosystem/tests/vertical-slices/qg-independence-audit.md"
+      ],
+      "owner_role": "security-engineer",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P5-01",
+      "phase_id": "P5",
+      "title": "إضافة طبقة التوافق والإيقاف التدريجي لمجلد skills/",
+      "problem": "حذف skills/ فجأة قد يكسر المستهلكين القدامى أو المراجع التاريخية.",
+      "objective": "إضافة إشعارات Deprecation Aliases في skills/ تشير إلى المسارات الجديدة في roles/.",
+      "deliverables": [
+        "software-construction-ecosystem/skills/DEPRECATION_INDEX.md"
+      ],
+      "scope": {
+        "included": [
+          "توثيق خريطة التحويل من كل مهارة قديمة إلى دورها ومهاراتها الفرعية"
+        ],
+        "excluded": [
+          "حذف ملفات skills/ قبل موافقة صاحب الشركة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-018",
+          "statement": "تربط خريطة التحويل كل مجلد في skills/ بدوره المقابل دون روابط مكسورة.",
+          "requirement_ids": [
+            "REQ-018"
+          ],
+          "verification_method": "فحص الروابط بالمدقق",
+          "expected_evidence": "BROKEN_LINKS=0 في validate_ecosystem.py"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-03",
+          "type": "APPROVAL",
+          "reason": "لا يبدأ الإيقاف التدريجي قبل نجاح التحقق الرأسي الكامل",
+          "completion_condition": "اكتمال P4-03"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "owned_paths": [
+        "software-construction-ecosystem/skills/DEPRECATION_INDEX.md"
+      ],
+      "owner_role": "delivery-orchestrator",
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P5-02",
+      "phase_id": "P5",
+      "title": "تحديث الوثائق الرئيسية وتوليد MANIFEST.sha256 للإصدار v2.0.0",
+      "problem": "تحتاج وثائق المنظومة الرئيسية وحالة التنفيذ وملف البصمة إلى التحديث لتعكس الهيكلة الجديدة.",
+      "objective": "تحديث README.md وVERSION وCHANGELOG.md وIMPLEMENTATION_STATUS.md وMANIFEST.sha256.",
+      "deliverables": [
+        "software-construction-ecosystem/README.md",
+        "software-construction-ecosystem/VERSION",
+        "software-construction-ecosystem/CHANGELOG.md",
+        "software-construction-ecosystem/docs/IMPLEMENTATION_STATUS.md",
+        "software-construction-ecosystem/MANIFEST.sha256"
+      ],
+      "scope": {
+        "included": [
+          "تحديث الحالة والإصدار وتوليد بصمة الملفات"
+        ],
+        "excluded": [
+          "ادعاء الاعتماد الإنتاجي قبل موافقة صاحب الشركة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-020",
+          "statement": "تتطابق أرقام الإصدارات في كافة الوثائق مع VERSION ويمر validate_ecosystem.py وMANIFEST.sha256.",
+          "requirement_ids": [
+            "REQ-018"
+          ],
+          "verification_method": "تحقق آلي وتطابق البصمات",
+          "expected_evidence": "sha256sum -c MANIFEST.sha256 وvalidate_ecosystem.py PASS"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P5-01",
+          "type": "TECHNICAL",
+          "reason": "يجب توليد البصمة بعد استقرار كافة الملفات",
+          "completion_condition": "اكتمال P5-01"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "owned_paths": [
+        "software-construction-ecosystem/README.md",
+        "software-construction-ecosystem/VERSION",
+        "software-construction-ecosystem/CHANGELOG.md",
+        "software-construction-ecosystem/docs/IMPLEMENTATION_STATUS.md",
+        "software-construction-ecosystem/MANIFEST.sha256"
+      ],
+      "owner_role": "delivery-orchestrator",
+      "status": "NOT_STARTED"
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "task_ids": [
+        "P1-01",
+        "P1-02",
+        "P1-03"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 3,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": [
+          "paths",
+          "modules",
+          "contracts",
+          "data",
+          "configuration",
+          "shared_resources",
+          "integration"
+        ],
+        "conflict_resolution": "مسارات owned_paths منفصلة؛ تحديث CONTRACTS_OVERVIEW.md محصور في P1-03"
+      },
+      "integration_owner": "delivery-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-002",
+      "task_ids": [
+        "P1-04"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "delivery-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-003",
+      "task_ids": [
+        "P2-01",
+        "P2-02",
+        "P2-03",
+        "P2-04",
+        "P2-05",
+        "P2-06"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 6,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": [
+          "paths",
+          "modules",
+          "contracts",
+          "data",
+          "configuration",
+          "shared_resources",
+          "integration"
+        ],
+        "conflict_resolution": "كل مهمة تكتب في مجلدات أدوار مستقلة تمامًا تحت roles/ دون أي تقاطع"
+      },
+      "integration_owner": "delivery-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-004",
+      "task_ids": [
+        "P2-07"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "delivery-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-005",
+      "task_ids": [
+        "P3-01",
+        "P3-03"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": [
+          "paths",
+          "modules",
+          "contracts",
+          "data",
+          "configuration",
+          "shared_resources",
+          "integration"
+        ],
+        "conflict_resolution": "P3-01 تعدل orchestrator-runtime/ وP3-03 تعدل validation/ بشكل منفصل"
+      },
+      "integration_owner": "delivery-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-006",
+      "task_ids": [
+        "P3-02"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "backend-engineer"
+    },
+    {
+      "wave_id": "WAVE-007",
+      "task_ids": [
+        "P4-01",
+        "P4-02"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": [
+          "paths",
+          "modules",
+          "contracts",
+          "data",
+          "configuration",
+          "shared_resources",
+          "integration"
+        ],
+        "conflict_resolution": "اختبارات P4-01 وP4-02 في مجلدات fixtures وتقارير منفصلة تمامًا"
+      },
+      "integration_owner": "quality-engineer"
+    },
+    {
+      "wave_id": "WAVE-008",
+      "task_ids": [
+        "P4-03"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "security-engineer"
+    },
+    {
+      "wave_id": "WAVE-009",
+      "task_ids": [
+        "P5-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "delivery-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-010",
+      "task_ids": [
+        "P5-02"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "delivery-orchestrator"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "status": "APPROVED",
+      "summary": "اعتماد هيكل roles/<role-slug>/ كمنظومة أساسية لـ 16 دورًا مع الإبقاء على skills/ كطبقة توافق مرحلية حتى P5."
+    },
+    {
+      "decision_id": "DEC-002",
+      "status": "APPROVED",
+      "summary": "تزويد كل دور بـ 3 إلى 5 مهارات فرعية ذرية كحد أدنى يغطي Greenfield وBrownfield وFeature Evolution."
+    },
+    {
+      "decision_id": "DEC-003",
+      "status": "APPROVED",
+      "summary": "ترحيل معرفات المهارات التجريبية الثلاثة نهائيًا إلى أدوارها الجديدة في P5 (حسم OPEN-001)."
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "description": "استمرار صلاحية Python 3.10+ وGo 1.23+ في بيئة التطوير لتشغيل المدقق واختبارات Runtime."
+    }
+  ],
+  "open_questions": [],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "category": "COMPATIBILITY",
+      "description": "انكسار روابط الوثائق أو المستهلكين عند الانتقال من skills/ إلى roles/.",
+      "mitigation": "تشغيل validate_ecosystem.py في P3-03 وإبقاء طبقة التوافق DEPRECATION_INDEX.md في P5-01."
+    },
+    {
+      "risk_id": "RISK-002",
+      "category": "SCOPE",
+      "description": "تضخم أو تداخل المهارات الفرعية بين الأدوار الـ 16 أثناء التجزئة.",
+      "mitigation": "مراجعة مصفوفة الحد الأدنى للمهارات وفض التداخل في مهمة الإغلاق العرضي P2-07."
+    }
+  ],
+  "change_log": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-22",
+      "description": "إنشاء خط الأساس الأولي للخطة التنفيذية متعددة الملفات وفق execution-plan-engineering v3.0.0."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-22",
+      "description": "CR-001: اعتماد DEC-001 وDEC-002 وحسم OPEN-001 (DEC-003) ورفع الحالة إلى BASELINED."
+    }
+  ]
+}

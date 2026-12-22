@@ -5,7 +5,7 @@
 **Skill ID:** `software-construction.platform-delivery-engineering`  
 **Version:** `0.1.0`  
 **Status:** `Draft — Not Approved`  
-**Standard baseline:** `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not effective)  
+**Standard baseline:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`)  
 **Primary Archetype:** `Construction / Implementation`  
 **Secondary Archetype:** `None`  
 **Evaluation:** `NOT ASSESSED`

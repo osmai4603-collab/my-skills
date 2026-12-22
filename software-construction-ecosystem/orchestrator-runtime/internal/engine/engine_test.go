@@ -348,3 +348,174 @@ func TestJournalFailureMarksEngineNotReady(t *testing.T) {
 		t.Fatal("engine must report not-ready after durable journal failure")
 	}
 }
+
+// This fixture-only vertical slice verifies orchestration plumbing across three
+// specialist identities. It does not execute the corresponding Markdown skills.
+func TestThreeStageFixtureVerticalSlicePersistsAcceptedHandoffs(t *testing.T) {
+	var mu sync.Mutex
+	order := []string{}
+	adapter := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req model.AdapterRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Errorf("decode adapter request: %v", err)
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		mu.Lock()
+		order = append(order, req.WorkPackageID)
+		mu.Unlock()
+		artifact := map[string]string{
+			"WP-REQUIREMENTS": "artifact://requirements-baseline",
+			"WP-DOMAIN":       "artifact://domain-model",
+			"WP-ARCHITECTURE": "artifact://solution-architecture",
+		}[req.WorkPackageID]
+		output, _ := json.Marshal(map[string]string{"fixture": "test-adapter", "produced_artifact": artifact})
+		_ = json.NewEncoder(w).Encode(model.AdapterResult{
+			Status: "implemented", ImplementationStatus: "implemented", VerificationStatus: "verified",
+			HandoffStatus: "accepted", Output: output, ArtifactRefs: []string{artifact},
+			ValidationRefs: []string{"validation://fixture-contract-pass"},
+		})
+	}))
+	defer adapter.Close()
+
+	payload := func(consumes ...string) json.RawMessage {
+		b, _ := json.Marshal(map[string]any{"fixture_only": true, "consumes": consumes})
+		return b
+	}
+	req := baseRequest(adapter.URL)
+	req.Plan.PlanID = "OP-VERTICAL-001"
+	req.Plan.RequestedOutcome = "exercise a three-stage requirements-to-architecture handoff"
+	req.Plan.WorkPackages = []string{"WP-REQUIREMENTS", "WP-DOMAIN", "WP-ARCHITECTURE"}
+	req.Plan.SelectedSkills = []model.SelectedSkill{
+		{SkillID: "test.requirements", SkillVersion: "1.0.0", SelectionRationale: "requirements stage"},
+		{SkillID: "test.domain", SkillVersion: "1.0.0", SelectionRationale: "domain stage"},
+		{SkillID: "test.architecture", SkillVersion: "1.0.0", SelectionRationale: "architecture stage"},
+	}
+	req.Plan.DependencyEdges = []model.DependencyEdge{
+		{From: "WP-REQUIREMENTS", To: "WP-DOMAIN", Type: "hard", Rationale: "domain model consumes requirements baseline", ArtifactRefs: []string{"artifact://requirements-baseline"}},
+		{From: "WP-DOMAIN", To: "WP-ARCHITECTURE", Type: "hard", Rationale: "architecture consumes domain model", ArtifactRefs: []string{"artifact://domain-model"}},
+	}
+	req.WorkPackages = []model.WorkPackage{
+		{ID: "WP-REQUIREMENTS", SkillID: "test.requirements", SkillVersion: "1.0.0", Payload: payload(), Operations: []string{"read", "coordination_write"}, WriteSet: []string{"artifact:requirements"}, Required: boolPtr(true), HandoffRequired: true, RequiresVerified: true, MaxAttempts: 1, TimeoutSeconds: 3},
+		{ID: "WP-DOMAIN", SkillID: "test.domain", SkillVersion: "1.0.0", Payload: payload("artifact://requirements-baseline"), Operations: []string{"read", "coordination_write"}, WriteSet: []string{"artifact:domain"}, Required: boolPtr(true), HandoffRequired: true, RequiresVerified: true, MaxAttempts: 1, TimeoutSeconds: 3},
+		{ID: "WP-ARCHITECTURE", SkillID: "test.architecture", SkillVersion: "1.0.0", Payload: payload("artifact://requirements-baseline", "artifact://domain-model"), Operations: []string{"read", "coordination_write"}, WriteSet: []string{"artifact:architecture"}, Required: boolPtr(true), HandoffRequired: true, RequiresVerified: true, MaxAttempts: 1, TimeoutSeconds: 3},
+	}
+	log, err := store.Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer log.Close()
+	registry := map[string]model.SkillConfig{}
+	for _, skill := range req.Plan.SelectedSkills {
+		registry[skill.SkillID+"@"+skill.SkillVersion] = model.SkillConfig{SkillID: skill.SkillID, SkillVersion: skill.SkillVersion, Status: "approved", CapabilityStatus: "evaluated_for_profiles", Endpoint: adapter.URL, Enabled: true}
+	}
+	e := New(log, registry, 3, 10*time.Millisecond, true)
+	run, err := e.CreateRun(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	e.Start(ctx)
+	deadline := time.Now().Add(4 * time.Second)
+	for time.Now().Before(deadline) {
+		current, _ := e.GetRun(run.WorkflowRunID)
+		if current.Status == "completed" || current.Status == "failed" || current.Status == "blocked" {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	final, ok := e.GetRun(run.WorkflowRunID)
+	if !ok || final.Status != "completed" {
+		t.Fatalf("vertical slice final status = %v", func() string {
+			if final == nil {
+				return "missing"
+			}
+			return final.Status
+		}())
+	}
+	mu.Lock()
+	got := append([]string(nil), order...)
+	mu.Unlock()
+	want := []string{"WP-REQUIREMENTS", "WP-DOMAIN", "WP-ARCHITECTURE"}
+	if len(got) != len(want) {
+		t.Fatalf("fixture adapter calls = %#v, want %#v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("dispatch order = %#v, want %#v", got, want)
+		}
+		step := final.Steps[want[i]]
+		if step.Status != "succeeded" || step.HandoffStatus != "accepted" || step.VerificationStatus != "verified" || len(step.ArtifactRefs) != 1 {
+			t.Fatalf("step %s did not preserve implementation/verification/handoff evidence: %#v", want[i], step)
+		}
+	}
+}
+
+func TestNonRetryableAdapterFailureBlocksDownstreamWorkPackage(t *testing.T) {
+	var mu sync.Mutex
+	calls := []string{}
+	adapter := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req model.AdapterRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Errorf("decode adapter request: %v", err)
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		mu.Lock()
+		calls = append(calls, req.WorkPackageID)
+		mu.Unlock()
+		if req.WorkPackageID == "WP-A" {
+			_ = json.NewEncoder(w).Encode(model.AdapterResult{Status: "failed", VerificationStatus: "not_assessed", Error: "fixture fatal error", ErrorClass: "fixture_non_retryable", Retryable: false})
+			return
+		}
+		_ = json.NewEncoder(w).Encode(model.AdapterResult{Status: "implemented", ImplementationStatus: "implemented", VerificationStatus: "verified"})
+	}))
+	defer adapter.Close()
+	req := baseRequest(adapter.URL)
+	req.Plan.PlanID = "OP-FAIL-CLOSED-001"
+	req.WorkPackages = req.WorkPackages[:2]
+	req.Plan.WorkPackages = []string{"WP-A", "WP-B"}
+	req.Plan.SelectedSkills = []model.SelectedSkill{{SkillID: "test.skill-a", SkillVersion: "1.0.0", SelectionRationale: "failure test"}, {SkillID: "test.skill-b", SkillVersion: "1.0.0", SelectionRationale: "dependent test"}}
+	req.Plan.DependencyEdges = []model.DependencyEdge{{From: "WP-A", To: "WP-B", Type: "hard", Rationale: "B cannot run without A"}}
+	req.WorkPackages[0].MaxAttempts = 1
+	req.WorkPackages[1].MaxAttempts = 1
+	log, err := store.Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer log.Close()
+	registry := map[string]model.SkillConfig{
+		"test.skill-a@1.0.0": {SkillID: "test.skill-a", SkillVersion: "1.0.0", Status: "approved", CapabilityStatus: "evaluated_for_profiles", Endpoint: adapter.URL, Enabled: true},
+		"test.skill-b@1.0.0": {SkillID: "test.skill-b", SkillVersion: "1.0.0", Status: "approved", CapabilityStatus: "evaluated_for_profiles", Endpoint: adapter.URL, Enabled: true},
+	}
+	e := New(log, registry, 2, 10*time.Millisecond, true)
+	run, err := e.CreateRun(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	e.Start(ctx)
+	deadline := time.Now().Add(3 * time.Second)
+	for time.Now().Before(deadline) {
+		current, _ := e.GetRun(run.WorkflowRunID)
+		if current.Status == "failed" || current.Status == "blocked" {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	final, ok := e.GetRun(run.WorkflowRunID)
+	if !ok {
+		t.Fatal("run disappeared")
+	}
+	if final.Steps["WP-A"].Status != "failed" || final.Steps["WP-B"].Status != "blocked" {
+		t.Fatalf("expected failed prerequisite and blocked dependent; got A=%s B=%s run=%s", final.Steps["WP-A"].Status, final.Steps["WP-B"].Status, final.Status)
+	}
+	mu.Lock()
+	got := append([]string(nil), calls...)
+	mu.Unlock()
+	if len(got) != 1 || got[0] != "WP-A" {
+		t.Fatalf("adapter calls = %#v, dependent should not dispatch", got)
+	}
+}

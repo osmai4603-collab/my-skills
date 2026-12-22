@@ -1,6 +1,6 @@
 # Construction Contracts Overview
 
-**Document ID:** `SCE-CON-001` · **Version:** `1.2.0` · **Status:** Proposed
+**Document ID:** `SCE-CON-001` · **Version:** `1.3.0` · **Status:** Current contract reference
 
 ## 1. Contract baseline
 
@@ -15,7 +15,7 @@
 - New contract IDs and Profile IDs introduced in this release use the `software-construction.<slug>` namespace, following `SKL-STD-001 v1.2.0` §40.2.
 - Legacy contract IDs used by the original three pilot skills remain unchanged for compatibility; they require a separately approved migration before any identifier change.
 - Contract IDs identify the contract family; `contract_version` identifies its compatible schema version. Skill package versions remain independent.
-- `ContextProfile` defines reusable profile metadata and composition effects. `ProfileResolutionRecord` records a concrete resolution; they are not interchangeable.
+- `ContextProfile@1.0.0` is preserved unchanged for legacy consumers. `ContextProfile@2.0.0` is the current canonical Profile contract with normalized dimensions, strict additional-property rejection, explicit owner/source/assessment metadata and complete composition fields. `ProfileResolutionRecord` records an actual resolution decision; it is not interchangeable with a Profile definition.
 
 ## 3. Shared contracts
 
@@ -38,9 +38,15 @@ Requirement contract compatibility: `Requirement@1.0.0` is retained unchanged. N
 | APIContractArtifact | `api-contract-artifact.schema.json` | api-integration-contract-engineer |
 | ImplementationArtifact | `implementation-artifact.schema.json` | backend/frontend construction skills |
 | ProfileResolutionRecord | `profile-resolution-record.schema.json` | Each skill resolving Profiles |
-| ContextProfile | `context-profile.schema.json` | Profile owner; defines a composable profile and its effects |
+| ContextProfile v1.0.0 (legacy) | `json-schema/context-profile.schema.json` | Legacy Profile consumers; schema retained unchanged |
+| ContextProfile v2.0.0 | `context-profile.schema.json` / `json-schema/context-profile-v2.schema.json` | Profile owners; canonical current schema |
 
 Requirement v1.0.0 is retained for historical consumers; v2.0.0 is a breaking contract version and must be selected explicitly by each producer/consumer. RequirementsBaseline v1.0.0 is a new contract and does not replace Requirement records.
+
+### ContextProfile versioning
+
+`ContextProfile@1.0.0` remains available without modification at `json-schema/context-profile.schema.json`. The current Profile registry and all 110 skill-local Profile documents use `ContextProfile@2.0.0`, validated by `json-schema/context-profile-v2.schema.json`. This is an explicit MAJOR contract change: canonical dimensions and required metadata are normalized, the schema is strict, and consumers must not silently parse v2 records as v1. The root-level `context-profile.schema.json` is a convenience mirror of v2; the versioned schema under `json-schema/` is the authoritative validator input.
+
 
 ## 4. Artifact status versus validation status
 

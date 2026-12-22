@@ -10,7 +10,7 @@ description: >-
 > **ملاحظة التعريب (P2):** هذه المهارة معرّبة عربياً مع الحفاظ على الهوية (`skill_id`)، وحدود الملكية، والمصطلحات التقنية الإنجليزية، ومعرفات القواعد/العقود/المسارات/مفاتيح JSON-YAML كما هي.
 > Skill ID: `software-construction.system-requirements-engineer`  |  Skill version: `0.2.0`  |  Primary Archetype: `Design / Specification`  |  Secondary Archetypes: `None`  |  Lifecycle: `Draft — Not Approved`
 >
-> Governing design target: `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not formally effective). This package is designed against the supplied standard; it is not a conformance certificate or an approval decision.
+> Governing design target: `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`). This package is designed against the supplied standard; it is not a conformance certificate or an approval decision.
 
 ## 1. Skill Identity
 

@@ -1,10 +1,24 @@
 {
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "2.0.0",
   "profile_id": "software-construction.observability-operations-engineering.assurance-sensitive-data",
-  "version": "1.0.0",
+  "profile_version": "1.0.0",
+  "dimension": "assurance_regulation",
+  "owner_skill_id": "software-construction.observability-operations-engineering",
   "status": "draft",
-  "assessment": "NOT_ASSESSED",
-  "dimension": "assurance",
-  "constraints": [],
+  "description": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+  "compatible_with": [],
   "incompatible_with": [],
-  "notes": "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review."
+  "composition_effects": [],
+  "precedence": "Intersect all selected Profile and project constraints. No silent override; unresolved material conflicts block affected work.",
+  "mandatory_constraints": [],
+  "validation_status": "not_assessed",
+  "validation_result_refs": [],
+  "source_refs": [
+    "skills/observability-operations-engineering/references/context-profiles.md"
+  ],
+  "limitations": [
+    "Auto-normalized from references/context-profiles.md (P1-05). Needs domain review.",
+    "Draft profile definition. Operational support is not established until scenario evaluation is executed and independently reviewed."
+  ]
 }

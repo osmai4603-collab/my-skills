@@ -173,7 +173,36 @@ registry_path = ROOT / 'orchestrator-runtime' / 'config' / 'skill-registry.json'
 if registry_path.is_file():
     try:
         registry_data = json.loads(registry_path.read_text(encoding='utf-8'))
-        sre_entries = [x for x in registry_data.get('skills', []) if x.get('skill_id') == 'software-construction.system-requirements-engineer']
+        registry_entries = registry_data.get('skills', [])
+        expected_registry_slugs = set(pilot_skills + new_skills)
+        actual_registry_slugs = set()
+        for item in registry_entries:
+            skill_id = item.get('skill_id', '')
+            prefix = 'software-construction.'
+            if not skill_id.startswith(prefix):
+                errors.append(f'RUNTIME_SKILL_ID_NOT_CANONICAL: {skill_id}')
+                continue
+            slug = skill_id[len(prefix):]
+            actual_registry_slugs.add(slug)
+            version_file = ROOT / 'skills' / slug / 'VERSION'
+            if not version_file.is_file():
+                errors.append(f'RUNTIME_SKILL_PACKAGE_MISSING: {skill_id}')
+                continue
+            package_version = version_file.read_text(encoding='utf-8').strip()
+            if item.get('skill_version') != package_version:
+                errors.append(
+                    f'RUNTIME_SKILL_VERSION_MISMATCH: {skill_id}: '
+                    f'registry={item.get("skill_version")} package={package_version}'
+                )
+            if item.get('enabled') is not False or item.get('status') != 'draft' or item.get('capability_status') != 'not_assessed':
+                errors.append(f'UNASSESSED_SKILL_MUST_REMAIN_DISABLED: {skill_id}')
+        if actual_registry_slugs != expected_registry_slugs:
+            errors.append(
+                'RUNTIME_REGISTRY_BASELINE_MISMATCH: '
+                f'missing={sorted(expected_registry_slugs - actual_registry_slugs)} '
+                f'unexpected={sorted(actual_registry_slugs - expected_registry_slugs)}'
+            )
+        sre_entries = [x for x in registry_entries if x.get('skill_id') == 'software-construction.system-requirements-engineer']
         if len(sre_entries) != 1:
             errors.append('SRE_REGISTRY_ENTRY_COUNT_INVALID')
         else:
@@ -221,6 +250,19 @@ if jsonschema:
             validated_examples += 1
         except Exception as exc:
             errors.append(f'EXAMPLE_SCHEMA_INVALID: {example.name}: {exc}')
+
+    # Validate the executable evaluation scenario catalog (specification only; not evidence of execution).
+    gold_schema_path = ROOT / 'evaluations' / 'gold-datasets' / 'cases.schema.json'
+    gold_cases_path = ROOT / 'evaluations' / 'gold-datasets' / 'cases.json'
+    if gold_schema_path.is_file() and gold_cases_path.is_file():
+        try:
+            gold_schema = json.loads(gold_schema_path.read_text(encoding='utf-8'))
+            jsonschema.Draft202012Validator.check_schema(gold_schema)
+            jsonschema.Draft202012Validator(gold_schema).validate(json.loads(gold_cases_path.read_text(encoding='utf-8')))
+        except Exception as exc:
+            errors.append(f'GOLD_DATASET_INVALID: {exc}')
+    else:
+        errors.append('GOLD_DATASET_SCHEMA_OR_CASES_MISSING')
 
     # Validate Orchestrator-local contracts and examples.
     orch_schema_dir = ROOT / 'skills' / 'software-construction-orchestrator' / 'contracts' / 'schemas'
@@ -372,15 +414,15 @@ for rule_id in sre_rule_ids:
 rule_ids_by_skill['system-requirements-engineer'] = sre_rule_ids
 
 # Validate all System Requirements Engineer machine-readable Profiles against ContextProfile schema.
-if jsonschema and 'context-profile' in schemas:
-    profile_files = sorted((sre / 'profiles').glob('*.profile.json'))
+if jsonschema and 'context-profile-v2' in schemas:
+    profile_files = sorted((ROOT / 'skills').glob('*/profiles/*.profile.json'))
     if len(profile_files) < 5:
         errors.append('SRE_PROFILE_FILES_MISSING')
     for profile_file in profile_files:
         try:
-            jsonschema.Draft202012Validator(schemas['context-profile']).validate(json.loads(profile_file.read_text(encoding='utf-8')))
+            jsonschema.Draft202012Validator(schemas['context-profile-v2']).validate(json.loads(profile_file.read_text(encoding='utf-8')))
         except Exception as exc:
-            errors.append(f'SRE_PROFILE_INVALID: {profile_file.name}: {exc}')
+            errors.append(f'CONTEXT_PROFILE_INVALID: {profile_file.relative_to(ROOT)}: {exc}')
 
 orch_catalog = orchestrator / 'references' / 'rules-catalog.md'
 orch_rule_ids = set(re.findall(r"^\s*- \*\*rule_id:\*\* `([^`]+)`$", orch_catalog.read_text(encoding='utf-8'), re.M)) if orch_catalog.is_file() else set()
@@ -460,7 +502,7 @@ if errors:
 print(f'REQUIRED_FILES={len(required_files)}')
 print(f'PILOT_SKILLS_PRESERVED={len(pilot_skills)}')
 print('SRE_UPGRADED=0.2.0 (Draft / NOT ASSESSED)')
-print(f'SRE_PROFILES={len(list((sre / "profiles").glob("*.profile.json")))}')
+print(f'CONTEXT_PROFILES={len(list((ROOT / "skills").glob("*/profiles/*.profile.json")))}')
 print(f'NEW_SKILLS={len(new_skills)}')
 print('ORCHESTRATOR_SKILL=1 (separate coordination layer)')
 print(f'JSON_SCHEMAS={len(schemas)}')
@@ -469,7 +511,11 @@ print(f'NEGATIVE_TESTS_PASSED={negative_tests_passed}')
 print(f'RULE_IDS={sum(len(v) for v in rule_ids_by_skill.values())}')
 print(f'ORCHESTRATOR_RULE_IDS={len(orch_rule_ids)}')
 print('RULE_REF_VALIDATION=PASS')
-print(f'MARKDOWN_FILES={len(list(ROOT.rglob("*.md")))}')
+markdown_files = [
+    path for path in ROOT.rglob("*.md")
+    if not any(part in {".pytest_cache", "__pycache__", ".git"} for part in path.relative_to(ROOT).parts)
+]
+print(f'MARKDOWN_FILES={len(markdown_files)}')
 print('BROKEN_LINKS=0')
 print('SCHEMA_VALIDATION=PASS')
 print('PROFILE_REGISTRIES=PASS')

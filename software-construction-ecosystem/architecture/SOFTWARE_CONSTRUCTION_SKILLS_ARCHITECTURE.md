@@ -1,10 +1,10 @@
 # Software Construction Skills Architecture
 
-**Document ID:** `SCE-ARCH-001` · **Version:** `0.4.0` · **Status:** `Proposed — Architecture Baseline`
+**Document ID:** `SCE-ARCH-001` · **Version:** `0.5.0` · **Status:** `Proposed — Architecture Baseline`
 
 ## 1. Purpose and governing baseline
 
-This document defines a multi-skill system for turning product needs into software artifacts and working applications. It is designed against `SKL-STD-001 v1.2.0`; that standard is currently Proposed and not effective. This architecture does not claim formal conformance or operational validation.
+This document defines a multi-skill system for turning product needs into software artifacts and working applications. It uses `SKL-STD-001 v1.2.0` as a Published Engineering Reference; this does not claim formal conformance or operational validation. This architecture does not claim formal conformance or operational validation.
 
 ## 2. Architectural principles
 
@@ -39,6 +39,7 @@ This document defines a multi-skill system for turning product needs into softwa
 | `software-construction.platform-delivery-engineering` | platform-delivery-engineering | Construction / Implementation | — | Build, package, deploy and IaC assets | Pipelines, containers, IaC, deployment artifacts |
 | `software-construction.observability-operations-engineering` | observability-operations-engineering | Construction / Implementation | Design / Specification | Build telemetry and reliability assets, including design specifications | Instrumentation, alert rules, SLO specifications, runbooks and recovery assets |
 | `software-construction.software-construction-orchestrator` | software-construction-orchestrator | Orchestration / Workflow | — | Workflow coordination only | OrchestrationPlan, WorkflowRun, dependency graph, WorkPackages, handoff register, completion report |
+| `software-construction.transformation-migration-engineer` (candidate only) | transformation-migration-engineer | Transformation / Migration | Construction / Implementation (bounded) | Cross-cutting migration plan, source-to-target mapping, compatibility/cutover/rollback plan and reconciliation evidence; not production execution | Candidate MigrationPlan/Mapping/Runbook and handoff evidence; Data Architecture owns target data design, API Contract owns wire compatibility, Backend owns migration code and Platform owns controlled deployment |
 
 The inventory is a target map, not a claim that every listed skill has been built or evaluated. The three original pilot skills are preserved and are out of scope for the current expansion task.
 
@@ -83,6 +84,22 @@ Builds CI/CD, packaging, container, infrastructure-as-code, artifact provenance,
 ### 4.10 Observability & Operations Engineering
 
 Builds telemetry instrumentation, SLI/SLO definitions, dashboards, alerts, runbooks and controlled recovery evidence. It does not assume production on-call authority or issue QG-5 verdicts. The prior draft candidate slug `observability-reliability-engineering` is superseded by the canonical skill ID `software-construction.observability-operations-engineering`; no separate skill is created for the former name.
+
+### 4.11 Transformation & Migration candidate boundary
+
+`transformation-migration-engineer` is present as an unregistered candidate skeleton and is not counted among the 13 baseline specialists. Its bounded responsibility is cross-cutting coordination of a migration work package: source inventory, mapping register, compatibility window, runbook structure, reconciliation plan and cutover/rollback evidence. It does not become the authority for the target data model, API wire semantics, migration implementation code, deployment execution, production approval or any independent quality-gate verdict.
+
+| Concern | Accountable owner | Migration candidate role |
+|---|---|---|
+| Domain meaning and invariants | Domain Modeling / Requirements | Consume baselined definitions; flag mapping ambiguity |
+| Target schema and data architecture | Data Architecture | Consume target design; coordinate source-to-target migration artifacts |
+| API/event compatibility | API Contract | Consume approved compatibility rules; track migration window and consumer transition |
+| Migration code and tests | Backend Construction | Define required behavior and evidence; do not own code implementation |
+| Deployment, cutover execution and rollback action | Platform Delivery / authorized operator | Prepare runbook and validation gates; never execute production action without separate approval |
+| Reconciliation and verification assets | Quality Engineering with domain/data owners | Propose checks and trace evidence; independent owners review results |
+| Independent QG verdict | Relevant quality-gate owner | No verdict ownership |
+
+The candidate must remain outside the Runtime registry until its package, contracts, handoffs, scenario tests and independent evaluation are complete. This section does not authorize operational use.
 
 ## 5. Dependency graph
 
@@ -193,4 +210,4 @@ Construction skills produce artifacts, Change Sets, ValidationResults and eviden
 
 ## 11. Release and governance status
 
-Ecosystem version `0.5.0` is an expanded draft with 13 specialist skill folders (3 foundational pilots + 10 expansion skills), plus one separate Orchestrator skill package. The Runtime v0.1.0 remains a single-node technical preview and is not production-approved. No skill is approved by this document. Governance owner, approval authorities, profile acceptance matrix and real-workspace evaluations remain open. The supplied SKL-STD-001 v1.2.0 is Proposed, not Effective.
+Ecosystem version `0.8.0` remains an Expanded Draft — Not Approved. The inventory is 13 baseline specialist packages, one separate Orchestrator skill, and one unregistered Transformation & Migration candidate skeleton. The independently versioned Runtime `0.1.2` remains a single-process, single-node technical preview and is not production-approved. All baseline skills remain `draft` / `not_assessed` and disabled; no skill capability or Profile support is approved by this architecture document. The 126 Gold cases are frozen but blocked pending a trusted adapter/model gateway; all 110 Profiles require owner review. Fixture-only three-stage Runtime tests pass, while real-project behavior evaluations, trusted adapters, independent review and production controls remain open. `SKL-STD-001 v1.2.0` is a Published Engineering Reference only, as defined by `governance/STANDARD-REFERENCE-POLICY.md`; it is not an approval gate.

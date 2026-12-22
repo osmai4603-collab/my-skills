@@ -1,0 +1,60 @@
+{
+  "manifest_version": "1.0.0",
+  "status": "active",
+  "external_inputs": [],
+  "suites": [
+    {
+      "suite_id": "package-structure-and-links",
+      "purpose": "Validate required ecosystem assets, JSON parsing, local Markdown links and declared package invariants.",
+      "entrypoints": [
+        "validation/validate_ecosystem.py"
+      ],
+      "required_files": [
+        "README.md",
+        "VERSION",
+        "MANIFEST.sha256"
+      ]
+    },
+    {
+      "suite_id": "contract-and-profile-validation",
+      "purpose": "Validate every packaged positive example, every skill profile and the normalized central profile registry.",
+      "entrypoints": [
+        "validation/test_contracts.py"
+      ],
+      "required_files": [
+        "contracts/json-schema",
+        "contracts/examples",
+        "contracts/context-profile-registry.json"
+      ]
+    },
+    {
+      "suite_id": "release-and-runtime-regression",
+      "purpose": "Validate release evidence, self-contained test inputs and runtime race/configuration behavior.",
+      "entrypoints": [
+        "validation/test_remediation_completion.py"
+      ],
+      "required_files": [
+        "orchestrator-runtime/go.mod",
+        "validation/coverage-manifest.json"
+      ]
+    },
+    {
+      "suite_id": "operational-qualification-and-profile-review",
+      "purpose": "Freeze and preflight Gold Dataset cases, score two independent evaluator records without averaging disagreements, and statically qualify all local Context Profiles with owner review queue output.",
+      "entrypoints": [
+        "validation/qualification_runner.py",
+        "validation/profile_qualification.py",
+        "validation/score_skill_assessment.py",
+        "validation/test_qualification.py"
+      ],
+      "required_files": [
+        "evaluations/gold-datasets/cases.json",
+        "qualification/gold-run.schema.json",
+        "qualification/evaluator-record.schema.json",
+        "qualification/profile-owner-review.schema.json",
+        "contracts/context-profile-registry.json",
+        "contracts/context-profile.schema.json"
+      ]
+    }
+  ]
+}

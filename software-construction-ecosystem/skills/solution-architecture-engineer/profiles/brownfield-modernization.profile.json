@@ -1,9 +1,29 @@
 {
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "2.0.0",
   "profile_id": "software-construction.solution-architecture.profile.brownfield-modernization",
-  "version": "0.1.0",
-  "status": "draft",
-  "assessment": "NOT_ASSESSED",
+  "profile_version": "0.1.0",
   "dimension": "lifecycle",
-  "constraints": ["baseline-evidence-required", "compatibility-plan", "migration-rollback"],
-  "incompatible_with": ["software-construction.solution-architecture.profile.greenfield-web"]
+  "owner_skill_id": "software-construction.solution-architecture-engineer",
+  "status": "draft",
+  "description": "Candidate Context Profile: brownfield-modernization. Complete and review this profile before operational support is claimed.",
+  "compatible_with": [],
+  "incompatible_with": [
+    "software-construction.solution-architecture.profile.greenfield-web"
+  ],
+  "composition_effects": [],
+  "precedence": "Intersect all selected Profile and project constraints. No silent override; unresolved material conflicts block affected work.",
+  "mandatory_constraints": [
+    "baseline-evidence-required",
+    "compatibility-plan",
+    "migration-rollback"
+  ],
+  "validation_status": "not_assessed",
+  "validation_result_refs": [],
+  "source_refs": [
+    "skills/solution-architecture-engineer/references/context-profiles.md"
+  ],
+  "limitations": [
+    "Draft profile definition. Operational support is not established until scenario evaluation is executed and independently reviewed."
+  ]
 }

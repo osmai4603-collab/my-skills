@@ -1,20 +1,21 @@
-# Changelog — Orchestrator Runtime
+# Orchestrator Runtime Changelog
 
-## 0.1.0 — 2026-12-20
+## [0.1.2] — 2026-12-22
 
-- Initial executable runtime technical preview.
-- Added authenticated HTTP API and trusted local skill registry.
-- Added OrchestrationPlan core validation, DAG cycle detection and WorkPackage/skill-version binding.
-- Added worker pool, conservative dependency gating and write-set conflict avoidance.
-- Added HTTP skill adapter protocol, bounded retries, stable idempotency keys and cancellation request.
-- Added append-only JSONL event journal, fsync, replay, process lock and restart requeue of in-flight steps.
-- Denied external publication, production deployment and destructive delete operations.
-- Added tests for dispatch ordering, persistence, registry gating, cycle rejection and denied operations.
+- Parse the Bearer authentication scheme case-insensitively while requiring exactly two header fields and retaining constant-time token comparison.
+- Reject malformed JSON and unknown fields in cancellation requests with HTTP 400; do not execute cancellation after a decoding error.
+- Add API tests for malformed/unknown cancellation payloads, trailing JSON values, oversized request bodies and Bearer parsing.
+- Add fixture-only three-stage dependency/handoff coverage and downstream blocking after a non-retryable prerequisite failure.
 
-## 0.1.0 (technical preview) — contract alignment
+This patch improves API request integrity and test coverage. It does not add RBAC, named identities, tenant isolation, independent security approval or production readiness.
 
-- Added a payload-redacted `WorkflowRun@2.0.0` HTTP response projection; retained the historical `WorkflowRun@1.0.0` schema unchanged.
-- Exposed explicit execution, implementation, verification and handoff states separately.
-- Added started/completed timestamps and step transition reasons to the persisted runtime model.
-- The runtime switches to not-ready and blocks new task claims when a durable journal append fails.
-- Added a v1.1.0 schema and example under the Orchestrator skill contracts.
+## [0.1.1] — 2026-12-22
+
+- Changed the default listen address from all interfaces to `127.0.0.1:8090`.
+- Added explicit `ORCH_ALLOW_NON_LOOPBACK_BIND=true` opt-in for controlled non-loopback binding.
+- Validate `ORCH_LISTEN_ADDR` host/port and loopback policy during startup.
+- Reject invalid, zero, negative and out-of-range `ORCH_POLL_MILLIS` values before creating tickers.
+- Reject non-integer or out-of-range `ORCH_WORKERS` configuration.
+- Added configuration boundary tests for defaults, limits, malformed values and explicit bind opt-in.
+
+This patch hardens local preview defaults; it does not add TLS, RBAC, tenant isolation or production approval.

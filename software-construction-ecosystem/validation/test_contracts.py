@@ -1,45 +1,90 @@
-import json, pathlib
+"""Executable contract checks for every packaged positive example."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
 import jsonschema
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-SCHEMAS = ROOT / 'contracts' / 'json-schema'
-EXAMPLES = ROOT / 'contracts' / 'examples'
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMAS = ROOT / "contracts" / "json-schema"
+EXAMPLES = ROOT / "contracts" / "examples"
 
-def load(p):
-    return json.loads(p.read_text(encoding='utf-8'))
 
-def test_examples_validate_against_schemas():
-    for schema_path in sorted(SCHEMAS.glob('*.schema.json')):
-        name = schema_path.name.replace('.schema.json', '')
-        # exact match plus additional named examples like <name>.*.example.json
-        candidates = []
-        exact = EXAMPLES / f"{name}.example.json"
-        if exact.exists():
-            candidates.append(exact)
-        candidates.extend(sorted(EXAMPLES.glob(f"{name}-*.example.json")))
-        # de-dup
-        seen=set(); uniq=[]
-        for c in candidates:
-            if c.name in seen: continue
-            # skip legacy/mismatched samples kept for validator smoke checks
-        if c.name in {'change-set-v1.1.example.json','requirement-v2.example.json','requirements-baseline.example.json'}:
-            continue
-            seen.add(c.name); uniq.append(c)
-        candidates = uniq
-        if not candidates:
-            # schema has no exact example; legacy/migration examples may exist with different version naming
-            continue
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def schema_for_example(example: Path) -> Path:
+    """Resolve an example to its exact schema, then longest valid prefix."""
+    stem = example.name.removesuffix(".example.json")
+    exact = SCHEMAS / f"{stem}.schema.json"
+    if exact.is_file():
+        return exact
+
+    candidates = [
+        path
+        for path in SCHEMAS.glob("*.schema.json")
+        if stem.startswith(path.name.removesuffix(".schema.json") + "-")
+    ]
+    if not candidates:
+        raise AssertionError(f"No schema maps to example {example.relative_to(ROOT)}")
+    return max(candidates, key=lambda path: len(path.name))
+
+
+def test_every_packaged_example_validates_against_its_schema():
+    examples = sorted(EXAMPLES.glob("*.example.json"))
+    assert examples, "No contract examples were found; this test must not pass vacuously"
+
+    validated = []
+    checked_schemas: set[Path] = set()
+    for example in examples:
+        schema_path = schema_for_example(example)
         schema = load(schema_path)
-        for ex in candidates:
+        if schema_path not in checked_schemas:
             jsonschema.Draft202012Validator.check_schema(schema)
-            jsonschema.validate(load(ex), schema)
+            checked_schemas.add(schema_path)
+        jsonschema.Draft202012Validator(schema).validate(load(example))
+        validated.append(example.name)
 
-def test_context_profile_schema_valid_for_new_profiles():
-    schema = load(ROOT / 'contracts' / 'context-profile.schema.json')
+    assert len(validated) == len(examples), (
+        f"Validated {len(validated)} of {len(examples)} packaged examples"
+    )
+
+
+def test_context_profile_schema_valid_for_every_skill_profile():
+    schema = load(ROOT / "contracts" / "json-schema" / "context-profile-v2.schema.json")
     jsonschema.Draft202012Validator.check_schema(schema)
-    # Validate only profiles that follow the new normalized shape (profile_id + version).
-    # Legacy SRE profile JSONs use a different structure and are tracked for migration in P1/P2.
-    for p in ROOT.glob('skills/*/profiles/*.profile.json'):
-        data = load(p)
-        if 'profile_id' in data and 'version' in data:
-            jsonschema.validate(data, schema)
+    profile_files = sorted((ROOT / "skills").glob("*/profiles/*.profile.json"))
+    assert profile_files, "No skill Context Profiles were found"
+
+    for profile_path in profile_files:
+        profile = load(profile_path)
+        try:
+            jsonschema.Draft202012Validator(schema).validate(profile)
+        except jsonschema.ValidationError as exc:
+            raise AssertionError(f"Invalid profile {profile_path.relative_to(ROOT)}: {exc.message}") from exc
+
+
+def test_context_profile_registry_is_strict_and_unique():
+    registry_schema = load(ROOT / "contracts" / "json-schema" / "context-profile-registry.schema.json")
+    jsonschema.Draft202012Validator.check_schema(registry_schema)
+    registry = load(ROOT / "contracts" / "context-profile-registry.json")
+    jsonschema.Draft202012Validator(registry_schema).validate(registry)
+
+    keys = [
+        (profile["profile_id"], profile["profile_version"])
+        for profile in registry["profiles"]
+    ]
+    assert len(keys) == len(set(keys)), "Registry contains duplicate profile identity/version pairs"
+
+    known_ids = {profile["profile_id"] for profile in registry["profiles"]}
+    for profile in registry["profiles"]:
+        for incompatible in profile["incompatible_with"]:
+            assert incompatible in known_ids, (
+                f"Unknown incompatible profile {incompatible} in {profile['profile_id']}"
+            )
+            counterpart = next(item for item in registry["profiles"] if item["profile_id"] == incompatible)
+            assert profile["profile_id"] in counterpart["incompatible_with"], (
+                f"Incompatibility must be symmetric: {profile['profile_id']} / {incompatible}"
+            )

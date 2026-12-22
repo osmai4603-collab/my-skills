@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:qualification:profile-owner-review:1.0.0",
+  "title": "Context Profile Owner Review v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_version", "profile_id", "profile_version", "owner_skill_id",
+    "reviewer_id", "review_date", "purpose_review", "scope_review",
+    "mandatory_constraints_review", "composition_review", "compatibility_review",
+    "negative_cases", "evidence_refs", "review_outcome", "support_decision", "limitations"
+  ],
+  "properties": {
+    "record_version": {"const": "1.0.0"},
+    "profile_id": {"type": "string", "minLength": 3},
+    "profile_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"},
+    "owner_skill_id": {"type": "string", "minLength": 3},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "review_date": {"type": "string", "format": "date"},
+    "purpose_review": {"type": "string", "minLength": 20},
+    "scope_review": {"type": "string", "minLength": 20},
+    "mandatory_constraints_review": {"type": "string", "minLength": 20},
+    "composition_review": {"type": "string", "minLength": 20},
+    "compatibility_review": {"type": "string", "minLength": 20},
+    "negative_cases": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 10}},
+    "evidence_refs": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "review_outcome": {"enum": ["NOT_ASSESSED", "ACCEPT", "REVISE", "REJECT"]},
+    "support_decision": {"enum": ["not_assessed", "supported", "conditional", "unsupported"]},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "compatibility_approvals": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["other_profile_id", "other_profile_version", "decision", "evidence_ref"], "properties": {"other_profile_id": {"type": "string"}, "other_profile_version": {"type": "string"}, "decision": {"enum": ["compatible", "incompatible", "unresolved"]}, "evidence_ref": {"type": "string"}}}},
+    "owner_attestation": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"support_decision": {"const": "supported"}}, "required": ["support_decision"]},
+      "then": {
+        "properties": {
+          "review_outcome": {"const": "ACCEPT"},
+          "evidence_refs": {"minItems": 2},
+          "owner_attestation": {"type": "string", "minLength": 30}
+        },
+        "required": ["owner_attestation"]
+      }
+    }
+  ]
+}

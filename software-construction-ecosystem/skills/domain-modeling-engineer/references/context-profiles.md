@@ -4,24 +4,24 @@
 
 ## Namespace migration (INT-09/DEC-002)
 
-Canonical IDs now use `software-construction.domain-modeling.profile.*`. Legacy `DME-PROFILE-*` IDs are retained as **aliases** for backward compatibility and MUST resolve via the alias registry below. No legacy ID is removed in this release.
+Canonical IDs now use `software-construction.domain-modeling.profile.*`. Legacy `DME-PROFILE-*` IDs are retained as **registered aliases** for documentation compatibility. Alias resolution is not enabled by the current reference resolver; callers must use canonical Profile IDs. No legacy ID is removed in this release. All six Profiles remain `draft` / `NOT ASSESSED` and are not operationally supported.
 
 ## Alias registry
 
 | Legacy alias | Canonical Profile ID | Status |
 |---|---|---|
-| `DME-PROFILE-GREENFIELD` | `software-construction.domain-modeling.profile.greenfield` | active alias |
-| `DME-PROFILE-BROWNFIELD` | `software-construction.domain-modeling.profile.brownfield` | active alias |
-| `DME-PROFILE-MODULAR-MONOLITH` | `software-construction.domain-modeling.profile.modular-monolith` | active alias |
-| `DME-PROFILE-DISTRIBUTED` | `software-construction.domain-modeling.profile.distributed` | active alias |
-| `DME-PROFILE-REGULATED` | `software-construction.domain-modeling.profile.regulated` | active alias |
-| `DME-PROFILE-DISCOVERY-ONLY` | `software-construction.domain-modeling.profile.discovery-only` | active alias |
+| `DME-PROFILE-GREENFIELD` | `software-construction.domain-modeling.profile.greenfield` | registered alias; non-operational |
+| `DME-PROFILE-BROWNFIELD` | `software-construction.domain-modeling.profile.brownfield` | registered alias; non-operational |
+| `DME-PROFILE-MODULAR-MONOLITH` | `software-construction.domain-modeling.profile.modular-monolith` | registered alias; non-operational |
+| `DME-PROFILE-DISTRIBUTED` | `software-construction.domain-modeling.profile.distributed` | registered alias; non-operational |
+| `DME-PROFILE-REGULATED` | `software-construction.domain-modeling.profile.regulated` | registered alias; non-operational |
+| `DME-PROFILE-DISCOVERY-ONLY` | `software-construction.domain-modeling.profile.discovery-only` | registered alias; non-operational |
 
 Machine-readable definitions: `../profiles/*.profile.json`.
 
 ## Resolution record
 
-Every run records `profile_id` (canonical), `aliases_used` (if any), profile version, selection source (`user_selected` / `inferred`), rationale, dimensions, constraints and resolution status. If a material dimension is unknown, use `profile-not-determined`; do not silently select a profile.
+Every run records the canonical `profile_id`, exact Profile version, selection source, rationale, dimensions, constraints and resolution status. Legacy alias attempts must be recorded as unresolved until a separately tested alias resolver exists; they must not be silently mapped. If a material dimension is unknown, use `profile-not-determined`; do not silently select a profile.
 
 ## Profiles
 
@@ -67,4 +67,4 @@ Profiles may be composed only across distinct dimensions when the task supports 
 
 ## Default and unsupported cases
 
-Default is `software-construction.domain-modeling.profile.discovery-only` only when user intent clearly indicates exploratory discovery. Otherwise `profile-not-determined`. Unknown product types, unsupported evidence restrictions or unresolvable conflicts require a limitation statement and restricted output.
+`discovery-only` is a candidate guidance profile, not an operational default. Because all Profiles remain draft/unassessed and the resolver does not infer defaults or map aliases, current resolution must return `profile-not-determined` unless an independently supported Profile is explicitly selected. Unknown product types, unsupported evidence restrictions or unresolvable conflicts require a limitation statement and restricted output.

@@ -7,13 +7,13 @@
     {
       "profile_id": "software-construction.domain-modeling",
       "version": "1.0.0",
-      "dimension": "architecture",
+      "dimension": "architecture_style",
       "selection_source": "user"
     },
     {
       "profile_id": "software-construction.domain-modeling",
       "version": "1.0.0",
-      "dimension": "architecture",
+      "dimension": "architecture_style",
       "selection_source": "inferred"
     }
   ],

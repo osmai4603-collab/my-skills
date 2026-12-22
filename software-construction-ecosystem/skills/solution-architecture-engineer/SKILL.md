@@ -17,7 +17,7 @@ description: >-
 > Secondary Archetypes: `None`  
 > Lifecycle: `Draft — Not Approved`  
 > Capability / Evaluation: `NOT ASSESSED`  
-> Governing design target: `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not formally effective)
+> Governing design target: `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`)
 
 ## 1. Skill Identity
 

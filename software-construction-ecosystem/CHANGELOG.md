@@ -1,5 +1,32 @@
 # Changelog — Software Construction Skills Ecosystem
 
+## 0.8.0 — 2026-12-22
+
+- Added a Gold Dataset qualification runner that freezes all 126 scenario fixtures and skill package hashes, supports a trusted adapter command without shell invocation, and records `BLOCKED_NO_ADAPTER` or `CAPTURED_PENDING_REVIEW` evidence states without mutating source cases.
+- Hardened qualification evidence integrity with path-safe immutable run IDs, single execution per run ID, queue re-derivation against current fixture/package hashes, run-record schema validation and adapter argument redaction.
+- Added independent evaluator record schema and adjudication logic requiring two distinct reviewers, all nine cases, evidence hashes, assertion agreement, critical-failure review, per-dimension floors and the pre-registered weighted threshold.
+- Added static qualification for all 110 local Context Profiles, including 105 singleton and all 5,460 pairwise resolver combinations; generated a 110-row domain-owner review queue.
+- Fixed three local/shared-registry Profile incompatibility drifts and incremented their draft pre-activation Profile patch versions.
+- Corrected Domain Modeling Profile documentation so aliases and discovery-only guidance are not represented as operationally active or automatically resolved.
+- Hardened Runtime API authorization-scheme parsing and cancellation request validation; malformed or unknown cancellation JSON now returns 400 without a side effect.
+- Added Runtime fixture integration tests for a three-stage requirements → domain → architecture workflow and fail-closed downstream blocking after a non-retryable prerequisite failure.
+- Added API boundary tests for trailing JSON, oversized payloads and malformed/unknown cancellation fields.
+- Added qualification runner tests for run-ID traversal/reuse protection, frozen-queue tampering, run-record schema conformance and evidence-preserving adapter protocol capture.
+- Bumped Runtime to `0.1.2` and documented the remaining RBAC, identity, tenant-isolation, backup/restore, telemetry and independent security-review blockers.
+- Kept all skill and Profile behavioral capability states unassessed/disabled. Gold executions are blocked because no trusted skill adapter/model gateway is connected; no synthetic pass or 10/10 claim is manufactured.
+
+## 0.7.0 — 2026-12-22
+
+- Repaired the positive-example contract test so examples are actually collected and verified; added count assertions to prevent vacuous success.
+- Made the package validation runner reproducible from an extracted archive using the active Python interpreter and package-local inputs only.
+- Introduced a strict ContextProfile v2.0.0 schema/registry and deterministic fail-closed resolver; unknown, ambiguous, malformed, duplicate, multi-version and incompatible selections are blocked or left unresolved.
+- Normalized 110 local Profile files and consolidated ownership in the shared registry; retained all operational Profile claims as `NOT ASSESSED`.
+- Expanded the Gold Dataset to 126 structured synthetic scenario specifications (14 roles × 9 behavior/risk classes); all remain `NOT_RUN` / `NOT_ASSESSED` pending real execution and independent review.
+- Hardened Runtime defaults and configuration validation: loopback listener by default, explicit non-loopback opt-in, bounded poll interval and worker count.
+- Added an executable check that Runtime registry skill IDs and versions match the package inventory; corrected the Solution Architecture registry version to `0.2.0`.
+- Reconciled current architecture and release documentation with ecosystem `0.7.0`, Runtime `0.1.1`, and the policy that `SKL-STD-001 v1.2.0` is a Published Engineering Reference only.
+- Preserved all skills as draft/unassessed/disabled and Runtime as a technical preview; no behavioral approval or production readiness is claimed.
+
 ## 0.6.1 — 2026-12-22
 
 - Baseline remediation (PLAN-SCE-REMEDIATION-AR / P0): unified version truth across VERSION/README/CHANGELOG/IMPLEMENTATION_STATUS.

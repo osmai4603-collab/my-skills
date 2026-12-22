@@ -4,7 +4,7 @@ All profiles are `draft` / `NOT ASSESSED`. Resolution must be recorded in `Profi
 
 | Profile ID | Version | Dimension | Intended use | Key constraints | Incompatible with | Status |
 |---|---:|---|---|---|---|---|
-| `software-construction.solution-architecture.profile.greenfield-web` | 0.1.0 | product-workload+lifecycle | New web product | prefer simplest viable architecture; explicit NFRs | none declared | draft/NOT ASSESSED |
+| `software-construction.solution-architecture.profile.greenfield-web` | 0.1.1 | product-workload+lifecycle | New web product | prefer simplest viable architecture; explicit NFRs | brownfield-modernization | draft/NOT ASSESSED |
 | `software-construction.solution-architecture.profile.brownfield-modernization` | 0.1.0 | lifecycle | Existing system evolution | require baseline evidence, compatibility, migration/rollback | greenfield-only assumptions | draft/NOT ASSESSED |
 | `software-construction.solution-architecture.profile.modular-monolith` | 0.1.0 | architecture-style | Single deployable modular system | enforce module boundaries; avoid distributed complexity by default | uncontrolled distributed txns | draft/NOT ASSESSED |
 | `software-construction.solution-architecture.profile.service-based` | 0.1.0 | architecture-style | Independently deployable services | define service ownership/contracts/ops readiness | no-ops/no-observability context | draft/NOT ASSESSED |

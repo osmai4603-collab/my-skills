@@ -4,13 +4,22 @@
   "resolution_id": "PRR-EXAMPLE-RESOLVED-001",
   "resolver_skill_id": "solution-architecture-engineer",
   "selected_profiles": [
-    {"profile_id": "software-construction.solution-architecture", "version": "0.1.0", "dimension": "architecture", "selection_source": "user"}
+    {
+      "profile_id": "software-construction.solution-architecture",
+      "version": "0.1.0",
+      "dimension": "architecture_style",
+      "selection_source": "user"
+    }
   ],
-  "composition_rules": ["More restrictive rule wins."],
+  "composition_rules": [
+    "More restrictive rule wins."
+  ],
   "precedence_decisions": [],
   "conflicts": [],
   "unresolved_conflicts": [],
-  "effective_constraints": ["traceable-adrs"],
+  "effective_constraints": [
+    "traceable-adrs"
+  ],
   "not_applicable_rules_with_reason": [],
   "final_status": "resolved",
   "decision_owner": "solution-architecture-engineer",

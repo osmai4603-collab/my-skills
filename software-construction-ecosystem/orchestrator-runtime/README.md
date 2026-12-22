@@ -1,6 +1,6 @@
 # Software Construction Orchestrator Runtime
 
-**Runtime version:** `0.1.0`  
+**Runtime version:** `0.1.2`  
 **Status:** `Technical Preview — Not Approved for Production`  
 **Language:** Go (`go 1.23`, standard library only)
 
@@ -60,14 +60,17 @@ The default registry is `config/skill-registry.json`. It lists the 13 specialist
 Set environment variables:
 
 ```text
-ORCH_LISTEN_ADDR=:8090
+ORCH_LISTEN_ADDR=127.0.0.1:8090
 ORCH_DATA_DIR=./var
 ORCH_REGISTRY_PATH=./config/skill-registry.json
 ORCH_API_TOKEN=<long-random-secret>
 ORCH_WORKERS=4
 ORCH_POLL_MILLIS=300
 ORCH_ALLOW_INSECURE_LOCAL_HTTP=false
+ORCH_ALLOW_NON_LOOPBACK_BIND=false
 ```
+
+`ORCH_LISTEN_ADDR` defaults to `127.0.0.1:8090` and must be a valid `host:port`. `ORCH_POLL_MILLIS` must be an integer from 1 through 60000; `ORCH_WORKERS` must be an integer from 1 through 64. Invalid numeric values fail configuration rather than silently falling back. Binding to a non-loopback address requires the explicit opt-in `ORCH_ALLOW_NON_LOOPBACK_BIND=true`; this is not a substitute for TLS, firewall rules or a trusted reverse proxy.
 
 The service accepts `ORCH_API_TOKEN` only from the environment. Adapter credentials are also referenced by environment-variable name in the trusted registry; secret values are never stored in the registry file.
 
@@ -134,7 +137,7 @@ The journal stores run and WorkPackage input snapshots. Use a protected data vol
 
 ## 8. Safety constraints
 
-Runtime v0.1 rejects `external_or_publish`, `deploy` and `delete`. It is intended for isolated development workspaces and test environments only. It trusts the approved registry file and a privileged API bearer token; it does not independently authenticate a human approver or resolve approval references. Do not expose it directly to the public Internet. Put it behind TLS and network access controls.
+Runtime v0.1 rejects `external_or_publish`, `deploy` and `delete`. It is intended for isolated development workspaces and test environments only. It trusts the approved registry file and a privileged API bearer token; it does not independently authenticate a human approver or resolve approval references. The safe default is loopback-only. Do not expose it directly to the public Internet. If a controlled non-loopback binding is required for an isolated environment, set `ORCH_ALLOW_NON_LOOPBACK_BIND=true` deliberately and place the service behind TLS termination, firewall/network controls and a trusted reverse proxy. The runtime itself does not provide TLS termination.
 
 The runtime is single-process. Do not start a second instance against the same data directory. Do not place the data directory on a network filesystem. Parallelism is constrained only among WorkPackages dispatched by this runtime; changes by external writers remain outside its lock model.
 

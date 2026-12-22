@@ -1,0 +1,36 @@
+{
+  "qualification_version": "1.0.0",
+  "result": "STATIC_QUALIFICATION_PASS",
+  "local_profile_files": 110,
+  "unique_local_identities": 105,
+  "registry_records": 105,
+  "schema_validation_errors": 0,
+  "singleton_resolutions": 105,
+  "singleton_resolution_statuses": {
+    "profile-not-determined": 105
+  },
+  "pairwise_compositions_tested": 5460,
+  "pairwise_resolution_statuses": {
+    "profile-not-determined": 5457,
+    "conflict-blocked": 3
+  },
+  "unexpected_operational_resolutions": 0,
+  "lifecycle_counts": {
+    "draft/not_assessed": 105
+  },
+  "owner_review_flag_counts": {
+    "AUTO_NORMALIZED_DESCRIPTION": 85,
+    "NO_MANDATORY_CONSTRAINTS": 85,
+    "NO_COMPOSITION_EFFECTS": 102,
+    "NO_COMPATIBILITY_DECLARATIONS": 104
+  },
+  "owner_review_queue_rows": 110,
+  "owner_review_priority_counts": {
+    "P0": 85,
+    "P1": 17,
+    "P2": 8
+  },
+  "errors": [],
+  "operational_support": "NOT_ASSESSED for every Profile",
+  "interpretation": "This proves schema/inventory/ownership consistency and fail-closed gating over singleton and all pair selections. It does not prove semantic correctness, performance or operational support of a Profile."
+}

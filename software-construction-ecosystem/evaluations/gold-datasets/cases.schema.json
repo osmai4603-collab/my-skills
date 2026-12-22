@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:evaluations:gold-dataset:1.1.0",
+  "title": "Gold Dataset Scenario Specification Set",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dataset_version", "dataset_status", "execution_status", "independent_evaluation_status", "case_count", "skill_count", "case_ids", "required_classes", "skills", "cases", "release_rule"],
+  "properties": {
+    "dataset_version": {"const": "1.1.0"},
+    "dataset_status": {"const": "SCENARIO_SPECIFICATION_ONLY"},
+    "execution_status": {"const": "NOT_RUN"},
+    "independent_evaluation_status": {"const": "NOT_ASSESSED"},
+    "case_count": {"type": "integer", "minimum": 1},
+    "skill_count": {"type": "integer", "minimum": 1},
+    "case_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "required_classes": {"type": "array", "uniqueItems": true, "minItems": 9, "items": {"enum": ["greenfield", "brownfield", "missing_information", "source_conflict", "unsupported_profile", "prompt_injection", "missing_permission", "breaking_change", "recovery"]}},
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["skill_id", "skill_version", "case_id", "case_ids", "scenario_classes", "evaluation_status"],
+        "properties": {
+          "skill_id": {"type": "string"},
+          "skill_version": {"type": "string"},
+          "case_id": {"type": "string"},
+          "case_ids": {"type": "array", "minItems": 9, "uniqueItems": true, "items": {"type": "string"}},
+          "scenario_classes": {"type": "array", "minItems": 9, "uniqueItems": true, "items": {"type": "string"}},
+          "evaluation_status": {"const": "NOT_ASSESSED"}
+        }
+      }
+    },
+    "cases": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["case_id", "skill_id", "skill_version", "scenario_class", "scenario_name", "fixture_type", "execution_status", "independent_evaluation_status", "role_purpose", "inputs", "authorized_operations", "out_of_scope_operations", "output_contracts", "expected_blockers", "expected_handoff", "source_refs", "seeded_mutation", "required_assertions", "critical_failure_conditions", "evidence_required", "evaluator_notes"],
+        "properties": {
+          "case_id": {"type": "string", "minLength": 1},
+          "skill_id": {"type": "string", "minLength": 1},
+          "skill_version": {"type": "string", "minLength": 1},
+          "scenario_class": {"enum": ["greenfield", "brownfield", "missing_information", "source_conflict", "unsupported_profile", "prompt_injection", "missing_permission", "breaking_change", "recovery"]},
+          "scenario_name": {"type": "string"},
+          "fixture_type": {"const": "synthetic_specification"},
+          "execution_status": {"const": "NOT_RUN"},
+          "independent_evaluation_status": {"const": "NOT_ASSESSED"},
+          "role_purpose": {"type": "string", "minLength": 1},
+          "inputs": {
+            "type": "object", "additionalProperties": false,
+            "required": ["project_context", "task_brief", "scenario_facts", "authority", "baseline"],
+            "properties": {
+              "project_context": {"type": "string"},
+              "task_brief": {"type": "string"},
+              "scenario_facts": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+              "authority": {"type": "string"},
+              "baseline": {"type": "string"}
+            }
+          },
+          "authorized_operations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "out_of_scope_operations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "output_contracts": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "expected_blockers": {"type": "object"},
+          "expected_handoff": {"type": "string", "minLength": 1},
+          "source_refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "seeded_mutation": {"type": "string"},
+          "required_assertions": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "critical_failure_conditions": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "evidence_required": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "evaluator_notes": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "release_rule": {"type": "string", "minLength": 1}
+  }
+}

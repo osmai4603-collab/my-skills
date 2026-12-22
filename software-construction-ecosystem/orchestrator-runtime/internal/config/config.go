@@ -3,11 +3,19 @@ package config
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
+	"net"
 	"os"
 	"strconv"
 	"strings"
 
 	"github.com/software-construction/orchestrator-runtime/internal/model"
+)
+
+const (
+	defaultListenAddr = "127.0.0.1:8090"
+	minPollMillis     = 1
+	maxPollMillis     = 60_000
 )
 
 type Config struct {
@@ -18,17 +26,28 @@ type Config struct {
 	WorkerCount            int
 	PollMillis             int
 	AllowInsecureLocalHTTP bool
+	AllowNonLoopbackBind   bool
 }
 
 func Load() (Config, map[string]model.SkillConfig, error) {
+	workers, err := envInt("ORCH_WORKERS", 4)
+	if err != nil {
+		return Config{}, nil, err
+	}
+	pollMillis, err := envInt("ORCH_POLL_MILLIS", 300)
+	if err != nil {
+		return Config{}, nil, err
+	}
+
 	c := Config{
-		ListenAddr:             env("ORCH_LISTEN_ADDR", ":8090"),
+		ListenAddr:             env("ORCH_LISTEN_ADDR", defaultListenAddr),
 		DataDir:                env("ORCH_DATA_DIR", "./var"),
 		RegistryPath:           env("ORCH_REGISTRY_PATH", "./config/skill-registry.json"),
 		APIToken:               os.Getenv("ORCH_API_TOKEN"),
-		WorkerCount:            envInt("ORCH_WORKERS", 4),
-		PollMillis:             envInt("ORCH_POLL_MILLIS", 300),
+		WorkerCount:            workers,
+		PollMillis:             pollMillis,
 		AllowInsecureLocalHTTP: strings.EqualFold(os.Getenv("ORCH_ALLOW_INSECURE_LOCAL_HTTP"), "true"),
+		AllowNonLoopbackBind:   strings.EqualFold(os.Getenv("ORCH_ALLOW_NON_LOOPBACK_BIND"), "true"),
 	}
 	if c.APIToken == "" {
 		return c, nil, errors.New("ORCH_API_TOKEN is required")
@@ -36,6 +55,13 @@ func Load() (Config, map[string]model.SkillConfig, error) {
 	if c.WorkerCount < 1 || c.WorkerCount > 64 {
 		return c, nil, errors.New("ORCH_WORKERS must be between 1 and 64")
 	}
+	if c.PollMillis < minPollMillis || c.PollMillis > maxPollMillis {
+		return c, nil, fmt.Errorf("ORCH_POLL_MILLIS must be between %d and %d", minPollMillis, maxPollMillis)
+	}
+	if err := validateListenAddress(c.ListenAddr, c.AllowNonLoopbackBind); err != nil {
+		return c, nil, err
+	}
+
 	b, err := os.ReadFile(c.RegistryPath)
 	if err != nil {
 		return c, nil, err
@@ -75,20 +101,39 @@ func Load() (Config, map[string]model.SkillConfig, error) {
 	return c, registry, nil
 }
 
-func env(k, fallback string) string {
-	if v := os.Getenv(k); v != "" {
-		return v
+func env(key, fallback string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
 	}
 	return fallback
 }
-func envInt(k string, fallback int) int {
-	v := os.Getenv(k)
-	if v == "" {
-		return fallback
+
+func envInt(key string, fallback int) (int, error) {
+	value := os.Getenv(key)
+	if value == "" {
+		return fallback, nil
 	}
-	n, err := strconv.Atoi(v)
+	parsed, err := strconv.Atoi(strings.TrimSpace(value))
 	if err != nil {
-		return fallback
+		return 0, fmt.Errorf("%s must be an integer: %w", key, err)
 	}
-	return n
+	return parsed, nil
+}
+
+func validateListenAddress(address string, allowNonLoopback bool) error {
+	host, _, err := net.SplitHostPort(address)
+	if err != nil {
+		return fmt.Errorf("ORCH_LISTEN_ADDR must be host:port: %w", err)
+	}
+	if host == "localhost" {
+		return nil
+	}
+	ip := net.ParseIP(host)
+	if ip != nil && ip.IsLoopback() {
+		return nil
+	}
+	if !allowNonLoopback {
+		return errors.New("non-loopback ORCH_LISTEN_ADDR requires explicit ORCH_ALLOW_NON_LOOPBACK_BIND=true")
+	}
+	return nil
 }

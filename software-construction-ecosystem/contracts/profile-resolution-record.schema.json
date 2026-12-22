@@ -1,29 +1,41 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://software-construction-ecosystem/contracts/profile-resolution-record.schema.json",
+  "$id": "urn:software-construction:contracts:profile-resolution-record:1.0.0",
   "title": "ProfileResolutionRecord",
+  "description": "Records a concrete Profile selection and resolution decision; unresolved or conflicting selections must not authorize execution.",
   "type": "object",
-  "required": ["record_id","skill_id","selected_profiles","resolution_status"],
+  "additionalProperties": false,
+  "required": ["contract_id", "contract_version", "resolution_id", "resolver_skill_id", "selected_profiles", "composition_rules", "precedence_decisions", "conflicts", "unresolved_conflicts", "effective_constraints", "not_applicable_rules_with_reason", "final_status", "decision_owner", "resolved_at"],
   "properties": {
-    "record_id": {"type":"string"},
-    "skill_id": {"type":"string"},
+    "contract_id": {"const": "software-construction.ProfileResolutionRecord"},
+    "contract_version": {"const": "1.0.0"},
+    "resolution_id": {"type": "string", "minLength": 1},
+    "resolver_skill_id": {"type": "string", "minLength": 1},
     "selected_profiles": {
-      "type":"array",
+      "type": "array",
       "items": {
-        "type":"object",
-        "required":["profile_id","version","selection_source"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile_id", "version", "dimension", "selection_source"],
         "properties": {
-          "profile_id":{"type":"string"},
-          "version":{"type":"string"},
-          "selection_source":{"type":"string","enum":["user_selected","inferred","policy","alias_resolved"]},
-          "aliases_used":{"type":"array","items":{"type":"string"}}
-        },
-        "additionalProperties": true
+          "profile_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)+$"},
+          "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"},
+          "dimension": {"$ref": "#/definitions/dimension"},
+          "selection_source": {"enum": ["user", "inferred", "policy", "alias_resolved"]}
+        }
       }
     },
-    "conflicts": {"type":"array","items":{"type":"object"}},
-    "resolution_status": {"type":"string","enum":["resolved","profile-not-determined","conflict-blocked"]},
-    "rationale": {"type":"string"}
+    "composition_rules": {"type": "array", "items": {"type": "string"}},
+    "precedence_decisions": {"type": "array", "items": {"type": "string"}},
+    "conflicts": {"type": "array", "items": {"type": "string"}},
+    "unresolved_conflicts": {"type": "array", "items": {"type": "string"}},
+    "effective_constraints": {"type": "array", "items": {"type": "string"}},
+    "not_applicable_rules_with_reason": {"type": "array", "items": {"type": "string"}},
+    "final_status": {"enum": ["resolved", "partially_resolved", "conflict", "not_determined"]},
+    "decision_owner": {"type": "string", "minLength": 1},
+    "resolved_at": {"type": "string", "format": "date-time"}
   },
-  "additionalProperties": true
+  "definitions": {
+    "dimension": {"enum": ["product_workload", "lifecycle", "architecture_style", "technology", "assurance_regulation", "scale_constraints", "environment"]}
+  }
 }

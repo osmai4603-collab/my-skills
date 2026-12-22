@@ -1,4 +1,8 @@
 # Changelog — solution-architecture-engineer
+## 0.1.1 — 2026-12-22
+
+- Aligned the draft greenfield-web Profile incompatibility with the shared registry and incremented its pre-activation patch version; no operational support claim.
+
 
 ## 0.2.0 — 2026-12-22
 

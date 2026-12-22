@@ -14,7 +14,7 @@ description: تصميم وإنتاج عقود واجهات وتكامل قابل
 - **Status:** `Draft — Not Approved`
 - **Primary Archetype:** `Design / Specification`
 - **Secondary Archetype:** `Authoring / Generation (for machine-readable contract artifacts only)`
-- **Governing standard:** `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not yet effective)
+- **Governing standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`)
 
 ## 2. When to Use
 

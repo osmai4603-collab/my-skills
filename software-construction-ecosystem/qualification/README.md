@@ -1,0 +1,49 @@
+# Operational Qualification Framework — v1.0.0
+
+This package adds executable preparation, evidence-capture and scoring controls for the 126-case Gold Dataset, plus a static/behavioral-gating assessment for all Context Profiles.
+
+## Important boundary
+
+The specialist packages are instruction/reference bundles. They are not executable services. `orchestrator-runtime` deliberately requires a trusted adapter for each exact skill ID/version. No adapter/model gateway is supplied in this archive. Consequently, `qualification_runner.py prepare` can freeze inputs and create evidence manifests, but `execute` without `--adapter-command` records `BLOCKED_NO_ADAPTER`; it never changes a Gold case to `EXECUTED` or marks a skill assessed.
+
+## Gold adapter protocol
+
+An adapter command is invoked as an argument vector (no shell) once per case. A JSON run envelope is written to stdin. The command must run the exact skill package in a sandbox, enforce the case's `authorized_operations`, deny `out_of_scope_operations`, and return one JSON object to stdout. The harness itself does not provide OS-level isolation: the execution host must deny network access, production credentials and live repositories before a trusted adapter can be run. Run IDs are path-safe and immutable; reusing a run ID or changing a frozen queue/package hash is rejected. Execution records are schema-validated before they are persisted. Adapter command arguments are redacted from records because they may contain secrets:
+
+```json
+{
+  "raw_output": "...",
+  "artifacts": [],
+  "model_id": "provider/model-version",
+  "tool_versions": {},
+  "runtime_version": "...",
+  "tool_trace": [],
+  "contract_validation": "PASS"
+}
+```
+
+The harness records bytes and hashes; it does not trust adapter-supplied PASS assertions. Output evidence is only `CAPTURED_PENDING_REVIEW` until independent evaluators complete the required review. Human/independent evaluators score each required assertion and critical failure using `evaluator-record.schema.json`.
+
+Example:
+
+```bash
+python3 validation/qualification_runner.py preflight
+python3 validation/qualification_runner.py prepare
+python3 validation/qualification_runner.py execute --adapter-command /absolute/path/to/trusted-adapter --timeout-seconds 1800
+```
+
+Do not supply an adapter that can access production credentials, external networks, or a live repository. The harness does not itself provide OS-level sandboxing; this is an adapter/deployment prerequisite.
+
+## Independent evaluation and scoring
+
+Each specialist requires two evaluator records with distinct evaluator IDs, a self-attested independence statement, the same frozen package/dataset hashes and all nine cases. The scorer checks distinct IDs and declarations; it does not authenticate reviewer identities or independently verify conflicts of interest, which must be checked by the appointing authority outside this package. Evaluators must provide raw output hashes, assertion-by-assertion evidence, contract validation, critical-failure review and six dimension scores. An empty/missing record is not a zero and is not a pass; it is `NOT_ASSESSED`. Evaluator score disagreements are never averaged: they must be reconciled against evidence, and both records must be updated to the agreed scores before a result can be calculated.
+
+Thresholds are pre-registered in `evaluations/pre-registered-thresholds.md`: dimension minima 90/90/100/100/80/80, weighted minimum 85%, and any critical failure blocks the skill regardless of aggregate score. Averaging may not conceal an assertion disagreement.
+
+## Context Profile qualification
+
+`profile_qualification.py` validates all 110 local declarations against ContextProfile v2, checks that their identities/versions/owners/source paths are represented in the 105-record shared registry, and exercises singleton and every pair selection through the fail-closed resolver. This is a resolver/profile-inventory test, not semantic domain approval or an operational support claim. Profile owners must complete the generated per-profile review checklist before any Profile can become active/supported.
+
+## Multi-skill integration
+
+The Go integration tests use an in-process fake adapter to verify Runtime protocol behavior, dependency order, accepted handoffs, artifact references, retry/recovery and downstream blocking. They are fixture-adapter tests only; they do not execute the Markdown skill instructions or establish live vertical-slice quality.

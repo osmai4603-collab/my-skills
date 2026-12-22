@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:context-profile:2.0.0",
+  "title": "Context Profile v2.0.0",
+  "description": "A versioned, composable Context Profile. A schema-valid or draft Profile is not evidence of operational support.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "profile_id",
+    "profile_version",
+    "dimension",
+    "owner_skill_id",
+    "status",
+    "description",
+    "compatible_with",
+    "incompatible_with",
+    "composition_effects",
+    "precedence",
+    "mandatory_constraints",
+    "validation_status",
+    "validation_result_refs",
+    "source_refs",
+    "limitations"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.ContextProfile"
+    },
+    "contract_version": {
+      "const": "2.0.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "profile_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "dimension": {
+      "$ref": "#/$defs/dimension"
+    },
+    "additional_dimensions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/dimension"
+      }
+    },
+    "owner_skill_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compatible_with": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "incompatible_with": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "composition_effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mode",
+          "description"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "add",
+              "restrict"
+            ]
+          },
+          "target_rule_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "precedence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mandatory_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "not_assessed",
+        "supported",
+        "conditional",
+        "unsupported"
+      ]
+    },
+    "validation_result_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "string",
+      "enum": [
+        "product_workload",
+        "lifecycle",
+        "architecture_style",
+        "technology",
+        "assurance_regulation",
+        "scale_constraints",
+        "environment"
+      ]
+    }
+  }
+}

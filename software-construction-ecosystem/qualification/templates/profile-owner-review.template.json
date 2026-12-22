@@ -1,0 +1,20 @@
+{
+  "record_version": "1.0.0",
+  "profile_id": "REPLACE_WITH_CANONICAL_PROFILE_ID",
+  "profile_version": "REPLACE_WITH_SEMVER",
+  "owner_skill_id": "software-construction.REPLACE_WITH_OWNER",
+  "reviewer_id": "",
+  "review_date": "YYYY-MM-DD",
+  "purpose_review": "NOT_COMPLETED",
+  "scope_review": "NOT_COMPLETED",
+  "mandatory_constraints_review": "NOT_COMPLETED",
+  "composition_review": "NOT_COMPLETED",
+  "compatibility_review": "NOT_COMPLETED",
+  "negative_cases": [],
+  "evidence_refs": [],
+  "review_outcome": "NOT_ASSESSED",
+  "support_decision": "not_assessed",
+  "limitations": ["Template only; no Profile is approved by this record."],
+  "compatibility_approvals": [],
+  "owner_attestation": ""
+}

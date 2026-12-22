@@ -6,7 +6,7 @@
 **Version:** `0.1.0`  
 **Status:** `Draft — Not Approved`  
 **Primary Archetype:** `Orchestration / Workflow`  
-**Governing reference:** `SKL-STD-001 v1.2.0` (`Proposed — For Adoption`; not effective)
+**Governing reference:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`)
 
 ## هوية المهارة (Skill Identity)
 
@@ -193,7 +193,7 @@ For any future runtime, record `workflow_run_id`, `trace_id`, plan/version, proj
 - Local scheduler/adapter tests exist, but no real-project multi-skill evaluation, independent security review, multi-instance concurrency test or operational recovery drill has been completed.
 - Registry contents and Profile declarations do not prove skill availability or capability.
 - Workflow completion is not an independent audit verdict or production signoff.
-- `SKL-STD-001 v1.2.0` remains Proposed and not effective.
+- `SKL-STD-001 v1.2.0` is Published as an Engineering Reference.
 - Current independent skill evaluation status: `NOT ASSESSED`; release state: `Draft — Not Approved`. Runtime release state: `Technical Preview — Not Approved for Production`.
 
 ## P1-03/P1-04 Normalization Note

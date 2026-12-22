@@ -38,7 +38,11 @@ func (s *Server) routes() {
 }
 func (s *Server) auth(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		got := strings.TrimSpace(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
+		parts := strings.Fields(r.Header.Get("Authorization"))
+		got := ""
+		if len(parts) == 2 && strings.EqualFold(parts[0], "Bearer") {
+			got = parts[1]
+		}
 		if got == "" || subtle.ConstantTimeCompare([]byte(got), []byte(s.token)) != 1 {
 			writeError(w, 401, "unauthorized")
 			return
@@ -85,7 +89,10 @@ func (s *Server) handleV1(w http.ResponseWriter, r *http.Request) {
 			var body struct {
 				Reason string `json:"reason"`
 			}
-			_ = decodeJSON(r, &body)
+			if err := decodeJSON(r, &body); err != nil {
+				writeError(w, http.StatusBadRequest, "invalid cancellation request: "+err.Error())
+				return
+			}
 			if body.Reason == "" {
 				body.Reason = "Cancellation requested"
 			}

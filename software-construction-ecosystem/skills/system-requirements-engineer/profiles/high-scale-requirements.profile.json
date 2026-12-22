@@ -1,6 +1,6 @@
 {
   "contract_id": "software-construction.ContextProfile",
-  "contract_version": "1.0.0",
+  "contract_version": "2.0.0",
   "profile_id": "software-construction.high-scale-requirements",
   "profile_version": "1.0.0",
   "dimension": "scale_constraints",
@@ -20,10 +20,12 @@
     "Capture average/peak workload, concurrency, payload, growth horizon, latency percentiles, availability windows, recovery and cost constraints."
   ],
   "validation_status": "not_assessed",
+  "validation_result_refs": [],
   "source_refs": [
     "skills/system-requirements-engineer/references/context-profiles.md"
   ],
   "limitations": [
-    "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed."
+    "Candidate context only; operational support is not established until scenario evaluation is executed and independently reviewed.",
+    "Draft profile definition. Operational support is not established until scenario evaluation is executed and independently reviewed."
   ]
 }

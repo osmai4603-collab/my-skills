@@ -1,6 +1,6 @@
 # Skill Ownership & Boundary Matrix
 
-**Document ID:** `SCE-OWN-001` · **Version:** `0.3.0` · **Status:** Proposed
+**Document ID:** `SCE-OWN-001` · **Version:** `0.4.0` · **Status:** Proposed
 
 ## 1. Ownership principle
 
@@ -25,6 +25,7 @@ The build owner creates the artifact or executable implementation. The audit own
 | Threat model and security controls | software-construction.security-engineering | Backend, Frontend, platform; QG-6 | Security Engineering designs/implements; QG-6 owns independent verdict. |
 | Build/release/deploy/IaC artifacts | software-construction.platform-delivery-engineering | Observability, QG-4 | Deployment assets are built here; production action needs authorization. |
 | Telemetry, SLO proposals, alerting, recovery/runbooks | software-construction.observability-operations-engineering | Platform, QG-5 | Produces operational evidence; QG-5 owns operational verdict. |
+| Cross-cutting migration coordination artifacts (source inventory, source-target mapping register, compatibility window, cutover/rollback plan, reconciliation plan and Migration ChangeSet evidence) | `software-construction.transformation-migration-engineer` (candidate only; not in Runtime registry) | Data Architecture, API Contract, Backend, Platform, QE, Security | Coordinates migration-specific artifacts and handoffs only. Data Architecture owns target data design; API Contract owns wire compatibility; Backend owns migration implementation code; Platform/authorized operator owns execution; no production action or QG verdict. |
 | Workflow plans/runs, dependency graph, WorkPackage decomposition, scheduling metadata, handoff register and completion report | software-construction.software-construction-orchestrator | all participating skills | Coordination metadata only; no specialist artifact ownership, execution or QG verdicts. |
 
 ## 3. Exact audit routing
@@ -49,6 +50,7 @@ The build owner creates the artifact or executable implementation. The audit own
 6. Security Engineering vs Backend/Frontend: Security Engineering owns threat model and security-control design; implementation skills apply approved controls; QG-6 audits.
 7. Quality Engineering vs QG-3: Quality Engineering creates test assets; QG-3 assesses engineering quality.
 8. Orchestrator vs all skills: coordinator manages dependencies/status only; specialized artifacts retain specialist ownership.
+9. Migration candidate vs specialist owners: candidate owns cross-cutting migration coordination artifacts only; Data Architecture, API Contract, Backend and Platform retain their respective target-design, wire-contract, implementation and execution responsibilities.
 
 ## 5. Relationship types
 
@@ -75,3 +77,8 @@ The canonical observability skill slug is `observability-operations-engineering`
 ## 6. Orchestrator contract boundary
 
 The Orchestrator owns coordination records only: `OrchestrationPlan`, `WorkflowRun`, dependency graph, skill selection record, handoff register and consolidated construction completion report. It may validate shared contract structure and readiness metadata, but semantic acceptance remains with the receiving specialist and artifact owner. A WorkflowRun status is not a QG verdict, release approval or production-readiness determination.
+
+
+## 0.4.0 — Transformation & Migration candidate boundary
+
+The `transformation-migration-engineer` folder is a candidate skeleton only. It is excluded from the 13-skill baseline and from Runtime registration. Its cross-cutting ownership is limited to migration coordination artifacts and handoffs; it cannot supersede Data Architecture, API Contract, Backend, Platform or independent QG ownership.

@@ -17,7 +17,7 @@ description: Draft candidate skill for planning and executing bounded data/syste
 | Capability / Evaluation | `NOT ASSESSED` |
 | Primary Archetype | `Transformation / Migration` |
 | Secondary Archetypes | `Construction / Implementation` (bounded, only for approved migration scripts/runbooks) |
-| Governing Standard | `SKL-STD-001 v1.2.0` (Proposed — For Adoption, not effective) |
+| Governing Standard | `SKL-STD-001 v1.2.0` (Published — Engineering Reference) |
 | Governing Decision | `DEC-003 / OPEN-001` (PLAN-SCE-REMEDIATION-AR, 2026-12-22) |
 
 ## 2. When to Use
@@ -41,7 +41,7 @@ Do **not** use this skill for:
 
 ## 4. Primary Responsibility, Scope & Ownership
 
-**Owns:** migration/transformation plan, source-target mapping, compatibility/deprecation window, cutover/rollback plan, data validation/reconciliation plan, migration ChangeSet evidence.
+**Owns (candidate scope):** cross-cutting migration work package, source inventory, source-target mapping register, compatibility/deprecation coordination, cutover/rollback plan template, reconciliation plan and migration ChangeSet evidence. The candidate does not own target data model decisions, API wire compatibility, migration code implementation, production execution or independent verdicts.
 **Does not own:** business requirements truth, domain model, target architecture, API contract semantics, production approval, QG verdicts.
 
 ## 5. Supported Context Profiles
@@ -87,7 +87,7 @@ Complete only when required artifacts exist, validations pass or are explicitly 
 
 ## 14. Ownership & Handoff
 
-Hands off to Data Architecture / Backend / Platform / QE / Security per boundary matrix. Receives approved contracts/baselines only.
+Hands off target-schema decisions to Data Architecture, wire compatibility to API Contract, executable migration code to Backend, controlled deployment/execution to Platform and independent test review to QE/Security as applicable. Receives approved requirements, data/API contracts and baseline references only. Production execution remains outside this candidate.
 
 ## 15. Evaluation & Calibration
 

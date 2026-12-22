@@ -1,15 +1,29 @@
 {
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "2.0.0",
   "profile_id": "software-construction.transformation-migration.profile.data-backfill",
-  "version": "0.1.0",
+  "profile_version": "0.1.0",
+  "dimension": "scale_constraints",
+  "owner_skill_id": "software-construction.transformation-migration-engineer",
   "status": "draft",
-  "assessment": "NOT_ASSESSED",
-  "dimension": "scale-constraint",
-  "constraints": [
+  "description": "Candidate profile for DEC-003; NOT ASSESSED.",
+  "compatible_with": [],
+  "incompatible_with": [],
+  "composition_effects": [],
+  "precedence": "Intersect all selected Profile and project constraints. No silent override; unresolved material conflicts block affected work.",
+  "mandatory_constraints": [
     "idempotent-batches",
     "checkpointing",
     "rate-limit",
     "audit-trail"
   ],
-  "incompatible_with": [],
-  "notes": "Candidate profile for DEC-003; NOT ASSESSED."
+  "validation_status": "not_assessed",
+  "validation_result_refs": [],
+  "source_refs": [
+    "skills/transformation-migration-engineer/references/context-profiles.md"
+  ],
+  "limitations": [
+    "Candidate profile for DEC-003; NOT ASSESSED.",
+    "Draft profile definition. Operational support is not established until scenario evaluation is executed and independently reviewed."
+  ]
 }

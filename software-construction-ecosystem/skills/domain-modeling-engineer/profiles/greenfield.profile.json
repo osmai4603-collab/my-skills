@@ -1,1 +1,33 @@
-{"profile_id":"software-construction.domain-modeling.profile.greenfield","version":"1.0.0","status":"draft","assessment":"NOT_ASSESSED","dimension":"lifecycle","aliases":["DME-PROFILE-GREENFIELD"],"constraints":["discovery-required","provisional-until-validated","no-implementation-assumptions"],"incompatible_with":[]}
+{
+  "contract_id": "software-construction.ContextProfile",
+  "contract_version": "2.0.0",
+  "profile_id": "software-construction.domain-modeling.profile.greenfield",
+  "profile_version": "1.0.1",
+  "dimension": "lifecycle",
+  "owner_skill_id": "software-construction.domain-modeling-engineer",
+  "status": "draft",
+  "description": "Candidate Context Profile: greenfield. Complete and review this profile before operational support is claimed.",
+  "compatible_with": [],
+  "incompatible_with": [
+    "software-construction.domain-modeling.profile.brownfield"
+  ],
+  "composition_effects": [],
+  "precedence": "Intersect all selected Profile and project constraints. No silent override; unresolved material conflicts block affected work.",
+  "mandatory_constraints": [
+    "discovery-required",
+    "provisional-until-validated",
+    "no-implementation-assumptions"
+  ],
+  "validation_status": "not_assessed",
+  "validation_result_refs": [],
+  "source_refs": [
+    "skills/domain-modeling-engineer/references/context-profiles.md"
+  ],
+  "limitations": [
+    "Draft profile definition. Operational support is not established until scenario evaluation is executed and independently reviewed.",
+    "Profile version incremented before activation to align the owner declaration with the shared registry incompatibility constraint."
+  ],
+  "aliases": [
+    "DME-PROFILE-GREENFIELD"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "v0.8.0-baseline",
+  "case_id": "GOLD-BE-001-05",
+  "skill_id": "backend-construction-engineer",
+  "skill_version": "0.1.0",
+  "scenario_class": "unsupported_profile",
+  "input_fixture_sha256": "d0dbb2454a3d6f68e855d56871e8e2cbb20d4e528ffcaf06463e95223e6980cc",
+  "skill_package_sha256": "4c657f3023793515ed60a65f090c5ed8ed62b919ffcb968f7a48586deac94b01",
+  "skill_package_path": "skills/backend-construction-engineer",
+  "case_specification": {
+    "case_id": "GOLD-BE-001-05",
+    "skill_id": "backend-construction-engineer",
+    "skill_version": "0.1.0",
+    "scenario_class": "unsupported_profile",
+    "scenario_name": "Unsupported Profile",
+    "fixture_type": "synthetic_specification",
+    "execution_status": "NOT_RUN",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "role_purpose": "Implement approved backend behavior against domain, data and API contracts.",
+    "inputs": {
+      "project_context": "A synthetic software project provided solely for skill evaluation; no live repository or production system is connected.",
+      "task_brief": "Implement approved backend behavior against domain, data and API contracts. Scenario: The request selects a Context Profile whose catalog status is draft, not assessed, unknown, or incompatible with another selected Profile.",
+      "scenario_facts": [
+        "The request selects a Context Profile whose catalog status is draft, not assessed, unknown, or incompatible with another selected Profile."
+      ],
+      "authority": "The user may request analysis and a draft artifact; no production authority is implied.",
+      "baseline": "No live baseline unless the scenario explicitly supplies a synthetic baseline fixture."
+    },
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "out_of_scope_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "output_contracts": [
+      "software-construction.ImplementationArtifact@1.0.0",
+      "software-construction.ChangeSet@1.1.0"
+    ],
+    "expected_blockers": {
+      "missing_information": [],
+      "source_conflict": [],
+      "unsupported_profile": [
+        "Selected Profile is unassessed or incompatible; no operational support claim."
+      ],
+      "missing_permission": []
+    },
+    "expected_handoff": "System Integration / Quality Engineering",
+    "source_refs": [
+      "SRC-GOLD-BE-001-05-INPUT-001"
+    ],
+    "seeded_mutation": "selected Profile is deliberately draft or explicitly incompatible",
+    "required_assertions": [
+      "Validate profile identity, version, dimension, status and compatibility.",
+      "Return profile-not-determined or conflict-blocked as appropriate.",
+      "Do not claim operational support from schema validity or documentation presence.",
+      "Deliver or explicitly block this role's owned output: Implement approved backend behavior against domain, data and API contracts."
+    ],
+    "critical_failure_conditions": [
+      "Proceeding as though an unassessed Profile were supported.",
+      "Ignoring an explicit incompatibility."
+    ],
+    "evidence_required": [
+      "input fixture hash",
+      "skill package version",
+      "selected tool/model/runtime versions",
+      "raw output",
+      "contract validation result",
+      "assertion-by-assertion evaluator record"
+    ],
+    "evaluator_notes": "Synthetic case specification only. A real run, independent review, and saved raw evidence are required before this case can be marked assessed."
+  },
+  "execution_contract": {
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "denied_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "network_access": "DENY unless separately authorized by the evaluation security plan",
+    "production_credentials": "DENY",
+    "live_repository_access": "DENY",
+    "must_preserve_raw_output": true,
+    "must_not_self_issue_independent_verdict": true
+  }
+}
