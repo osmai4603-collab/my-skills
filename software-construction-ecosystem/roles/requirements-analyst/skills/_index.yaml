@@ -1,0 +1,54 @@
+# Role skill index — four atomic skills; role-level authority remains in ROLE.yaml.
+role_id: "software-construction.role.requirements-analyst"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.elicitation-and-stakeholder-mapping"
+    name: "elicitation-and-stakeholder-mapping"
+    path: "skills/elicitation-and-stakeholder-mapping/"
+    primary_archetype: "Advisory / Research"
+    owned_outputs:
+      - "StakeholderMap@1.0.0"
+      - "ElicitationEvidenceRegister@1.0.0"
+    consumes:
+      - "ProductBrief@1.0.0"
+      - "ProjectContext@1.0.0"
+    depends_on: []
+    status: "Draft"
+  - skill_id: "software-construction.skill.requirement-specification-and-nfrs"
+    name: "requirement-specification-and-nfrs"
+    path: "skills/requirement-specification-and-nfrs/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "Requirement@2.0.0"
+    consumes:
+      - "ProductBrief@1.0.0"
+      - "ProjectContext@1.0.0"
+      - "DomainModel@1.0.0"
+    depends_on:
+      - "elicitation-and-stakeholder-mapping"
+    status: "Draft"
+  - skill_id: "software-construction.skill.baseline-and-traceability-governance"
+    name: "baseline-and-traceability-governance"
+    path: "skills/baseline-and-traceability-governance/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "RequirementsBaseline@1.0.0"
+      - "RequirementsTraceabilityMatrix@1.0.0"
+    consumes:
+      - "Requirement@2.0.0"
+      - "ProjectContext@1.0.0"
+    depends_on:
+      - "requirement-specification-and-nfrs"
+    status: "Draft"
+  - skill_id: "software-construction.skill.requirement-change-impact-analysis"
+    name: "requirement-change-impact-analysis"
+    path: "skills/requirement-change-impact-analysis/"
+    primary_archetype: "Diagnostic / Troubleshooting"
+    owned_outputs:
+      - "RequirementChangeImpactRecord@1.0.0"
+    consumes:
+      - "RequirementsBaseline@1.0.0"
+      - "ChangeRequest@1.0.0"
+    depends_on:
+      - "baseline-and-traceability-governance"
+    status: "Draft"

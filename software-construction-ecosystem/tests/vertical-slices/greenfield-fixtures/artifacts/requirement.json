@@ -1,0 +1,54 @@
+{
+  "contract_id": "software-construction.Requirement",
+  "contract_version": "2.0.0",
+  "requirement_id": "REQ-HANDOVER-001",
+  "revision": 1,
+  "kind": "functional",
+  "subtype": "shift_handover",
+  "title": "Submit a team shift handover note",
+  "statement": "An authorized member of a team shall be able to submit one handover note containing a summary and at least one next action.",
+  "owner_role": "Simulated service product owner",
+  "rationale": "The note records the minimum context needed to continue work across shifts.",
+  "priority": "medium",
+  "priority_rationale": "A proposed first batch for the illustrative fixture; not an approved delivery priority.",
+  "status": "proposed",
+  "source_refs": [
+    "artifacts/product-brief.json#software-construction.ProductBrief@1.0.0:PB-HANDOVER-001"
+  ],
+  "rule_refs": [
+    "software-construction.system-requirements-engineer::REQUIREMENT-TRACEABILITY"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-HANDOVER-001",
+      "given": "an authenticated user with access to a team",
+      "when": "the user submits a non-empty summary and at least one next action",
+      "then": "the service returns a stable note reference and associates the note with that team",
+      "verification_method": "test",
+      "verification_detail": "A future implementation test would check the returned reference and team association."
+    },
+    {
+      "criterion_id": "AC-HANDOVER-002",
+      "given": "an authenticated user without access to the requested team",
+      "when": "the user submits a handover note for that team",
+      "then": "the service denies the request and creates no note",
+      "verification_method": "test",
+      "verification_detail": "A future implementation test would check denial and absence of a created record."
+    }
+  ],
+  "related_requirement_ids": [],
+  "dependency_requirement_ids": [],
+  "profile_ids": [],
+  "assumption_refs": [],
+  "open_question_refs": [],
+  "decision_refs": [
+    "ADR-HANDOVER-001"
+  ],
+  "design_refs": [
+    "ART-HANDOVER-001"
+  ],
+  "test_refs": [],
+  "verification_status": "not_assessed",
+  "created_at": "2026-12-22T05:00:00+03:00",
+  "updated_at": "2026-12-22T05:00:00+03:00"
+}

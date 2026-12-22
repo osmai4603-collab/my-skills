@@ -1,0 +1,38 @@
+{
+  "contract_version": "1.0.0",
+  "decision_id": "ADR-HANDOVER-001",
+  "title": "Use a synchronous team-scoped note submission interface in the fixture",
+  "status": "proposed",
+  "context": "The simulated first batch requires one caller to submit a note and receive its stable reference.",
+  "decision": "Describe a synchronous JSON HTTP submission boundary; derive the team association from authenticated request context rather than accepting an arbitrary team owner in the body.",
+  "options": [
+    {
+      "name": "Synchronous HTTP submission",
+      "description": "A caller submits a note and receives a response in the same request.",
+      "pros": [
+        "Directly expresses the single submission flow."
+      ],
+      "cons": [
+        "No asynchronous delivery or retry behavior is designed."
+      ]
+    },
+    {
+      "name": "Asynchronous event submission",
+      "description": "A caller publishes a note command for later processing.",
+      "rejected_reason": "Outside the narrow illustrative batch."
+    }
+  ],
+  "consequences": [
+    "The team-access decision must be checked before note creation in any future implementation.",
+    "This proposed decision is not an approved system architecture."
+  ],
+  "owner_skill": "software-construction.skill.system-views-and-adrs",
+  "source_requirement_ids": [
+    "REQ-HANDOVER-001"
+  ],
+  "related_artifact_ids": [
+    "ART-HANDOVER-001",
+    "API-HANDOVER-001"
+  ],
+  "decision_date": "2026-12-22"
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:backend-engineer:BackendServiceImplementation:1.0.0",
+  "title": "BackendServiceImplementation v1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "version",
+    "status",
+    "primary_owner",
+    "source_references",
+    "evidence"
+  ],
+  "properties": {
+    "artifact_id": {
+      "const": "BackendServiceImplementation"
+    },
+    "version": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "enum": [
+        "Draft",
+        "Implemented",
+        "Tested",
+        "NOT_VERIFIED",
+        "BLOCKED"
+      ]
+    },
+    "primary_owner": {
+      "const": "backend-engineer"
+    },
+    "source_references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

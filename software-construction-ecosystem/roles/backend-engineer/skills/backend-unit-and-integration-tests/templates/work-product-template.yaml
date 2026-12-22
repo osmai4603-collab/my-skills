@@ -1,0 +1,26 @@
+artifact_id: "BackendTestEvidence"
+version: "1.0.0"
+status: "Draft"
+primary_owner: "backend-engineer"
+skill_id: "software-construction.skill.backend-unit-and-integration-tests"
+inputs:
+  - contract: "BackendServiceImplementation@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "BackendPersistenceImplementation@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "BackendAsyncImplementation@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "APIContractArtifact@1.0.0"
+    reference: "<artifact ID, version, location>"
+scope:
+  authorized_paths: ["src/backend/**", "db/migrations/**", "tests/backend/**"]
+  baseline: "<traceable baseline>"
+result:
+  summary: "<observed result only>"
+  unresolved_items: []
+evidence:
+  checks: []
+  limitations: []
+handoff:
+  to: "<receiving owner>"
+  status: "requested"

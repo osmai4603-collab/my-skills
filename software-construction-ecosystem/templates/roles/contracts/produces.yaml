@@ -1,0 +1,14 @@
+# Save as contracts/produces.yaml. Each output must have one primary owner in this role package.
+role_id: "software-construction.role.example-role"
+produces:
+  - artifact_id: "ExampleArtifact"
+    version: "1.0.0"
+    path: "artifacts/example-artifact.yaml"
+    schema: "contracts/schemas/example-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "example-role"
+    minimum_evidence:
+      - "Schema validation result."
+      - "Acceptance test results and traceable source references."
+    downstream_consumers:
+      - "downstream-role"

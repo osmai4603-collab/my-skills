@@ -1,0 +1,21 @@
+{
+  "contract_version": "1.0.0",
+  "validation_id": "VAL-HANDOVER-FIXTURE-001",
+  "subject_ref": "artifacts/implementation-artifact.json#software-construction.ImplementationArtifact@1.0.0:IMPL-HANDOVER-001",
+  "validation_type": "schema",
+  "status": "passed",
+  "method": "Run the fixture unittest, which checks Draft 2020-12 schemas, schema instances, artifact references, and accepted handoffs.",
+  "command": "software-construction-ecosystem/.venv/bin/python -m unittest discover -s software-construction-ecosystem/tests/vertical-slices/greenfield-fixtures -p 'test_*.py' -v",
+  "environment": "Repository-local Python virtual environment; jsonschema Draft202012Validator with FormatChecker.",
+  "expected": "All fixture artifact and handoff JSON documents validate against their declared Draft 2020-12 contracts and all handoff references resolve.",
+  "actual": "The fixture harness passed its schema, reference, sequence, and acceptance assertions. This result does not assert product behavior.",
+  "evidence_refs": [
+    "test_greenfield_fixture.py",
+    "greenfield-slice-report.md"
+  ],
+  "limitations": [
+    "Schema and fixture consistency checks only; no product code, build, runtime, integration, security, or user-acceptance test was performed."
+  ],
+  "executed_at": "2026-12-22T05:55:36+03:00",
+  "executed_by": "greenfield fixture harness"
+}

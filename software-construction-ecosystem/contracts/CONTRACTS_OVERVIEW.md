@@ -21,9 +21,12 @@
 
 Requirement contract compatibility: `Requirement@1.0.0` is retained unchanged. New System Requirements Engineer outputs use `Requirement@2.0.0`; the v2 contract strengthens source/rule/acceptance completeness, separates verification status, requires approval evidence for approved records, and requires measurable targets for non-functional requirements. This is a breaking contract family revision and must not be silently substituted for v1.0.0. `RequirementsBaseline@1.0.0` is a new additive contract for baseline metadata and traceability registers.
 
+`ProductBrief@1.0.0` is the product-discovery output owned by `product-manager`. It records the product vision, testable value hypotheses, and prioritized small-batch slices. The brief is handed to `requirements-analyst`; the handoff identifies `software-construction.Requirement@2.0.0` as the downstream requirement contract and must not be interpreted as producing or modifying legacy `Requirement@1.0.0` records.
+
 | Contract | Schema | Main owner / producer |
 |---|---|---|
 | ProjectContext | `project-context.schema.json` | Project setup / orchestrator |
+| ProductBrief v1.0.0 | `product-brief.schema.json` | product-manager |
 | Requirement v1.0.0 (legacy) | `requirement.schema.json` | system-requirements-engineer (legacy consumers) |
 | Requirement v2.0.0 | `requirement-v2.schema.json` | system-requirements-engineer |
 | RequirementsBaseline v1.0.0 | `requirements-baseline.schema.json` | system-requirements-engineer |

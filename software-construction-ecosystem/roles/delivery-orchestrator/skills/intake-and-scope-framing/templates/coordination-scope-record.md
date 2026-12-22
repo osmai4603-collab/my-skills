@@ -1,0 +1,22 @@
+# Coordination Scope Record
+
+- **Record ID / revision:** `<stable ID / revision>`
+- **Status:** `draft` / `resolved` / `blocked` / `superseded`
+- **Requested outcome:** `<verbatim or traceable summary>`
+- **Request source / authority:** `<identity, source ref, decision authority>`
+- **Mode:** `plan-only` / `execution-requested` / `unknown`
+- **Project / workspace identity:** `<repo/project, revision or unknown>`
+- **Delivery mode:** `greenfield` / `brownfield` / `unresolved`
+- **In scope:** `<bounded outcomes and paths/resources>`
+- **Out of scope / protected assets:** `<explicit exclusions>`
+- **Allowed coordination actions:** `<actions and limits>`
+- **Approval boundaries / required decisions:** `<owner, scope, reference or pending>`
+- **Applicable profiles:** `<ID@version; owner; status; source; constraints>`
+- **Profile resolution:** `<resolved / unresolved / conflict-blocked; evidence and resolver>`
+- **Inputs/artifacts:** `<ID@version; owner; lifecycle/verification status; source/freshness>`
+- **Assumptions:** `<statement, basis, owner, validation action>`
+- **Acceptance evidence:** `<objective checks and producer>`
+- **Stop conditions:** `<explicit triggers>`
+- **Open decisions / blockers:** `<ID, question, decision owner, next action>`
+- **Sensitive-data handling:** `<minimization/redaction/retention/transfer limits>`
+- **Recorded by / timestamp:** `<actor and timestamp>`

@@ -1,0 +1,26 @@
+artifact_id: "CutoverCoordinationPlan"
+version: "1.0.0"
+status: "Draft"
+primary_owner: "migration-evolution-engineer"
+skill_id: "software-construction.skill.cutover-and-rollback-runbooks"
+inputs:
+  - contract: "MigrationMappingRegister@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "DataArchitectureArtifact@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "BackendImplementation@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "SystemInventory@1.0.0"
+    reference: "<artifact ID, version, location>"
+scope:
+  authorized_paths: ["migration/plans/**", "migration/runbooks/**", "migration/reconciliation-specs/**", "migration/handoffs/**"]
+  baseline: "<traceable baseline>"
+result:
+  summary: "<observed result only>"
+  unresolved_items: []
+evidence:
+  checks: []
+  limitations: []
+handoff:
+  to: "<receiving owner>"
+  status: "requested"

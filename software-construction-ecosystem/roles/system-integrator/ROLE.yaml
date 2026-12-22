@@ -1,0 +1,65 @@
+role_id: software-construction.role.system-integrator
+version: 1.0.0
+status: Draft
+plane: Construction
+team_topology: Complicated-subsystem
+properties:
+  sfia_level: 4
+  primary_archetype: Construction / Implementation
+  secondary_archetypes: []
+  autonomy_mode: bounded-autonomous
+  cognitive_load_limit: one bounded specialist slice; no adjacent ownership absorption
+  concurrency_policy: worktree-isolated; capture baseline and serialize overlapping
+    writes
+authority_and_permissions:
+  default_workspace_access: read-only
+  write_scope:
+  - src/integrations/**
+  - tests/integration/**
+  forbidden_actions:
+  - backend-component-reimplementation
+  - frontend-component-reimplementation
+  - api-event-or-data-contract-redesign
+  - production-deployment
+  - production-data-mutation
+  - QG-verdict-issuance
+  human_approval_required_for:
+  - new-external-system-connection
+  - side-effecting-integration-test
+  - breaking-protocol-change
+  - production-access
+interaction_modes:
+- target_role: solution-architect
+  mode: X-as-a-Service
+  contract: IntegrationTopology@1.0.0
+- target_role: api-contract-architect
+  mode: X-as-a-Service
+  contract: APIContractArtifact@1.0.0
+- target_role: backend-engineer
+  mode: X-as-a-Service
+  contract: BackendImplementation@1.0.0
+- target_role: frontend-engineer
+  mode: X-as-a-Service
+  contract: FrontendImplementation@1.0.0
+- target_role: security-engineer
+  mode: X-as-a-Service
+  contract: SecurityControlSet@1.0.0
+- target_role: backend-engineer
+  mode: Collaboration
+  contract: IntegrationAdapterImplementation@1.0.0
+- target_role: quality-engineer
+  mode: Collaboration
+  contract: CrossSystemFlowImplementation@1.0.0
+- target_role: sre-observability-engineer
+  mode: Collaboration
+  contract: IntegrationResilienceConfiguration@1.0.0
+- target_role: quality-engineer
+  mode: Collaboration
+  contract: IntegrationVerificationEvidence@1.0.0
+audit_routing:
+  evidence_for_gates:
+  - QG-2
+  - QG-3
+  - QG-5
+  - QG-6
+  can_issue_verdict: false

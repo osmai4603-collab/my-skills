@@ -1,0 +1,35 @@
+role_id: "software-construction.role.sre-observability-engineer"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.telemetry-and-otel-instrumentation"
+    name: "telemetry-and-otel-instrumentation"
+    path: "skills/telemetry-and-otel-instrumentation/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "TelemetryInstrumentation@1.0.0"
+    consumes:
+      - "ServiceDeploymentRequirements@1.0.0"
+    depends_on: []
+    status: "Draft"
+  - skill_id: "software-construction.skill.slis-slos-and-error-budgets"
+    name: "slis-slos-and-error-budgets"
+    path: "skills/slis-slos-and-error-budgets/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "SLODefinition@1.0.0"
+    consumes:
+      - "TelemetryInstrumentation@1.0.0"
+    depends_on: 
+      - "telemetry-and-otel-instrumentation"
+    status: "Draft"
+  - skill_id: "software-construction.skill.alerting-runbooks-and-recovery"
+    name: "alerting-runbooks-and-recovery"
+    path: "skills/alerting-runbooks-and-recovery/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "OperationalRecoveryPack@1.0.0"
+    consumes:
+      - "SLODefinition@1.0.0"
+    depends_on: 
+      - "slis-slos-and-error-budgets"
+    status: "Draft"

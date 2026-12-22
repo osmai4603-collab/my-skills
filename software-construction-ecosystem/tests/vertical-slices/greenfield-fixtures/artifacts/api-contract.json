@@ -1,0 +1,58 @@
+{
+  "contract_id": "software-construction.APIContractArtifact",
+  "contract_version": "1.0.0",
+  "artifact_id": "API-HANDOVER-001",
+  "artifact_version": "0.1.0",
+  "status": "proposed",
+  "owner_skill_id": "software-construction.api-integration-contract-engineer",
+  "contract_kind": "http_rest",
+  "specification": {
+    "format": "openapi",
+    "version": "3.1.0",
+    "schema_dialect": "JSON Schema 2020-12",
+    "toolchain_constraints": [
+      "Fixture describes an interface only; no generator or runtime was run."
+    ]
+  },
+  "service_identity": {
+    "name": "Shift Handover Service",
+    "purpose": "Accept a team-scoped handover note in the simulated first batch.",
+    "service_owner": "Simulated service product owner",
+    "base_path_or_channel_prefix": "/v1"
+  },
+  "surface_refs": [
+    {
+      "surface_id": "createHandoverNote",
+      "kind": "operation",
+      "summary": "Submit one handover note; team association is derived from authenticated context.",
+      "security_ref": "notes/api-outline.md#authentication",
+      "schema_ref": "notes/api-outline.md#CreateHandoverNote"
+    }
+  ],
+  "requirement_refs": [
+    "REQ-HANDOVER-001"
+  ],
+  "decision_refs": [
+    "ADR-HANDOVER-001"
+  ],
+  "content_ref": "notes/api-outline.md",
+  "validation_status": "not_assessed",
+  "validation_result_refs": [],
+  "limitations": [
+    "The API is a proposed interface description, not an implemented or consumer-tested contract."
+  ],
+  "artifact_type": "APIContractArtifact",
+  "producer_skill_version": "1.0.0",
+  "source_context": {
+    "project_id": "SHIFT-HANDOVER",
+    "fixture_mode": "simulation-only"
+  },
+  "profile_refs": [],
+  "rule_refs": [
+    "software-construction.api-integration-contract-engineer::contract-authority"
+  ],
+  "validation_scope": [
+    "JSON Schema validation of the APIContractArtifact envelope only"
+  ],
+  "evidence_refs": []
+}

@@ -1,0 +1,45 @@
+# Exclusively owned role outputs for software-construction.role.requirements-analyst.
+role_id: "software-construction.role.requirements-analyst"
+produces:
+  - artifact_id: "Requirement"
+    version: "2.0.0"
+    path: "artifacts/requirement/"
+    schema: "../../contracts/json-schema/requirement-v2.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "requirements-analyst"
+    minimum_evidence:
+      - "Requirement records with source, rationale, verifiable acceptance criteria, NFR targets, and lifecycle state."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "ux-ui-designer"
+      - "solution-architect"
+      - "quality-engineer"
+      - "QG-1"
+  - artifact_id: "RequirementsBaseline"
+    version: "1.0.0"
+    path: "artifacts/requirementsbaseline/"
+    schema: "../../contracts/json-schema/requirements-baseline.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "requirements-analyst"
+    minimum_evidence:
+      - "Versioned approved/proposed baseline, RTM, assumptions, evidence, decision and change registers."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "ux-ui-designer"
+      - "solution-architect"
+      - "quality-engineer"
+      - "QG-1"
+  - artifact_id: "RequirementChangeImpactRecord"
+    version: "1.0.0"
+    path: "artifacts/requirementchangeimpactrecord/"
+    schema: "contracts/schemas/requirement-change-impact-record.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "requirements-analyst"
+    minimum_evidence:
+      - "Impact record linking proposed change to affected requirements, contracts, design, tests, and unresolved decisions."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "product-manager"
+      - "domain-architect"
+      - "ux-ui-designer"
+      - "delivery-orchestrator"

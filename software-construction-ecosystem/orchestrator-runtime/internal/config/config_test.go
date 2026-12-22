@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -13,11 +14,66 @@ func setValidConfigEnvironment(t *testing.T) {
 	if err := os.WriteFile(registryPath, []byte(`{"skills":[]}`), 0o600); err != nil {
 		t.Fatalf("write registry: %v", err)
 	}
+	_, source, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("runtime.Caller() failed")
+	}
+	moduleRoot := filepath.Clean(filepath.Join(filepath.Dir(source), "..", ".."))
 	t.Setenv("ORCH_API_TOKEN", "test-token")
 	t.Setenv("ORCH_REGISTRY_PATH", registryPath)
+	t.Setenv("ORCH_ROLE_REGISTRY_PATH", filepath.Join(moduleRoot, "config", "role-registry.json"))
+	t.Setenv("ORCH_ROLES_ROOT", filepath.Clean(filepath.Join(moduleRoot, "..", "roles")))
 	t.Setenv("ORCH_WORKERS", "4")
 	t.Setenv("ORCH_POLL_MILLIS", "300")
 	t.Setenv("ORCH_LISTEN_ADDR", "")
+}
+
+func TestLoadIncludesAllDisabledDraftRolesAndPreservesFlatSkillRegistry(t *testing.T) {
+	setValidConfigEnvironment(t)
+	cfg, skills, err := Load()
+	if err != nil {
+		t.Fatalf("Load() error = %v", err)
+	}
+	if got := len(cfg.RoleRegistry.Entries); got != 16 {
+		t.Fatalf("role registry contains %d entries, want 16", got)
+	}
+	for roleID, role := range cfg.RoleRegistry.Entries {
+		if role.RoleID != roleID || role.Status != "draft" || role.Enabled {
+			t.Errorf("unsafe role registry entry: %+v", role)
+		}
+	}
+	if len(skills) != 0 {
+		t.Fatalf("flat skill registry contains %d entries, want 0", len(skills))
+	}
+}
+
+func TestLoadRejectsUnknownRoleFromRoleRegistry(t *testing.T) {
+	setValidConfigEnvironment(t)
+	_, source, _, _ := runtime.Caller(0)
+	moduleRoot := filepath.Clean(filepath.Join(filepath.Dir(source), "..", ".."))
+	registryData, err := os.ReadFile(filepath.Join(moduleRoot, "config", "role-registry.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	registryData = []byte(strings.Replace(string(registryData), "software-construction.role.backend-engineer", "software-construction.role.unlicensed", 1))
+	registryPath := filepath.Join(t.TempDir(), "role-registry.json")
+	if err := os.WriteFile(registryPath, registryData, 0o600); err != nil {
+		t.Fatalf("write role registry: %v", err)
+	}
+	t.Setenv("ORCH_ROLE_REGISTRY_PATH", registryPath)
+	_, _, err = Load()
+	if err == nil || !strings.Contains(err.Error(), "unlicensed role_id") {
+		t.Fatalf("Load() error = %v, want unlicensed role ID error", err)
+	}
+}
+
+func TestLoadRejectsMissingRoleRegistry(t *testing.T) {
+	setValidConfigEnvironment(t)
+	t.Setenv("ORCH_ROLE_REGISTRY_PATH", filepath.Join(t.TempDir(), "missing.json"))
+	_, _, err := Load()
+	if err == nil || !strings.Contains(err.Error(), "load role registry") {
+		t.Fatalf("Load() error = %v, want role registry load error", err)
+	}
 }
 
 func TestLoadDefaultsToLoopbackListener(t *testing.T) {

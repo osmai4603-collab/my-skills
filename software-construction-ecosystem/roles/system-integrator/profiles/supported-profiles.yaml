@@ -1,0 +1,34 @@
+role_id: software-construction.role.system-integrator
+profile_version: 1.0.0
+status: Draft
+profiles:
+- profile_id: system-integrator-default
+  version: 1.0.0
+  dimensions:
+    product: approved project workload only
+    tech: repository-declared and owner-approved stack only
+    env: isolated integration test environment; external endpoints disabled unless
+      approved
+    assurance: project-approved privacy, security and accessibility constraints
+    architecture: approved multi-component topology
+  constraints:
+  - Unlisted combinations are NOT ASSESSED.
+  - Profiles cannot widen write_scope or change ownership.
+  load_order:
+  - organization
+  - project
+  - product
+  - tech
+  - architecture
+  - env
+  - assurance
+  - role
+  - skill
+  conflict_resolution: Apply stricter compatible constraint; unresolved authority/version
+    conflict becomes BLOCKED unless a scoped human override is recorded.
+  resolution_record:
+  - profile IDs/versions
+  - sources and precedence
+  - conflict/resolution owner
+  - effective constraints
+  - timestamp/evidence

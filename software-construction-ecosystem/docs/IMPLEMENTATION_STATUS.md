@@ -1,15 +1,27 @@
 # Implementation Status — Software Construction Skills Ecosystem
 
-**Release:** `0.8.0`  
+**Release:** `2.0.0`
 **Date:** `2026-12-22`  
-**Status:** `13 baseline specialist packages + 1 separate Orchestrator + 1 unregistered Migration candidate + Runtime v0.1.2 Technical Preview`  
+**Status:** `16 role packages + 15 legacy compatibility skill packages + 1 separate Runtime Technical Preview`
 **Skill construction standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`; no operational or Runtime approval implied)
 
-> **Current release summary (2026-12-22):** v0.8.0 adds a frozen Gold Dataset qualification queue and two-evaluator scoring tool, full static Profile inventory/owner review queue, and Runtime API/security regression coverage plus a fixture-only three-stage integration test. All 126 Gold executions are recorded `BLOCKED_NO_ADAPTER`; all 14 skill roles and all 105 canonical Profile identities remain `NOT ASSESSED`. Real skill execution and independent behavioral review are not claimed.
+> **Historical v0.8.0 summary (2026-12-22):** v0.8.0 added a frozen Gold Dataset qualification queue and two-evaluator scoring tool, full static Profile inventory/owner review queue, and Runtime API/security regression coverage plus a fixture-only three-stage integration test. At that release, all 126 Gold executions were recorded `BLOCKED_NO_ADAPTER`; all 14 evaluation roles and all 105 canonical Profile identities remained `NOT ASSESSED`. Real skill execution and independent behavioral review were not claimed.
+
+## Current release — Ecosystem v2.0.0 (2026-12-22)
+
+The role-based reconstruction defines 16 role packages, adds role registry
+loading and `write_scope` runtime enforcement, and extends ecosystem validation
+for role structures. P1 through P4 acceptance evidence and P5 compatibility
+mapping are present.
+
+This is not an operational capability claim: role entries remain
+disabled/draft, the legacy skill packages remain in place, QG-1 through QG-7
+remain independent and `NOT ASSESSED`, and no production or release approval is
+claimed.
 
 > **Standard policy:** `SKL-STD-001 v1.2.0` is a Published Engineering Reference only. Historical adoption/temporary-effective records are not current gates and do not require formal completion.
 
-## Current release — Ecosystem v0.8.0 (2026-12-22)
+## Historical release — Ecosystem v0.8.0 (2026-12-22)
 
 ### Qualification and remediation delivered
 

@@ -1,0 +1,48 @@
+# Each skill output has one primary owner; schemas are ecosystem contract references.
+role_id: "software-construction.role.domain-architect"
+produces:
+  - artifact_id: "DomainGlossary"
+    version: "1.0.0"
+    path: "docs/domain/glossary/"
+    schema: "../../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "domain-architect"
+    minimum_evidence:
+      - "Artifact ID/version, sources, approved inputs, scope, owner, and profile resolution."
+      - "Skill acceptance checks with method, result, limitations, and evidence references."
+      - "Downstream owner, compatibility implications, and handoff state."
+    downstream_consumers:
+      - "solution-architect"
+      - "data-architect"
+      - "api-contract-architect"
+      - "backend-engineer"
+  - artifact_id: "BoundedContextMap"
+    version: "1.0.0"
+    path: "docs/domain/context-maps/"
+    schema: "../../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "domain-architect"
+    minimum_evidence:
+      - "Artifact ID/version, sources, approved inputs, scope, owner, and profile resolution."
+      - "Skill acceptance checks with method, result, limitations, and evidence references."
+      - "Downstream owner, compatibility implications, and handoff state."
+    downstream_consumers:
+      - "solution-architect"
+      - "data-architect"
+      - "api-contract-architect"
+      - "backend-engineer"
+  - artifact_id: "DomainInvariants"
+    version: "1.0.0"
+    path: "docs/domain/invariants/"
+    schema: "../../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "domain-architect"
+    minimum_evidence:
+      - "Artifact ID/version, sources, approved inputs, scope, owner, and profile resolution."
+      - "Skill acceptance checks with method, result, limitations, and evidence references."
+      - "Downstream owner, compatibility implications, and handoff state."
+    downstream_consumers:
+      - "solution-architect"
+      - "data-architect"
+      - "api-contract-architect"
+      - "backend-engineer"

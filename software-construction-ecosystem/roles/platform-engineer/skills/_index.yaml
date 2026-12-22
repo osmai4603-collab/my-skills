@@ -1,0 +1,46 @@
+role_id: "software-construction.role.platform-engineer"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.ci-cd-and-golden-paths"
+    name: "ci-cd-and-golden-paths"
+    path: "skills/ci-cd-and-golden-paths/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "CIGoldenPath@1.0.0"
+    consumes:
+      - "ServiceDeploymentRequirements@1.0.0"
+    depends_on: []
+    status: "Draft"
+  - skill_id: "software-construction.skill.containers-and-iac"
+    name: "containers-and-iac"
+    path: "skills/containers-and-iac/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "InfrastructureDefinition@1.0.0"
+    consumes:
+      - "ArchitectureDecision@1.0.0"
+    depends_on: 
+      - "ci-cd-and-golden-paths"
+    status: "Draft"
+  - skill_id: "software-construction.skill.environment-and-secret-hygiene"
+    name: "environment-and-secret-hygiene"
+    path: "skills/environment-and-secret-hygiene/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "EnvironmentConfiguration@1.0.0"
+    consumes:
+      - "SecurityControlEvidence@1.0.0"
+    depends_on: 
+      - "containers-and-iac"
+    status: "Draft"
+  - skill_id: "software-construction.skill.artifact-provenance-and-release"
+    name: "artifact-provenance-and-release"
+    path: "skills/artifact-provenance-and-release/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "ArtifactReleaseEvidence@1.0.0"
+    consumes:
+      - "CIGoldenPath@1.0.0"
+    depends_on: 
+      - "environment-and-secret-hygiene"
+    status: "Draft"

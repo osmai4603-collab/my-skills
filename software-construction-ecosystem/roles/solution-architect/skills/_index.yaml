@@ -1,0 +1,55 @@
+role_id: "software-construction.role.solution-architect"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.system-views-and-adrs"
+    name: "system-views-and-adrs"
+    path: "skills/system-views-and-adrs/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "SystemArchitectureViews@1.0.0"
+    consumes:
+      - "RequirementsBaseline@1.0.0"
+      - "DomainArchitectureArtifact@1.0.0"
+      - "ProjectContext@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"
+  - skill_id: "software-construction.skill.quality-attributes-and-coupling"
+    name: "quality-attributes-and-coupling"
+    path: "skills/quality-attributes-and-coupling/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "QualityAttributeScenarios@1.0.0"
+    consumes:
+      - "RequirementsBaseline@1.0.0"
+      - "DomainArchitectureArtifact@1.0.0"
+      - "ProjectContext@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"
+  - skill_id: "software-construction.skill.brownfield-discovery-and-debt"
+    name: "brownfield-discovery-and-debt"
+    path: "skills/brownfield-discovery-and-debt/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "ArchitectureDebtAssessment@1.0.0"
+    consumes:
+      - "RequirementsBaseline@1.0.0"
+      - "DomainArchitectureArtifact@1.0.0"
+      - "ProjectContext@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"
+  - skill_id: "software-construction.skill.technology-selection-and-architecture-governance"
+    name: "technology-selection-and-architecture-governance"
+    path: "skills/technology-selection-and-architecture-governance/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "TechnologyDecisionRecord@1.0.0"
+    consumes:
+      - "RequirementsBaseline@1.0.0"
+      - "DomainArchitectureArtifact@1.0.0"
+      - "ProjectContext@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"

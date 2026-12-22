@@ -1,0 +1,74 @@
+role_id: "software-construction.role.delivery-orchestrator"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.intake-and-scope-framing"
+    name: "intake-and-scope-framing"
+    path: "skills/intake-and-scope-framing/"
+    primary_archetype: "Orchestration / Workflow"
+    owned_outputs:
+      - "CoordinationScopeRecord@1.0.0"
+    consumes:
+      - "ProjectContext@1.0.0"
+      - "ContextProfile@2.0.0"
+      - "ProfileResolutionRecord@1.0.0"
+    depends_on: []
+    status: "Draft"
+  - skill_id: "software-construction.skill.dag-planning-and-workpackages"
+    name: "dag-planning-and-workpackages"
+    path: "skills/dag-planning-and-workpackages/"
+    primary_archetype: "Orchestration / Workflow"
+    owned_outputs:
+      - "WorkflowPlan@1.0.0"
+      - "WorkPackageSet@1.0.0"
+    consumes:
+      - "CoordinationScopeRecord@1.0.0"
+      - "ProductBrief@1.0.0"
+      - "WorkPackage@1.0.0"
+    depends_on:
+      - "intake-and-scope-framing"
+    status: "Draft"
+  - skill_id: "software-construction.skill.handoff-and-dependency-control"
+    name: "handoff-and-dependency-control"
+    path: "skills/handoff-and-dependency-control/"
+    primary_archetype: "Orchestration / Workflow"
+    owned_outputs:
+      - "HandoffRegister@1.0.0"
+    consumes:
+      - "WorkflowPlan@1.0.0"
+      - "WorkPackage@1.0.0"
+      - "Handoff@1.0.0"
+      - "ValidationResult@1.0.0"
+      - "ChangeSet@1.1.0"
+    depends_on:
+      - "dag-planning-and-workpackages"
+    status: "Draft"
+  - skill_id: "software-construction.skill.wip-and-baseline-governance"
+    name: "wip-and-baseline-governance"
+    path: "skills/wip-and-baseline-governance/"
+    primary_archetype: "Orchestration / Workflow"
+    owned_outputs:
+      - "WIPBaselineRegister@1.0.0"
+    consumes:
+      - "CoordinationScopeRecord@1.0.0"
+      - "WorkflowPlan@1.0.0"
+      - "ChangeSet@1.1.0"
+    depends_on:
+      - "intake-and-scope-framing"
+      - "dag-planning-and-workpackages"
+    status: "Draft"
+  - skill_id: "software-construction.skill.audit-routing-and-reporting"
+    name: "audit-routing-and-reporting"
+    path: "skills/audit-routing-and-reporting/"
+    primary_archetype: "Orchestration / Workflow"
+    owned_outputs:
+      - "AuditReferralRegister@1.0.0"
+      - "ConstructionCompletionReport@1.0.0"
+    consumes:
+      - "HandoffRegister@1.0.0"
+      - "WIPBaselineRegister@1.0.0"
+      - "ValidationResult@1.0.0"
+      - "WorkflowRun@2.0.0"
+    depends_on:
+      - "handoff-and-dependency-control"
+      - "wip-and-baseline-governance"
+    status: "Draft"

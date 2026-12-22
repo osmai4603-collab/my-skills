@@ -1,0 +1,18 @@
+role_id: "software-construction.role.product-manager"
+produces:
+  - artifact_id: "software-construction.ProductBrief"
+    version: "1.0.0"
+    path: "product-brief.json"
+    schema: "software-construction-ecosystem/contracts/json-schema/product-brief.schema.json"
+    lifecycle_status: "draft | in_review | approved | superseded | retired"
+    primary_owner: "product-manager"
+    minimum_evidence:
+      - "ProjectContext@1.0.0 accepted and its source/version retained."
+      - "Company-owner goals and approval/decision references are traceable."
+      - "All required ProductBrief fields and enumerations validate against the shared schema."
+      - "Value hypotheses include an assumption, target metric, and validation method."
+      - "Each small batch links to one or more hypotheses and defines in-scope, out-of-scope, success criteria, priority, and status."
+      - "ProductBrief handoff identifies requirements-analyst and Requirement@2.0.0 without claiming to author Requirement records."
+    downstream_consumers:
+      - "requirements-analyst"
+      - "ux-ui-designer"

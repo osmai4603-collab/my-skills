@@ -1,0 +1,61 @@
+# Role skill index — four atomic skills; role-level authority remains in ROLE.yaml.
+role_id: "software-construction.role.ux-ui-designer"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.user-journeys-and-ia"
+    name: "user-journeys-and-ia"
+    path: "skills/user-journeys-and-ia/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "JourneyMap@1.0.0"
+      - "InformationArchitectureSpecification@1.0.0"
+    consumes:
+      - "Requirement@2.0.0"
+      - "DomainModel@1.0.0"
+      - "ProjectContext@1.0.0"
+    depends_on: []
+    status: "Draft"
+  - skill_id: "software-construction.skill.interaction-and-state-matrices"
+    name: "interaction-and-state-matrices"
+    path: "skills/interaction-and-state-matrices/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "InteractionSpecification@1.0.0"
+      - "StateMatrix@1.0.0"
+    consumes:
+      - "Requirement@2.0.0"
+      - "DomainModel@1.0.0"
+      - "DesignArtifact@1.0.0"
+    depends_on:
+      - "user-journeys-and-ia"
+    status: "Draft"
+  - skill_id: "software-construction.skill.design-system-and-accessibility"
+    name: "design-system-and-accessibility"
+    path: "skills/design-system-and-accessibility/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "DesignSystemSpecification@1.0.0"
+      - "AccessibilityDesignRecord@1.0.0"
+    consumes:
+      - "Requirement@2.0.0"
+      - "ProjectContext@1.0.0"
+      - "DesignArtifact@1.0.0"
+    depends_on:
+      - "user-journeys-and-ia"
+      - "interaction-and-state-matrices"
+    status: "Draft"
+  - skill_id: "software-construction.skill.design-handoff-and-fidelity-review"
+    name: "design-handoff-and-fidelity-review"
+    path: "skills/design-handoff-and-fidelity-review/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "FrontendHandoff@1.0.0"
+      - "FidelityReviewRecord@1.0.0"
+    consumes:
+      - "DesignArtifact@1.0.0"
+      - "Requirement@2.0.0"
+      - "ProjectContext@1.0.0"
+    depends_on:
+      - "interaction-and-state-matrices"
+      - "design-system-and-accessibility"
+    status: "Draft"

@@ -28,7 +28,7 @@ func main() {
 		os.Exit(2)
 	}
 	defer journal.Close()
-	eng := engine.New(journal, registry, cfg.WorkerCount, time.Duration(cfg.PollMillis)*time.Millisecond, cfg.AllowInsecureLocalHTTP)
+	eng := engine.NewWithRoleRegistry(journal, registry, cfg.RoleRegistry, cfg.WorkerCount, time.Duration(cfg.PollMillis)*time.Millisecond, cfg.AllowInsecureLocalHTTP)
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
 	eng.Start(ctx)
@@ -39,7 +39,7 @@ func main() {
 		defer c()
 		_ = srv.Shutdown(shutdown)
 	}()
-	slog.Info("orchestrator runtime starting", "listen", cfg.ListenAddr, "workers", cfg.WorkerCount, "registry_entries", len(registry), "data_dir", cfg.DataDir)
+	slog.Info("orchestrator runtime starting", "listen", cfg.ListenAddr, "workers", cfg.WorkerCount, "registry_entries", len(registry), "role_registry_entries", len(cfg.RoleRegistry.Entries), "data_dir", cfg.DataDir)
 	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		slog.Error("server failed", "error", err)
 		os.Exit(1)

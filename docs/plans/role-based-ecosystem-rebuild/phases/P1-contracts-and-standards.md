@@ -53,7 +53,7 @@
 ### `P1-04` — بناء حزمة القوالب المعيارية للأدوار (`templates/roles/`)
 
 - **المشكلة/الفجوة:** إنشاء 16 دورًا يدويًا دون قوالب موحدة يسبب تباينًا في الهيكل والخصائص.
-- **الهدف/النتيجة:** توفير قوالب `ROLE.template.yaml`, `skills-index.template.yaml`, وقوالب `sop-greenfield.md`, `sop-brownfield.md`, `sop-feature-evolution.md`, `consumes.yaml`, `produces.yaml`.
+- **الهدف/النتيجة:** توفير قوالب `ROLE.template.yaml`, `skills-index.template.yaml`, وقوالب `methods/` (`sop-greenfield.md`, `sop-brownfield.md`, `sop-feature-evolution.md`, `sop-blocker-escalation.md`) و`contracts/` (`consumes.yaml`, `produces.yaml`, `handoffs.md`).
 - **المتطلبات:** `REQ-004`
 - **الاعتماديات:** `P1-01` (`CONTRACT`), `P1-02` (`TECHNICAL`).
 - **معيار القبول (`AC-004`):** تطابق القوالب جميع الحقول الإلزامية في `role-manifest.schema.json` ومعيار `ROLE-PACKAGE-STANDARD`.

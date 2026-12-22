@@ -1,0 +1,108 @@
+role_id: software-construction.role.migration-evolution-engineer
+consumes:
+- contract_id: SystemInventory
+  version: 1.0.0
+  source: solution-architect
+  owner: solution-architect
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - systems
+    - owners
+    - baseline
+    conditions:
+    - Traceable inventory; unknowns are explicit.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - migration-evolution-engineer-default@1.0.0
+- contract_id: DataArchitectureArtifact
+  version: 1.0.0
+  source: data-architect
+  owner: data-architect
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - target_model
+    - migration_design
+    conditions:
+    - Data Architecture owns approved target model and migration strategy.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - migration-evolution-engineer-default@1.0.0
+- contract_id: APIContractArtifact
+  version: 1.0.0
+  source: api-contract-architect
+  owner: api-contract-architect
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - wire_contract
+    - compatibility_policy
+    conditions:
+    - API owner defines wire compatibility/deprecation.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - migration-evolution-engineer-default@1.0.0
+- contract_id: RequirementsBaseline
+  version: 1.0.0
+  source: system-requirements-engineer
+  owner: system-requirements-engineer
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - acceptance_criteria
+    - constraints
+    conditions:
+    - Approved outcomes/invariants.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - migration-evolution-engineer-default@1.0.0
+- contract_id: BackendImplementation
+  version: 1.0.0
+  source: backend-engineer
+  owner: backend-engineer
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - migration_code_status
+    - evidence
+    conditions:
+    - Backend owns migration code; this role neither writes nor runs it.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - migration-evolution-engineer-default@1.0.0

@@ -1,0 +1,42 @@
+role_id: "software-construction.role.quality-engineer"
+produces:
+  - artifact_id: "TestStrategy"
+    version: "1.0.0"
+    path: "artifacts/test-strategy-and-planning.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "quality-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-3 independent gate owner"]
+  - artifact_id: "AutomatedTestSuite"
+    version: "1.0.0"
+    path: "artifacts/automated-test-suites-and-fixtures.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "quality-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-3 independent gate owner"]
+  - artifact_id: "PerformanceContractEvidence"
+    version: "1.0.0"
+    path: "artifacts/performance-regression-and-contract-testing.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "quality-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-3 independent gate owner"]
+  - artifact_id: "QualityGateEvidence"
+    version: "1.0.0"
+    path: "artifacts/ci-quality-gates-integration.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "quality-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-3 independent gate owner"]

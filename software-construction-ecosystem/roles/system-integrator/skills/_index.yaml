@@ -1,0 +1,53 @@
+role_id: software-construction.role.system-integrator
+role_version: 1.0.0
+skills:
+- skill_id: software-construction.skill.adapters-and-protocol-bridges
+  name: adapters-and-protocol-bridges
+  path: skills/adapters-and-protocol-bridges/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - IntegrationAdapterImplementation@1.0.0
+  consumes:
+  - APIContractArtifact@1.0.0
+  - IntegrationTopology@1.0.0
+  - SecurityControlSet@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.e2e-flow-composition
+  name: e2e-flow-composition
+  path: skills/e2e-flow-composition/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - CrossSystemFlowImplementation@1.0.0
+  consumes:
+  - IntegrationTopology@1.0.0
+  - BackendImplementation@1.0.0
+  - FrontendImplementation@1.0.0
+  - APIContractArtifact@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.integration-resilience-and-retries
+  name: integration-resilience-and-retries
+  path: skills/integration-resilience-and-retries/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - IntegrationResilienceConfiguration@1.0.0
+  consumes:
+  - IntegrationTopology@1.0.0
+  - APIContractArtifact@1.0.0
+  - SecurityControlSet@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.integration-verification
+  name: integration-verification
+  path: skills/integration-verification/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - IntegrationVerificationEvidence@1.0.0
+  consumes:
+  - BackendImplementation@1.0.0
+  - FrontendImplementation@1.0.0
+  - APIContractArtifact@1.0.0
+  - IntegrationTopology@1.0.0
+  depends_on: []
+  status: Draft

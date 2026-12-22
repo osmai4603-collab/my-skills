@@ -1,0 +1,39 @@
+# Candidate profiles; none is operationally supported until independent evaluation is recorded.
+role_id: "software-construction.role.data-architect"
+standard: "ROLE-PACKAGE-STANDARD-v1.0.0"
+profile_registry: "software-construction-ecosystem/contracts/context-profile-registry.json"
+resolution_policy:
+  dimensions:
+    - "product_workload"
+    - "lifecycle"
+    - "architecture_style"
+    - "technology"
+    - "assurance_regulation"
+    - "scale_constraints"
+    - "environment"
+  composition: "Intersect project, role, and skill constraints; the more restrictive applicable constraint wins."
+  conflict: "Block affected decisions; no implicit override. Record a ProfileResolutionRecord and named resolver."
+  draft_or_unknown: "not-determined; do not claim supported behavior until an active, independently evidenced profile is selected."
+  privilege: "A skill profile cannot increase ROLE.yaml permissions or alter ownership boundaries."
+profiles:
+  - profile_id: "software-construction.data-architect.general-design"
+    profile_version: "1.0.0"
+    dimension: "technology"
+    additional_dimensions:
+      - "lifecycle"
+      - "assurance_regulation"
+    status: "draft"
+    validation_status: "not_assessed"
+    supported: false
+    applicability: "General architecture design candidate for an explicitly scoped system; excludes implementation and production operation."
+    constraints:
+      - "Use approved inputs, owners, scope, and evidence; label assumptions and unknowns."
+      - "Intersect with every applicable project and organizational constraint; do not infer missing decisions."
+      - "Domain-specific, technology-specific, regulatory, scale, or environment claims require separately evaluated profiles."
+    limitations:
+      - "Candidate only; not evidence of tested or operational support."
+      - "No profile can approve legal, security, production, or gate decisions."
+    required_resolution_record:
+      - "selected profile IDs and versions, dimensions, source refs, and resolution timestamp"
+      - "conflicts, precedence, decision owner, and explicit blocked outcomes"
+      - "evidence and limitations; preserve status not_assessed when untested"

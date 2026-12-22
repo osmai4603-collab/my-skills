@@ -1,0 +1,73 @@
+role_id: "software-construction.role.product-manager"
+profile_resolution:
+  load_order:
+    - "shared-project-context"
+    - "authorized-owner-goals"
+    - "role-profile"
+    - "skill-profile"
+  conflict_rule: "Apply the most restrictive applicable constraint; do not use precedence to override missing authority or a contract. Block unresolved conflicts."
+  resolution_record_required:
+    - "profile_id"
+    - "version"
+    - "source"
+    - "scope"
+    - "constraints_applied"
+    - "conflicts_and_resolution"
+    - "resolved_by"
+    - "timestamp"
+profiles:
+  - profile_id: "product-discovery"
+    version: "1.0.0"
+    dimensions:
+      product: "general product discovery and measurable outcomes"
+      tech: "not assessed or prescribed by this profile"
+      env: "authorized project workspace only"
+      assurance: "schema validation, evidence provenance, human authority"
+    constraints:
+      - "Use owner-provided goals and validated ProjectContext."
+      - "Do not claim technology-specific or regulatory expertise not separately evidenced."
+      - "Require human decision evidence for product-goal changes and signoff."
+    lifecycle_modes:
+      - "greenfield"
+      - "brownfield_evolution"
+      - "targeted_change"
+  - profile_id: "greenfield-product"
+    version: "1.0.0"
+    dimensions:
+      product: "new product or initiative without an approved product baseline"
+      tech: "out of scope"
+      env: "ProjectContext-defined"
+      assurance: "goal provenance and hypothesis validation plan"
+    constraints:
+      - "Do not invent an existing backlog or baseline."
+      - "Record assumptions and baseline product outcomes before proposing batches."
+      - "Supported only when ProjectContext.lifecycle_mode is greenfield."
+    lifecycle_modes:
+      - "greenfield"
+  - profile_id: "brownfield-product"
+    version: "1.0.0"
+    dimensions:
+      product: "existing product and approved product baseline"
+      tech: "out of scope; technical discovery belongs to owning engineering roles"
+      env: "ProjectContext-defined"
+      assurance: "baseline, change traceability, owner approval"
+    constraints:
+      - "Establish current ProductBrief, backlog, commitments, and evidence before changing direction."
+      - "Preserve the accepted baseline when a proposed change is rejected."
+      - "Supported only when ProjectContext.lifecycle_mode is brownfield_evolution."
+    lifecycle_modes:
+      - "brownfield_evolution"
+  - profile_id: "feature-evolution-product"
+    version: "1.0.0"
+    dimensions:
+      product: "feature outcome and sequenced small batches"
+      tech: "no architecture or feasibility claims"
+      env: "ProjectContext-defined"
+      assurance: "measurable outcomes, compatibility questions routed to technical owners"
+    constraints:
+      - "Trace each proposed batch to a user or business outcome."
+      - "Route technical compatibility and implementation questions to the appropriate owner."
+      - "Supported only when ProjectContext.lifecycle_mode is targeted_change or brownfield_evolution."
+    lifecycle_modes:
+      - "targeted_change"
+      - "brownfield_evolution"

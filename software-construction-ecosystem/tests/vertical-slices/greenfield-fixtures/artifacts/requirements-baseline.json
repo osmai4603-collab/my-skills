@@ -1,0 +1,81 @@
+{
+  "contract_id": "software-construction.RequirementsBaseline",
+  "contract_version": "1.0.0",
+  "baseline_id": "RB-HANDOVER-001",
+  "baseline_version": "0.1.0",
+  "project_id": "SHIFT-HANDOVER",
+  "skill_id": "software-construction.system-requirements-engineer",
+  "skill_version": "1.0.0",
+  "status": "draft",
+  "lifecycle_mode": "greenfield",
+  "scope": {
+    "in_scope": [
+      "One team-scoped handover-note submission"
+    ],
+    "out_of_scope": [
+      "Editing, deletion, notifications, analytics, and production integrations"
+    ],
+    "system_boundary": "Illustrative handover-note service boundary; no production system is represented.",
+    "constraints": [
+      "No implementation or runtime behavior is claimed by this fixture."
+    ],
+    "dependencies": []
+  },
+  "stakeholders": [
+    {
+      "stakeholder_id": "STK-FIXTURE-OWNER",
+      "role": "Simulated service product owner",
+      "interest": "Continuity of service context across shifts",
+      "authority": "unknown",
+      "validation_status": "simulated; not verified"
+    }
+  ],
+  "source_refs": [
+    "artifacts/product-brief.json#software-construction.ProductBrief@1.0.0:PB-HANDOVER-001"
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-HANDOVER-001",
+      "contract_version": "2.0.0",
+      "revision": 1
+    }
+  ],
+  "business_rule_candidates": [],
+  "assumptions": [],
+  "open_questions": [],
+  "conflicts": [],
+  "prioritization_decisions": [
+    {
+      "requirement_id": "REQ-HANDOVER-001",
+      "proposed_priority": "medium",
+      "decision_status": "proposed",
+      "rationale": "Illustrative ordering only; no authorized business priority decision was made."
+    }
+  ],
+  "traceability": [
+    {
+      "source_or_need_ref": "PB-HANDOVER-001",
+      "requirement_ids": [
+        "REQ-HANDOVER-001"
+      ],
+      "decision_refs": [
+        "ADR-HANDOVER-001"
+      ],
+      "design_refs": [
+        "ART-HANDOVER-001"
+      ],
+      "test_refs": [],
+      "coverage_status": "partial",
+      "gap_reason": "No product implementation or behavioral tests exist; this fixture validates contract shapes and references only."
+    }
+  ],
+  "decisions": [],
+  "change_log": [],
+  "created_at": "2026-12-22T05:00:00+03:00",
+  "updated_at": "2026-12-22T05:00:00+03:00",
+  "limitations": [
+    "Illustrative simulation; stakeholder authority, business approval, implementation, and runtime behavior are unverified."
+  ],
+  "profile_resolution_ref": "fixture-input: no project profile resolution performed",
+  "selected_profiles": []
+}

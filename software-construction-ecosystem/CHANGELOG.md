@@ -1,5 +1,23 @@
 # Changelog — Software Construction Skills Ecosystem
 
+## 2.0.0 — 2026-12-22
+
+- Added 16 role packages under `roles/`, with role manifests, atomic skill
+  indexes, SOPs, contracts, policies, profiles and acceptance evidence.
+- Added role-registry loading and startup wiring in the Go runtime; registry
+  entries remain disabled/draft until separate approval and trusted adapter
+  evaluation.
+- Added runtime enforcement for role `write_scope`, fail-closed path
+  containment, and role-scope conflict serialization.
+- Extended ecosystem validation for role packages and role manifests.
+- Added Greenfield, Brownfield/Evolution and QG-independence vertical-slice
+  evidence. These are local fixture and documentary checks, not independent
+  quality-gate verdicts or production approval.
+- Added `skills/DEPRECATION_INDEX.md` as a compatibility-only migration map;
+  legacy `skills/` files are retained and not deleted.
+- Refreshed the package manifest for v2.0.0. No production, behavioral,
+  security, release or QG approval is claimed by this reconstruction.
+
 ## 0.8.0 — 2026-12-22
 
 - Added a Gold Dataset qualification runner that freezes all 126 scenario fixtures and skill package hashes, supports a trusted adapter command without shell invocation, and records `BLOCKED_NO_ADAPTER` or `CAPTURED_PENDING_REVIEW` evidence states without mutating source cases.

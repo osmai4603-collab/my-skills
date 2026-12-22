@@ -1,0 +1,109 @@
+role_id: software-construction.role.system-integrator
+consumes:
+- contract_id: IntegrationTopology
+  version: 1.0.0
+  source: solution-architect
+  owner: solution-architect
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - systems
+    - boundaries
+    - sequences
+    conditions:
+    - Approved topology, interfaces, and owners.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - system-integrator-default@1.0.0
+- contract_id: APIContractArtifact
+  version: 1.0.0
+  source: api-contract-architect
+  owner: api-contract-architect
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - operations
+    - schemas
+    - compatibility
+    conditions:
+    - Approved wire contracts and compatibility rules.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - system-integrator-default@1.0.0
+- contract_id: BackendImplementation
+  version: 1.0.0
+  source: backend-engineer
+  owner: backend-engineer
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - interfaces
+    - evidence
+    conditions:
+    - Implemented backend interface/version.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - system-integrator-default@1.0.0
+- contract_id: FrontendImplementation
+  version: 1.0.0
+  source: frontend-engineer
+  owner: frontend-engineer
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - interfaces
+    - evidence
+    conditions:
+    - Implemented frontend boundary/version.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - system-integrator-default@1.0.0
+- contract_id: SecurityControlSet
+  version: 1.0.0
+  source: security-engineer
+  owner: security-engineer
+  acceptance:
+    required_fields:
+    - artifact_id
+    - version
+    - trust_boundaries
+    - controls
+    conditions:
+    - Known trust boundaries and approved controls.
+    - Source owner and provenance are traceable.
+  invalid_input:
+    blocked_when:
+    - Required approval, evidence, owner, or applicable profile is missing.
+    - A material contract/ownership/profile conflict is unresolved.
+    rejected_when:
+    - Schema/version is invalid or request is outside authorized scope.
+  applicable_profiles:
+  - system-integrator-default@1.0.0

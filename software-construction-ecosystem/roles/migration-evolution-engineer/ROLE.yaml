@@ -1,0 +1,69 @@
+role_id: software-construction.role.migration-evolution-engineer
+version: 1.0.0
+status: Draft
+plane: Construction
+team_topology: Enabling
+properties:
+  sfia_level: 4
+  primary_archetype: Transformation / Migration
+  secondary_archetypes: []
+  autonomy_mode: bounded-autonomous
+  cognitive_load_limit: one bounded specialist slice; no adjacent ownership absorption
+  concurrency_policy: worktree-isolated; capture baseline and serialize overlapping
+    writes
+authority_and_permissions:
+  default_workspace_access: read-only
+  write_scope:
+  - migration/plans/**
+  - migration/runbooks/**
+  - migration/reconciliation-specs/**
+  - migration/handoffs/**
+  forbidden_actions:
+  - migration-code-implementation
+  - production-migration-execution
+  - production-data-mutation
+  - target-data-model-ownership
+  - api-wire-compatibility-ownership
+  - QG-verdict-issuance
+  human_approval_required_for:
+  - cutover-plan-approval
+  - rollback-plan-approval
+  - sensitive-data-access
+  - production-access
+  - external-network-transfer
+interaction_modes:
+- target_role: solution-architect
+  mode: X-as-a-Service
+  contract: SystemInventory@1.0.0
+- target_role: data-architect
+  mode: X-as-a-Service
+  contract: DataArchitectureArtifact@1.0.0
+- target_role: api-contract-architect
+  mode: X-as-a-Service
+  contract: APIContractArtifact@1.0.0
+- target_role: system-requirements-engineer
+  mode: X-as-a-Service
+  contract: RequirementsBaseline@1.0.0
+- target_role: backend-engineer
+  mode: X-as-a-Service
+  contract: BackendImplementation@1.0.0
+- target_role: data-architect
+  mode: Collaboration
+  contract: MigrationMappingRegister@1.0.0
+- target_role: platform-engineer
+  mode: Collaboration
+  contract: CutoverCoordinationPlan@1.0.0
+- target_role: backend-engineer
+  mode: Collaboration
+  contract: BackfillReconciliationPlan@1.0.0
+- target_role: solution-architect
+  mode: Collaboration
+  contract: BrownfieldEvolutionCoordinationPlan@1.0.0
+audit_routing:
+  evidence_for_gates:
+  - QG-2
+  - QG-3
+  - QG-4
+  - QG-5
+  - QG-6
+  can_issue_verdict: false

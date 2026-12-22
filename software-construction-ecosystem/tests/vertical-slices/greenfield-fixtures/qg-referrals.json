@@ -1,0 +1,71 @@
+{
+  "register_id": "AUDIT-REFERRAL-GREENFIELD-001",
+  "contract_type": "AuditReferralRegister@1.0.0",
+  "source_slice": "tests/vertical-slices/greenfield-fixtures",
+  "prepared_by": "delivery-orchestrator",
+  "overall_chain_status": "BLOCKED",
+  "note": "Simulated construction evidence referrals only. Independent QG owners have not assessed these artifacts; all gate verdicts remain NOT ASSESSED.",
+  "referrals": [
+    {
+      "gate_id": "QG-1",
+      "gate_owner": "level-1-functional-gate",
+      "verdict_status": "NOT ASSESSED",
+      "referral_state": "REFERRED_FOR_AUDIT_SIMULATION",
+      "evidence_refs": [
+        "artifacts/product-brief.json#software-construction.ProductBrief@1.0.0:PB-HANDOVER-001",
+        "artifacts/requirement.json#software-construction.Requirement@2.0.0:REQ-HANDOVER-001",
+        "artifacts/requirements-baseline.json#software-construction.RequirementsBaseline@1.0.0:RB-HANDOVER-001"
+      ]
+    },
+    {
+      "gate_id": "QG-2",
+      "gate_owner": "level-2-architectural-gate",
+      "verdict_status": "NOT ASSESSED",
+      "referral_state": "REFERRED_FOR_AUDIT_SIMULATION",
+      "evidence_refs": [
+        "artifacts/architecture-decision.json#ArchitectureDecision@1.0.0:ADR-HANDOVER-001",
+        "artifacts/design-artifact.json#DesignArtifact@1.0.0:ART-HANDOVER-001",
+        "artifacts/api-contract.json#software-construction.APIContractArtifact@1.0.0:API-HANDOVER-001"
+      ]
+    },
+    {
+      "gate_id": "QG-3",
+      "gate_owner": "level-3-engineering-gate",
+      "verdict_status": "NOT ASSESSED",
+      "referral_state": "REFERRED_FOR_AUDIT_SIMULATION",
+      "evidence_refs": [
+        "artifacts/implementation-artifact.json#software-construction.ImplementationArtifact@1.0.0:IMPL-HANDOVER-001",
+        "artifacts/validation-result.json#ValidationResult@1.0.0:VAL-HANDOVER-FIXTURE-001"
+      ]
+    },
+    {
+      "gate_id": "QG-4",
+      "gate_owner": "level-4-technical-gate",
+      "verdict_status": "NOT ASSESSED",
+      "referral_state": "REFERRED_FOR_AUDIT_SIMULATION",
+      "evidence_refs": [
+        "handoffs/06-quality-to-orchestrator.json#Handoff@1.0.0:HOF-HANDOVER-06"
+      ]
+    },
+    {
+      "gate_id": "QG-5",
+      "gate_owner": "level-5-operational-gate",
+      "verdict_status": "NOT ASSESSED",
+      "referral_state": "REFERRED_FOR_AUDIT_SIMULATION",
+      "evidence_refs": [
+        "notes/design-outline.md",
+        "notes/implementation-not-performed.md"
+      ]
+    },
+    {
+      "gate_id": "QG-6",
+      "gate_owner": "level-6-security-gate",
+      "verdict_status": "NOT ASSESSED",
+      "referral_state": "REFERRED_FOR_AUDIT_SIMULATION",
+      "evidence_refs": [
+        "artifacts/api-contract.json#software-construction.APIContractArtifact@1.0.0:API-HANDOVER-001",
+        "artifacts/validation-result.json#ValidationResult@1.0.0:VAL-HANDOVER-FIXTURE-001"
+      ]
+    }
+  ]
+}

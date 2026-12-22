@@ -1,0 +1,32 @@
+role_id: software-construction.role.frontend-engineer
+profile_version: 1.0.0
+status: Draft
+profiles:
+- profile_id: frontend-engineer-default
+  version: 1.0.0
+  dimensions:
+    product: approved web/mobile UI workload
+    tech: repository-declared and owner-approved stack only
+    env: local-dev or isolated CI; production read-only at most
+    assurance: declared accessibility target and client privacy constraints
+  constraints:
+  - Unlisted combinations are NOT ASSESSED.
+  - Profiles cannot widen write_scope or change ownership.
+  load_order:
+  - organization
+  - project
+  - product
+  - tech
+  - architecture
+  - env
+  - assurance
+  - role
+  - skill
+  conflict_resolution: Apply stricter compatible constraint; unresolved authority/version
+    conflict becomes BLOCKED unless a scoped human override is recorded.
+  resolution_record:
+  - profile IDs/versions
+  - sources and precedence
+  - conflict/resolution owner
+  - effective constraints
+  - timestamp/evidence

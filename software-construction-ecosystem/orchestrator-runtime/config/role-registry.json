@@ -1,0 +1,116 @@
+{
+  "roles": [
+    {
+      "role_id": "software-construction.role.api-contract-architect",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "api-contract-architect/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.backend-engineer",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "backend-engineer/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.data-architect",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "data-architect/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.delivery-orchestrator",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "delivery-orchestrator/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.domain-architect",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "domain-architect/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.frontend-engineer",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "frontend-engineer/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.migration-evolution-engineer",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "migration-evolution-engineer/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.platform-engineer",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "platform-engineer/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.product-manager",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "product-manager/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.quality-engineer",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "quality-engineer/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.requirements-analyst",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "requirements-analyst/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.security-engineer",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "security-engineer/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.solution-architect",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "solution-architect/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.sre-observability-engineer",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "sre-observability-engineer/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.system-integrator",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "system-integrator/ROLE.yaml"
+    },
+    {
+      "role_id": "software-construction.role.ux-ui-designer",
+      "version": "1.0.0",
+      "status": "draft",
+      "enabled": false,
+      "manifest_path": "ux-ui-designer/ROLE.yaml"
+    }
+  ]
+}

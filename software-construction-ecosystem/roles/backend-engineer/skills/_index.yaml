@@ -1,0 +1,64 @@
+role_id: software-construction.role.backend-engineer
+role_version: 1.0.0
+skills:
+- skill_id: software-construction.skill.service-and-handler-implementation
+  name: service-and-handler-implementation
+  path: skills/service-and-handler-implementation/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - BackendServiceImplementation@1.0.0
+  consumes:
+  - APIContractArtifact@1.0.0
+  - DomainModel@1.0.0
+  - ArchitectureDecision@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.persistence-and-migration-coding
+  name: persistence-and-migration-coding
+  path: skills/persistence-and-migration-coding/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - BackendPersistenceImplementation@1.0.0
+  consumes:
+  - DataArchitectureArtifact@1.0.0
+  - DomainModel@1.0.0
+  - ArchitectureDecision@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.workers-and-async-processing
+  name: workers-and-async-processing
+  path: skills/workers-and-async-processing/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - BackendAsyncImplementation@1.0.0
+  consumes:
+  - AsyncAPIContractArtifact@1.0.0
+  - ArchitectureDecision@1.0.0
+  - ErrorModel@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.backend-security-and-error-handling
+  name: backend-security-and-error-handling
+  path: skills/backend-security-and-error-handling/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - BackendSecurityImplementation@1.0.0
+  consumes:
+  - SecurityControlSet@1.0.0
+  - APIContractArtifact@1.0.0
+  - ThreatModel@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.backend-unit-and-integration-tests
+  name: backend-unit-and-integration-tests
+  path: skills/backend-unit-and-integration-tests/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - BackendTestEvidence@1.0.0
+  consumes:
+  - BackendServiceImplementation@1.0.0
+  - BackendPersistenceImplementation@1.0.0
+  - BackendAsyncImplementation@1.0.0
+  - APIContractArtifact@1.0.0
+  depends_on: []
+  status: Draft

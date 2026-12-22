@@ -1,22 +1,362 @@
 #!/usr/bin/env python3
 """Validate the Software Construction Skills Ecosystem package.
 
-This checks package presence, required v1.2.0 skill sections, local Markdown links,
+This checks legacy skill packages, role-package manifests and trees, local Markdown links,
 JSON Schema Draft 2020-12 meta-schemas, positive examples, and selected negative cases.
 It does not execute the skills on a real project or establish operational approval.
 """
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import json
 import re
 import sys
 
 try:
     import jsonschema
-except Exception:
+except ImportError:
     jsonschema = None
+
+try:
+    import yaml
+except ImportError:
+    yaml = None
 
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
+
+
+ROLE_PACKAGE_COUNT = 16
+ROLE_REQUIRED_FILES = [
+    'README.md',
+    'VERSION',
+    'CHANGELOG.md',
+    'skills/_index.yaml',
+    'methods/sop-greenfield.md',
+    'methods/sop-brownfield.md',
+    'methods/sop-feature-evolution.md',
+    'methods/sop-blocker-escalation.md',
+    'contracts/consumes.yaml',
+    'contracts/produces.yaml',
+    'contracts/handoffs.md',
+    'policies/ownership-boundaries.md',
+    'policies/permissions-and-tools.md',
+    'policies/rules-catalog.md',
+    'policies/threat-appendix.md',
+    'profiles/supported-profiles.yaml',
+    'tests/acceptance-tests.md',
+    'tests/handoff-contract-tests.md',
+    'tests/evaluation-rubric.md',
+]
+ROLE_MANIFEST_SCHEMA = 'contracts/json-schema/role-manifest.schema.json'
+PRODUCT_BRIEF_ID = 'software-construction.ProductBrief'
+
+
+def validate_role_manifest_data(role_slug, manifest, validator):
+    """Return semantic and schema errors for one parsed role manifest."""
+    found = []
+    if not isinstance(manifest, dict):
+        return [f'ROLE_MANIFEST_NOT_OBJECT: {role_slug}']
+    try:
+        validator.validate(manifest)
+    except jsonschema.ValidationError as exc:
+        found.append(f'ROLE_MANIFEST_SCHEMA_INVALID: {role_slug}: {exc.message}')
+    if manifest.get('role_id') != f'software-construction.role.{role_slug}':
+        found.append(f'ROLE_MANIFEST_ID_MISMATCH: {role_slug}')
+    audit_routing = manifest.get('audit_routing')
+    if not isinstance(audit_routing, dict) or audit_routing.get('can_issue_verdict') is not False:
+        found.append(f'ROLE_VERDICT_AUTHORITY_UNSAFE: {role_slug}')
+    return found
+
+
+def validate_role_index_data(role_slug, index, skill_directories, role_version=None):
+    """Validate indexed atomic skills against their on-disk directory names."""
+    found = []
+    if not isinstance(index, dict):
+        return [f'ROLE_SKILL_INDEX_NOT_OBJECT: {role_slug}']
+    if index.get('role_id') != f'software-construction.role.{role_slug}':
+        found.append(f'ROLE_SKILL_INDEX_ID_MISMATCH: {role_slug}')
+    if role_version is not None and index.get('role_version') != role_version:
+        found.append(f'ROLE_SKILL_INDEX_VERSION_MISMATCH: {role_slug}')
+
+    skills = index.get('skills')
+    if not isinstance(skills, list) or not 3 <= len(skills) <= 5:
+        found.append(f'ROLE_SKILL_COUNT_INVALID: {role_slug}')
+    if not isinstance(skills, list):
+        skills = []
+
+    indexed_slugs = set()
+    owned_outputs = set()
+    skill_id_pattern = re.compile(r'^software-construction\.skill\.([a-z0-9]+(?:-[a-z0-9]+)*)$')
+    for item in skills:
+        if not isinstance(item, dict):
+            found.append(f'ROLE_SKILL_INDEX_ENTRY_INVALID: {role_slug}')
+            continue
+        skill_id = item.get('skill_id')
+        match = skill_id_pattern.fullmatch(skill_id) if isinstance(skill_id, str) else None
+        if not match:
+            found.append(f'ROLE_SKILL_ID_INVALID: {role_slug}: {skill_id}')
+            continue
+        skill_slug = match.group(1)
+        if skill_slug in indexed_slugs:
+            found.append(f'ROLE_SKILL_ID_DUPLICATE: {role_slug}: {skill_slug}')
+        indexed_slugs.add(skill_slug)
+
+        skill_path = item.get('path')
+        path_parts = PurePosixPath(skill_path).parts if isinstance(skill_path, str) else ()
+        if path_parts != ('skills', skill_slug):
+            found.append(f'ROLE_SKILL_PATH_INVALID: {role_slug}: {skill_slug}')
+        if item.get('status') not in {'Draft', 'Published', 'Deprecated', 'Retired'}:
+            found.append(f'ROLE_SKILL_STATUS_INVALID: {role_slug}: {skill_slug}')
+
+        outputs = item.get('owned_outputs')
+        if not isinstance(outputs, list) or not outputs or any(not isinstance(value, str) or not value.strip() for value in outputs):
+            found.append(f'ROLE_SKILL_OUTPUTS_MISSING: {role_slug}: {skill_slug}')
+            continue
+        if len(outputs) != len(set(outputs)):
+            found.append(f'ROLE_SKILL_OUTPUT_DUPLICATE: {role_slug}: {skill_slug}')
+        for output in outputs:
+            if output in owned_outputs:
+                found.append(f'ROLE_SKILL_OUTPUT_HAS_MULTIPLE_OWNERS: {role_slug}: {output}')
+            owned_outputs.add(output)
+
+    if indexed_slugs != set(skill_directories):
+        found.append(
+            f'ROLE_SKILL_TREE_MISMATCH: {role_slug}: '
+            f'missing={sorted(indexed_slugs - set(skill_directories))} '
+            f'unindexed={sorted(set(skill_directories) - indexed_slugs)}'
+        )
+    return found
+
+
+def validate_role_products_data(role_slug, products_data, role_dir, ecosystem_root):
+    """Validate producer declarations and resolve their referenced schemas."""
+    found = []
+    if not isinstance(products_data, dict) or products_data.get('role_id') != f'software-construction.role.{role_slug}':
+        return [f'ROLE_PRODUCTS_ID_INVALID: {role_slug}']
+    products = products_data.get('produces')
+    if not isinstance(products, list) or not products:
+        return [f'ROLE_PRODUCTS_EMPTY: {role_slug}']
+
+    artifact_ids = set()
+    has_product_brief = False
+    for product in products:
+        if not isinstance(product, dict):
+            found.append(f'ROLE_PRODUCT_ENTRY_INVALID: {role_slug}')
+            continue
+        artifact_id = product.get('artifact_id')
+        if not isinstance(artifact_id, str) or not artifact_id.strip():
+            found.append(f'ROLE_PRODUCT_ID_MISSING: {role_slug}')
+            continue
+        if artifact_id in artifact_ids:
+            found.append(f'ROLE_PRODUCT_ID_DUPLICATE: {role_slug}: {artifact_id}')
+        artifact_ids.add(artifact_id)
+        has_product_brief = has_product_brief or artifact_id == PRODUCT_BRIEF_ID
+        product_version = product.get('version')
+        if not isinstance(product_version, str) or not product_version:
+            found.append(f'ROLE_PRODUCT_VERSION_MISSING: {role_slug}: {artifact_id}')
+        if artifact_id == PRODUCT_BRIEF_ID:
+            if product_version != '1.0.0':
+                found.append(f'PRODUCT_BRIEF_VERSION_INVALID: {role_slug}')
+            if not product.get('schema'):
+                found.append(f'PRODUCT_BRIEF_SCHEMA_REFERENCE_MISSING: {role_slug}')
+
+        schema_ref = product.get('schema')
+        if schema_ref is None:
+            continue
+        if not isinstance(schema_ref, str) or not schema_ref:
+            found.append(f'ROLE_PRODUCT_SCHEMA_INVALID: {role_slug}: {artifact_id}')
+            continue
+        repository_root = ecosystem_root.parent.resolve()
+        candidates = (
+            role_dir / schema_ref,
+            role_dir / 'contracts' / schema_ref,
+            repository_root / schema_ref,
+        )
+        schema_path = None
+        escaped = False
+        for candidate in candidates:
+            resolved = candidate.resolve()
+            try:
+                resolved.relative_to(repository_root)
+            except ValueError:
+                escaped = True
+                continue
+            if resolved.is_file():
+                schema_path = resolved
+                break
+        if schema_path is None:
+            code = 'ROLE_PRODUCT_SCHEMA_LINK_ESCAPES_ROOT' if escaped else 'ROLE_PRODUCT_SCHEMA_LINK_BROKEN'
+            found.append(f'{code}: {role_slug}: {artifact_id}: {schema_ref}')
+        elif artifact_id == PRODUCT_BRIEF_ID and schema_path != (
+            ecosystem_root / 'contracts/json-schema/product-brief.schema.json'
+        ).resolve():
+            found.append(f'PRODUCT_BRIEF_SCHEMA_REFERENCE_INVALID: {role_slug}')
+
+    if role_slug == 'product-manager' and not has_product_brief:
+        found.append(f'PRODUCT_BRIEF_NOT_DECLARED: {role_slug}')
+    if role_slug != 'product-manager' and has_product_brief:
+        found.append(f'PRODUCT_BRIEF_WRONG_OWNER: {role_slug}')
+    return found
+
+
+def markdown_link_errors(text, source, root):
+    """Return broken or escaping local Markdown link errors."""
+    found = []
+    link_re = re.compile(r'!?' r'\[[^\]]*\]\(([^)]+)\)')
+    source_path = Path(source).resolve()
+    try:
+        source_label = source_path.relative_to(root.resolve())
+    except ValueError:
+        source_label = source_path
+    for match in link_re.finditer(text):
+        target = match.group(1).strip().split('#', 1)[0]
+        if not target or re.match(r'^(https?://|mailto:|urn:|#)', target):
+            continue
+        target = target.split()[0].strip('<>')
+        resolved = (source_path.parent / target).resolve()
+        try:
+            resolved.relative_to(root.resolve())
+        except ValueError:
+            found.append(f'LINK_ESCAPES_ROOT: {source_label} -> {target}')
+            continue
+        if not resolved.exists():
+            found.append(f'BROKEN_LINK: {source_label} -> {target}')
+    return found
+
+
+def _load_role_yaml(path, label, found, yaml_module):
+    try:
+        return yaml_module.safe_load(path.read_text(encoding='utf-8'))
+    except Exception as exc:
+        found.append(f'ROLE_YAML_INVALID: {label}: {exc}')
+        return None
+
+
+def validate_role_packages(ecosystem_root, jsonschema_module, yaml_module):
+    """Validate the role package tree without relaxing legacy flat-skill checks."""
+    found = []
+    roles_root = ecosystem_root / 'roles'
+    role_dirs = sorted((path for path in roles_root.iterdir() if path.is_dir()), key=lambda path: path.name) if roles_root.is_dir() else []
+    if len(role_dirs) != ROLE_PACKAGE_COUNT:
+        found.append(f'ROLE_PACKAGE_COUNT_INVALID: expected {ROLE_PACKAGE_COUNT}, found {len(role_dirs)}')
+    if not roles_root.is_dir():
+        found.append('ROLE_PACKAGES_DIRECTORY_MISSING')
+        return found, 0
+    if jsonschema_module is None:
+        found.append('ROLE_JSONSCHEMA_UNAVAILABLE: jsonschema package is required for role validation')
+    if yaml_module is None:
+        found.append('ROLE_YAML_PARSER_UNAVAILABLE: PyYAML package is required for role validation')
+    if jsonschema_module is None or yaml_module is None:
+        return found, 0
+
+    schema_path = ecosystem_root / ROLE_MANIFEST_SCHEMA
+    try:
+        manifest_schema = json.loads(schema_path.read_text(encoding='utf-8'))
+        if manifest_schema.get('$schema') != 'https://json-schema.org/draft/2020-12/schema':
+            found.append(f'ROLE_MANIFEST_SCHEMA_DRAFT_INVALID: {ROLE_MANIFEST_SCHEMA}')
+        jsonschema_module.Draft202012Validator.check_schema(manifest_schema)
+        manifest_validator = jsonschema_module.Draft202012Validator(manifest_schema)
+    except (OSError, json.JSONDecodeError, jsonschema_module.SchemaError, AttributeError) as exc:
+        found.append(f'ROLE_MANIFEST_SCHEMA_INVALID: {exc}')
+        return found, 0
+
+    manifests = {}
+    valid_manifests = 0
+    for role_dir in role_dirs:
+        slug = role_dir.name
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
+            found.append(f'ROLE_SLUG_INVALID: {slug}')
+        for relative in ROLE_REQUIRED_FILES:
+            if not (role_dir / relative).is_file():
+                found.append(f'ROLE_REQUIRED_FILE_MISSING: {slug}/{relative}')
+
+        manifest_path = role_dir / 'ROLE.yaml'
+        if not manifest_path.is_file():
+            found.append(f'ROLE_MANIFEST_MISSING: {slug}')
+            continue
+        manifest = _load_role_yaml(manifest_path, f'{slug}/ROLE.yaml', found, yaml_module)
+        if manifest is None:
+            continue
+        manifests[slug] = manifest
+        manifest_errors = validate_role_manifest_data(slug, manifest, manifest_validator)
+        found.extend(manifest_errors)
+        if not manifest_errors:
+            valid_manifests += 1
+
+        index_path = role_dir / 'skills' / '_index.yaml'
+        if index_path.is_file():
+            index = _load_role_yaml(index_path, f'{slug}/skills/_index.yaml', found, yaml_module)
+            skill_root = role_dir / 'skills'
+            skill_dirs = [path.name for path in skill_root.iterdir() if path.is_dir()]
+            found.extend(validate_role_index_data(slug, index, skill_dirs, manifest.get('version')))
+            for skill_slug in skill_dirs:
+                skill_dir = skill_root / skill_slug
+                for required in ('SKILL.md', 'references', 'templates'):
+                    required_path = skill_dir / required
+                    if (required == 'SKILL.md' and not required_path.is_file()) or (
+                        required != 'SKILL.md' and not required_path.is_dir()
+                    ):
+                        found.append(f'ROLE_SKILL_TREE_FILE_MISSING: {slug}/{skill_slug}/{required}')
+
+        for relative, expected_key in (
+            ('contracts/consumes.yaml', 'consumes'),
+            ('contracts/produces.yaml', 'produces'),
+        ):
+            contract_path = role_dir / relative
+            if not contract_path.is_file():
+                continue
+            contract_data = _load_role_yaml(contract_path, f'{slug}/{relative}', found, yaml_module)
+            if not isinstance(contract_data, dict) or contract_data.get('role_id') != f'software-construction.role.{slug}':
+                found.append(f'ROLE_CONTRACT_ID_INVALID: {slug}/{relative}')
+            elif not isinstance(contract_data.get(expected_key), list):
+                found.append(f'ROLE_CONTRACT_LIST_INVALID: {slug}/{relative}: {expected_key}')
+            elif expected_key == 'consumes':
+                if not contract_data[expected_key]:
+                    found.append(f'ROLE_CONTRACT_LIST_EMPTY: {slug}/{relative}: {expected_key}')
+                for contract in contract_data[expected_key]:
+                    if not isinstance(contract, dict) or not all(
+                        isinstance(contract.get(field), str) and contract[field].strip()
+                        for field in ('contract_id', 'version', 'owner')
+                    ):
+                        found.append(f'ROLE_CONSUMED_CONTRACT_INVALID: {slug}')
+            if relative.endswith('produces.yaml'):
+                found.extend(validate_role_products_data(slug, contract_data, role_dir, ecosystem_root))
+
+        profiles_path = role_dir / 'profiles' / 'supported-profiles.yaml'
+        if profiles_path.is_file():
+            profiles = _load_role_yaml(profiles_path, f'{slug}/profiles/supported-profiles.yaml', found, yaml_module)
+            if not isinstance(profiles, dict):
+                found.append(f'ROLE_PROFILES_INVALID: {slug}')
+
+    seen_role_ids = set()
+    for slug, manifest in manifests.items():
+        role_id = manifest.get('role_id')
+        if role_id in seen_role_ids:
+            found.append(f'ROLE_ID_DUPLICATE: {role_id}')
+        seen_role_ids.add(role_id)
+
+    product_brief_schema = ecosystem_root / 'contracts' / 'json-schema' / 'product-brief.schema.json'
+    product_brief_example = ecosystem_root / 'contracts' / 'examples' / 'product-brief.example.json'
+    if not product_brief_schema.is_file():
+        found.append('PRODUCT_BRIEF_SCHEMA_MISSING')
+    if not product_brief_example.is_file():
+        found.append('PRODUCT_BRIEF_EXAMPLE_MISSING')
+    elif product_brief_schema.is_file():
+        try:
+            schema = json.loads(product_brief_schema.read_text(encoding='utf-8'))
+            example = json.loads(product_brief_example.read_text(encoding='utf-8'))
+            if schema.get('$schema') != 'https://json-schema.org/draft/2020-12/schema':
+                found.append('PRODUCT_BRIEF_SCHEMA_DRAFT_INVALID')
+            jsonschema_module.Draft202012Validator.check_schema(schema)
+            jsonschema_module.Draft202012Validator(schema).validate(example)
+        except (
+            OSError,
+            json.JSONDecodeError,
+            jsonschema_module.SchemaError,
+            jsonschema_module.ValidationError,
+            AttributeError,
+        ) as exc:
+            found.append(f'PRODUCT_BRIEF_INVALID: {exc}')
+    return found, valid_manifests
 
 required_files = [
     'README.md',
@@ -226,6 +566,9 @@ for path in json_files:
                 jsonschema.Draft202012Validator.check_schema(data)
     except Exception as exc:
         errors.append(f'INVALID_JSON: {path.relative_to(ROOT)}: {exc}')
+
+role_package_errors, role_manifests_validated = validate_role_packages(ROOT, jsonschema, yaml)
+errors.extend(role_package_errors)
 
 # Every positive example must resolve to and pass its matching schema.
 validated_examples = 0
@@ -469,22 +812,9 @@ if req_v2_example.is_file():
             errors.append(f'UNKNOWN_SRE_RULE_REF: requirement-v2.example.json: {ref}')
 
 # Check local Markdown destinations; external URLs and in-page anchors are not resolved here.
-link_re = re.compile(r'!?' r'\[[^\]]*\]\(([^)]+)\)')
 for path in ROOT.rglob('*.md'):
     text = path.read_text(encoding='utf-8')
-    for match in link_re.finditer(text):
-        target = match.group(1).strip().split('#', 1)[0]
-        if not target or re.match(r'^(https?://|mailto:|urn:|#)', target):
-            continue
-        target = target.split()[0].strip('<>')
-        resolved = (path.parent / target).resolve()
-        try:
-            resolved.relative_to(ROOT.resolve())
-        except ValueError:
-            errors.append(f'LINK_ESCAPES_ROOT: {path.relative_to(ROOT)} -> {target}')
-            continue
-        if not resolved.exists():
-            errors.append(f'BROKEN_LINK: {path.relative_to(ROOT)} -> {target}')
+    errors.extend(markdown_link_errors(text, path, ROOT))
 
 # Verify that the exact supplied standard is present and the architecture has one primary archetype field.
 std = ROOT / 'standards' / 'SKL-STD-001-v1.2.0.md'
@@ -504,6 +834,8 @@ print(f'PILOT_SKILLS_PRESERVED={len(pilot_skills)}')
 print('SRE_UPGRADED=0.2.0 (Draft / NOT ASSESSED)')
 print(f'CONTEXT_PROFILES={len(list((ROOT / "skills").glob("*/profiles/*.profile.json")))}')
 print(f'NEW_SKILLS={len(new_skills)}')
+print(f'ROLE_PACKAGES={ROLE_PACKAGE_COUNT}')
+print(f'ROLE_MANIFESTS_VALIDATED={role_manifests_validated}')
 print('ORCHESTRATOR_SKILL=1 (separate coordination layer)')
 print(f'JSON_SCHEMAS={len(schemas)}')
 print(f'VALIDATED_EXAMPLES={validated_examples}')

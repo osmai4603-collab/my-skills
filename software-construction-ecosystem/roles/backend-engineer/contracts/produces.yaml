@@ -1,0 +1,68 @@
+role_id: software-construction.role.backend-engineer
+produces:
+- artifact_id: BackendServiceImplementation
+  version: 1.0.0
+  path: src/backend/services/
+  schema: contracts/schemas/backendServiceImplementation-schema.json
+  lifecycle_status: Draft
+  primary_owner: backend-engineer
+  minimum_evidence:
+  - Input contract IDs/versions and provenance.
+  - Scoped work product and targeted check results.
+  - Limitations and explicit NOT_VERIFIED/BLOCKED state where applicable.
+  downstream_consumers:
+  - system-integrator
+- artifact_id: BackendPersistenceImplementation
+  version: 1.0.0
+  path: src/backend/persistence/
+  schema: contracts/schemas/backendPersistenceImplementation-schema.json
+  lifecycle_status: Draft
+  primary_owner: backend-engineer
+  minimum_evidence:
+  - Input contract IDs/versions and provenance.
+  - Scoped work product and targeted check results.
+  - Limitations and explicit NOT_VERIFIED/BLOCKED state where applicable.
+  downstream_consumers:
+  - data-architect
+- artifact_id: BackendAsyncImplementation
+  version: 1.0.0
+  path: src/backend/workers/
+  schema: contracts/schemas/backendAsyncImplementation-schema.json
+  lifecycle_status: Draft
+  primary_owner: backend-engineer
+  minimum_evidence:
+  - Input contract IDs/versions and provenance.
+  - Scoped work product and targeted check results.
+  - Limitations and explicit NOT_VERIFIED/BLOCKED state where applicable.
+  downstream_consumers:
+  - system-integrator
+- artifact_id: BackendSecurityImplementation
+  version: 1.0.0
+  path: src/backend/security/
+  schema: contracts/schemas/backendSecurityImplementation-schema.json
+  lifecycle_status: Draft
+  primary_owner: backend-engineer
+  minimum_evidence:
+  - Input contract IDs/versions and provenance.
+  - Scoped work product and targeted check results.
+  - Limitations and explicit NOT_VERIFIED/BLOCKED state where applicable.
+  downstream_consumers:
+  - security-engineer
+- artifact_id: BackendTestEvidence
+  version: 1.0.0
+  path: tests/backend/
+  schema: contracts/schemas/backendTestEvidence-schema.json
+  lifecycle_status: Draft
+  primary_owner: backend-engineer
+  minimum_evidence:
+  - Input contract IDs/versions and provenance.
+  - Scoped work product and targeted check results.
+  - Limitations and explicit NOT_VERIFIED/BLOCKED state where applicable.
+  downstream_consumers:
+  - quality-engineer
+change_record:
+  contract_id: ChangeSet
+  version: 1.1.0
+  owner: backend-engineer
+  purpose: Record baseline, authorized scope, actual changes, approvals, checks, recovery
+    limits, and handoff; not an additional skill-owned output.

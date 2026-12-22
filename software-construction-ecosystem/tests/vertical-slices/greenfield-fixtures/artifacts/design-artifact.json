@@ -1,0 +1,17 @@
+{
+  "contract_version": "1.0.0",
+  "artifact_id": "ART-HANDOVER-001",
+  "artifact_type": "architecture_view",
+  "title": "Single-note submission boundary",
+  "version": "0.1.0",
+  "status": "proposed",
+  "owner_skill": "software-construction.skill.system-views-and-adrs",
+  "source_requirement_ids": [
+    "REQ-HANDOVER-001"
+  ],
+  "related_decision_ids": [
+    "ADR-HANDOVER-001"
+  ],
+  "content_ref": "notes/design-outline.md",
+  "summary": "A caller submits a summary and next actions; team membership comes from authenticated context; the response contains a stable note reference."
+}

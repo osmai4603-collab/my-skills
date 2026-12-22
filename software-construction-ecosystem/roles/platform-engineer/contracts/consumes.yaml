@@ -1,0 +1,283 @@
+role_id: "software-construction.role.platform-engineer"
+consumes:
+- contract_id: "ArchitectureDecision"
+  version: "1.0.0"
+  source: "solution-architect"
+  owner: "solution-architect"
+  acceptance:
+    required_fields: ["artifact_id", "version", "owner", "evidence"]
+    conditions:
+      - "Declared version, schema/acceptance conditions, and source owner are traceable."
+      - "Evidence and profile are sufficient for this role to act within approved scope."
+  invalid_input:
+    blocked_when:
+      - "Profile, approval, evidence, or accountable owner is unresolved."
+    rejected_when:
+      - "Contract is invalid or requests work outside the authorized role boundary."
+  applicable_profiles: ["role-supported@1.0.0"]
+- contract_id: "SecurityControlEvidence"
+  version: "1.0.0"
+  source: "security-engineer"
+  owner: "security-engineer"
+  acceptance:
+    required_fields: ["artifact_id", "version", "owner", "evidence"]
+    conditions:
+      - "Declared version, schema/acceptance conditions, and source owner are traceable."
+      - "Evidence and profile are sufficient for this role to act within approved scope."
+  invalid_input:
+    blocked_when:
+      - "Profile, approval, evidence, or accountable owner is unresolved."
+    rejected_when:
+      - "Contract is invalid or requests work outside the authorized role boundary."
+  applicable_profiles: ["role-supported@1.0.0"]
+- contract_id: "ServiceDeploymentRequirements"
+  version: "1.0.0"
+  source: "platform-engineer"
+  owner: "platform-engineer"
+  acceptance:
+    required_fields: ["artifact_id", "version", "owner", "evidence"]
+    conditions:
+      - "Declared version, schema/acceptance conditions, and source owner are traceable."
+      - "Evidence and profile are sufficient for this role to act within approved scope."
+  invalid_input:
+    blocked_when:
+      - "Profile, approval, evidence, or accountable owner is unresolved."
+    rejected_when:
+      - "Contract is invalid or requests work outside the authorized role boundary."
+  applicable_profiles: ["role-supported@1.0.0"]
+- contract_id: "ApprovedProfileSet"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields: ["artifact_id", "version", "owner", "evidence"]
+    conditions:
+      - "Declared version, schema/acceptance conditions, and source owner are traceable."
+      - "Evidence and profile are sufficient for this role to act within approved scope."
+  invalid_input:
+    blocked_when:
+      - "Profile, approval, evidence, or accountable owner is unresolved."
+    rejected_when:
+      - "Contract is invalid or requests work outside the authorized role boundary."
+  applicable_profiles: ["role-supported@1.0.0"]
+
+- contract_id: "ArchitectureDebtAssessment"
+  version: "1.0.0"
+  source: "solution-architect"
+  owner: "solution-architect"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match solution-architect/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "ConstructionCompletionReport"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "CoordinationScopeRecord"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "CutoverCoordinationPlan"
+  version: "1.0.0"
+  source: "migration-evolution-engineer"
+  owner: "migration-evolution-engineer"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match migration-evolution-engineer/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "HandoffRegister"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "QualityAttributeScenarios"
+  version: "1.0.0"
+  source: "solution-architect"
+  owner: "solution-architect"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match solution-architect/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "SystemArchitectureViews"
+  version: "1.0.0"
+  source: "solution-architect"
+  owner: "solution-architect"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match solution-architect/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "TechnologyDecisionRecord"
+  version: "1.0.0"
+  source: "solution-architect"
+  owner: "solution-architect"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match solution-architect/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "WIPBaselineRegister"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "WorkPackageSet"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "WorkflowPlan"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."

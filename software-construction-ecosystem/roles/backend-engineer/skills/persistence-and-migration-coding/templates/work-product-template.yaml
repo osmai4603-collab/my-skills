@@ -1,0 +1,24 @@
+artifact_id: "BackendPersistenceImplementation"
+version: "1.0.0"
+status: "Draft"
+primary_owner: "backend-engineer"
+skill_id: "software-construction.skill.persistence-and-migration-coding"
+inputs:
+  - contract: "DataArchitectureArtifact@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "DomainModel@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "ArchitectureDecision@1.0.0"
+    reference: "<artifact ID, version, location>"
+scope:
+  authorized_paths: ["src/backend/**", "db/migrations/**", "tests/backend/**"]
+  baseline: "<traceable baseline>"
+result:
+  summary: "<observed result only>"
+  unresolved_items: []
+evidence:
+  checks: []
+  limitations: []
+handoff:
+  to: "<receiving owner>"
+  status: "requested"

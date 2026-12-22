@@ -1,0 +1,32 @@
+role_id: "software-construction.role.sre-observability-engineer"
+produces:
+  - artifact_id: "TelemetryInstrumentation"
+    version: "1.0.0"
+    path: "artifacts/telemetry-and-otel-instrumentation.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "sre-observability-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-5 independent gate owner"]
+  - artifact_id: "SLODefinition"
+    version: "1.0.0"
+    path: "artifacts/slis-slos-and-error-budgets.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "sre-observability-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-5 independent gate owner"]
+  - artifact_id: "OperationalRecoveryPack"
+    version: "1.0.0"
+    path: "artifacts/alerting-runbooks-and-recovery.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "sre-observability-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-5 independent gate owner"]

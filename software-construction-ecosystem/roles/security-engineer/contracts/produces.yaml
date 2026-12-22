@@ -1,0 +1,42 @@
+role_id: "software-construction.role.security-engineer"
+produces:
+  - artifact_id: "ThreatModel"
+    version: "1.0.0"
+    path: "artifacts/threat-modeling-and-security-design.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "security-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-6 independent gate owner"]
+  - artifact_id: "SecurityControlEvidence"
+    version: "1.0.0"
+    path: "artifacts/security-controls-and-secure-coding.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "security-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-6 independent gate owner"]
+  - artifact_id: "SupplyChainSecurityEvidence"
+    version: "1.0.0"
+    path: "artifacts/supply-chain-and-vulnerability-ops.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "security-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-6 independent gate owner"]
+  - artifact_id: "SecurityVerificationEvidence"
+    version: "1.0.0"
+    path: "artifacts/security-verification-and-qg6-evidence.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "security-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-6 independent gate owner"]

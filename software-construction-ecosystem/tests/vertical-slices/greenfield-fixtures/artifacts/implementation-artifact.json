@@ -1,0 +1,45 @@
+{
+  "contract_id": "software-construction.ImplementationArtifact",
+  "contract_version": "1.0.0",
+  "artifact_id": "IMPL-HANDOVER-001",
+  "artifact_type": "backend_service",
+  "artifact_version": "0.1.0",
+  "owner_skill_id": "software-construction.backend-construction-engineer",
+  "status": "draft",
+  "target_scope": [
+    "POST /v1/handover-notes"
+  ],
+  "location_refs": [
+    "notes/implementation-not-performed.md"
+  ],
+  "requirement_refs": [
+    "REQ-HANDOVER-001"
+  ],
+  "decision_refs": [
+    "ADR-HANDOVER-001"
+  ],
+  "api_contract_refs": [
+    "API-HANDOVER-001"
+  ],
+  "technology_profile_refs": [],
+  "validation_result_refs": [],
+  "limitations": [
+    "Simulation fixture only. No application source, executable service, database, deployment, or behavioral test was created."
+  ],
+  "producer_skill_version": "1.0.0",
+  "source_context": {
+    "project_id": "SHIFT-HANDOVER",
+    "fixture_mode": "simulation-only"
+  },
+  "profile_refs": [],
+  "rule_refs": [
+    "software-construction.backend-construction-engineer::verification-honesty"
+  ],
+  "validation_scope": [
+    "JSON Schema validation of this ImplementationArtifact envelope only"
+  ],
+  "evidence_refs": [],
+  "content_ref": "notes/implementation-not-performed.md",
+  "implementation_status": "Not Implemented",
+  "verification_status": "Not Assessed"
+}

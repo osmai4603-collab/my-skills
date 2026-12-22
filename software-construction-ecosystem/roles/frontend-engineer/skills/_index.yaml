@@ -1,0 +1,62 @@
+role_id: software-construction.role.frontend-engineer
+role_version: 1.0.0
+skills:
+- skill_id: software-construction.skill.app-shell-and-routing
+  name: app-shell-and-routing
+  path: skills/app-shell-and-routing/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - FrontendAppShellImplementation@1.0.0
+  consumes:
+  - DesignArtifact@1.0.0
+  - ArchitectureDecision@1.0.0
+  - Requirement@2.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.ui-components-and-design-tokens
+  name: ui-components-and-design-tokens
+  path: skills/ui-components-and-design-tokens/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - FrontendComponentImplementation@1.0.0
+  consumes:
+  - DesignArtifact@1.0.0
+  - ArchitectureDecision@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.state-and-api-client-integration
+  name: state-and-api-client-integration
+  path: skills/state-and-api-client-integration/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - FrontendApiIntegration@1.0.0
+  consumes:
+  - APIContractArtifact@1.0.0
+  - ArchitectureDecision@1.0.0
+  - SecurityControlSet@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.responsive-and-a11y-implementation
+  name: responsive-and-a11y-implementation
+  path: skills/responsive-and-a11y-implementation/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - AccessibleResponsiveUI@1.0.0
+  consumes:
+  - DesignArtifact@1.0.0
+  - Requirement@2.0.0
+  - SecurityControlSet@1.0.0
+  depends_on: []
+  status: Draft
+- skill_id: software-construction.skill.frontend-ui-tests
+  name: frontend-ui-tests
+  path: skills/frontend-ui-tests/
+  primary_archetype: Construction / Implementation
+  owned_outputs:
+  - FrontendTestEvidence@1.0.0
+  consumes:
+  - FrontendAppShellImplementation@1.0.0
+  - FrontendComponentImplementation@1.0.0
+  - FrontendApiIntegration@1.0.0
+  depends_on: []
+  status: Draft

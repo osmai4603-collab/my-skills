@@ -1,0 +1,68 @@
+role_id: software-construction.role.backend-engineer
+version: 1.0.0
+status: Draft
+plane: Construction
+team_topology: Stream-aligned
+properties:
+  sfia_level: 4
+  primary_archetype: Construction / Implementation
+  secondary_archetypes: []
+  autonomy_mode: bounded-autonomous
+  cognitive_load_limit: one bounded specialist slice; no adjacent ownership absorption
+  concurrency_policy: worktree-isolated; capture baseline and serialize overlapping
+    writes
+authority_and_permissions:
+  default_workspace_access: read-only
+  write_scope:
+  - src/backend/**
+  - db/migrations/**
+  - tests/backend/**
+  forbidden_actions:
+  - production-deployment
+  - production-database-migration-execution
+  - destructive-live-data-mutation
+  - silent-contract-modification
+  - QG-verdict-issuance
+  human_approval_required_for:
+  - breaking-api-or-schema-change
+  - destructive-data-operation
+  - external-network-transfer
+  - production-access
+interaction_modes:
+- target_role: api-contract-architect
+  mode: X-as-a-Service
+  contract: APIContractArtifact@1.0.0
+- target_role: data-architect
+  mode: X-as-a-Service
+  contract: DataArchitectureArtifact@1.0.0
+- target_role: domain-architect
+  mode: X-as-a-Service
+  contract: DomainModel@1.0.0
+- target_role: solution-architect
+  mode: X-as-a-Service
+  contract: ArchitectureDecision@1.0.0
+- target_role: security-engineer
+  mode: X-as-a-Service
+  contract: SecurityControlSet@1.0.0
+- target_role: system-integrator
+  mode: Collaboration
+  contract: BackendServiceImplementation@1.0.0
+- target_role: data-architect
+  mode: Collaboration
+  contract: BackendPersistenceImplementation@1.0.0
+- target_role: system-integrator
+  mode: Collaboration
+  contract: BackendAsyncImplementation@1.0.0
+- target_role: security-engineer
+  mode: Collaboration
+  contract: BackendSecurityImplementation@1.0.0
+- target_role: quality-engineer
+  mode: Collaboration
+  contract: BackendTestEvidence@1.0.0
+audit_routing:
+  evidence_for_gates:
+  - QG-2
+  - QG-3
+  - QG-5
+  - QG-6
+  can_issue_verdict: false

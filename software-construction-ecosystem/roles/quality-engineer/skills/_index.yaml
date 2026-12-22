@@ -1,0 +1,46 @@
+role_id: "software-construction.role.quality-engineer"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.test-strategy-and-planning"
+    name: "test-strategy-and-planning"
+    path: "skills/test-strategy-and-planning/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "TestStrategy@1.0.0"
+    consumes:
+      - "RequirementsBaseline@1.0.0"
+    depends_on: []
+    status: "Draft"
+  - skill_id: "software-construction.skill.automated-test-suites-and-fixtures"
+    name: "automated-test-suites-and-fixtures"
+    path: "skills/automated-test-suites-and-fixtures/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "AutomatedTestSuite@1.0.0"
+    consumes:
+      - "TestStrategy@1.0.0"
+    depends_on: 
+      - "test-strategy-and-planning"
+    status: "Draft"
+  - skill_id: "software-construction.skill.performance-regression-and-contract-testing"
+    name: "performance-regression-and-contract-testing"
+    path: "skills/performance-regression-and-contract-testing/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "PerformanceContractEvidence@1.0.0"
+    consumes:
+      - "APIContractArtifact@1.0.0"
+    depends_on: 
+      - "automated-test-suites-and-fixtures"
+    status: "Draft"
+  - skill_id: "software-construction.skill.ci-quality-gates-integration"
+    name: "ci-quality-gates-integration"
+    path: "skills/ci-quality-gates-integration/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "QualityGateEvidence@1.0.0"
+    consumes:
+      - "AutomatedTestSuite@1.0.0"
+    depends_on: 
+      - "performance-regression-and-contract-testing"
+    status: "Draft"

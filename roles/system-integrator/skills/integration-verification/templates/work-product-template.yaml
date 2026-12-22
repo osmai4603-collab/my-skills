@@ -1,0 +1,26 @@
+artifact_id: "IntegrationVerificationEvidence"
+version: "1.0.0"
+status: "Draft"
+primary_owner: "system-integrator"
+skill_id: "software-construction.skill.integration-verification"
+inputs:
+  - contract: "BackendImplementation@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "FrontendImplementation@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "APIContractArtifact@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "IntegrationTopology@1.0.0"
+    reference: "<artifact ID, version, location>"
+scope:
+  authorized_paths: ["src/integrations/**", "tests/integration/**"]
+  baseline: "<traceable baseline>"
+result:
+  summary: "<observed result only>"
+  unresolved_items: []
+evidence:
+  checks: []
+  limitations: []
+handoff:
+  to: "<receiving owner>"
+  status: "requested"

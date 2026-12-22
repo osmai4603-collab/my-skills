@@ -1,0 +1,18 @@
+# Exclusively owned role outputs for software-construction.role.ux-ui-designer.
+role_id: "software-construction.role.ux-ui-designer"
+produces:
+  - artifact_id: "DesignArtifact"
+    version: "1.0.0"
+    path: "artifacts/designartifact/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "UX/UI specification, journey/IA, interaction and state models, design-system and accessibility guidance, frontend handoff."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"
+      - "QG-1"
+      - "QG-2"
+      - "QG-3"

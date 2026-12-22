@@ -1,0 +1,23 @@
+# Save as contracts/consumes.yaml. List each input contract consumed by the role or one of its skills.
+role_id: "software-construction.role.example-role"
+consumes:
+  - contract_id: "InputArtifact"
+    version: "1.0.0"
+    source: "upstream-system-or-role"
+    owner: "upstream-role"
+    acceptance:
+      required_fields:
+        - "artifact_id"
+        - "version"
+        - "evidence"
+      conditions:
+        - "The artifact matches the declared schema and version."
+        - "The source and owner are traceable."
+    invalid_input:
+      blocked_when:
+        - "Required information or approval is missing."
+        - "The applicable profile or contract cannot be resolved."
+      rejected_when:
+        - "The artifact violates the declared schema or is outside the authorized scope."
+    applicable_profiles:
+      - "example-profile@1.0.0"

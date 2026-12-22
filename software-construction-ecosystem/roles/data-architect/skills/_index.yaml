@@ -1,0 +1,55 @@
+role_id: "software-construction.role.data-architect"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.conceptual-logical-physical-modeling"
+    name: "conceptual-logical-physical-modeling"
+    path: "skills/conceptual-logical-physical-modeling/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "DataModelsAndOwnership@1.0.0"
+    consumes:
+      - "DomainArchitectureArtifact@1.0.0"
+      - "SolutionArchitectureArtifact@1.0.0"
+      - "RequirementsBaseline@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"
+  - skill_id: "software-construction.skill.transactions-consistency-indexing"
+    name: "transactions-consistency-indexing"
+    path: "skills/transactions-consistency-indexing/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "DataConsistencyAndAccessDesign@1.0.0"
+    consumes:
+      - "DomainArchitectureArtifact@1.0.0"
+      - "SolutionArchitectureArtifact@1.0.0"
+      - "RequirementsBaseline@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"
+  - skill_id: "software-construction.skill.data-lifecycle-and-migration-design"
+    name: "data-lifecycle-and-migration-design"
+    path: "skills/data-lifecycle-and-migration-design/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "DataLifecycleAndMigrationPlan@1.0.0"
+    consumes:
+      - "DomainArchitectureArtifact@1.0.0"
+      - "SolutionArchitectureArtifact@1.0.0"
+      - "RequirementsBaseline@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"
+  - skill_id: "software-construction.skill.data-classification-and-privacy-design"
+    name: "data-classification-and-privacy-design"
+    path: "skills/data-classification-and-privacy-design/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "DataClassificationDesign@1.0.0"
+    consumes:
+      - "DomainArchitectureArtifact@1.0.0"
+      - "SolutionArchitectureArtifact@1.0.0"
+      - "RequirementsBaseline@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"

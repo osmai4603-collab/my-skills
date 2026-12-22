@@ -1,0 +1,24 @@
+artifact_id: "FrontendApiIntegration"
+version: "1.0.0"
+status: "Draft"
+primary_owner: "frontend-engineer"
+skill_id: "software-construction.skill.state-and-api-client-integration"
+inputs:
+  - contract: "APIContractArtifact@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "ArchitectureDecision@1.0.0"
+    reference: "<artifact ID, version, location>"
+  - contract: "SecurityControlSet@1.0.0"
+    reference: "<artifact ID, version, location>"
+scope:
+  authorized_paths: ["src/frontend/**", "tests/frontend/**"]
+  baseline: "<traceable baseline>"
+result:
+  summary: "<observed result only>"
+  unresolved_items: []
+evidence:
+  checks: []
+  limitations: []
+handoff:
+  to: "<receiving owner>"
+  status: "requested"

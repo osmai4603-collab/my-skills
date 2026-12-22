@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:role-manifest:1.0.0",
+  "title": "Role Manifest v1.0.0",
+  "description": "Machine-validatable role properties, authority boundaries, interactions, and audit routing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "role_id",
+    "version",
+    "status",
+    "plane",
+    "team_topology",
+    "properties",
+    "authority_and_permissions",
+    "interaction_modes",
+    "audit_routing"
+  ],
+  "properties": {
+    "role_id": {
+      "type": "string",
+      "pattern": "^software-construction\\.role\\.[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Published",
+        "Deprecated",
+        "Retired"
+      ]
+    },
+    "plane": {
+      "type": "string",
+      "enum": [
+        "Product",
+        "Architecture",
+        "Construction",
+        "Platform-Enabling",
+        "Control"
+      ]
+    },
+    "team_topology": {
+      "type": "string",
+      "enum": [
+        "Stream-aligned",
+        "Platform",
+        "Enabling",
+        "Complicated-subsystem",
+        "Control"
+      ]
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sfia_level",
+        "primary_archetype",
+        "secondary_archetypes",
+        "autonomy_mode",
+        "cognitive_load_limit",
+        "concurrency_policy"
+      ],
+      "properties": {
+        "sfia_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "primary_archetype": {
+          "enum": [
+            "Audit / Evaluation",
+            "Advisory / Research",
+            "Diagnostic / Troubleshooting",
+            "Design / Specification",
+            "Authoring / Generation",
+            "Construction / Implementation",
+            "Transformation / Migration",
+            "Orchestration / Workflow"
+          ]
+        },
+        "secondary_archetypes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "Audit / Evaluation",
+              "Advisory / Research",
+              "Diagnostic / Troubleshooting",
+              "Design / Specification",
+              "Authoring / Generation",
+              "Construction / Implementation",
+              "Transformation / Migration",
+              "Orchestration / Workflow"
+            ]
+          }
+        },
+        "autonomy_mode": {
+          "type": "string",
+          "enum": [
+            "supervised",
+            "bounded-autonomous",
+            "advisory-only"
+          ]
+        },
+        "cognitive_load_limit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concurrency_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "authority_and_permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_workspace_access",
+        "write_scope",
+        "forbidden_actions",
+        "human_approval_required_for"
+      ],
+      "properties": {
+        "default_workspace_access": {
+          "type": "string",
+          "enum": [
+            "read-only",
+            "scoped-write",
+            "read-write"
+          ]
+        },
+        "write_scope": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "forbidden_actions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "human_approval_required_for": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "interaction_modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_role",
+          "mode",
+          "contract"
+        ],
+        "properties": {
+          "target_role": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "Collaboration",
+              "X-as-a-Service",
+              "Facilitation"
+            ]
+          },
+          "contract": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9.-]*@[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+          }
+        }
+      }
+    },
+    "audit_routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_for_gates",
+        "can_issue_verdict"
+      ],
+      "properties": {
+        "evidence_for_gates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^QG-[1-7]$"
+          }
+        },
+        "can_issue_verdict": {
+          "const": false
+        }
+      }
+    }
+  }
+}

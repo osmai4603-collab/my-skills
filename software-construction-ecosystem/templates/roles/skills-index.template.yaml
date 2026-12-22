@@ -1,0 +1,39 @@
+# Save as skills/_index.yaml in the generated role package.
+# Keep 3–5 entries, use unique skill IDs and paths, and assign each output once.
+role_id: "software-construction.role.example-role"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.example-skill-one"
+    name: "example-skill-one"
+    path: "skills/example-skill-one/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "ExampleArtifactOne@1.0.0"
+    consumes:
+      - "InputArtifact@1.0.0"
+    depends_on: []
+    status: "Draft"
+  - skill_id: "software-construction.skill.example-skill-two"
+    name: "example-skill-two"
+    path: "skills/example-skill-two/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "ExampleArtifactTwo@1.0.0"
+    consumes:
+      - "InputArtifact@1.0.0"
+    depends_on:
+      - "example-skill-one"
+    status: "Draft"
+  - skill_id: "software-construction.skill.example-skill-three"
+    name: "example-skill-three"
+    path: "skills/example-skill-three/"
+    primary_archetype: "Audit / Evaluation"
+    owned_outputs:
+      - "ExampleArtifactThree@1.0.0"
+    consumes:
+      - "ExampleArtifactOne@1.0.0"
+      - "ExampleArtifactTwo@1.0.0"
+    depends_on:
+      - "example-skill-one"
+      - "example-skill-two"
+    status: "Draft"

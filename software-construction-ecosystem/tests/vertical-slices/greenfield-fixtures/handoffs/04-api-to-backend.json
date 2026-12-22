@@ -1,0 +1,30 @@
+{
+  "contract_version": "1.0.0",
+  "handoff_id": "HOF-HANDOVER-04",
+  "source_skill": "api-contract-architect",
+  "target_skill": "backend-engineer",
+  "status": "accepted",
+  "reason": "The proposed API envelope and its input references are accepted for constructing a non-executable implementation artifact record only.",
+  "work_package_id": "WP-HANDOVER-FIXTURE",
+  "project_context_ref": "SHIFT-HANDOVER (simulated)",
+  "artifact_refs": [
+    "artifacts/requirement.json#software-construction.Requirement@2.0.0:REQ-HANDOVER-001",
+    "artifacts/architecture-decision.json#ArchitectureDecision@1.0.0:ADR-HANDOVER-001",
+    "artifacts/api-contract.json#software-construction.APIContractArtifact@1.0.0:API-HANDOVER-001"
+  ],
+  "requirement_ids": [
+    "REQ-HANDOVER-001"
+  ],
+  "decision_ids": [
+    "ADR-HANDOVER-001"
+  ],
+  "acceptance_criteria": [
+    "Keep implementation_status as Not Implemented until real code is separately authorized and written."
+  ],
+  "open_items": [],
+  "constraints": [
+    "This fixture contains no executable product implementation."
+  ],
+  "created_at": "2026-12-22T05:00:00+03:00",
+  "completed_at": "2026-12-22T05:00:00+03:00"
+}

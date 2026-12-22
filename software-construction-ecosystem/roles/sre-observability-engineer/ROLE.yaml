@@ -1,0 +1,40 @@
+role_id: "software-construction.role.sre-observability-engineer"
+version: "1.0.0"
+status: "Draft"
+plane: "Platform-Enabling"
+team_topology: "Enabling"
+properties:
+  sfia_level: 4
+  primary_archetype: "Construction / Implementation"
+  secondary_archetypes: []
+  autonomy_mode: "bounded-autonomous"
+  cognitive_load_limit: "one sre observability engineer discipline and approved service slice at a time"
+  concurrency_policy: "isolated worktree; serialize changes to shared discipline assets"
+authority_and_permissions:
+  default_workspace_access: "read-only"
+  write_scope:
+    - "observability/**"
+    - "runbooks/**"
+    - "reliability/**"
+  forbidden_actions:
+    - "independent-quality-gate-verdict"
+    - "unapproved-production-deployment-or-change"
+    - "destructive-data-or-infrastructure-operation"
+    - "silent-contract-or-policy-modification"
+    - "secret-value-creation-or-disclosure"
+  human_approval_required_for:
+    - "production-impacting-change"
+    - "security-risk-acceptance-or-waiver"
+    - "breaking-contract-or-policy-change"
+    - "external-network-transfer-of-sensitive-data"
+interaction_modes:
+  - target_role: "delivery-orchestrator"
+    mode: "Collaboration"
+    contract: "RoleHandoff@1.0.0"
+  - target_role: "system-integrator"
+    mode: "X-as-a-Service"
+    contract: "VerificationEvidence@1.0.0"
+audit_routing:
+  evidence_for_gates:
+    - "QG-5"
+  can_issue_verdict: false

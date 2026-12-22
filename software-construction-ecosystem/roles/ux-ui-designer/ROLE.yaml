@@ -1,0 +1,53 @@
+role_id: "software-construction.role.ux-ui-designer"
+version: "1.0.0"
+status: "Draft"
+plane: "Product"
+team_topology: "Stream-aligned"
+
+properties:
+  sfia_level: 4
+  primary_archetype: "Design / Specification"
+  secondary_archetypes: []
+  autonomy_mode: "bounded-autonomous"
+  cognitive_load_limit: "ux ui designer bounded discovery and design slice"
+  concurrency_policy: "baseline-versioned; isolated scoped changes; reconcile before merge"
+
+authority_and_permissions:
+  default_workspace_access: "read-only"
+  write_scope:
+    - "design/**"
+    - "ux/**"
+    - "handoffs/frontend/**"
+    - "evidence/design/**"
+  forbidden_actions:
+    - "issue-QG-verdict"
+    - "implement-production-frontend-code"
+    - "silently-change-requirements-or-domain-rules"
+    - "claim-untested-accessibility-conformance"
+    - "publish-prototypes-or-user-data-externally"
+  human_approval_required_for:
+    - "material-change-to-approved-user-outcome"
+    - "external-user-research-or-publication"
+    - "brand-or-legal-exception"
+    - "accessibility-exception"
+
+interaction_modes:
+  - target_role: "requirements-analyst"
+    mode: "Collaboration"
+    contract: "Requirement@2.0.0"
+  - target_role: "domain-architect"
+    mode: "Collaboration"
+    contract: "DomainModel@1.0.0"
+  - target_role: "frontend-engineer"
+    mode: "X-as-a-Service"
+    contract: "DesignArtifact@1.0.0"
+  - target_role: "quality-engineer"
+    mode: "Collaboration"
+    contract: "DesignArtifact@1.0.0"
+
+audit_routing:
+  evidence_for_gates:
+    - "QG-1"
+    - "QG-2"
+    - "QG-3"
+  can_issue_verdict: false

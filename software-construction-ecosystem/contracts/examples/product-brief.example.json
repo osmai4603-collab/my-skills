@@ -1,0 +1,72 @@
+{
+  "contract_id": "software-construction.ProductBrief",
+  "contract_version": "1.0.0",
+  "brief_id": "PB-SALES-001",
+  "project_id": "CASHFLOW-ERP",
+  "producer_role": "product-manager",
+  "status": "approved",
+  "vision": {
+    "statement": "Give sales operations teams a fast, controlled way to approve validated invoices.",
+    "target_users": [
+      "Authorized invoice approvers",
+      "Sales operations managers"
+    ],
+    "desired_outcomes": [
+      "Reduce invoice approval cycle time",
+      "Preserve authorization and audit controls"
+    ]
+  },
+  "value_hypotheses": [
+    {
+      "hypothesis_id": "VH-SALES-001",
+      "statement": "A focused approval queue will reduce the time required to approve validated sales invoices.",
+      "assumption": "Approvers can identify pending work and act without relying on disconnected reports.",
+      "target_metric": "Median approval cycle time decreases by at least 30 percent",
+      "validation_method": "Compare cycle-time telemetry for a four-week pilot cohort."
+    }
+  ],
+  "small_batches": [
+    {
+      "batch_id": "SB-SALES-001",
+      "title": "Invoice approval queue",
+      "goal": "Deliver an authorized approval action for validated invoices.",
+      "hypothesis_ids": [
+        "VH-SALES-001"
+      ],
+      "scope": {
+        "in_scope": [
+          "Pending approval queue",
+          "Permission-checked approval action",
+          "Approval audit event"
+        ],
+        "out_of_scope": [
+          "Bulk approval",
+          "Workflow redesign outside invoice approval"
+        ]
+      },
+      "success_criteria": [
+        "Authorized approvers can approve a validated pending invoice",
+        "Rejected approval attempts leave the invoice unchanged",
+        "The approved transition is recorded with actor and timestamp"
+      ],
+      "priority": "high",
+      "status": "approved"
+    }
+  ],
+  "handoff": {
+    "recipient_role": "requirements-analyst",
+    "output_contract_id": "software-construction.ProductBrief",
+    "output_contract_version": "1.0.0",
+    "requirement_contract_id": "software-construction.Requirement",
+    "requirement_contract_version": "2.0.0",
+    "status": "ready",
+    "open_questions": [
+      "Confirm the timeout behavior for approver sessions"
+    ]
+  },
+  "source_refs": [
+    "SRC-WORKSHOP-SALES-2026-12-20"
+  ],
+  "created_at": "2026-12-20T06:00:00+03:00",
+  "updated_at": "2026-12-20T06:00:00+03:00"
+}

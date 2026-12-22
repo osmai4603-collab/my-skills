@@ -1,0 +1,49 @@
+{
+  "role_id": "software-construction.role.backend-engineer",
+  "version": "1.0.0",
+  "status": "Draft",
+  "plane": "Construction",
+  "team_topology": "Stream-aligned",
+  "properties": {
+    "sfia_level": 4,
+    "primary_archetype": "Construction / Implementation",
+    "secondary_archetypes": [],
+    "autonomy_mode": "bounded-autonomous",
+    "cognitive_load_limit": "single-domain-slice",
+    "concurrency_policy": "worktree-isolated"
+  },
+  "authority_and_permissions": {
+    "default_workspace_access": "read-only",
+    "write_scope": [
+      "src/backend/**",
+      "tests/backend/**"
+    ],
+    "forbidden_actions": [
+      "production-deployment",
+      "destructive-db-migration",
+      "silent-contract-modification"
+    ],
+    "human_approval_required_for": [
+      "breaking-schema-change",
+      "external-network-transfer"
+    ]
+  },
+  "interaction_modes": [
+    {
+      "target_role": "api-contract-architect",
+      "mode": "X-as-a-Service",
+      "contract": "APIContractArtifact@1.0.0"
+    },
+    {
+      "target_role": "security-engineer",
+      "mode": "Facilitation",
+      "contract": "DesignArtifact@1.0.0"
+    }
+  ],
+  "audit_routing": {
+    "evidence_for_gates": [
+      "QG-3"
+    ],
+    "can_issue_verdict": false
+  }
+}

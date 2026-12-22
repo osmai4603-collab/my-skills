@@ -1,0 +1,42 @@
+role_id: "software-construction.role.platform-engineer"
+produces:
+  - artifact_id: "CIGoldenPath"
+    version: "1.0.0"
+    path: "artifacts/ci-cd-and-golden-paths.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "platform-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-4 independent gate owner"]
+  - artifact_id: "InfrastructureDefinition"
+    version: "1.0.0"
+    path: "artifacts/containers-and-iac.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "platform-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-4 independent gate owner"]
+  - artifact_id: "EnvironmentConfiguration"
+    version: "1.0.0"
+    path: "artifacts/environment-and-secret-hygiene.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "platform-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-4 independent gate owner"]
+  - artifact_id: "ArtifactReleaseEvidence"
+    version: "1.0.0"
+    path: "artifacts/artifact-provenance-and-release.yaml"
+    schema: "contracts/schemas/role-evidence.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "platform-engineer"
+    minimum_evidence:
+      - "Traceable inputs, resolved profiles, source revision, and method/tool version."
+      - "Repeatable check results including failures, limitations, and acceptance criteria."
+    downstream_consumers: ["delivery-orchestrator", "QG-4 independent gate owner"]

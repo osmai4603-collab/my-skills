@@ -1,0 +1,46 @@
+role_id: "software-construction.role.security-engineer"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.threat-modeling-and-security-design"
+    name: "threat-modeling-and-security-design"
+    path: "skills/threat-modeling-and-security-design/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "ThreatModel@1.0.0"
+    consumes:
+      - "ArchitectureDecision@1.0.0"
+    depends_on: []
+    status: "Draft"
+  - skill_id: "software-construction.skill.security-controls-and-secure-coding"
+    name: "security-controls-and-secure-coding"
+    path: "skills/security-controls-and-secure-coding/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "SecurityControlEvidence@1.0.0"
+    consumes:
+      - "ThreatModel@1.0.0"
+    depends_on: 
+      - "threat-modeling-and-security-design"
+    status: "Draft"
+  - skill_id: "software-construction.skill.supply-chain-and-vulnerability-ops"
+    name: "supply-chain-and-vulnerability-ops"
+    path: "skills/supply-chain-and-vulnerability-ops/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "SupplyChainSecurityEvidence@1.0.0"
+    consumes:
+      - "DependencyInventory@1.0.0"
+    depends_on: 
+      - "security-controls-and-secure-coding"
+    status: "Draft"
+  - skill_id: "software-construction.skill.security-verification-and-qg6-evidence"
+    name: "security-verification-and-qg6-evidence"
+    path: "skills/security-verification-and-qg6-evidence/"
+    primary_archetype: "Construction / Implementation"
+    owned_outputs:
+      - "SecurityVerificationEvidence@1.0.0"
+    consumes:
+      - "ThreatModel@1.0.0"
+    depends_on: 
+      - "supply-chain-and-vulnerability-ops"
+    status: "Draft"

@@ -1,0 +1,196 @@
+role_id: "software-construction.role.product-manager"
+consumes:
+- contract_id: "ProjectContext"
+  version: "1.0.0"
+  source: "software-construction-ecosystem/contracts/json-schema/project-context.schema.json"
+  owner: "project-setup-or-delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "contract_version"
+      - "project_id"
+      - "project_name"
+      - "lifecycle_mode"
+      - "project_type"
+      - "technology_profiles"
+      - "environment_profiles"
+    conditions:
+      - "Validate against the shared ProjectContext schema before use."
+      - "Resolve lifecycle mode and profiles without inferring unsupported technical capabilities."
+      - "Retain project_id and source_refs for ProductBrief traceability."
+  invalid_input:
+    blocked_when:
+      - "Project identity, lifecycle mode, or applicable profiles cannot be resolved."
+    rejected_when:
+      - "Required fields or values violate the shared ProjectContext schema."
+  applicable_profiles:
+    - "product-discovery@1.0.0"
+    - "greenfield-product@1.0.0"
+    - "brownfield-product@1.0.0"
+    - "feature-evolution-product@1.0.0"
+- contract_id: "CompanyOwnerGoals"
+  version: "1.0.0"
+  source: "Authorized company-owner brief, decision, or work-package attachment"
+  owner: "company-owner"
+  acceptance:
+    required_fields:
+      - "goal_id"
+      - "goal_statement"
+      - "intended_beneficiary"
+      - "success_signal"
+      - "source_or_approval_reference"
+    conditions:
+      - "Treat this as a provenance-bearing input record, not a shared ecosystem schema."
+      - "Distinguish an approved goal from an unapproved request or assumption."
+      - "Use source_refs in ProductBrief to link each material goal and decision."
+  invalid_input:
+    blocked_when:
+      - "The authorized owner, decision authority, or required outcome evidence is unclear."
+      - "Goals conflict and no authorized decision resolves the conflict."
+    rejected_when:
+      - "The input asks the role to exceed product authority or falsify approval."
+  applicable_profiles:
+    - "product-discovery@1.0.0"
+    - "greenfield-product@1.0.0"
+    - "brownfield-product@1.0.0"
+    - "feature-evolution-product@1.0.0"
+
+- contract_id: "ConstructionCompletionReport"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "CoordinationScopeRecord"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "HandoffRegister"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "RequirementChangeImpactRecord"
+  version: "1.0.0"
+  source: "requirements-analyst"
+  owner: "requirements-analyst"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match requirements-analyst/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "WIPBaselineRegister"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "WorkPackageSet"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."
+- contract_id: "WorkflowPlan"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "artifact_id"
+      - "version"
+      - "primary_owner"
+      - "minimum_evidence"
+    conditions:
+      - "The artifact ID and version match delivery-orchestrator/contracts/produces.yaml."
+      - "Producer ownership, provenance, scope, and minimum evidence are traceable."
+      - "Receipt does not transfer artifact ownership or issue a QG verdict."
+  invalid_input:
+    blocked_when:
+      - "The declared ID/version or required evidence is missing or differs."
+      - "Producer provenance, scope, or acceptance evidence cannot be resolved."
+    rejected_when:
+      - "The artifact is outside the declared producer ownership or authorized scope."

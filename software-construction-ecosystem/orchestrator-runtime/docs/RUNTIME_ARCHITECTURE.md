@@ -5,11 +5,12 @@
 1. **HTTP API** — authenticated run creation, inspection, event history and cancellation.
 2. **Plan Validator** — core OrchestrationPlan field validation, selected-skill/version binding, operation-scope enforcement and DAG cycle detection.
 3. **Trusted Skill Registry** — local, operator-managed registry; dispatch requires approved status, evaluated capability, enabled flag and adapter endpoint.
-4. **Scheduler** — derives ready WorkPackages from prerequisite state and retry timestamps.
-5. **Write-Set Coordinator** — prevents concurrent dispatch when declared write sets overlap. Missing write-set declarations fall back to an exclusive project-context lock.
-6. **Worker Pool** — bounded goroutines that claim and dispatch ready WorkPackages.
-7. **HTTP Adapter Client** — version-pinned dispatch, request timeout, trace metadata and idempotency header.
-8. **Event Journal** — append-only JSONL state/event records, fsynced before projection updates; replayed on startup.
+4. **Role Registry** — binds role-owned skill IDs to the validated role manifest, enabled/status state and declared write scopes.
+5. **Scheduler** — derives ready WorkPackages from prerequisite state and retry timestamps.
+6. **Write-Set Coordinator** — enforces role write-scope containment and prevents concurrent dispatch when role scopes overlap. Legacy flat skills retain declared write-set locking; missing legacy write sets fall back to an exclusive project-context lock.
+7. **Worker Pool** — bounded goroutines that claim and dispatch ready WorkPackages.
+8. **HTTP Adapter Client** — version-pinned dispatch, request timeout, trace metadata and idempotency header.
+9. **Event Journal** — append-only JSONL state/event records, fsynced before projection updates; replayed on startup.
 
 ## Runtime flow
 
@@ -43,7 +44,7 @@ The runtime delivers WorkPackages at least once. A timeout or process crash can 
 
 ## Concurrency
 
-The worker pool runs within one process. A step's effective write set is its declared `write_set`; if omitted, it becomes `project:<project_context_ref>`, serializing all WorkPackages for that project. No lock protects against external processes or users modifying the same workspace.
+The worker pool runs within one process. Role-owned WorkPackages in execute mode must map to an enabled, approved role and declare a non-empty `write_set`. Each path must be a safe relative path and fall within that role's `write_scope`; recursive scopes use a terminal `/**`. Product-manager's work-package-granted scope accepts only explicitly declared, safe relative paths in the WorkPackage `write_set`. While a role-owned step is running, another role-owned step with an overlapping declared role scope is serialized, even when the individual write-set paths differ. Malformed scopes conflict conservatively. Legacy flat skills retain write-set overlap locking, and a missing legacy write set falls back to an exclusive project-context lock. No lock protects against external processes or users modifying the same workspace.
 
 ## Separation of statuses
 

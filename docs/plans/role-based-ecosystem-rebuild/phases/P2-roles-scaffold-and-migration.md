@@ -11,6 +11,7 @@
 ## بطاقات المهام
 
 ### `P2-01` — بناء دور `delivery-orchestrator` (Control Plane)
+
 - **الهدف/النتيجة:** إنشاء `roles/delivery-orchestrator/` بـ 5 مهارات فرعية:
   1. `intake-and-scope-framing`
   2. `dag-planning-and-workpackages`
@@ -21,6 +22,7 @@
 - **معيار القبول (`AC-005`):** يمتلك الدور المهارات الخمس في `_index.yaml` مع `can_issue_verdict: false` في `ROLE.yaml`.
 
 ### `P2-02` — استحداث دور `product-manager` (Product Plane — دور جديد)
+
 - **الهدف/النتيجة:** إنشاء `roles/product-manager/` بـ 4 مهارات فرعية:
   1. `product-vision-and-prd`
   2. `feature-slicing-and-batching`
@@ -30,6 +32,7 @@
 - **معيار القبول (`AC-006`):** ينتج `ProductBrief@1.0.0` في `contracts/produces.yaml` ويمتلك المهارات الأربع.
 
 ### `P2-03` — تجزئة وبناء أدوار المنتج والاكتشاف (`requirements-analyst`, `ux-ui-designer`)
+
 - **الهدف/النتيجة:**
   - `roles/requirements-analyst/` (4 مهارات): `elicitation-and-stakeholder-mapping`, `requirement-specification-and-nfrs`, `baseline-and-traceability-governance`, `requirement-change-impact-analysis`.
   - `roles/ux-ui-designer/` (4 مهارات): `user-journeys-and-ia`, `interaction-and-state-matrices`, `design-system-and-accessibility`, `design-handoff-and-fidelity-review`.
@@ -37,6 +40,7 @@
 - **معيار القبول (`AC-007`):** يمتلك كل من الدورين 4 مهارات فرعية مكتملة في `_index.yaml`.
 
 ### `P2-04` — بناء أدوار طبقة المعمارية والتصميم الأربعة
+
 - **الهدف/النتيجة:**
   - `roles/domain-architect/` (3 مهارات): `ubiquitous-language-and-glossary`, `bounded-contexts-and-context-map`, `domain-invariants-and-rules`.
   - `roles/solution-architect/` (4 مهارات): `system-views-and-adrs`, `quality-attributes-and-coupling`, `brownfield-discovery-and-debt`, `technology-selection-and-architecture-governance`.
@@ -46,15 +50,17 @@
 - **معيار القبول (`AC-008`):** يمتلك كل دور معماري 3–4 مهارات فرعية دون تداخل مع أدوار البناء.
 
 ### `P2-05` — بناء أدوار طبقة البناء والتكامل وتفعيل دور الترحيل
+
 - **الهدف/النتيجة:**
   - `roles/backend-engineer/` (5 مهارات): `service-and-handler-implementation`, `persistence-and-migration-coding`, `workers-and-async-processing`, `backend-security-and-error-handling`, `backend-unit-and-integration-tests`.
   - `roles/frontend-engineer/` (5 مهارات): `app-shell-and-routing`, `ui-components-and-design-tokens`, `state-and-api-client-integration`, `responsive-and-a11y-implementation`, `frontend-ui-tests`.
   - `roles/system-integrator/` (4 مهارات): `adapters-and-protocol-bridges`, `e2e-flow-composition`, `integration-resilience-and-retries`, `integration-verification`.
   - `roles/migration-evolution-engineer/` (4 مهارات): `legacy-to-target-mapping`, `cutover-and-rollback-runbooks`, `data-backfill-and-reconciliation`, `brownfield-refactoring-and-strangler-patterns`.
 - **المتطلبات:** `REQ-009` · **المالك:** `backend-engineer` · **التوازي:** `PARALLEL_CANDIDATE` (`WAVE-003`)
-- **معيار القبول (`AC-009`):** يمتلك كل دور 4–5 مهارات مع عزل `write_scope` واضح في `ROLE.yaml`.
+- **معيار القبول (`AC-009`):** يمتلك كل دور `4–5` مهارات فرعية (`5, 5, 4, 4` على الترتيب) مع عزل `write_scope` واضح في `ROLE.yaml`.
 
 ### `P2-06` — بناء أدوار طبقة المنصة والجودة والأمن والاعتمادية
+
 - **الهدف/النتيجة:**
   - `roles/quality-engineer/` (4 مهارات): `test-strategy-and-planning`, `automated-test-suites-and-fixtures`, `performance-regression-and-contract-testing`, `ci-quality-gates-integration`.
   - `roles/security-engineer/` (4 مهارات): `threat-modeling-and-security-design`, `security-controls-and-secure-coding`, `supply-chain-and-vulnerability-ops`, `security-verification-and-qg6-evidence`.
@@ -64,6 +70,7 @@
 - **معيار القبول (`AC-010`):** يمتلك كل دور تمكيني 3–4 مهارات متوافقة مع NIST SSDF وGoogle SRE وDORA مع `can_issue_verdict: false`.
 
 ### `P2-07` — استكمال الأساليب (`SOPs`) وعقود التكامل والسياسات عبر الأدوار الـ 16
+
 - **الهدف/النتيجة:** توحيد ومراجعة `methods/` (`sop-greenfield.md`, `sop-brownfield.md`, `sop-feature-evolution.md`, `sop-blocker-escalation.md`) وعقود `consumes.yaml`/`produces.yaml` وإصدار [`architecture/ROLE_INTERACTION_MATRIX.md`](../../../../software-construction-ecosystem/architecture/ROLE_INTERACTION_MATRIX.md).
 - **المتطلبات:** `REQ-011`, `REQ-017` · **الاعتماديات:** `P2-01`..`P2-06` · **المالك:** `delivery-orchestrator` · **التوازي:** `SEQUENTIAL_REQUIRED` (`WAVE-004`)
 - **معايير القبول:**

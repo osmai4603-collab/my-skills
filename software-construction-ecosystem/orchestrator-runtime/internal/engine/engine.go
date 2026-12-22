@@ -17,6 +17,8 @@ import (
 	"time"
 
 	"github.com/software-construction/orchestrator-runtime/internal/model"
+	"github.com/software-construction/orchestrator-runtime/internal/registry"
+	"github.com/software-construction/orchestrator-runtime/internal/scheduler"
 	"github.com/software-construction/orchestrator-runtime/internal/store"
 )
 
@@ -26,14 +28,25 @@ type Engine struct {
 	fault              error
 	log                *store.EventLog
 	registry           map[string]model.SkillConfig
+	roleBySkill        map[string]registry.RoleRegistryEntry
 	workers            int
 	poll               time.Duration
 	allowInsecureLocal bool
 	httpClient         *http.Client
 }
 
-func New(log *store.EventLog, registry map[string]model.SkillConfig, workers int, poll time.Duration, allowInsecureLocal bool) *Engine {
-	return &Engine{log: log, registry: registry, workers: workers, poll: poll, allowInsecureLocal: allowInsecureLocal, httpClient: &http.Client{CheckRedirect: func(req *http.Request, via []*http.Request) error { return http.ErrUseLastResponse }}}
+func New(log *store.EventLog, skillRegistry map[string]model.SkillConfig, workers int, poll time.Duration, allowInsecureLocal bool) *Engine {
+	return NewWithRoleRegistry(log, skillRegistry, registry.RoleRegistry{}, workers, poll, allowInsecureLocal)
+}
+
+func NewWithRoleRegistry(log *store.EventLog, skillRegistry map[string]model.SkillConfig, roles registry.RoleRegistry, workers int, poll time.Duration, allowInsecureLocal bool) *Engine {
+	roleBySkill := make(map[string]registry.RoleRegistryEntry)
+	for _, role := range roles.Entries {
+		for _, skill := range role.Skills {
+			roleBySkill[skill.SkillID] = role
+		}
+	}
+	return &Engine{log: log, registry: skillRegistry, roleBySkill: roleBySkill, workers: workers, poll: poll, allowInsecureLocal: allowInsecureLocal, httpClient: &http.Client{CheckRedirect: func(req *http.Request, via []*http.Request) error { return http.ErrUseLastResponse }}}
 }
 
 // Health returns a durable-storage fault, if any. The engine fails closed after a journal error.
@@ -58,6 +71,20 @@ func (e *Engine) appendEvent(ev model.Event, snapshot *model.Run) error {
 func (e *Engine) CreateRun(req model.CreateRunRequest) (*model.Run, error) {
 	if err := ValidateRequest(req, e.registry, e.allowInsecureLocal); err != nil {
 		return nil, err
+	}
+	if req.Plan.ExecutionMode == "execute" {
+		for _, workPackage := range req.WorkPackages {
+			role, roleScoped := e.roleBySkill[workPackage.SkillID]
+			if !roleScoped {
+				continue
+			}
+			if !role.Enabled || role.Status != "approved" {
+				return nil, fmt.Errorf("role %s is not dispatchable: it must be enabled and approved", role.RoleID)
+			}
+			if err := scheduler.ValidateWriteSet(workPackage.WriteSet, role.WriteScope); err != nil {
+				return nil, fmt.Errorf("WorkPackage %s: %w", workPackage.ID, err)
+			}
+		}
 	}
 	if len(req.WorkPackages) > 250 {
 		return nil, errors.New("runtime v0.1 accepts at most 250 WorkPackages per run")
@@ -313,19 +340,31 @@ func (e *Engine) claim(workerID int) (string, string, model.AdapterRequest, mode
 }
 
 func (e *Engine) conflicts(r *model.Run, candidate *model.Step) bool {
-	wanted := writeKeys(r, candidate)
+	wanted, roleScoped := e.effectiveWriteKeys(r, candidate)
 	for _, otherRun := range e.log.ListRuns() {
 		for _, s := range otherRun.Steps {
 			if s.Status != "running" {
 				continue
 			}
-			if intersects(wanted, writeKeys(otherRun, s)) {
+			otherKeys, otherRoleScoped := e.effectiveWriteKeys(otherRun, s)
+			if (roleScoped || otherRoleScoped) && scheduler.ScopesOverlap(wanted, otherKeys) {
+				return true
+			}
+			if !roleScoped && !otherRoleScoped && intersects(wanted, otherKeys) {
 				return true
 			}
 		}
 	}
 	return false
 }
+
+func (e *Engine) effectiveWriteKeys(r *model.Run, s *model.Step) ([]string, bool) {
+	if role, ok := e.roleBySkill[s.WorkPackage.SkillID]; ok && len(role.WriteScope) > 0 {
+		return role.WriteScope, true
+	}
+	return writeKeys(r, s), false
+}
+
 func writeKeys(r *model.Run, s *model.Step) []string {
 	if len(s.WorkPackage.WriteSet) > 0 {
 		return s.WorkPackage.WriteSet

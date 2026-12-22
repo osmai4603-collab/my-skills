@@ -1,0 +1,42 @@
+role_id: "software-construction.role.domain-architect"
+role_version: "1.0.0"
+skills:
+  - skill_id: "software-construction.skill.ubiquitous-language-and-glossary"
+    name: "ubiquitous-language-and-glossary"
+    path: "skills/ubiquitous-language-and-glossary/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "DomainGlossary@1.0.0"
+    consumes:
+      - "ProductBrief@1.0.0"
+      - "Requirement@2.0.0"
+      - "ProjectContext@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"
+  - skill_id: "software-construction.skill.bounded-contexts-and-context-map"
+    name: "bounded-contexts-and-context-map"
+    path: "skills/bounded-contexts-and-context-map/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "BoundedContextMap@1.0.0"
+    consumes:
+      - "ProductBrief@1.0.0"
+      - "Requirement@2.0.0"
+      - "ProjectContext@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"
+  - skill_id: "software-construction.skill.domain-invariants-and-rules"
+    name: "domain-invariants-and-rules"
+    path: "skills/domain-invariants-and-rules/"
+    primary_archetype: "Design / Specification"
+    owned_outputs:
+      - "DomainInvariants@1.0.0"
+    consumes:
+      - "ProductBrief@1.0.0"
+      - "Requirement@2.0.0"
+      - "ProjectContext@1.0.0"
+      - "ContextProfile@2.0.0"
+    depends_on:
+    status: "Draft"

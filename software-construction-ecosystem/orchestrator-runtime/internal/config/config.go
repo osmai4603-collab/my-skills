@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/software-construction/orchestrator-runtime/internal/model"
+	roleregistry "github.com/software-construction/orchestrator-runtime/internal/registry"
 )
 
 const (
@@ -22,6 +23,9 @@ type Config struct {
 	ListenAddr             string
 	DataDir                string
 	RegistryPath           string
+	RoleRegistryPath       string
+	RolesRoot              string
+	RoleRegistry           roleregistry.RoleRegistry
 	APIToken               string
 	WorkerCount            int
 	PollMillis             int
@@ -43,6 +47,8 @@ func Load() (Config, map[string]model.SkillConfig, error) {
 		ListenAddr:             env("ORCH_LISTEN_ADDR", defaultListenAddr),
 		DataDir:                env("ORCH_DATA_DIR", "./var"),
 		RegistryPath:           env("ORCH_REGISTRY_PATH", "./config/skill-registry.json"),
+		RoleRegistryPath:       env("ORCH_ROLE_REGISTRY_PATH", "./config/role-registry.json"),
+		RolesRoot:              env("ORCH_ROLES_ROOT", "../roles"),
 		APIToken:               os.Getenv("ORCH_API_TOKEN"),
 		WorkerCount:            workers,
 		PollMillis:             pollMillis,
@@ -97,6 +103,10 @@ func Load() (Config, map[string]model.SkillConfig, error) {
 			return c, nil, errors.New("duplicate registry entry: " + key)
 		}
 		registry[key] = s
+	}
+	c.RoleRegistry, err = roleregistry.LoadRoleRegistry(c.RoleRegistryPath, c.RolesRoot)
+	if err != nil {
+		return c, nil, fmt.Errorf("load role registry: %w", err)
 	}
 	return c, registry, nil
 }

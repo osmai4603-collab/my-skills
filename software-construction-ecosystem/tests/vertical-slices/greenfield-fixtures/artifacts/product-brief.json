@@ -1,0 +1,68 @@
+{
+  "contract_id": "software-construction.ProductBrief",
+  "contract_version": "1.0.0",
+  "brief_id": "PB-HANDOVER-001",
+  "project_id": "SHIFT-HANDOVER",
+  "producer_role": "product-manager",
+  "status": "draft",
+  "vision": {
+    "statement": "Help on-call teams pass concise, actionable service context between shifts.",
+    "target_users": [
+      "On-call responders",
+      "Service operations leads"
+    ],
+    "desired_outcomes": [
+      "Reduce time spent reconstructing recent service context",
+      "Make ownership of next actions visible"
+    ]
+  },
+  "value_hypotheses": [
+    {
+      "hypothesis_id": "VH-HANDOVER-001",
+      "statement": "A structured handover note will reduce time for an incoming responder to identify the next action.",
+      "assumption": "Responders can provide a short, current summary at shift change.",
+      "target_metric": "Median time to identify the next action is lower than the existing free-text process.",
+      "validation_method": "Compare task completion time in a later, separately approved pilot."
+    }
+  ],
+  "small_batches": [
+    {
+      "batch_id": "SB-HANDOVER-001",
+      "title": "Capture a single shift handover note",
+      "goal": "Describe one bounded note-creation flow for simulation.",
+      "hypothesis_ids": [
+        "VH-HANDOVER-001"
+      ],
+      "scope": {
+        "in_scope": [
+          "Submit one short handover note for the authenticated user's team",
+          "Return a stable note reference"
+        ],
+        "out_of_scope": [
+          "Editing or deleting notes",
+          "Notifications, analytics, and production integrations"
+        ]
+      },
+      "success_criteria": [
+        "An authorized team member can submit a note with a summary and next action",
+        "A request without team access is denied without creating a note"
+      ],
+      "priority": "medium",
+      "status": "proposed"
+    }
+  ],
+  "handoff": {
+    "recipient_role": "requirements-analyst",
+    "output_contract_id": "software-construction.ProductBrief",
+    "output_contract_version": "1.0.0",
+    "requirement_contract_id": "software-construction.Requirement",
+    "requirement_contract_version": "2.0.0",
+    "status": "accepted",
+    "open_questions": []
+  },
+  "source_refs": [
+    "fixture-input: simulated shift-handover brief; no external stakeholder evidence"
+  ],
+  "created_at": "2026-12-22T05:00:00+03:00",
+  "updated_at": "2026-12-22T05:00:00+03:00"
+}

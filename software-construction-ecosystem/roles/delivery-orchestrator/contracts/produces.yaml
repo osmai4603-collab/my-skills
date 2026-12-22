@@ -1,0 +1,101 @@
+role_id: "software-construction.role.delivery-orchestrator"
+produces:
+  - artifact_id: "CoordinationScopeRecord"
+    version: "1.0.0"
+    path: ".delivery-orchestrator/coordination-records/scope/"
+    schema: null
+    lifecycle_status: "Draft"
+    primary_owner: "delivery-orchestrator"
+    minimum_evidence:
+      - "Authorized request reference, scope, exclusions, and approval boundary."
+      - "Applicable profile IDs/versions and resolution status."
+      - "Assumptions, unresolved decisions, and stop conditions."
+    downstream_consumers:
+      - "company-owner"
+      - "all-assigned-specialist-roles"
+    consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
+  - artifact_id: "WorkflowPlan"
+    version: "1.0.0"
+    path: ".delivery-orchestrator/coordination-records/plans/"
+    schema: null
+    lifecycle_status: "Draft"
+    primary_owner: "delivery-orchestrator"
+    minimum_evidence:
+      - "Scope and authority references."
+      - "Skill/role selection rationale and versioned dependency DAG."
+      - "Cycle, readiness, WIP, and parallel-write conflict checks."
+    downstream_consumers:
+      - "company-owner"
+      - "all-assigned-specialist-roles"
+      - "workflow-runtime"
+    consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
+  - artifact_id: "WorkPackageSet"
+    version: "1.0.0"
+    path: ".delivery-orchestrator/coordination-records/work-packages/"
+    schema: null
+    lifecycle_status: "Draft"
+    primary_owner: "delivery-orchestrator"
+    minimum_evidence:
+      - "One bounded assignment per independently owned specialist output."
+      - "Owner, scope, inputs, expected output, dependencies, acceptance checks, and evidence."
+      - "Permission, approval, due-date-if-provided, and recovery constraints."
+    downstream_consumers:
+      - "assigned-specialist-role-owners"
+      - "workflow-runtime"
+    consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
+  - artifact_id: "HandoffRegister"
+    version: "1.0.0"
+    path: ".delivery-orchestrator/coordination-records/handoffs/"
+    schema: null
+    lifecycle_status: "Draft"
+    primary_owner: "delivery-orchestrator"
+    minimum_evidence:
+      - "Handoff ID, sender, receiver, reason, versioned artifact refs, scope, and profile."
+      - "Explicit requested/accepted/rejected/blocked/completed status and response evidence."
+      - "Preserved sender context and next action for rejection or blockage."
+    downstream_consumers:
+      - "sending-and-receiving-specialist-roles"
+      - "company-owner"
+    consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
+  - artifact_id: "WIPBaselineRegister"
+    version: "1.0.0"
+    path: ".delivery-orchestrator/coordination-records/wip-and-baselines/"
+    schema: null
+    lifecycle_status: "Draft"
+    primary_owner: "delivery-orchestrator"
+    minimum_evidence:
+      - "Declared WIP limits, active work, and wait/blocker reasons."
+      - "Executor-owned baseline/ChangeSet refs, protected paths, and freshness checks."
+      - "Write-set/resource conflict review and parallelism rationale."
+    downstream_consumers:
+      - "assigned-specialist-role-owners"
+      - "workflow-runtime"
+    consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
+  - artifact_id: "AuditReferralRegister"
+    version: "1.0.0"
+    path: ".delivery-orchestrator/coordination-records/audit-referrals/"
+    schema: null
+    lifecycle_status: "Draft"
+    primary_owner: "delivery-orchestrator"
+    minimum_evidence:
+      - "Applicable gate and independent owner reference."
+      - "Evidence package/version/source references and referral timestamp."
+      - "Gate-returned report/status copied without recomputation, or Not Assessed/Not Available."
+    downstream_consumers:
+      - "independent-quality-gate-owners"
+      - "company-owner"
+    consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
+  - artifact_id: "ConstructionCompletionReport"
+    version: "1.0.0"
+    path: ".delivery-orchestrator/coordination-records/completion-reports/"
+    schema: null
+    lifecycle_status: "Draft"
+    primary_owner: "delivery-orchestrator"
+    minimum_evidence:
+      - "Planned versus actual scope and owner-reported outputs."
+      - "Separate implementation, verification, handoff, workflow, and QG statuses."
+      - "Completed, partial, blocked, cancelled, unresolved, and next-action references."
+    downstream_consumers:
+      - "company-owner"
+      - "assigned-specialist-role-owners"
+    consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."

@@ -1,0 +1,50 @@
+role_id: "software-construction.role.requirements-analyst"
+version: "1.0.0"
+status: "Draft"
+plane: "Product"
+team_topology: "Stream-aligned"
+
+properties:
+  sfia_level: 4
+  primary_archetype: "Design / Specification"
+  secondary_archetypes: []
+  autonomy_mode: "bounded-autonomous"
+  cognitive_load_limit: "requirements analyst bounded discovery and design slice"
+  concurrency_policy: "baseline-versioned; isolated scoped changes; reconcile before merge"
+
+authority_and_permissions:
+  default_workspace_access: "read-only"
+  write_scope:
+    - "requirements/**"
+    - "baselines/**"
+    - "traceability/**"
+    - "evidence/requirements/**"
+  forbidden_actions:
+    - "issue-QG-verdict"
+    - "change-product-policy-without-authority"
+    - "silently-modify-domain-or-ux-artifacts"
+    - "implement-or-deploy-production-code"
+    - "invent-approval-or-source-evidence"
+  human_approval_required_for:
+    - "approve-business-priority-or-policy"
+    - "accept-baseline-on-behalf-of-stakeholders"
+    - "change-breaking-contract-semantics"
+
+interaction_modes:
+  - target_role: "product-manager"
+    mode: "X-as-a-Service"
+    contract: "ProductBrief@1.0.0"
+  - target_role: "domain-architect"
+    mode: "Collaboration"
+    contract: "DomainModel@1.0.0"
+  - target_role: "ux-ui-designer"
+    mode: "Collaboration"
+    contract: "Requirement@2.0.0"
+  - target_role: "quality-engineer"
+    mode: "X-as-a-Service"
+    contract: "RequirementsBaseline@1.0.0"
+
+audit_routing:
+  evidence_for_gates:
+    - "QG-1"
+  can_issue_verdict: false

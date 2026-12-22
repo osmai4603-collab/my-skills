@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/software-construction/orchestrator-runtime/internal/model"
+	"github.com/software-construction/orchestrator-runtime/internal/registry"
 	"github.com/software-construction/orchestrator-runtime/internal/store"
 )
 
@@ -462,6 +463,7 @@ func TestNonRetryableAdapterFailureBlocksDownstreamWorkPackage(t *testing.T) {
 			w.WriteHeader(http.StatusBadRequest)
 			return
 		}
+
 		mu.Lock()
 		calls = append(calls, req.WorkPackageID)
 		mu.Unlock()
@@ -518,4 +520,144 @@ func TestNonRetryableAdapterFailureBlocksDownstreamWorkPackage(t *testing.T) {
 	if len(got) != 1 || got[0] != "WP-A" {
 		t.Fatalf("adapter calls = %#v, dependent should not dispatch", got)
 	}
+}
+
+func TestCreateRunRejectsRoleScopeEscapeAndDisabledRole(t *testing.T) {
+	skillRegistry := map[string]model.SkillConfig{
+		"test.skill-a@1.0.0": {SkillID: "test.skill-a", SkillVersion: "1.0.0", Status: "approved", CapabilityStatus: "evaluated_for_profiles", Endpoint: "https://example.invalid", Enabled: true},
+		"test.skill-b@1.0.0": {SkillID: "test.skill-b", SkillVersion: "1.0.0", Status: "approved", CapabilityStatus: "evaluated_for_profiles", Endpoint: "https://example.invalid", Enabled: true},
+	}
+	tests := []struct {
+		name      string
+		enabled   bool
+		status    string
+		writeSet  []string
+		wantError bool
+	}{
+		{name: "rejects out-of-scope write", enabled: true, status: "approved", writeSet: []string{"src/frontend/app.go"}, wantError: true},
+		{name: "rejects disabled role", enabled: false, status: "draft", writeSet: []string{"src/backend/app.go"}, wantError: true},
+		{name: "accepts authorized role write", enabled: true, status: "approved", writeSet: []string{"src/backend/app.go"}},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			log, err := store.Open(t.TempDir())
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer log.Close()
+			roles := registry.RoleRegistry{Entries: map[string]registry.RoleRegistryEntry{
+				"test-role-a": {
+					RoleID: "test-role-a", Enabled: test.enabled, Status: test.status, WriteScope: []string{"src/backend/**"},
+					Skills: []registry.RoleSkill{{SkillID: "test.skill-a"}},
+				},
+				"test-role-b": {
+					RoleID: "test-role-b", Enabled: true, Status: "approved", WriteScope: []string{"src/backend/**"},
+					Skills: []registry.RoleSkill{{SkillID: "test.skill-b"}},
+				},
+			}}
+			e := NewWithRoleRegistry(log, skillRegistry, roles, 1, 10*time.Millisecond, true)
+			req := baseRequest("https://example.invalid")
+			req.WorkPackages[0].WriteSet = test.writeSet
+			req.WorkPackages[1].WriteSet = []string{"src/backend/b.go"}
+			if _, err := e.CreateRun(req); (err != nil) != test.wantError {
+				t.Fatalf("CreateRun() error = %v, wantError %t", err, test.wantError)
+			}
+		})
+	}
+}
+
+func TestRoleWriteScopesSerializeConcurrentDispatch(t *testing.T) {
+	started := make(chan string, 2)
+	release := make(chan struct{}, 2)
+	defer close(release)
+	var mu sync.Mutex
+	active, maxActive := 0, 0
+	adapter := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req model.AdapterRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Errorf("decode adapter request: %v", err)
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		mu.Lock()
+		active++
+		if active > maxActive {
+			maxActive = active
+		}
+		mu.Unlock()
+		started <- req.WorkPackageID
+		<-release
+		mu.Lock()
+		active--
+		mu.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(model.AdapterResult{Status: "implemented", ImplementationStatus: "implemented", VerificationStatus: "verified"})
+	}))
+	defer adapter.Close()
+
+	log, err := store.Open(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer log.Close()
+	skillRegistry := map[string]model.SkillConfig{
+		"test.skill-a@1.0.0": {SkillID: "test.skill-a", SkillVersion: "1.0.0", Status: "approved", CapabilityStatus: "evaluated_for_profiles", Endpoint: adapter.URL, Enabled: true},
+		"test.skill-b@1.0.0": {SkillID: "test.skill-b", SkillVersion: "1.0.0", Status: "approved", CapabilityStatus: "evaluated_for_profiles", Endpoint: adapter.URL, Enabled: true},
+	}
+	roles := registry.RoleRegistry{Entries: map[string]registry.RoleRegistryEntry{
+		"test-role-a": {
+			RoleID: "test-role-a", Enabled: true, Status: "approved", WriteScope: []string{"src/backend/**"},
+			Skills: []registry.RoleSkill{{SkillID: "test.skill-a"}},
+		},
+		"test-role-b": {
+			RoleID: "test-role-b", Enabled: true, Status: "approved", WriteScope: []string{"src/backend/**"},
+			Skills: []registry.RoleSkill{{SkillID: "test.skill-b"}},
+		},
+	}}
+	e := NewWithRoleRegistry(log, skillRegistry, roles, 2, 10*time.Millisecond, true)
+	req := baseRequest(adapter.URL)
+	req.Plan.DependencyEdges = []model.DependencyEdge{}
+	req.WorkPackages[0].WriteSet = []string{"src/backend/a.go"}
+	req.WorkPackages[1].WriteSet = []string{"src/backend/b.go"}
+	run, err := e.CreateRun(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	e.Start(ctx)
+	select {
+	case <-started:
+	case <-time.After(time.Second):
+		t.Fatal("first role-scoped WorkPackage did not start")
+	}
+	select {
+	case second := <-started:
+		t.Fatalf("overlapping role scope started concurrently at %s", second)
+	case <-time.After(150 * time.Millisecond):
+	}
+	release <- struct{}{}
+	select {
+	case <-started:
+	case <-time.After(time.Second):
+		t.Fatal("second role-scoped WorkPackage did not start after the first completed")
+	}
+	release <- struct{}{}
+
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		current, _ := e.GetRun(run.WorkflowRunID)
+		if current.Status == "completed" {
+			mu.Lock()
+			gotMaxActive := maxActive
+			mu.Unlock()
+			if gotMaxActive != 1 {
+				t.Fatalf("maximum concurrent role-scoped adapters = %d, want 1", gotMaxActive)
+			}
+			return
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	current, _ := e.GetRun(run.WorkflowRunID)
+	t.Fatalf("run did not complete: %s", current.Status)
 }
