@@ -12,7 +12,7 @@
   "index_path": "roles/system-integrator/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/system-integrator/skills/integration-resilience-and-retries/SKILL.md",
-  "skill_sha256": "2c8094731fe153b65a0ab2f1f1fd96e8ddb01a26a089df4acbbe0e116cfb83da",
+  "skill_sha256": "b858a3d76c740b63fd0e6fe69beeaab4e4b9ef8b21829641d890dc6d5739e6c3",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -982,8 +982,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1120,8 +1120,8 @@
     },
     {
       "path": "roles/system-integrator/skills/adapters-and-protocol-bridges/SKILL.md",
-      "sha256": "f0afc4282f6dc909d657dff5170aaaf0bb040d96cc5a477f4dd8ac01153b89be",
-      "size_bytes": 3789,
+      "sha256": "72a7a9cba10d8f3c5985accb4c20f211f48ea706b7f4099a14fca3afc6de4343",
+      "size_bytes": 9895,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1138,8 +1138,8 @@
     },
     {
       "path": "roles/system-integrator/skills/e2e-flow-composition/SKILL.md",
-      "sha256": "26ef60bddacd3d34c1d2006156dc40b417c622aa4196217d98021d2f9da9fe18",
-      "size_bytes": 3616,
+      "sha256": "67358f5ebf66e5e02b84da9550283e75c5fa62cd1f0c53b8f8692fcdadcddaef",
+      "size_bytes": 9822,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1156,8 +1156,8 @@
     },
     {
       "path": "roles/system-integrator/skills/integration-resilience-and-retries/SKILL.md",
-      "sha256": "2c8094731fe153b65a0ab2f1f1fd96e8ddb01a26a089df4acbbe0e116cfb83da",
-      "size_bytes": 3783,
+      "sha256": "b858a3d76c740b63fd0e6fe69beeaab4e4b9ef8b21829641d890dc6d5739e6c3",
+      "size_bytes": 9851,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1174,8 +1174,8 @@
     },
     {
       "path": "roles/system-integrator/skills/integration-verification/SKILL.md",
-      "sha256": "bfde8ab92c4ece3e491edbfe71840e74f42461e3b19db2b69726f95f950ac7ff",
-      "size_bytes": 3662,
+      "sha256": "ce60dbce93344062cfa84d8d3394525e5a21bc7550010ab1014d31670170f9ce",
+      "size_bytes": 9850,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1309,7 +1309,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.768549+00:00",
+  "generated_at": "2026-12-23T20:20:16.030910+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

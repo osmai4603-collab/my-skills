@@ -1,4 +1,7 @@
 # Exclusively owned role outputs for software-construction.role.ux-ui-designer.
+# Detailed per-skill outputs (aligned with skills/_index.yaml). DesignArtifact@1.0.0
+# is the role-level aggregate contract used in interaction matrices; the concrete
+# owned sub-artifacts below are the authoritative delivery outputs.
 role_id: "software-construction.role.ux-ui-designer"
 produces:
   - artifact_id: "DesignArtifact"
@@ -8,7 +11,7 @@ produces:
     lifecycle_status: "Draft"
     primary_owner: "ux-ui-designer"
     minimum_evidence:
-      - "UX/UI specification, journey/IA, interaction and state models, design-system and accessibility guidance, frontend handoff."
+      - "Role-level aggregate design package referencing the concrete owned sub-artifacts below."
       - "Source identifiers, profile resolution, and applicable validation results are recorded."
     downstream_consumers:
       - "frontend-engineer"
@@ -16,3 +19,99 @@ produces:
       - "QG-1"
       - "QG-2"
       - "QG-3"
+  - artifact_id: "JourneyMap"
+    version: "1.0.0"
+    path: "artifacts/journeymap/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "User journeys with actors, goals, steps, pain points, and traceability to requirements."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"
+  - artifact_id: "InformationArchitectureSpecification"
+    version: "1.0.0"
+    path: "artifacts/informationarchitecturespecification/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "IA structure, navigation model, and content grouping traced to journeys/requirements."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"
+  - artifact_id: "InteractionSpecification"
+    version: "1.0.0"
+    path: "artifacts/interactionspecification/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "Interaction patterns, controls, and behavior rules per screen/state."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"
+  - artifact_id: "StateMatrix"
+    version: "1.0.0"
+    path: "artifacts/statematrix/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "UI states, transitions, empty/error/loading/edge cases, and acceptance conditions."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"
+  - artifact_id: "DesignSystemSpecification"
+    version: "1.0.0"
+    path: "artifacts/designsystemspecification/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "Design tokens, components, variants, and usage constraints."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"
+  - artifact_id: "AccessibilityDesignRecord"
+    version: "1.0.0"
+    path: "artifacts/accessibilitydesignrecord/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "Accessibility intent, criteria mapping, and design-time checks (no untested conformance claim)."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"
+  - artifact_id: "FrontendHandoff"
+    version: "1.0.0"
+    path: "artifacts/frontendhandoff/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "Implementation-ready handoff package with assets/spec references and open questions."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"
+  - artifact_id: "FidelityReviewRecord"
+    version: "1.0.0"
+    path: "artifacts/fidelityreviewrecord/"
+    schema: "../../contracts/json-schema/design-artifact.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "ux-ui-designer"
+    minimum_evidence:
+      - "Design-vs-implementation fidelity review with deviations, severity, and disposition."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "frontend-engineer"
+      - "quality-engineer"

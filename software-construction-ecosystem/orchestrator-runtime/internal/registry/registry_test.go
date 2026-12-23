@@ -68,6 +68,29 @@ func TestLoadRoleRegistryIncludesAllSixteenRolesAndTheirSkills(t *testing.T) {
 	}
 }
 
+func TestAllStandardArchetypesAccepted(t *testing.T) {
+	// All 8 archetypes defined by SKL-STD-001 v1.2.0 §2.3 must be accepted.
+	standard := []string{
+		"Design / Specification",
+		"Construction / Implementation",
+		"Audit / Evaluation",
+		"Orchestration / Workflow",
+		"Diagnostic / Troubleshooting",
+		"Transformation / Migration",
+		"Advisory / Research",
+		"Authoring / Generation",
+	}
+	for _, a := range standard {
+		if _, ok := archetypes[a]; !ok {
+			t.Errorf("standard archetype %q (SKL-STD-001 §2.3) is not accepted by registry", a)
+		}
+	}
+	// sanity: a non-standard value must not be accepted
+	if _, ok := archetypes["Code Generation / Tooling"]; ok {
+		t.Error("non-standard archetype should not be accepted")
+	}
+}
+
 func TestParseRoleRegistryRejectsMalformedOrUnsafeData(t *testing.T) {
 	registryPath, rolesRoot := repositoryPaths(t)
 	data, err := os.ReadFile(registryPath)

@@ -12,7 +12,7 @@
   "index_path": "roles/migration-evolution-engineer/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
-  "skill_sha256": "f8a5f11a37c4727193eef94916f1e50e8cea17cae37efffe9e5bd72ed8e3883d",
+  "skill_sha256": "8765de792473a0fbad8d184d003d46053b681030556d4a3069a0e45d74c39f2b",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -977,8 +977,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1115,8 +1115,8 @@
     },
     {
       "path": "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
-      "sha256": "2457ba511636a39f23b7de244d00a61c594731068f4c935828223cd68043ebc4",
-      "size_bytes": 4230,
+      "sha256": "4e42cc172a8264ae842b70e8dff1885d95bb704aa44a8639d6dd19bb5e8aa1bb",
+      "size_bytes": 9465,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1133,8 +1133,8 @@
     },
     {
       "path": "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
-      "sha256": "f8a5f11a37c4727193eef94916f1e50e8cea17cae37efffe9e5bd72ed8e3883d",
-      "size_bytes": 4171,
+      "sha256": "8765de792473a0fbad8d184d003d46053b681030556d4a3069a0e45d74c39f2b",
+      "size_bytes": 9370,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1151,8 +1151,8 @@
     },
     {
       "path": "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
-      "sha256": "c245c52f91877f1af507f98072f8a3c5306398c5bb5ff85894f06688a9756e72",
-      "size_bytes": 4242,
+      "sha256": "e1046ce9a913f27c39bfb5933422e06636d3f4854d21beeea7a2cf09d50b74ef",
+      "size_bytes": 9456,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1169,8 +1169,8 @@
     },
     {
       "path": "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/SKILL.md",
-      "sha256": "03434243e796417ef4453d8e71a39f90552d205c19bc911b2723310002526a44",
-      "size_bytes": 4194,
+      "sha256": "12026770c8a3285741c6eabd73a5184a57135202e2c4fd26758887b1021f5e72",
+      "size_bytes": 9407,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1304,7 +1304,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.636042+00:00",
+  "generated_at": "2026-12-23T20:20:15.815886+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

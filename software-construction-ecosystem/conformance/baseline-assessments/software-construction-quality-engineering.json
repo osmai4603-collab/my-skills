@@ -5,14 +5,14 @@
   "skill_name": "quality-engineering",
   "skill_version": "0.1.0",
   "inventory_class": "LEGACY_COMPATIBILITY",
-  "primary_archetype": "Verification / Evaluation",
+  "primary_archetype": "Audit / Evaluation",
   "standard_archetype_candidate": "Audit / Evaluation",
-  "archetype_alignment": "NEEDS_OWNER_REVIEW",
+  "archetype_alignment": "MATCH",
   "identity_source": "legacy package identifier normalized from SKILL.md / runtime registry / directory",
   "index_path": "skills/DEPRECATION_INDEX.md",
   "identity_consistency": "PRESENT",
   "skill_file": "skills/quality-engineering/SKILL.md",
-  "skill_sha256": "bbdd74e0fb3c6749dd01478571f3316bb7173ee3cf3aec6db4383ee2388cf1f3",
+  "skill_sha256": "9de0159031f5e8ca47208b293f6968132e7b15a0a9e4d88bce158d0c191f71d1",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -976,8 +976,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1006,8 +1006,8 @@
     },
     {
       "path": "skills/quality-engineering/SKILL.md",
-      "sha256": "bbdd74e0fb3c6749dd01478571f3316bb7173ee3cf3aec6db4383ee2388cf1f3",
-      "size_bytes": 11967,
+      "sha256": "9de0159031f5e8ca47208b293f6968132e7b15a0a9e4d88bce158d0c191f71d1",
+      "size_bytes": 11960,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1261,7 +1261,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.415481+00:00",
+  "generated_at": "2026-12-23T20:20:15.434933+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

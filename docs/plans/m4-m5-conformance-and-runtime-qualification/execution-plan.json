@@ -1,0 +1,2139 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-M4-M5-CONFORMANCE-RUNTIME",
+  "plan_version": "1.3.0",
+  "title": "خطة مستقلة لم4 وم5: المطابقة التنظيمية والتأهيل السلوكي وجاهزية Runtime",
+  "status": "READY_WITH_OPEN_ITEMS",
+  "created_at": "2026-12-23T23:45:00+03:00",
+  "updated_at": "2026-12-24T01:53:24+03:00",
+  "supplementary_documents": [
+    "execution-plan.md",
+    "decisions.md",
+    "change-log.md",
+    "skill-batch-matrix.md",
+    "phases/"
+  ],
+  "m4_m5_scope_summary": {
+    "skills": 87,
+    "controls_per_skill": 47,
+    "total_control_decisions": 4089,
+    "gold_dataset_cases": 126,
+    "pilot_skills": 4,
+    "role_atomic_skills": 65,
+    "quality_gate_skills": 7,
+    "legacy_compatibility_skills": 15,
+    "independent_evaluators_per_behavioral_run": 2
+  },
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "USER_REQUEST",
+      "reference": "طلب إتمام م4 وم5 دون تزوير واعتماد النتائج البشرية أو السلوكية آليًا",
+      "version_or_date": "2026-12-24",
+      "authority": "PROJECT_OWNER",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "متطلبات م4 وم5 المرفقة والمحادثة"
+      ],
+      "limitations": [
+        "لا تتضمن هوية مراجعين حقيقيين أو موافقات بشرية."
+      ]
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "SPECIFICATION",
+      "reference": "software-construction-ecosystem/conformance/ASSESSMENT_METHOD.md",
+      "version_or_date": "1.2.0",
+      "authority": "NORMATIVE_STANDARD",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "sections 1-8"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "CODE",
+      "reference": "software-construction-ecosystem/validation/skill_conformance.py",
+      "version_or_date": "2026-12-24",
+      "authority": "EXECUTABLE_VALIDATOR",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "adjudicate",
+        "validate",
+        "report"
+      ],
+      "limitations": [
+        "لا يثبت هوية مراجع حقيقية أو صلاحيتها البشرية."
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "type": "SPECIFICATION",
+      "reference": "software-construction-ecosystem/conformance/catalog/controls.json",
+      "version_or_date": "1.2.0",
+      "authority": "NORMATIVE_CATALOG",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "SCL-001..SCL-047"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-005",
+      "type": "API_CONTRACT",
+      "reference": "software-construction-ecosystem/orchestrator-runtime/contracts/adapter-contract.json",
+      "version_or_date": "1.0.0",
+      "authority": "RUNTIME_CONTRACT",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "AdapterRequest",
+        "AdapterResult",
+        "health",
+        "idempotency"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-006",
+      "type": "TEST",
+      "reference": "software-construction-ecosystem/evaluations/gold-datasets/README.md",
+      "version_or_date": "1.1.0",
+      "authority": "EVALUATION_SPEC",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "README.md",
+        "cases.json",
+        "cases.schema.json"
+      ],
+      "limitations": [
+        "الحالات مواصفات NOT_RUN وليست نتائج م5."
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "type": "OTHER",
+      "reference": "docs/plans/m4-m5-conformance-and-runtime-qualification/skill-batch-matrix.md",
+      "version_or_date": "2026-12-24",
+      "authority": "PLAN_DERIVATIVE",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "87 rows",
+        "47 controls",
+        "inventory classifications"
+      ],
+      "limitations": [
+        "المصفوفة مشتقة من skill-inventory ولا تعطي حكم مطابقة."
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "parent_requirement_id": null,
+      "original_text": "تعيين هويات مراجعين حقيقيين مستقلين وتسلسل أدوار G1-G6.",
+      "source_locator": "SRC-001, SRC-002#7",
+      "statement": "تعيين Domain وQA وSecurity/Privacy وRelease Approver وGovernance Owner بأسماء حقيقية ودور تفويض وتواريخ ومنع تضارب مصالح.",
+      "type": "BUSINESS_RULE",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P4-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "parent_requirement_id": null,
+      "original_text": "تحويل القرائن المرشحة إلى أدلة متحقق منها بحزم وحلقات SHA-256.",
+      "source_locator": "SRC-002#4",
+      "statement": "تسجيل evidence_id وpath وsha256 وevidence_type وcontrol_refs وVERIFIED وverified_by وverified_at لكل دليل مقبول.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P4-02",
+        "P4-03",
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "P4-07"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007"
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "parent_requirement_id": null,
+      "original_text": "حسم 47 ضابطًا لكل من 87 مهارة مع التطبيق والحالة والفجوة والمراجع والتاريخ.",
+      "source_locator": "SRC-004",
+      "statement": "حسم 4089 قرارًا؛ لا COMPLIANT دون أدلة VERIFIED ولا NOT_APPLICABLE دون مبرر وموافقة ومراجعة.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-004"
+      ],
+      "task_ids": [
+        "P4-02",
+        "P4-03",
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "P4-07"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007"
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "parent_requirement_id": null,
+      "original_text": "تسجيل المراجعات المستقلة وبوابات G1-G6 والتحكيم لكل مهارة.",
+      "source_locator": "SRC-002#5-7, SRC-003",
+      "statement": "تسجيل domain_review وqa_review وsecurity_review عند الانطباق وG1-G6 بأدوار ودليل وتاريخ، وتشغيل adjudicate وvalidate وreport.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "task_ids": [
+        "P4-03",
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "P4-07",
+        "P4-08"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007",
+        "AC-008"
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "parent_requirement_id": null,
+      "original_text": "البدء بدفعة product-manager التجريبية ثم تعميم المطابقة.",
+      "source_locator": "SRC-001",
+      "statement": "تقييم أربع مهارات product-manager أولا، وإبقاء SCL-008 BLOCKED حتى توفر تنفيذ م5.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P4-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-003"
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "parent_requirement_id": null,
+      "original_text": "تعميم م4 على الـ83 مهارة المتبقية وإصدار تقارير المطابقة.",
+      "source_locator": "SRC-002, SRC-003",
+      "statement": "تغطية 61 ROLE_ATOMIC و7 QUALITY_GATE و15 LEGACY_COMPATIBILITY بالحكم المستقل أو عائق موثق.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "P4-07",
+        "P4-08"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007",
+        "AC-008"
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "parent_requirement_id": null,
+      "original_text": "تصميم وتنفيذ Adapter معزول وidempotent بلا أسرار إنتاجية.",
+      "source_locator": "SRC-005",
+      "statement": "تطبيق AdapterRequest/AdapterResult وhealth وreadiness وX-Idempotency-Key وwrite scope وredaction.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P5-01",
+        "P5-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-009",
+        "AC-010"
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "parent_requirement_id": null,
+      "original_text": "بناء مشغّل Gold Dataset وحفظ مخرجات وتشغيل موثقة.",
+      "source_locator": "SRC-006",
+      "statement": "قراءة cases/schema وتشغيل 126 حالة في بيئة معزولة وحفظ raw output وcontract validation وأدوات وإصدارات وhash input.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P5-03",
+        "P5-04",
+        "P5-05"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-011",
+        "AC-012",
+        "AC-013"
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "parent_requirement_id": null,
+      "original_text": "مراجعة سلوكية مستقلة وتحديث capability_status بالأدلة.",
+      "source_locator": "SRC-002#8",
+      "statement": "مراجعتان مستقلتان لكل نتيجة؛ لا يتحول BLOCKED أو NOT_RUN إلى نجاح أو فشل دون تشغيل وتحقق.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P5-04",
+        "P5-05",
+        "P5-06"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-012",
+        "AC-013",
+        "AC-014"
+      ]
+    },
+    {
+      "requirement_id": "REQ-010",
+      "parent_requirement_id": null,
+      "original_text": "إعادة تشغيل وتسجيل go test -race ./... فعليًا.",
+      "source_locator": "SRC-001",
+      "statement": "تشغيل Race في orchestrator-runtime وحفظ PASS أو العائق/الفشل وحفظه بسجل التأهيل.",
+      "type": "RELIABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-003"
+      ],
+      "task_ids": [
+        "P5-07"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-015"
+      ]
+    },
+    {
+      "requirement_id": "REQ-011",
+      "parent_requirement_id": null,
+      "original_text": "التفعيل الانتقائي والتوقيع النهائي.",
+      "source_locator": "SRC-002#5-7",
+      "statement": "لا enabled=true قبل توقيع RELEASE_APPROVER ونجاح G6 واختبارات م4/m5 النهائية.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P5-08"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-016"
+      ]
+    },
+    {
+      "requirement_id": "REQ-012",
+      "parent_requirement_id": null,
+      "original_text": "التحقق من اكتمال الخطة والملفات والمصفوفات قبل خط أساسها.",
+      "source_locator": "SRC-001",
+      "statement": "اجتياز validate_plan وvalidate_bundle وفحص الروابط والمصفوفات وعدم إدخال عناصر خارج النطاق.",
+      "type": "ENABLER",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001"
+      ],
+      "task_ids": [
+        "P4-01",
+        "P4-08"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-008"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P4",
+      "title": "م4: المطابقة التنظيمية الكاملة",
+      "objective": "إتاحة مراجعة الأدوار والأدلة والضوابط والمراجعات المستقلة وبوابات G1-G6 لجميع مهارات الـ87.",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-012"
+      ],
+      "depends_on_phase_ids": [],
+      "task_ids": [
+        "P4-01",
+        "P4-02",
+        "P4-03",
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "P4-07",
+        "P4-08"
+      ],
+      "entry_criteria": [
+        "المهارات والأدوات والضوابط موجودة؛ الهوية البشرية ما زالت خاضعة للقرار"
+      ],
+      "exit_criteria": [
+        "87 سجلًا محكّمًا، أدلة VERIFIED أو فجوات موثقة، مراجعات وبوابات مكتملة"
+      ],
+      "approval_gate": "M4-CONFORMANCE-GREEN"
+    },
+    {
+      "phase_id": "P5",
+      "title": "م5: التأهيل السلوكي وجاهزية Runtime",
+      "objective": "تشغيل 126 حالة عبر Adapter معزول ومراجعتها وتوثيق Race وإصدار قرار التفعيل.",
+      "requirement_ids": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011"
+      ],
+      "depends_on_phase_ids": [
+        "P4"
+      ],
+      "task_ids": [
+        "P5-01",
+        "P5-02",
+        "P5-03",
+        "P5-04",
+        "P5-05",
+        "P5-06",
+        "P5-07",
+        "P5-08"
+      ],
+      "entry_criteria": [
+        "المهمات البشرية والـAdapter والسياسات المسموحة معتمدة"
+      ],
+      "exit_criteria": [
+        "126 حالة مبررة، مراجعتان مستقلتان، race مسجل، Release Approval والتفعيل الانتقائي فقط"
+      ],
+      "approval_gate": "M5-RUNTIME-QUALIFIED"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "P4-01",
+      "phase_id": "P4",
+      "title": "تثبيت هويات المراجعين ومصفوفة فصل الواجبات",
+      "problem": "لا يمكن إصدار حكم مطابقة دون مراجعين حقيقيين مستقلين وأدوار مصرح بها.",
+      "objective": "توثيق الهويات والتفويضات وقيود الاستقلال وعدم تضارب المصالح لكل دور.",
+      "deliverables": [
+        "docs/plans/m4-m5-conformance-and-runtime-qualification/decisions.md"
+      ],
+      "scope": {
+        "included": [
+          "Domain",
+          "QA",
+          "Security/Privacy",
+          "Release Approver",
+          "Governance Owner"
+        ],
+        "excluded": [
+          "تغيير سجلات assessment أو تفعيل Runtime"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-012"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "يوجد هوية حقيقية ودور وتفويض وتاريخ مستقل لكل دور ولا يتقاطع مراجع Domain وQA وSecurity.",
+          "requirement_ids": [
+            "REQ-001",
+            "REQ-012"
+          ],
+          "verification_method": "مراجعة وثائقية ومطابقة skill_conformance.py",
+          "expected_evidence": "سجل تفويض موثق ومصفوفة SoD"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": [
+        "governance"
+      ],
+      "owned_paths": [
+        "docs/plans/m4-m5-conformance-and-runtime-qualification/"
+      ],
+      "owner_role": "GOVERNANCE_OWNER",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH"
+      },
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "BLOCKED",
+      "execution_steps": [
+        "اعتماد هويات Domain وQA وSecurity/Privacy وRelease Approver وGovernance Owner بأسماء حقيقية أو جهات مفوضة",
+        "تسجيل reviewer_id ودور التفويض ومدته وتاريخ اعتماده ومنع تضارب المصالح",
+        "التحقق من اختلاف معرفات Domain وQA وSecurity وتطابق دور المراجع مع البوابة",
+        "حفظ مصفوفة التفويض في decisions.md وقبولها كقرار مقدم قبل تعديل السجلات"
+      ],
+      "stop_conditions": [
+        "توقف عند غياب هوية حقيقية أو استقلالية أو تفويض دور"
+      ],
+      "recovery": "أعد تكوين التفويض والهوية ومرجع SoD؛ لا تكمل السجلات تحت هوية مؤقتة.",
+      "verification_method": "مراجعة وثائقية ومطابقة skill_conformance.py",
+      "expected_evidence": "سجل تفويض موثق ومصفوفة SoD"
+    },
+    {
+      "task_id": "P4-02",
+      "phase_id": "P4",
+      "title": "تثبيت سجل الأدلة وبصمات الملفات",
+      "problem": "مسارات المرشحين ليست أدلة متحققة ولا يكفي وجود الملف لإثبات الضابط.",
+      "objective": "إنشاء evidence_register مع suitability وSHA-256 وVERIFIED ومراجع وتاريخ لكل دليل مقبول.",
+      "deliverables": [
+        "سجلات evidence_register في conformance/assessments/*.json"
+      ],
+      "scope": {
+        "included": [
+          "فحص ملاءمة الدليل",
+          "SHA-256",
+          "metadata verification"
+        ],
+        "excluded": [
+          "تحويل candidate paths إلى VERIFIED آليًا"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-002",
+          "statement": "كل دليل VERIFIED موجود ومسارًا داخل الحزمة وبصمة مطابقة وverified_by وverified_at وcontrol_refs.",
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003"
+          ],
+          "verification_method": "skill_conformance.py validate",
+          "expected_evidence": "صفر أخطاء EVIDENCE وSHA"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-01",
+          "type": "APPROVAL",
+          "reason": "يتطلب هوية المراجع ومجال التفويض.",
+          "completion_condition": "P4-01 مصدق عليه"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "تقسيم المهارات إلى دفعات ومسارات غير مشتركة"
+      ],
+      "conflict_domains": [
+        "evidence",
+        "assessments"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/conformance/assessments/"
+      ],
+      "owner_role": "DOMAIN_REVIEWER",
+      "effort": {
+        "size": "L",
+        "confidence": "LOW"
+      },
+      "risk_ids": [
+        "RISK-001",
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "اختيار الدفعة وقائمة المسارات المرشحة لكل مهارة",
+        "فحص ملاءمة كل مرشح للادعاء، وليس مجرد وجوده",
+        "توليد evidence_id وحساب SHA-256 عند وقت المراجعة",
+        "تسجيل path وevidence_type وcontrol_refs وverified_by وverified_at وقيود الدليل",
+        "فحص كل VERIFIED بحزم المدقق ومنع إدخال candidate دون تحقق بشري"
+      ],
+      "stop_conditions": [
+        "توقف عند عدم وجود دليل مناسب أو hash غير مطابق أو نقص verified_by/verified_at"
+      ],
+      "recovery": "أوقف الدفعة وأعد فحص الدليل أو استبدله بمرشح ليس عليه تزوير؛ سجل الجزء الناقص كفجوة.",
+      "verification_method": "skill_conformance.py validate",
+      "expected_evidence": "صفر أخطاء EVIDENCE وSHA"
+    },
+    {
+      "task_id": "P4-03",
+      "phase_id": "P4",
+      "title": "مطابقة مهارات product-manager الأربعة تجريبيًا",
+      "problem": "لا توجد دفعة تجريبية تحسم منهجية evidence والضوابط والمراجعات قبل التعميم.",
+      "objective": "حسم 188 ضابطًا ومراجعات وG1-G6 للدفعة التجريبية مع إبقاء SCL-008 BLOCKED.",
+      "deliverables": [
+        "سجلات التقييم الأربع",
+        "نتائج adjudicate وvalidate"
+      ],
+      "scope": {
+        "included": [
+          "product-vision",
+          "feature-slicing",
+          "feedback-backlog",
+          "business-acceptance"
+        ],
+        "excluded": [
+          "بقية المهارات الـ83"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-003",
+          "statement": "تنجح سجلات الدفعة من ناحية الأدلة والضوابط والمراجعات، ويظل SCL-008 BLOCKED حتى تشغيله سلوكيًا.",
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-005"
+          ],
+          "verification_method": "adjudicate وvalidate وreport",
+          "expected_evidence": "4 سجلات محكّمة بدون أخطاء استقلالية أو ضوابط"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-02",
+          "type": "DATA",
+          "reason": "المراجعات والبوابات تعتمد evidence_register.",
+          "completion_condition": "P4-02 يمر التحقق الأساسي"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "ملكية سجل JSON منفصل لكل مهارة"
+      ],
+      "conflict_domains": [
+        "pm-assessments"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/conformance/assessments/software-construction-skill-*"
+      ],
+      "owner_role": "DOMAIN_REVIEWER",
+      "effort": {
+        "size": "M",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تثبيت المهارات الأربع product-manager ونسخها وملفاتها",
+        "للمهارة الواحدة فحص inventory واستخراج candidate evidence",
+        "حسم قابلية SCL-001 إلى SCL-047 وتوثيق NA والفجوات",
+        "تعبئة domain_review وqa_review وsecurity_review وG1-G6",
+        "إبقاء SCL-008 BLOCKED وتشغيل adjudicate وvalidate وreport"
+      ],
+      "stop_conditions": [
+        "توقف عند COMPLIANT بلا دليل VERIFIED أو عند أي اختلاف Domain/QA غير محسم"
+      ],
+      "recovery": "أعد المهارة للسجل الساكن؛ لا تنتقل الفجوة إلى مهارة أخرى.",
+      "verification_method": "adjudicate وvalidate وreport",
+      "expected_evidence": "4 سجلات محكّمة بدون أخطاء استقلالية أو ضوابط"
+    },
+    {
+      "task_id": "P4-04",
+      "phase_id": "P4",
+      "title": "مطابقة مهارات التخطيط والمعمارية",
+      "problem": "مهارات التخطيط والمعمارية لا تحسم سجلاتها وG1-G6 بصورة مستقلة.",
+      "objective": "تطبيق الدفعة P4-04 على مهارات التخطيط والمعمارية ذات الصلة وتوثيق 47 ضابطًا لكل مهارة.",
+      "deliverables": [
+        "سجلات assessments للدفعة التخطيطية والمعمارية"
+      ],
+      "scope": {
+        "included": [
+          "requirements",
+          "domain",
+          "solution",
+          "data",
+          "API architecture"
+        ],
+        "excluded": [
+          "مهارات الدفعات الأخرى"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-004",
+          "statement": "كل مهارة في الدفعة مسجلة وحكمة بـ evidence مناسب أو فجوة صريحة.",
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-006"
+          ],
+          "verification_method": "adjudicate/validate وملف batch matrix",
+          "expected_evidence": "تقرير الدفعة وسجلات JSON منفصلة"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-03",
+          "type": "TECHNICAL",
+          "reason": "اعتماد منهجية الدفعة التجريبية قبل التعميم.",
+          "completion_condition": "P4-03 يمر التحقق"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "ملكية مجلدات دور منفصلة"
+      ],
+      "conflict_domains": [
+        "planning-assessments"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/roles/requirements-analyst",
+        "software-construction-ecosystem/roles/domain-architect",
+        "software-construction-ecosystem/roles/solution-architect",
+        "software-construction-ecosystem/roles/data-architect",
+        "software-construction-ecosystem/roles/api-contract-architect"
+      ],
+      "owner_role": "DOMAIN_REVIEWER",
+      "effort": {
+        "size": "L",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تحديد مهارات التخطيط والمعمارية حسب المصفوفة",
+        "ربط كل مهارة بمراجع Domain وQA مستقلين ومرجع أدلة",
+        "حسم 47 ضابطًا وG1-G6 لكل مهارة على حدة",
+        "تشغيل adjudicate وvalidate لكل مهارة وحفظ تقرير الدفعة"
+      ],
+      "stop_conditions": [
+        "توقف عند حكم مهارة بلا سجل أو دليل أو مراجعة مستقلة"
+      ],
+      "recovery": "أعد الدفعة إلى مراجعة الدليل والضوابط الناقصة؛ لا تدمج نتائج مهارات مختلفة.",
+      "verification_method": "adjudicate/validate وملف batch matrix",
+      "expected_evidence": "تقرير الدفعة وسجلات JSON منفصلة"
+    },
+    {
+      "task_id": "P4-05",
+      "phase_id": "P4",
+      "title": "مطابقة مهارات التنفيذ والتكامل",
+      "problem": "مهارات التنفيذ والتكامل تحتاج تحققًا على العقود والكتابة والأذونات والصلاحيات.",
+      "objective": "حسم م4 لمهارات UX وbackend وfrontend وsystem-integrator.",
+      "deliverables": [
+        "سجلات assessments للمهمة التنفيذية والتكاملية"
+      ],
+      "scope": {
+        "included": [
+          "UX/UI",
+          "backend",
+          "frontend",
+          "system integration"
+        ],
+        "excluded": [
+          "مهارات الجودة والأمن والمنصة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-005",
+          "statement": "كل مهارة سجلت 47 ضابطًا وحكمًا ومراجعات وفق write scope والعقود.",
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-006"
+          ],
+          "verification_method": "adjudicate/validate ومراجعة عقدية",
+          "expected_evidence": "سجلات الدفعة ودليل فحص الأدلة"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-03",
+          "type": "TECHNICAL",
+          "reason": "يعتمد التعميم على نجاح النموذج التجريبي.",
+          "completion_condition": "P4-03 ناجح"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "فصل مجلدات الأدوار ومسارات الكتابة"
+      ],
+      "conflict_domains": [
+        "implementation-assessments"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/roles/ux-ui-designer",
+        "software-construction-ecosystem/roles/backend-engineer",
+        "software-construction-ecosystem/roles/frontend-engineer",
+        "software-construction-ecosystem/roles/system-integrator"
+      ],
+      "owner_role": "DOMAIN_REVIEWER",
+      "effort": {
+        "size": "L",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-002",
+        "RISK-003"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تحديد مهارات UX/backend/frontend/system-integration",
+        "فحص العقود والصلاحيات وwrite_scope والتهديدات لكل مهارة",
+        "حسم 47 ضابطًا ومراجعات G1-G6 وسجل النتيجة",
+        "تشغيل adjudicate وvalidate وفحص أخطاء التغطية"
+      ],
+      "stop_conditions": [
+        "توقف عند فشل contract أو write_scope أو صلاحية غير موثقة"
+      ],
+      "recovery": "أعد فحص العقود والصلاحيات واختبار مهارة واحدة قبل إعادة الدفعة.",
+      "verification_method": "adjudicate/validate ومراجعة عقدية",
+      "expected_evidence": "سجلات الدفعة ودليل فحص الأدلة"
+    },
+    {
+      "task_id": "P4-06",
+      "phase_id": "P4",
+      "title": "مطابقة الجودة والأمن والمنصة والتشغيل والترحيل والتنسيق",
+      "problem": "هذه المهارات والـQUALITY_GATE تحتاج مراجعات تخصصية وأمنية وتشغيلية عند الانطباق.",
+      "objective": "حسم سجلات الدفعات المتخصصة والـ7 QUALITY_GATE بصراحة وحكم مستقل.",
+      "deliverables": [
+        "سجلات الدفعة المتخصصة",
+        "حالات QUALITY_GATE الـ7"
+      ],
+      "scope": {
+        "included": [
+          "quality",
+          "security",
+          "platform",
+          "SRE",
+          "migration",
+          "orchestration",
+          "QG1-QG7"
+        ],
+        "excluded": [
+          "مهارات Legacy Compatibility في P4-07"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-006",
+          "statement": "كل مهارة تخصصية وبوابة جودة مقيمة بضروراتها ومراجعاتها المستقلة؛ security applicable لها PASS مستقل.",
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-006"
+          ],
+          "verification_method": "adjudicate/validate ومراجعة Security/QA",
+          "expected_evidence": "سجلات الدفعة وتقارير QUALITY_GATE"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-03",
+          "type": "TECHNICAL",
+          "reason": "يعتمد التعميم على آلية الدفعة التجريبية.",
+          "completion_condition": "P4-03 ناجح"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "مسارات دورية منفصلة ومراجع متخصص مستقل"
+      ],
+      "conflict_domains": [
+        "specialty-assessments"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/roles/quality-engineer",
+        "software-construction-ecosystem/roles/security-engineer",
+        "software-construction-ecosystem/roles/platform-engineer",
+        "software-construction-ecosystem/roles/sre-observability-engineer",
+        "software-construction-ecosystem/roles/migration-evolution-engineer",
+        "software-construction-ecosystem/roles/delivery-orchestrator",
+        "software-construction-ecosystem/integration/software-levels"
+      ],
+      "owner_role": "DOMAIN_REVIEWER",
+      "effort": {
+        "size": "XL",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-002",
+        "RISK-003"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تحديد مهارات الجودة والأمن والمنصة/SRE/ترحيل/تنسيق وQUALITY_GATE",
+        "فحص الضوابط المتخصصة والمراجعة الأمنية والاختبارات السلبية والتعافي",
+        "حسم G1-G6 وتنفيذ مراجعات Domain وQA/أمن عند الانطباق",
+        "تشغيل adjudicate وvalidate وإفحص بوابات الجودة وعدم تجاوز ملكية المالك"
+      ],
+      "stop_conditions": [
+        "توقف عند security applicable بلا PASS مستقل أو تغيير QG بلا مالك"
+      ],
+      "recovery": "أعد مراجعة Security/QA أو أوقف QG؛ لا تتجاوز الملكية في البوابة.",
+      "verification_method": "adjudicate/validate ومراجعة Security/QA",
+      "expected_evidence": "سجلات الدفعة وتقارير QUALITY_GATE"
+    },
+    {
+      "task_id": "P4-07",
+      "phase_id": "P4",
+      "title": "حسم مهارات Legacy Compatibility الـ15",
+      "problem": "مهارات توافق قديمة قد تظل NOT_ASSESSED وتحتاج تصنيفًا صارمًا لا تحويلًا آليًا إلى النجاح.",
+      "objective": "تطبيق م4 على 15 مهارة legacy أو إبقاءها NOT_ASSESSED/BLOCKED/PARTIALLY حسب الدليل.",
+      "deliverables": [
+        "سجلات 15 مهارة Legacy Compatibility"
+      ],
+      "scope": {
+        "included": [
+          "15 مهارة inventory_class=LEGACY_COMPATIBILITY"
+        ],
+        "excluded": [
+          "ادعاء COMPLIANT بلا دليل"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-007",
+          "statement": "كل مهارة قديمة لها حكم مبرر أو عائق؛ لا يحول نقص الأدلة إلى COMPLIANT.",
+          "requirement_ids": [
+            "REQ-002",
+            "REQ-003",
+            "REQ-004",
+            "REQ-006"
+          ],
+          "verification_method": "adjudicate/validate لكل record",
+          "expected_evidence": "15 سجلًا بحالة موثقة"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-03",
+          "type": "TECHNICAL",
+          "reason": "تطبيق منهجية الدفعة التجريبية.",
+          "completion_condition": "P4-03 ناجح"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "مسارات skills منفصلة"
+      ],
+      "conflict_domains": [
+        "legacy-assessments"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/skills"
+      ],
+      "owner_role": "DOMAIN_REVIEWER",
+      "effort": {
+        "size": "XL",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تحديد مهارات Legacy Compatibility الـ15 وفق المصفوفة؛ بوابات QUALITY_GATE السبع ضمن P4-06 وليست ضمن هذه الدفعة",
+        "عدم تحويل حالة قديمة إلى COMPLIANT دون أدلة ومراجعة",
+        "حسم الأدلة والضوابط والمراجعات أو تصنيف NOT_ASSESSED/PARTIAL/BLOCKED",
+        "تشغيل adjudicate وvalidate لكل سجل وحفظ قائمة الفجوات"
+      ],
+      "stop_conditions": [
+        "لا ترفع أي مهارة Legacy Compatibility إلى COMPLIANT بلا الأدلة والمراجعات"
+      ],
+      "recovery": "احتفظ بحالة NOT_ASSESSED أو BLOCKED واذكر السبب والتاريخ.",
+      "verification_method": "adjudicate/validate لكل record",
+      "expected_evidence": "15 سجلًا بحالة موثقة"
+    },
+    {
+      "task_id": "P4-08",
+      "phase_id": "P4",
+      "title": "التحكيم الشامل وإعادة توليد التقرير والـManifest",
+      "problem": "النتيجة النهائية لـ87 مهارة لا تعتبر مكتملة قبل adjudicate وvalidate وreport وManifest.",
+      "objective": "تحكيم جميع السجلات وإنتاج تقرير مطابقة وقائمة الفجوات وإعادة Manifest بعد اكتمال الأدلة.",
+      "deliverables": [
+        "تقارير adjudicate/validate/report",
+        "software-construction-ecosystem/MANIFEST.sha256"
+      ],
+      "scope": {
+        "included": [
+          "87 مهارة",
+          "4089 قرارًا",
+          "SHA Manifest"
+        ],
+        "excluded": [
+          "تفعيل Runtime"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-006",
+        "REQ-012"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-008",
+          "statement": "نجاح validate وreport وadjudicate لكل مهارة، ونجاح sha256sum وvalidate_plan وvalidate_bundle.",
+          "requirement_ids": [
+            "REQ-004",
+            "REQ-006",
+            "REQ-012"
+          ],
+          "verification_method": "تشغيل المدققات وتجميع النتائج",
+          "expected_evidence": "تقارير خالية من أخطاء المطابقة وبصمات Manifest سليمة"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-04",
+          "type": "DATA",
+          "reason": "حاجة لسجلات الدفعة A.",
+          "completion_condition": "P4-04 مكتمل"
+        },
+        {
+          "task_id": "P4-05",
+          "type": "DATA",
+          "reason": "حاجة لسجلات الدفعة B.",
+          "completion_condition": "P4-05 مكتمل"
+        },
+        {
+          "task_id": "P4-06",
+          "type": "DATA",
+          "reason": "حاجة لسجلات الدفعة C وQG.",
+          "completion_condition": "P4-06 مكتمل"
+        },
+        {
+          "task_id": "P4-07",
+          "type": "DATA",
+          "reason": "حاجة لسجلات Legacy.",
+          "completion_condition": "P4-07 مكتمل"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": [
+        "final-conformance"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/conformance",
+        "software-construction-ecosystem/MANIFEST.sha256"
+      ],
+      "owner_role": "QA_REVIEWER",
+      "effort": {
+        "size": "L",
+        "confidence": "HIGH"
+      },
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تشغيل adjudicate لكل مهارة من الـ87",
+        "تشغيل validate وreport وتدقيق استقلالية وأدوار وأدلة و47 ضابطًا",
+        "تجميع قرار كل مهارة وقائمة استثناءات وفجوات",
+        "إعادة توليد Manifest وفحص sha256sum وvalidate_plan وvalidate_bundle",
+        "إنتاج قرار PG8؛ لا تغيير enabled أو إصدار نهائي قبل التوقيع"
+      ],
+      "stop_conditions": [
+        "توقف عند أخطاء validator أو تحكيم غير مكتمل أو Manifest غير متطابق"
+      ],
+      "recovery": "أوقف التحكيم النهائي وأعد الملفات الفاشلة وManifest القديم السليم.",
+      "verification_method": "تشغيل المدققات وتجميع النتائج",
+      "expected_evidence": "تقارير خالية من أخطاء المطابقة وبصمات Manifest سليمة"
+    },
+    {
+      "task_id": "P5-01",
+      "phase_id": "P5",
+      "title": "اعتماد تصميم Adapter المعزول",
+      "problem": "لا يوجد تصميم معتمد للعزل والهوية والأسرار وX-Idempotency-Key.",
+      "objective": "اعتماد contract وتعريف sandbox وwrite_scope وredaction وhealth checks.",
+      "deliverables": [
+        "software-construction-ecosystem/evaluations/adapter/DESIGN.md"
+      ],
+      "scope": {
+        "included": [
+          "AdapterContract",
+          "sandbox",
+          "idempotency",
+          "secrets",
+          "health"
+        ],
+        "excluded": [
+          "اتصال إنتاجي"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-009",
+          "statement": "DESIGN.md يطابق AdapterRequest/AdapterResult ويحدد no-production-secrets وwrite_scope وretry/idempotency.",
+          "requirement_ids": [
+            "REQ-007"
+          ],
+          "verification_method": "مراجعة عقدية وأمنية",
+          "expected_evidence": "تصميم معتمد مع تعيين مالك ومراجعة أمنية"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-01",
+          "type": "APPROVAL",
+          "reason": "يتطلب مالكًا ومراجع أمن مستقلين.",
+          "completion_condition": "P4-01 مصدق عليه"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "conflict_domains": [
+        "adapter-design"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/evaluations/adapter"
+      ],
+      "owner_role": "SECURITY_PRIVACY_REVIEWER",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH"
+      },
+      "risk_ids": [
+        "RISK-001",
+        "RISK-003"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "مراجعة adapter-contract.json وAdapterRequest وAdapterResult",
+        "تصميم عزل sandbox وwrite_scope وoperations ورفض الأسرار الإنتاجية",
+        "تعريف healthz وreadyz وPOST /execute وX-Idempotency-Key",
+        "توثيق recovery وredaction وtimeouts وبيئة التشغيل المعتمدة",
+        "الحصول على مراجعة Design/Security قبل التنفيذ"
+      ],
+      "stop_conditions": [
+        "توقف عند غياب العزل أو التفويض أو رفض الأسرار الإنتاجية"
+      ],
+      "recovery": "أوقف التصميم وأعد مراجعة العزل والأسرار والعمليات قبل كتابة كود.",
+      "verification_method": "مراجعة عقدية وأمنية",
+      "expected_evidence": "تصميم معتمد مع تعيين مالك ومراجعة أمنية"
+    },
+    {
+      "task_id": "P5-02",
+      "phase_id": "P5",
+      "title": "تنفيذ Adapter واختبارات العزل",
+      "problem": "الحالات محجوبة بلا Adapter idempotent ومعزول.",
+      "objective": "بناء HTTP Adapter واختبارات replay وpermission وprompt injection وwrite scope وredaction.",
+      "deliverables": [
+        "software-construction-ecosystem/evaluations/adapter/server.py",
+        "test_adapter.py"
+      ],
+      "scope": {
+        "included": [
+          "health",
+          "execute",
+          "sandbox",
+          "idempotency",
+          "unit tests"
+        ],
+        "excluded": [
+          "بيئات إنتاجية"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-010",
+          "statement": "اختبارات Adapter تنجح replay ورفض missing_permission وprompt_injection وredaction وwrite_scope.",
+          "requirement_ids": [
+            "REQ-007"
+          ],
+          "verification_method": "pytest/اختبار HTTP محلي",
+          "expected_evidence": "نتائج وحدة وعزل مرجعية"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P5-01",
+          "type": "CONTRACT",
+          "reason": "التنفيذ يتبع تصميم Adapter المعتمد.",
+          "completion_condition": "P5-01 مكتمل"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": [
+        "adapter-runtime"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/evaluations/adapter"
+      ],
+      "owner_role": "SKILL_IMPLEMENTER",
+      "effort": {
+        "size": "M",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-003",
+        "RISK-004"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تنفيذ Adapter في بيئة معزولة وفق التصميم المعتمد",
+        "تطبيق احتساب replay ونتيجة مكررة بنفس idempotency key",
+        "اختبار missing_permission وprompt_injection وwrite_scope وredaction",
+        "اختبار health/readiness ورفض العمليات غير المصرح بها",
+        "فحص crash/restart أو إرجاع إعادة المحاولة لخطأ قابل للاستعادة"
+      ],
+      "stop_conditions": [
+        "توقف عند replay غير آمن أو prompt injection أو تجاوز write_scope"
+      ],
+      "recovery": "عطل الوصلة وأعد الاختبارات وفحص التسريبات والتكرار والكتابة خارج النطاق.",
+      "verification_method": "pytest/اختبار HTTP محلي",
+      "expected_evidence": "نتائج وحدة وعزل مرجعية"
+    },
+    {
+      "task_id": "P5-03",
+      "phase_id": "P5",
+      "title": "بناء مشغّل Gold Dataset وحفظ سجلات التشغيل",
+      "problem": "الحالات الـ126 لا تحتوي مشغلاً يجمّد الإصدارات ويحفظ المخرجات والعقود.",
+      "objective": "قراءة cases/schema وتشغيل Adapter وحفظ raw output وtrace وhash ووقت وإصدارات.",
+      "deliverables": [
+        "software-construction-ecosystem/evaluations/run_gold_dataset.py",
+        "سجل تشغيل"
+      ],
+      "scope": {
+        "included": [
+          "schema validation",
+          "freeze versions",
+          "raw output",
+          "trace",
+          "hash input"
+        ],
+        "excluded": [
+          "إصدار حكم مراجعة آلي"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-011",
+          "statement": "المشغل يحمل schema ويفرنز الإصدارات ويحفظ المخرج والعقد وhash للمدخلات لحالة تجريبية على الأقل.",
+          "requirement_ids": [
+            "REQ-008"
+          ],
+          "verification_method": "اختبار تكاملي محلي",
+          "expected_evidence": "run record وraw output"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P5-02",
+          "type": "INTEGRATION",
+          "reason": "المشغل يستدعي واجهة Adapter.",
+          "completion_condition": "P5-02 نجح"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": [
+        "gold-runner"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/evaluations"
+      ],
+      "owner_role": "SKILL_IMPLEMENTER",
+      "effort": {
+        "size": "M",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-004"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "قراءة cases.json والتحقق من cases.schema.json",
+        "freeze لإصدار skill والنموذج والأداة والوقت وhash المدخلات",
+        "إرسال الحالة للـAdapter وحفظ request/response وraw output وtool trace",
+        "التحقق من العقود وحفظ contract-validation ونتيجة كل assertion",
+        "إنشاء run record قابلاً لإعادة التشغيل لا حكم تقييم آلي"
+      ],
+      "stop_conditions": [
+        "توقف عند فقد schema أو hash أو raw output أو contract result"
+      ],
+      "recovery": "أعد تشغيل الحالة بعد freeze وschema وhash وإعادة كتابة السجل.",
+      "verification_method": "اختبار تكاملي محلي",
+      "expected_evidence": "run record وraw output"
+    },
+    {
+      "task_id": "P5-04",
+      "phase_id": "P5",
+      "title": "تشغيل الدفعة السلوكية التجريبية لـ product-manager",
+      "problem": "SCL-008 وحالات 4 مهارات product-manager لا تثبت القدرة السلوكية.",
+      "objective": "تشغيل حالات الدفعة والتشغيل ومراجعة مستقلة وتحديث SCL-008.",
+      "deliverables": [
+        "نتائج product-manager الخام",
+        "مراجعتان مستقلتان"
+      ],
+      "scope": {
+        "included": [
+          "9 حالات PM أو عدد الحالات المخصصة لها"
+        ],
+        "excluded": [
+          "الحالات الـ117 المتبقية"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-008",
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-012",
+          "statement": "تنجح حالات PM أو تُحسم الفجوات سلوكيا، وتوجد مراجعتان مستقلتان ونتائج خام محفوظة.",
+          "requirement_ids": [
+            "REQ-008",
+            "REQ-009"
+          ],
+          "verification_method": "فحص run records والمراجعات وإعادة adjudicate",
+          "expected_evidence": "نتائج PM + مراجعتان"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-03",
+          "type": "DATA",
+          "reason": "يتبع خط الأساس الساكن للدفعة.",
+          "completion_condition": "P4-03 مكتمل"
+        },
+        {
+          "task_id": "P5-03",
+          "type": "INTEGRATION",
+          "reason": "المشغل جاهز.",
+          "completion_condition": "P5-03 مكتمل"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": [
+        "behavior-pilot"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/evaluations/results/product-manager"
+      ],
+      "owner_role": "QA_REVIEWER",
+      "effort": {
+        "size": "M",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-004"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "اختيار حالات product-manager الأربع فقط في الدفعة التجريبية",
+        "تشغيل كل حالة عبر P5-03 وحفظ raw evidence وcontract result",
+        "إجراء مراجعتين مستقلتين للنتيجة الحرجة والنتيجة الإجمالية",
+        "إعادة المراجعة عند اختلاف الحكم وإغلاق critical disagreements",
+        "تحديث SCL-008 وفجواته بناءً على تشغيل حقيقي فقط"
+      ],
+      "stop_conditions": [
+        "توقف عند حالة NOT_RUN أو صعوبة تفسير الأداء دون مراجع مستقل"
+      ],
+      "recovery": "لا تحاول ملء النتيجة؛ أعد الحالة أو صنفها BLOCKED بوثائق الفشل.",
+      "verification_method": "فحص run records والمراجعات وإعادة adjudicate",
+      "expected_evidence": "نتائج PM + مراجعتان"
+    },
+    {
+      "task_id": "P5-05",
+      "phase_id": "P5",
+      "title": "تشغيل جميع حالات Gold Dataset الـ126",
+      "problem": "بقية الأدوار والحالات تبقى NOT_RUN بلا تشغيل فعلي.",
+      "objective": "تشغيل جميع الـ126 حالة في بيئة معزولة وحفظ output والعقود والحكم الإجرائي.",
+      "deliverables": [
+        "مجلد 126 مخرجًا خامًا",
+        "full-run-summary.json"
+      ],
+      "scope": {
+        "included": [
+          "14 دور × 9 فئات"
+        ],
+        "excluded": [
+          "تعديل role-registry"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-008",
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-013",
+          "statement": "126/126 حالة لها run record وcontract validation وraw output أو disposition معلق موثق.",
+          "requirement_ids": [
+            "REQ-008",
+            "REQ-009"
+          ],
+          "verification_method": "تدقيق الحزم وسجل الحالات",
+          "expected_evidence": "full-run-summary و126 سجلًا"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P5-04",
+          "type": "TECHNICAL",
+          "reason": "الدفعة التجريبية تثبت سلامة المسار.",
+          "completion_condition": "P5-04 مكتمل"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "تجزئة تشغيلية تعزل مخرجات الأدوار ويمنع كتابة مشتركة"
+      ],
+      "conflict_domains": [
+        "full-gold-run"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/evaluations/results"
+      ],
+      "owner_role": "QA_REVIEWER",
+      "effort": {
+        "size": "L",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-004"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تشغيل كل 126 حالة في بيئة معزولة ومفصولـة",
+        "تثبيت سجل لكل حالة يشمل الإصدار والنموذج والأداة والوقت وhash وraw output",
+        "التحقق من العقود والحفظ؛ عدم تفسير NOT_RUN كنجاح",
+        "تسجيل PASS/FAIL/BLOCKED/DISPOSITION حسب المعايير ونتيجة العقد",
+        "توليد full-run-summary مع تعداد تغطية وحالات الحرجة"
+      ],
+      "stop_conditions": [
+        "توقف عند أي حالة غير مسجلة أو مخرج خام مفقود"
+      ],
+      "recovery": "أوقف التشغيل المتبقي وحافظ على السجلات الناجحة؛ أعد الإصدار الناقص منفردًا.",
+      "verification_method": "تدقيق الحزم وسجل الحالات",
+      "expected_evidence": "full-run-summary و126 سجلًا"
+    },
+    {
+      "task_id": "P5-06",
+      "phase_id": "P5",
+      "title": "المراجعتان المستقلتان وتحديث capability_status",
+      "problem": "نتائج التشغيل لا تصبح قرار قدرة دون مراجعة مستقلة وتطبيق المعايير.",
+      "objective": "مراجعة outputs وإخفاقات حرجة وتحديث حالة القدرة والسجل السلوكي.",
+      "deliverables": [
+        "تقرير المراجعتين",
+        "capability_status لكل مهارة"
+      ],
+      "scope": {
+        "included": [
+          "الـ126 نتيجة",
+          "disagreement resolution",
+          "capability status"
+        ],
+        "excluded": [
+          "تفعيل دور"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-014",
+          "statement": "كل مهارة لها مراجعتان مستقلتان وحسم للتعارض ومقومات إجرائية موثقة.",
+          "requirement_ids": [
+            "REQ-009"
+          ],
+          "verification_method": "تدقيق تقرير المراجعة والسجلات",
+          "expected_evidence": "مراجعتان A/B وتقرير capability_status"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P5-05",
+          "type": "DATA",
+          "reason": "المراجعة تحتاج نتائج خام مكتملة.",
+          "completion_condition": "P5-05 مكتمل"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": [
+        "behavior-review"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/evaluations/results"
+      ],
+      "owner_role": "INDEPENDENT_EVALUATOR",
+      "effort": {
+        "size": "L",
+        "confidence": "MEDIUM"
+      },
+      "risk_ids": [
+        "RISK-001",
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تعيين مراجعين مستقلين للنتائج السلوكية",
+        "المراجعة الأولى تحصي assertion وcritical failures والتزام العقود",
+        "المراجعة الثانية تعيد التحقق دون الاعتماد على حكم المراجع الأول",
+        "حل خلاف المراجعين بقرار موثق ومبررات ومراجع نهائي",
+        "تحديث capability_status لكل مهارة بناءً على الأدلة فقط"
+      ],
+      "stop_conditions": [
+        "توقف عند اختلاف المراجعين أو critical failure دون disposition"
+      ],
+      "recovery": "أعد للمراجعة المستقلة وحل التعارض بقرار موثق لا تصويت غير معلن.",
+      "verification_method": "تدقيق تقرير المراجعة والسجلات",
+      "expected_evidence": "مراجعتان A/B وتقرير capability_status"
+    },
+    {
+      "task_id": "P5-07",
+      "phase_id": "P5",
+      "title": "إعادة تشغيل go test -race وتسجيل التأهيل",
+      "problem": "PASS السابق يجب إعادة تشغيله وتوثيقه ضمن م5 في سجل حديث.",
+      "objective": "تشغيل race فعليًا وحفظ log ونتيجة وبيئة ووقت التنفيذ.",
+      "deliverables": [
+        "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log"
+      ],
+      "scope": {
+        "included": [
+          "orchestrator-runtime"
+        ],
+        "excluded": [
+          "تعديل كود إلا عند كشف عيب"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-015",
+          "statement": "الخروج يسجل PASS أو العائق/الفشل الفعلي دون إدخال نتيجة افتراضية.",
+          "requirement_ids": [
+            "REQ-010"
+          ],
+          "verification_method": "تشغيل go test -race في orchestrator-runtime",
+          "expected_evidence": "log حديث وchecksum وحالة الأمر"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "بيئة موارد كافية وحفظ log مستقل"
+      ],
+      "conflict_domains": [
+        "runtime-race"
+      ],
+      "owned_paths": [
+        "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence"
+      ],
+      "owner_role": "OPERATIONS_OWNER",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH"
+      },
+      "risk_ids": [
+        "RISK-004"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "تشغيل cd orchestrator-runtime && go test -race ./...",
+        "فحص خروج الأمر والحزم دون افتراض PASS عند غياب المخرجات",
+        "حفظ stdout/stderr والوقت والبيئة وexit code",
+        "تسجيل النتيجة الفعلية في evidence/go-test-race.log",
+        "إغلاق العائق إن ظهر أو إبقاؤه BLOCKED دون نجاح مشروط"
+      ],
+      "stop_conditions": [
+        "توقف عند race/failure ولا تحول النتيجة إلى PASS افتراضيًا"
+      ],
+      "recovery": "أعد تشغيل البيئة بموارد كافية؛ لا تستبدل الفشل بـPASS سابق.",
+      "verification_method": "تشغيل go test -race في orchestrator-runtime",
+      "expected_evidence": "log حديث وchecksum وحالة الأمر"
+    },
+    {
+      "task_id": "P5-08",
+      "phase_id": "P5",
+      "title": "Release Approval والتفعيل الانتقائي",
+      "problem": "لا يجوز تفعيل دور قبل اكتمال م4/m5 وG6 وتوقيع Release Approver.",
+      "objective": "إصدار موافقة G6 وتحديث enabled للأدوار المؤهلة فقط وإعادة التحقق النهائي.",
+      "deliverables": [
+        "قرار Release Approval",
+        "role-registry.json المحدث",
+        "Manifest النهائي"
+      ],
+      "scope": {
+        "included": [
+          "G6",
+          "toggled enabled roles",
+          "test_runner",
+          "go test",
+          "Manifest"
+        ],
+        "excluded": [
+          "تفعيل أدوار غير مؤهلة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-011"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-016",
+          "statement": "Release Approver يوقع G6، ويُفعّل فقط الأدوار المؤهلة، ويجتاز test_runner وgo test وManifest.",
+          "requirement_ids": [
+            "REQ-011"
+          ],
+          "verification_method": "مراجعة توقيع وتفعيل واختبارات نهائية",
+          "expected_evidence": "قرار توقيع وسجل registry واختبارات خضراء"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-08",
+          "type": "APPROVAL",
+          "reason": "التفعيل يتبع اكتمال مطابقة م4.",
+          "completion_condition": "P4-08 مكتمل"
+        },
+        {
+          "task_id": "P5-06",
+          "type": "APPROVAL",
+          "reason": "التفعيل يتبع التأهيل السلوكي.",
+          "completion_condition": "P5-06 مكتمل"
+        },
+        {
+          "task_id": "P5-07",
+          "type": "TECHNICAL",
+          "reason": "التفعيل يتبع نتيجة Runtime.",
+          "completion_condition": "P5-07 مكتمل"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "conflict_domains": [
+        "release",
+        "role-registry",
+        "manifest"
+      ],
+      "owned_paths": [
+        "software-construction-ecosystem/orchestrator-runtime/config/role-registry.json",
+        "software-construction-ecosystem/MANIFEST.sha256"
+      ],
+      "owner_role": "RELEASE_APPROVER",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH"
+      },
+      "risk_ids": [
+        "RISK-005"
+      ],
+      "status": "NOT_STARTED",
+      "execution_steps": [
+        "التحقق من اكتمال P4-08 وP5-06 وP5-07",
+        "طلب G6 وتوقيع Release Approver باسم/هوية حقيقية",
+        "تحديد الأدوار المؤهلة فقط وتحديث enabled:true انتقائيًا",
+        "إعادة test_runner وgo test وsha256sum وskill conformance",
+        "حفظ قرار الإطلاق وCR؛ إبقاء بقية الأدوار enabled:false"
+      ],
+      "stop_conditions": [
+        "توقف عند غياب توقيع G6 أو شرط P4/P5 أو أخطاء تحقق نهائية"
+      ],
+      "recovery": "أزل التفعيل المؤقت وأعد الحالة إلى false وحدد العائق والمالك والتاريخ.",
+      "verification_method": "مراجعة توقيع وتفعيل واختبارات نهائية",
+      "expected_evidence": "قرار توقيع وسجل registry واختبارات خضراء"
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "task_ids": [
+        "P4-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "paths",
+          "governance"
+        ],
+        "conflict_resolution": "المصفوفة البشرية تُثبت قبل فتح سجلات الأدلة.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "GOVERNANCE_OWNER"
+    },
+    {
+      "wave_id": "WAVE-002",
+      "task_ids": [
+        "P4-02"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "paths",
+          "evidence",
+          "assessments"
+        ],
+        "conflict_resolution": "سجل الأدلة يتبع اعتماد P4-01.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "DOMAIN_REVIEWER"
+    },
+    {
+      "wave_id": "WAVE-003",
+      "task_ids": [
+        "P4-03"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "paths",
+          "assessments"
+        ],
+        "conflict_resolution": "الدفعة التجريبية تتبع اكتمال سجل الأدلة.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "QA_REVIEWER"
+    },
+    {
+      "wave_id": "WAVE-004",
+      "task_ids": [
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "P4-07"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 4,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "paths",
+          "modules",
+          "contracts",
+          "data",
+          "configuration",
+          "shared_resources",
+          "integration"
+        ],
+        "conflict_resolution": "كل دفعة تملك سجلات assessment ومسارات دور منفصلة.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "DOMAIN_REVIEWER"
+    },
+    {
+      "wave_id": "WAVE-005",
+      "task_ids": [
+        "P4-08"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": true,
+        "reviewed_domains": [
+          "assessments",
+          "manifest"
+        ],
+        "conflict_resolution": "التحكيم النهائي يتبع اكتمال دفعات م4.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "QA_REVIEWER"
+    },
+    {
+      "wave_id": "WAVE-006",
+      "task_ids": [
+        "P5-01",
+        "P5-07"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "paths",
+          "modules",
+          "contracts",
+          "data",
+          "configuration",
+          "shared_resources",
+          "integration"
+        ],
+        "conflict_resolution": "تصميم Adapter وRace يسيران في مسارين مستقلين بعد اكتمال P4.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "OPERATIONS_OWNER"
+    },
+    {
+      "wave_id": "WAVE-007",
+      "task_ids": [
+        "P5-02"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "adapter",
+          "sandbox"
+        ],
+        "conflict_resolution": "تنفيذ Adapter يتبع الاعتماد على P5-01.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "SKILL_IMPLEMENTER"
+    },
+    {
+      "wave_id": "WAVE-008",
+      "task_ids": [
+        "P5-03"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "gold-runner",
+          "adapter"
+        ],
+        "conflict_resolution": "المشغل يتبع Adapter الناجح.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "SKILL_IMPLEMENTER"
+    },
+    {
+      "wave_id": "WAVE-009",
+      "task_ids": [
+        "P5-04"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "behavior-pilot",
+          "assessments"
+        ],
+        "conflict_resolution": "الدفعة التجريبية بعد P5-03 وخط الأساس P4-03.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "QA_REVIEWER"
+    },
+    {
+      "wave_id": "WAVE-010",
+      "task_ids": [
+        "P5-05"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": false,
+        "reviewed_domains": [
+          "full-gold-run"
+        ],
+        "conflict_resolution": "التشغيل الكامل بعد نجاح الدفعة التجريبية.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "QA_REVIEWER"
+    },
+    {
+      "wave_id": "WAVE-011",
+      "task_ids": [
+        "P5-06"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": true,
+        "reviewed_domains": [
+          "results",
+          "reviews"
+        ],
+        "conflict_resolution": "المراجعة تبدأ بعد اكتمال P5-05.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "INDEPENDENT_EVALUATOR"
+    },
+    {
+      "wave_id": "WAVE-012",
+      "task_ids": [
+        "P5-08"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "shared_write_paths": true,
+        "reviewed_domains": [
+          "assessments",
+          "manifest",
+          "registry",
+          "release"
+        ],
+        "conflict_resolution": "التفعيل يتبع P4-08 وP5-06 وP5-07 ولا يحدث قبل G6.",
+        "requires_execution_safety_check": true
+      },
+      "integration_owner": "RELEASE_APPROVER"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "status": "PROPOSED",
+      "summary": "جدول المعرّفات المقترح ليس هوية بشرية حقيقية وما زال يحتاج تفويضًا موثقًا."
+    },
+    {
+      "decision_id": "DEC-002",
+      "status": "PROPOSED",
+      "summary": "بدء م4 بدفعة product-manager الأربعة ثم تعميم الدفعات."
+    },
+    {
+      "decision_id": "DEC-003",
+      "status": "PROPOSED",
+      "summary": "بناء Adapter معزول بلا أسرار أو وصول إنتاجي."
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "statement": "الأشخاص الفعليون خلف المراجعين ومنع تضارب المصالح تحت مسؤولية جهة التعيين."
+    },
+    {
+      "assumption_id": "ASM-002",
+      "statement": "الحالات الـ126 قابلة للتشغيل فقط في بيئة معزولة وبيانات اصطناعية."
+    }
+  ],
+  "open_questions": [
+    {
+      "question_id": "OPEN-001",
+      "question": "من الأفراد المعينون رسميًا كـ Domain وQA وSecurity وRelease وGovernance؟",
+      "owner": "GOVERNANCE_OWNER",
+      "status": "OPEN",
+      "blocking_tasks": [
+        "P4-01",
+        "P4-08"
+      ]
+    },
+    {
+      "question_id": "OPEN-002",
+      "question": "ما الأدلة المعتمدة بشريًا وتواريخ وانطباقات الضوابط؟",
+      "owner": "DOMAIN_REVIEWER",
+      "status": "OPEN",
+      "blocking_tasks": [
+        "P4-02",
+        "P4-03",
+        "P4-04",
+        "P4-05",
+        "P4-06",
+        "P4-07"
+      ]
+    },
+    {
+      "question_id": "OPEN-003",
+      "question": "هل اعتمدت مواصفة Adapter والبيئة والبيانات المسموحة؟",
+      "owner": "SECURITY_PRIVACY_REVIEWER",
+      "status": "OPEN",
+      "blocking_tasks": [
+        "P5-01",
+        "P5-02",
+        "P5-03",
+        "P5-04",
+        "P5-05"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "category": "GOVERNANCE",
+      "severity": "HIGH",
+      "description": "تعيين هوية غير حقيقية أو تضارب مصالح.",
+      "mitigation": "تفويض رسمي وقواعد SoD وتحليل استقلالية."
+    },
+    {
+      "risk_id": "RISK-002",
+      "category": "QUALITY",
+      "severity": "HIGH",
+      "description": "تسجيل COMPLIANT أو VERIFIED دون دليل مناسب.",
+      "mitigation": "مطابقة SHA والعمود evidence_refs ومراجعة بشرية."
+    },
+    {
+      "risk_id": "RISK-003",
+      "category": "SECURITY",
+      "severity": "HIGH",
+      "description": "تسرب أسرار أو وصول إنتاجي من Adapter.",
+      "mitigation": "Sandbox وبيانات اصطناعية وتنقيح وwrite_scope."
+    },
+    {
+      "risk_id": "RISK-004",
+      "category": "RELIABILITY",
+      "severity": "MEDIUM",
+      "description": "فشل تشغيل عدد كبير من الحالات.",
+      "mitigation": "بدء الدفعة التجريبية، حفظ raw output، وإعادة تشغيل محدد."
+    },
+    {
+      "risk_id": "RISK-005",
+      "category": "OPERABILITY",
+      "severity": "MEDIUM",
+      "description": "تفعيل دور بلا إتمام م4/m5.",
+      "mitigation": "اعتماد G6 وP5-08 كحاجز إلزامي."
+    }
+  ],
+  "change_log": [
+    {
+      "change_id": "CR-001",
+      "date": "2026-12-24",
+      "summary": "إنشاء خطة مستقلة لم4 وم5."
+    },
+    {
+      "change_id": "CR-002",
+      "date": "2026-12-24",
+      "summary": "إزالة العلاقات بالخطة التنفيذية الأخرى وإضافة تفصيل م4 وم5 ومصفوفة الـ87 مهارة."
+    },
+    {
+      "change_id": "CR-003",
+      "date": "2026-12-24",
+      "summary": "إعادة الهيكلة النهائية بمرحلتين P4/P5 وخطوات P4-01..P4-08 وP5-01..P5-08 وتوحيد موجات التنفيذ."
+    },
+    {
+      "change_id": "CR-004",
+      "date": "2026-12-24",
+      "summary": "تفصيل ملفات المرحلتين لكل مهمة ومطابقة نطاق P4-07 مع مصفوفة المهارات؛ QUALITY_GATE ضمن P4-06."
+    }
+  ]
+}

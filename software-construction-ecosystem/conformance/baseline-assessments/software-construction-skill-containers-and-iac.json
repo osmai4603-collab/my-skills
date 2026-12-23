@@ -12,7 +12,7 @@
   "index_path": "roles/platform-engineer/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
-  "skill_sha256": "8804a16e47005b676d40fc22c8ab1a814550e98958cb1f6df6f88ecc1121c5d5",
+  "skill_sha256": "414ed2e3976a36b9bb7118535cbffd055c0fda05eebc05895bad4449daba75cd",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -979,8 +979,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1099,8 +1099,8 @@
     },
     {
       "path": "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
-      "sha256": "1a26260a3a5c2920a7adcdf5c03187813d9233cbf0e223b12808daf764f133b0",
-      "size_bytes": 4790,
+      "sha256": "5e40a26ad2b07b2a873591fd303583a9265b24885bce9e8e10b84a2cbe9d17a9",
+      "size_bytes": 10399,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1117,8 +1117,8 @@
     },
     {
       "path": "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
-      "sha256": "cbdd4b1327ce20cc4e42a6cdcc34f5fd5fac79cc0f6bbd7ac9227653404287a3",
-      "size_bytes": 4925,
+      "sha256": "dfc4f23e2a77040344a2a0f228107d5eff9139c553e0b1e4a4dcfaef0357da53",
+      "size_bytes": 10615,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1135,8 +1135,8 @@
     },
     {
       "path": "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
-      "sha256": "8804a16e47005b676d40fc22c8ab1a814550e98958cb1f6df6f88ecc1121c5d5",
-      "size_bytes": 4829,
+      "sha256": "414ed2e3976a36b9bb7118535cbffd055c0fda05eebc05895bad4449daba75cd",
+      "size_bytes": 10453,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1153,8 +1153,8 @@
     },
     {
       "path": "roles/platform-engineer/skills/environment-and-secret-hygiene/SKILL.md",
-      "sha256": "c882130e06d9144ccada568938c612ba51eb646c05afaad2f43ed1ced908c490",
-      "size_bytes": 4885,
+      "sha256": "985c94f8d7db1a9e4d7799ca4b6787a972ac1ce164fde4405cc1ca2a767a5e4a",
+      "size_bytes": 10501,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1288,7 +1288,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.627918+00:00",
+  "generated_at": "2026-12-23T20:20:15.805006+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

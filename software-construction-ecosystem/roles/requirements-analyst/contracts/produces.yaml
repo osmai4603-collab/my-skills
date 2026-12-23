@@ -1,4 +1,6 @@
 # Exclusively owned role outputs for software-construction.role.requirements-analyst.
+# Sub-artifacts owned by atomic skills are declared explicitly alongside role-level
+# baseline/requirement contracts to keep role and skill ownership aligned.
 role_id: "software-construction.role.requirements-analyst"
 produces:
   - artifact_id: "Requirement"
@@ -28,6 +30,45 @@ produces:
       - "ux-ui-designer"
       - "solution-architect"
       - "quality-engineer"
+      - "QG-1"
+  - artifact_id: "StakeholderMap"
+    version: "1.0.0"
+    path: "artifacts/stakeholdermap/"
+    schema: "contracts/schemas/stakeholder-map.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "requirements-analyst"
+    minimum_evidence:
+      - "Identified stakeholders/roles with influence, needs, and communication/decision relevance."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "product-manager"
+      - "domain-architect"
+      - "ux-ui-designer"
+  - artifact_id: "ElicitationEvidenceRegister"
+    version: "1.0.0"
+    path: "artifacts/elicitationevidenceregister/"
+    schema: "contracts/schemas/elicitation-evidence-register.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "requirements-analyst"
+    minimum_evidence:
+      - "Elicitation sources, sessions/artifacts, provenance, and evidence sufficiency notes."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "product-manager"
+      - "domain-architect"
+      - "quality-engineer"
+  - artifact_id: "RequirementsTraceabilityMatrix"
+    version: "1.0.0"
+    path: "artifacts/requirementstraceabilitymatrix/"
+    schema: "contracts/schemas/requirements-traceability-matrix.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "requirements-analyst"
+    minimum_evidence:
+      - "Trace links from requirements to sources, design/tests/acceptance evidence, and change impact."
+      - "Source identifiers, profile resolution, and applicable validation results are recorded."
+    downstream_consumers:
+      - "quality-engineer"
+      - "delivery-orchestrator"
       - "QG-1"
   - artifact_id: "RequirementChangeImpactRecord"
     version: "1.0.0"

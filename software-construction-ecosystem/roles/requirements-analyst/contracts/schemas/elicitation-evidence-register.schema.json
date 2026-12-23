@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:role:requirements-analyst:ElicitationEvidenceRegister:1.0.0",
+  "title": "Elicitation Evidence Register",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "artifact_id",
+    "status",
+    "owner_role",
+    "evidence_items"
+  ],
+  "properties": {
+    "contract_version": { "const": "1.0.0" },
+    "artifact_id": { "type": "string", "pattern": "^EER-[A-Z0-9-]+$" },
+    "status": { "type": "string", "enum": ["draft", "in_review", "approved", "superseded", "retired"] },
+    "owner_role": { "const": "software-construction.role.requirements-analyst" },
+    "evidence_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["evidence_id", "source_type", "source_ref", "captured_at", "summary"],
+        "properties": {
+          "evidence_id": { "type": "string", "minLength": 1 },
+          "source_type": { "type": "string", "enum": ["interview", "workshop", "observation", "document", "system", "survey", "other"] },
+          "source_ref": { "type": "string", "minLength": 1 },
+          "captured_at": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "stakeholder_refs": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "gaps": { "type": "array", "items": { "type": "string" } }
+  }
+}

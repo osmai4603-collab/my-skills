@@ -12,7 +12,7 @@
   "index_path": "roles/quality-engineer/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
-  "skill_sha256": "8712c64c06ac4b27afcf0da11b71603ec11bb0d401d5569027231e99dda312bc",
+  "skill_sha256": "a24e5da76b0c52851b73ad17c301644fb984c1c9bdf87e667fcb825b539de4d0",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -1028,8 +1028,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1148,8 +1148,8 @@
     },
     {
       "path": "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
-      "sha256": "8712c64c06ac4b27afcf0da11b71603ec11bb0d401d5569027231e99dda312bc",
-      "size_bytes": 5333,
+      "sha256": "a24e5da76b0c52851b73ad17c301644fb984c1c9bdf87e667fcb825b539de4d0",
+      "size_bytes": 11118,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1166,8 +1166,8 @@
     },
     {
       "path": "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
-      "sha256": "612eab1a7e704e9c5de8bf1b61a6670f8fca6f86e7ef9d4493687dce5422cac5",
-      "size_bytes": 5045,
+      "sha256": "7e3d0a109ba511fd59a9f3614bdcb6f54b809b5dc62d3a66873d998f3ea81e4c",
+      "size_bytes": 10730,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1184,8 +1184,8 @@
     },
     {
       "path": "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
-      "sha256": "800de50548580b19914e54c24c12c9c299eb09b1c0db61eafa285640370a6def",
-      "size_bytes": 5081,
+      "sha256": "41f059433aed89d1ffa9154d561acfd226932e0679d7508aff89205b0e215850",
+      "size_bytes": 10894,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1202,8 +1202,8 @@
     },
     {
       "path": "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md",
-      "sha256": "adfa6e554dbf152bcf2f8495f2c3d57b4915c8a5f1f8e1e26e41d899342d44f7",
-      "size_bytes": 5156,
+      "sha256": "650aa10df29f19fd4b356c422770db654e0432ea43404ce7d41b35e19cca2844",
+      "size_bytes": 11000,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1337,7 +1337,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.543239+00:00",
+  "generated_at": "2026-12-23T20:20:15.654896+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

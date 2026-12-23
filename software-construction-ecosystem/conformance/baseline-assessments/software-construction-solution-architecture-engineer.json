@@ -10,9 +10,9 @@
   "archetype_alignment": "MATCH",
   "identity_source": "legacy package identifier normalized from SKILL.md / runtime registry / directory",
   "index_path": "skills/DEPRECATION_INDEX.md",
-  "identity_consistency": "CANONICALIZED",
+  "identity_consistency": "PRESENT",
   "skill_file": "skills/solution-architecture-engineer/SKILL.md",
-  "skill_sha256": "3108f82395d2e7ee7ae32fe7e0eaa053c3b3fd84c7ddfa4d14f42a435bc268fd",
+  "skill_sha256": "e5bce4a37fc64f1da465982f048ddbe6f18519f399f4a247b3d8cba100b057d4",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -992,8 +992,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1022,8 +1022,8 @@
     },
     {
       "path": "skills/solution-architecture-engineer/SKILL.md",
-      "sha256": "3108f82395d2e7ee7ae32fe7e0eaa053c3b3fd84c7ddfa4d14f42a435bc268fd",
-      "size_bytes": 12124,
+      "sha256": "e5bce4a37fc64f1da465982f048ddbe6f18519f399f4a247b3d8cba100b057d4",
+      "size_bytes": 12146,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1283,7 +1283,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.439026+00:00",
+  "generated_at": "2026-12-23T20:20:15.467914+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

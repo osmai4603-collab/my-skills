@@ -2,6 +2,8 @@
 
 ## 1. الهوية والنمط والملكية
 
+- **Skill ID:** `software-construction.skill.product-vision-and-prd`
+
 - **النمط الأساسي:** Design / Specification.
 - **النمط الثانوي:** Advisory / Research (تركيب الأدلة فقط؛ ولا تدعي المهارة قدرة بحث سوق مستقلة).
 - **الإصدار:** 1.1.0 — Draft.

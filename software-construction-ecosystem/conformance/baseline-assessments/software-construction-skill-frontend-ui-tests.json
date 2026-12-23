@@ -12,7 +12,7 @@
   "index_path": "roles/frontend-engineer/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/frontend-engineer/skills/frontend-ui-tests/SKILL.md",
-  "skill_sha256": "3eba21c38c35006f5445e948ffb4414cc3371c900888d44c54ddfcb0d4ba384b",
+  "skill_sha256": "672d2c06fa97d425b6070be856c7e5c0a7e83c1d0af3fb88bf880b6daca9281c",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -1003,8 +1003,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1147,8 +1147,8 @@
     },
     {
       "path": "roles/frontend-engineer/skills/app-shell-and-routing/SKILL.md",
-      "sha256": "32df607c20f7bf0c7b6dd8ea852beb5871f25bee19fafe3641b76875776d9a78",
-      "size_bytes": 4118,
+      "sha256": "4cbc9662c51166889b9b3d8c986f9ed164be8e708bf4e0e3438e7d003d74e1c3",
+      "size_bytes": 9188,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1165,8 +1165,8 @@
     },
     {
       "path": "roles/frontend-engineer/skills/frontend-ui-tests/SKILL.md",
-      "sha256": "3eba21c38c35006f5445e948ffb4414cc3371c900888d44c54ddfcb0d4ba384b",
-      "size_bytes": 4270,
+      "sha256": "672d2c06fa97d425b6070be856c7e5c0a7e83c1d0af3fb88bf880b6daca9281c",
+      "size_bytes": 9298,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1183,8 +1183,8 @@
     },
     {
       "path": "roles/frontend-engineer/skills/responsive-and-a11y-implementation/SKILL.md",
-      "sha256": "7a2e2447dc6ea7b1c512b65133d459fdbe0ee424c3a1f93f46429276930d2273",
-      "size_bytes": 4045,
+      "sha256": "c012bcbbde4a3f05386daa197dfcfd6ff28ae885e007a2be66351d51d59bd8d6",
+      "size_bytes": 9190,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1201,8 +1201,8 @@
     },
     {
       "path": "roles/frontend-engineer/skills/state-and-api-client-integration/SKILL.md",
-      "sha256": "b3d4e45aff140a51b6871ae03f69f214de47668983c30546d4e225926a36f203",
-      "size_bytes": 4199,
+      "sha256": "25533c8e56a22ba01fcbdf512c3d31f3211297d99ff7137efdb6d790d874306c",
+      "size_bytes": 9224,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1219,8 +1219,8 @@
     },
     {
       "path": "roles/frontend-engineer/skills/ui-components-and-design-tokens/SKILL.md",
-      "sha256": "123b0416118fbe0acebabb06f9c5e1b41a3480d96ed69bc00ba135c6b6be4e3c",
-      "size_bytes": 3991,
+      "sha256": "f6852c1a44efa22408e1d6545e77041d1ae69283b0cc4fb4a94da68813aa9a59",
+      "size_bytes": 8981,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1354,7 +1354,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.748585+00:00",
+  "generated_at": "2026-12-23T20:20:15.991618+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

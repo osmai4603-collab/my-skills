@@ -2,6 +2,8 @@
 
 ## 1. الهوية والنمط والملكية
 
+- **Skill ID:** `software-construction.skill.feature-slicing-and-batching`
+
 - **النمط الأساسي:** Design / Specification.
 - **الإصدار:** 1.1.0 — Draft.
 - **المالك:** دور Product Manager؛ تملك هذه المهارة `ProductBatchPlan@1.0.0` المحلي للدور.

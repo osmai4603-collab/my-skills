@@ -12,7 +12,7 @@
   "index_path": "roles/api-contract-architect/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md",
-  "skill_sha256": "d3465e8ccf344d61dd7b2511c954eeadebced718cfa57a97f7fff5e81eb80354",
+  "skill_sha256": "b4a285f1c407e6034b5154705e808d46466325940a2643b9ecf1175f514b586b",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -985,8 +985,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1099,8 +1099,8 @@
     },
     {
       "path": "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
-      "sha256": "676ac76e81221dd189ea5942ea1b58a0ff6b826341c20753b2856f02c59971d2",
-      "size_bytes": 6825,
+      "sha256": "12a7601d41092d5c3dc0f5329f1f5dec5acb04d15bfe3180d485bc532966f78e",
+      "size_bytes": 12692,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1117,8 +1117,8 @@
     },
     {
       "path": "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
-      "sha256": "a97954de926b39b1c0b0af7495cc17cb7dc0337f58ef3deddc38f6e99d2d38e0",
-      "size_bytes": 6441,
+      "sha256": "2772904434c0a0b551cb98b5ee5ce511bdb2ee9cb09ba668575379ebb63ed94f",
+      "size_bytes": 12088,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1135,8 +1135,8 @@
     },
     {
       "path": "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
-      "sha256": "d9c97e19997a90e0c6a63620f48d10525a0a852f3408cffa253f7f52b064d7b7",
-      "size_bytes": 6501,
+      "sha256": "99955cfa6ea9fdda52599c240508ca64f7db4756d909c5866ec6a628e6391070",
+      "size_bytes": 12177,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1153,8 +1153,8 @@
     },
     {
       "path": "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md",
-      "sha256": "d3465e8ccf344d61dd7b2511c954eeadebced718cfa57a97f7fff5e81eb80354",
-      "size_bytes": 6587,
+      "sha256": "b4a285f1c407e6034b5154705e808d46466325940a2643b9ecf1175f514b586b",
+      "size_bytes": 12310,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1288,7 +1288,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.896403+00:00",
+  "generated_at": "2026-12-23T20:20:16.248490+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

@@ -12,7 +12,7 @@
   "index_path": "roles/domain-architect/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
-  "skill_sha256": "69412634a73f055cac2dfdc2f9ab50c6de51b1b7d20eb2a20f6a6050167790d8",
+  "skill_sha256": "954657e56e6bef777b5d2b98a4aa4d71f3ac5de67c7a35cc5de3e3a0dde4c6cc",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -963,8 +963,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1077,8 +1077,8 @@
     },
     {
       "path": "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
-      "sha256": "0d45cb82a963b601ef163b7eadcf21e320de1e88fa0b7a18046ec915edafb855",
-      "size_bytes": 6236,
+      "sha256": "3cf24d0b05d14476de5e225b4456061695d718cb827b0d3bd96394ab16fff8ce",
+      "size_bytes": 11798,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1095,8 +1095,8 @@
     },
     {
       "path": "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
-      "sha256": "69412634a73f055cac2dfdc2f9ab50c6de51b1b7d20eb2a20f6a6050167790d8",
-      "size_bytes": 6413,
+      "sha256": "954657e56e6bef777b5d2b98a4aa4d71f3ac5de67c7a35cc5de3e3a0dde4c6cc",
+      "size_bytes": 12098,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1113,8 +1113,8 @@
     },
     {
       "path": "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md",
-      "sha256": "0a7f46f630ede79e86ed208c965781f08bc83ba7103712f4a93b118dee1de046",
-      "size_bytes": 6225,
+      "sha256": "dcad3f9c131b23606f802d1814cec387b813551f3cc488537d3d624a6baa3617",
+      "size_bytes": 11794,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1248,7 +1248,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.685295+00:00",
+  "generated_at": "2026-12-23T20:20:15.897288+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

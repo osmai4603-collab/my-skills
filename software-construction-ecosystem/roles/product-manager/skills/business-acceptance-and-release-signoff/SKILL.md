@@ -2,6 +2,8 @@
 
 ## 1. الهوية والنمط والملكية
 
+- **Skill ID:** `software-construction.skill.business-acceptance-and-release-signoff`
+
 - **النمط الأساسي:** Design / Specification.
 - **النمط الثانوي:** Advisory / Research (تقييم الأدلة وإعداد القرار فقط).
 - **الإصدار:** 1.1.0 — Draft.

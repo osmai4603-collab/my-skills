@@ -56,7 +56,8 @@
         "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
-        "skills/domain-modeling-engineer/docs/skill-proposal.md"
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -127,6 +128,7 @@
         "contracts/CONTRACTS_OVERVIEW.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md",
         "skills/domain-modeling-engineer/templates/handoff-template.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
@@ -222,6 +224,7 @@
       "candidate_evidence_paths": [
         "skills/domain-modeling-engineer/CHANGELOG.md",
         "skills/domain-modeling-engineer/references/event-storming-method.md",
+        "skills/domain-modeling-engineer/references/reference-loading-lifecycle.md",
         "skills/domain-modeling-engineer/references/workflow-details.md",
         "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
         "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
@@ -242,6 +245,7 @@
         "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md",
         "skills/domain-modeling-engineer/templates/handoff-template.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
@@ -352,9 +356,10 @@
         "skills/domain-modeling-engineer/references/evidence-standard.md",
         "skills/domain-modeling-engineer/references/modeling-patterns.md",
         "skills/domain-modeling-engineer/references/operational-signals.md",
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md",
+        "skills/domain-modeling-engineer/references/reference-loading-lifecycle.md",
         "skills/domain-modeling-engineer/references/rules-catalog.md",
-        "skills/domain-modeling-engineer/references/source-register.md",
-        "skills/domain-modeling-engineer/references/workflow-details.md"
+        "skills/domain-modeling-engineer/references/source-register.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -427,10 +432,10 @@
         "skills/domain-modeling-engineer/references/evidence-standard.md",
         "skills/domain-modeling-engineer/references/modeling-patterns.md",
         "skills/domain-modeling-engineer/references/operational-signals.md",
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md",
+        "skills/domain-modeling-engineer/references/reference-loading-lifecycle.md",
         "skills/domain-modeling-engineer/references/rules-catalog.md",
-        "skills/domain-modeling-engineer/references/source-register.md",
-        "skills/domain-modeling-engineer/references/workflow-details.md",
-        "standards/SKL-STD-001-v1.2.0.md"
+        "skills/domain-modeling-engineer/references/source-register.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -480,9 +485,9 @@
         "skills/domain-modeling-engineer/references/evidence-standard.md",
         "skills/domain-modeling-engineer/references/modeling-patterns.md",
         "skills/domain-modeling-engineer/references/operational-signals.md",
-        "skills/domain-modeling-engineer/references/rules-catalog.md",
-        "skills/domain-modeling-engineer/references/source-register.md",
-        "skills/domain-modeling-engineer/references/workflow-details.md"
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md",
+        "skills/domain-modeling-engineer/references/reference-loading-lifecycle.md",
+        "skills/domain-modeling-engineer/references/rules-catalog.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -606,9 +611,9 @@
         "skills/domain-modeling-engineer/references/evidence-standard.md",
         "skills/domain-modeling-engineer/references/modeling-patterns.md",
         "skills/domain-modeling-engineer/references/operational-signals.md",
-        "skills/domain-modeling-engineer/references/rules-catalog.md",
-        "skills/domain-modeling-engineer/references/source-register.md",
-        "skills/domain-modeling-engineer/references/workflow-details.md"
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md",
+        "skills/domain-modeling-engineer/references/reference-loading-lifecycle.md",
+        "skills/domain-modeling-engineer/references/rules-catalog.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -849,6 +854,7 @@
         "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
         "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
         "skills/domain-modeling-engineer/references/change-and-recovery-policy.md",
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md",
         "skills/domain-modeling-engineer/security/threat-and-permission-model.md",
         "skills/domain-modeling-engineer/security/threat-appendix.md",
         "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
@@ -887,7 +893,8 @@
         "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
         "skills/domain-modeling-engineer/SKILL.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
-        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md"
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -906,6 +913,7 @@
         "contracts/CONTRACTS_OVERVIEW.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
         "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/references/ownership-boundaries.md",
         "skills/domain-modeling-engineer/templates/handoff-template.md",
         "skills/domain-modeling-engineer/templates/output-template.md"
       ],
@@ -996,8 +1004,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1142,6 +1150,18 @@
       "path": "skills/domain-modeling-engineer/references/operational-signals.md",
       "sha256": "839d420d2c94d836f32e92d6f3ffc22013893ad01c0bfa26582eb731ea4889a6",
       "size_bytes": 284,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/ownership-boundaries.md",
+      "sha256": "473dfdc710952f150a82215ba377f6957f8f2e327c72b3d664d054fb183ca014",
+      "size_bytes": 2147,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/reference-loading-lifecycle.md",
+      "sha256": "5ea63aa219ac25cd28370a15de79d6d4b8fc58e03fb657d60a47f014bd829b30",
+      "size_bytes": 1728,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1311,7 +1331,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.392258+00:00",
+  "generated_at": "2026-12-23T20:20:15.398573+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

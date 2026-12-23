@@ -21,14 +21,13 @@
 | النمط كما ورد في المصدر | العدد |
 |---|---:|
 | Advisory / Research | 2 |
+| Audit / Evaluation | 1 |
 | Audit / Evaluation Skill | 7 |
 | Construction / Implementation | 30 |
 | Design / Specification | 35 |
 | Diagnostic / Troubleshooting | 1 |
-| Orchestration / Coordination | 1 |
-| Orchestration / Workflow | 5 |
+| Orchestration / Workflow | 6 |
 | Transformation / Migration | 5 |
-| Verification / Evaluation | 1 |
 
 ## قواعد تفسير الجرد
 

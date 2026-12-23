@@ -9,7 +9,7 @@ description: "تحويل المتطلبات المعتمدة ونموذج الم
 
 ## 1. هوية المهارة
 
-- **Skill ID:** `solution-architecture-engineer`
+- **Skill ID:** `software-construction.solution-architecture-engineer`
 - **الإصدار:** `0.2.0`
 - **الحالة:** `Draft — Not Approved`
 - **النمط الأساسي:** `Design / Specification`

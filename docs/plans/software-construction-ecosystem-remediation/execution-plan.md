@@ -8,7 +8,7 @@
 | الإصدار | `1.0.0` |
 | الحالة | `IN_PROGRESS_WITH_EXTERNAL_BLOCKERS` |
 | مالك الخطة | `Governance Owner / Standard Owner` (بانتظار التعيين الرسمي في `P0-04`) |
-| تاريخ الإنشاء/التحديث | `2026-12-22T18:30:00+03:00` |
+| تاريخ الإنشاء/التحديث | `2026-12-24T01:27:30+03:00` |
 | البيان المنظم | [execution-plan.json](./execution-plan.json) |
 | سجل القرارات والأسئلة | [decisions.md](./decisions.md) |
 | سجل التغييرات | [change-log.md](./change-log.md) |

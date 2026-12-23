@@ -12,7 +12,7 @@
   "index_path": "roles/data-architect/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
-  "skill_sha256": "a678f0b07852bb6a4452b44057cd56d46bba33cb998b207df5578fcc06d7a8f7",
+  "skill_sha256": "fe417c2573f751ef4d786cb9b66001abac154506ffe1df5c933c7aea6bbf93b9",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -961,8 +961,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1075,8 +1075,8 @@
     },
     {
       "path": "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
-      "sha256": "a678f0b07852bb6a4452b44057cd56d46bba33cb998b207df5578fcc06d7a8f7",
-      "size_bytes": 6576,
+      "sha256": "fe417c2573f751ef4d786cb9b66001abac154506ffe1df5c933c7aea6bbf93b9",
+      "size_bytes": 12250,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1093,8 +1093,8 @@
     },
     {
       "path": "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
-      "sha256": "791d7f0415cbd2bb495b67c22cbe4f73588b23b9fb5e0cb48e61dd308bbb1d48",
-      "size_bytes": 6695,
+      "sha256": "752bfd187b00e18f84003435e31cb537f4867740b977e7cb3f6bf0992afcbc35",
+      "size_bytes": 12427,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1111,8 +1111,8 @@
     },
     {
       "path": "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
-      "sha256": "098ee1fb843f2ce3b72fd4da7914c49f6c15131ac070fd7a9c5397ef8f6b9ec6",
-      "size_bytes": 6654,
+      "sha256": "1c6c4a025d4cf51520dd3f6a3d47e7a2f3c1d7fcc56f89145dba66a3859336ee",
+      "size_bytes": 12415,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1129,8 +1129,8 @@
     },
     {
       "path": "roles/data-architect/skills/transactions-consistency-indexing/SKILL.md",
-      "sha256": "4d2c18ce12f1620a6e413089855d9dd837a5ad88135163430fc3688e306ebb39",
-      "size_bytes": 6448,
+      "sha256": "121ef84cdecdfb5718facab69b929751beeb726008e14fe29a0b6c2449b03bca",
+      "size_bytes": 12138,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1264,7 +1264,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.620764+00:00",
+  "generated_at": "2026-12-23T20:20:15.790779+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

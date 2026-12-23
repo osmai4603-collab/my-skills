@@ -12,7 +12,7 @@
   "index_path": "roles/sre-observability-engineer/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
-  "skill_sha256": "4e0531e36c5fa89afd98ad088aa75b7d04d218c49bfac7d8a0ddf724de6469fe",
+  "skill_sha256": "f3343861c9b91dcb738b6e2b400dba0ffc06bb0e538805aabc84d9fc1f6cd939",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -969,8 +969,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1089,8 +1089,8 @@
     },
     {
       "path": "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
-      "sha256": "c45307e58e3dea4db41a70ad06298b2a9d1d2234f207c52032df97b08ec3a6de",
-      "size_bytes": 4993,
+      "sha256": "2431170249acb12a22e0fd43dde5e4d9bb77161072027e856fe9d282bb79dd15",
+      "size_bytes": 10663,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1107,8 +1107,8 @@
     },
     {
       "path": "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
-      "sha256": "9c007334ed441eb4e4a96adcbf43e15fb4d54bc9ce445c108dcdc944953aa8d3",
-      "size_bytes": 5074,
+      "sha256": "d247f9dab3e12866fe8adc9308465857fcc4df1567deda2937b6b9afa8288336",
+      "size_bytes": 10799,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1125,8 +1125,8 @@
     },
     {
       "path": "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
-      "sha256": "4e0531e36c5fa89afd98ad088aa75b7d04d218c49bfac7d8a0ddf724de6469fe",
-      "size_bytes": 4940,
+      "sha256": "f3343861c9b91dcb738b6e2b400dba0ffc06bb0e538805aabc84d9fc1f6cd939",
+      "size_bytes": 10613,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1260,7 +1260,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.914650+00:00",
+  "generated_at": "2026-12-23T20:20:16.285184+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

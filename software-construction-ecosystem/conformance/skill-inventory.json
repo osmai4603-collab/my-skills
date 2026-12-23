@@ -2,7 +2,7 @@
   "inventory_version": "1.0.0",
   "standard_id": "SKL-STD-001",
   "standard_version": "1.2.0",
-  "generated_at": "2026-12-23T19:39:25.368252+00:00",
+  "generated_at": "2026-12-23T20:20:15.360994+00:00",
   "skill_count": 87,
   "control_count": 47,
   "skills": [
@@ -172,7 +172,7 @@
       "name": "quality-engineering",
       "version": "0.1.0",
       "status": "LEGACY_COMPATIBILITY / NOT ASSESSED",
-      "primary_archetype": "Verification / Evaluation",
+      "primary_archetype": "Audit / Evaluation",
       "inventory_class": "LEGACY_COMPATIBILITY",
       "owner_role": null,
       "package_root": "skills/quality-engineering",
@@ -186,9 +186,9 @@
       "identity_consistency": "PRESENT",
       "owned_outputs": [],
       "standard_archetype_candidate": "Audit / Evaluation",
-      "archetype_alignment": "NEEDS_OWNER_REVIEW",
+      "archetype_alignment": "MATCH",
       "record_key": "software-construction-quality-engineering",
-      "skill_sha256": "bbdd74e0fb3c6749dd01478571f3316bb7173ee3cf3aec6db4383ee2388cf1f3"
+      "skill_sha256": "9de0159031f5e8ca47208b293f6968132e7b15a0a9e4d88bce158d0c191f71d1"
     },
     {
       "skill_id": "software-construction.security-engineering",
@@ -218,7 +218,7 @@
       "name": "software-construction-orchestrator",
       "version": "0.1.0",
       "status": "LEGACY_COMPATIBILITY / NOT ASSESSED",
-      "primary_archetype": "Orchestration / Coordination",
+      "primary_archetype": "Orchestration / Workflow",
       "inventory_class": "LEGACY_COMPATIBILITY",
       "owner_role": null,
       "package_root": "skills/software-construction-orchestrator",
@@ -232,9 +232,9 @@
       "identity_consistency": "PRESENT",
       "owned_outputs": [],
       "standard_archetype_candidate": "Orchestration / Workflow",
-      "archetype_alignment": "NEEDS_OWNER_REVIEW",
+      "archetype_alignment": "MATCH",
       "record_key": "software-construction-software-construction-orchestrator",
-      "skill_sha256": "e2344470c1ba140325623423cab450647c2cee401d1dd2e079f74d0ffdeef52f"
+      "skill_sha256": "1d52219f75b03109b61f29dc9dce2340fa451e0373ee310bc0034bed08983c8d"
     },
     {
       "skill_id": "software-construction.solution-architecture-engineer",
@@ -249,15 +249,15 @@
       "skill_file": "skills/solution-architecture-engineer/SKILL.md",
       "identity_source": "legacy package identifier normalized from SKILL.md / runtime registry / directory",
       "index_path": "skills/DEPRECATION_INDEX.md",
-      "embedded_skill_id": "solution-architecture-engineer",
-      "embedded_skill_id_raw": "solution-architecture-engineer",
+      "embedded_skill_id": "software-construction.solution-architecture-engineer",
+      "embedded_skill_id_raw": "software-construction.solution-architecture-engineer",
       "mapped_role": "skills/_index.yaml",
-      "identity_consistency": "CANONICALIZED",
+      "identity_consistency": "PRESENT",
       "owned_outputs": [],
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-solution-architecture-engineer",
-      "skill_sha256": "3108f82395d2e7ee7ae32fe7e0eaa053c3b3fd84c7ddfa4d14f42a435bc268fd"
+      "skill_sha256": "e5bce4a37fc64f1da465982f048ddbe6f18519f399f4a247b3d8cba100b057d4"
     },
     {
       "skill_id": "software-construction.system-integration-engineer",
@@ -529,7 +529,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-adapters-and-protocol-bridges",
-      "skill_sha256": "f0afc4282f6dc909d657dff5170aaaf0bb040d96cc5a477f4dd8ac01153b89be"
+      "skill_sha256": "72a7a9cba10d8f3c5985accb4c20f211f48ea706b7f4099a14fca3afc6de4343"
     },
     {
       "skill_id": "software-construction.skill.alerting-runbooks-and-recovery",
@@ -537,7 +537,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "sre-observability-engineer",
       "role_id": "software-construction.role.sre-observability-engineer",
@@ -555,7 +555,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-alerting-runbooks-and-recovery",
-      "skill_sha256": "c45307e58e3dea4db41a70ad06298b2a9d1d2234f207c52032df97b08ec3a6de"
+      "skill_sha256": "2431170249acb12a22e0fd43dde5e4d9bb77161072027e856fe9d282bb79dd15"
     },
     {
       "skill_id": "software-construction.skill.api-security-and-rate-limit-contracts",
@@ -563,7 +563,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "api-contract-architect",
       "role_id": "software-construction.role.api-contract-architect",
@@ -581,7 +581,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-api-security-and-rate-limit-contracts",
-      "skill_sha256": "676ac76e81221dd189ea5942ea1b58a0ff6b826341c20753b2856f02c59971d2"
+      "skill_sha256": "12a7601d41092d5c3dc0f5329f1f5dec5acb04d15bfe3180d485bc532966f78e"
     },
     {
       "skill_id": "software-construction.skill.app-shell-and-routing",
@@ -607,7 +607,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-app-shell-and-routing",
-      "skill_sha256": "32df607c20f7bf0c7b6dd8ea852beb5871f25bee19fafe3641b76875776d9a78"
+      "skill_sha256": "4cbc9662c51166889b9b3d8c986f9ed164be8e708bf4e0e3438e7d003d74e1c3"
     },
     {
       "skill_id": "software-construction.skill.artifact-provenance-and-release",
@@ -615,7 +615,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "platform-engineer",
       "role_id": "software-construction.role.platform-engineer",
@@ -633,7 +633,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-artifact-provenance-and-release",
-      "skill_sha256": "1a26260a3a5c2920a7adcdf5c03187813d9233cbf0e223b12808daf764f133b0"
+      "skill_sha256": "5e40a26ad2b07b2a873591fd303583a9265b24885bce9e8e10b84a2cbe9d17a9"
     },
     {
       "skill_id": "software-construction.skill.async-event-contracts",
@@ -641,7 +641,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "api-contract-architect",
       "role_id": "software-construction.role.api-contract-architect",
@@ -659,7 +659,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-async-event-contracts",
-      "skill_sha256": "a97954de926b39b1c0b0af7495cc17cb7dc0337f58ef3deddc38f6e99d2d38e0"
+      "skill_sha256": "2772904434c0a0b551cb98b5ee5ce511bdb2ee9cb09ba668575379ebb63ed94f"
     },
     {
       "skill_id": "software-construction.skill.audit-routing-and-reporting",
@@ -667,7 +667,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Orchestration / Workflow",
-      "declared_archetype_in_skill": "Orchestration / Workflow",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "delivery-orchestrator",
       "role_id": "software-construction.role.delivery-orchestrator",
@@ -686,7 +686,7 @@
       "standard_archetype_candidate": "Orchestration / Workflow",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-audit-routing-and-reporting",
-      "skill_sha256": "f23fd2ada6b16aff56cb5a7b7854826d52dd05f8df87577d33ae88f198a6c751"
+      "skill_sha256": "8603a8bd1f354509fb4f285ab7ff43277f8b82e6a063fedc891179031950bc5b"
     },
     {
       "skill_id": "software-construction.skill.automated-test-suites-and-fixtures",
@@ -694,7 +694,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "quality-engineer",
       "role_id": "software-construction.role.quality-engineer",
@@ -712,7 +712,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-automated-test-suites-and-fixtures",
-      "skill_sha256": "8712c64c06ac4b27afcf0da11b71603ec11bb0d401d5569027231e99dda312bc"
+      "skill_sha256": "a24e5da76b0c52851b73ad17c301644fb984c1c9bdf87e667fcb825b539de4d0"
     },
     {
       "skill_id": "software-construction.skill.backend-security-and-error-handling",
@@ -738,7 +738,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-backend-security-and-error-handling",
-      "skill_sha256": "12bb6c285b95aa67e43cd96d51db08df7487c0eadfd284dd8917507e3a121a75"
+      "skill_sha256": "60a02537f810b9aafc1e5e949d5151154d1863155dea0186b6c81c04d9dc10d8"
     },
     {
       "skill_id": "software-construction.skill.backend-unit-and-integration-tests",
@@ -764,7 +764,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-backend-unit-and-integration-tests",
-      "skill_sha256": "84fb5eaafeb6fed3e1a800f87a4ca45743c6dabfa1365bf9ca990467af0317de"
+      "skill_sha256": "672d62694f73eb3aa36b081def3c5f04350752305e883cba5b6db919d1a33752"
     },
     {
       "skill_id": "software-construction.skill.baseline-and-traceability-governance",
@@ -772,7 +772,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "requirements-analyst",
       "role_id": "software-construction.role.requirements-analyst",
@@ -791,7 +791,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-baseline-and-traceability-governance",
-      "skill_sha256": "164668d630632932dcb97dd11acc0ebdadce6a0b9fa48662b12c315dca3f5952"
+      "skill_sha256": "ccfff78ab2b6dead5eaf9eca79e55609f538a3f450703ffa3e23349a3c511668"
     },
     {
       "skill_id": "software-construction.skill.bounded-contexts-and-context-map",
@@ -799,7 +799,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "domain-architect",
       "role_id": "software-construction.role.domain-architect",
@@ -817,7 +817,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-bounded-contexts-and-context-map",
-      "skill_sha256": "0d45cb82a963b601ef163b7eadcf21e320de1e88fa0b7a18046ec915edafb855"
+      "skill_sha256": "3cf24d0b05d14476de5e225b4456061695d718cb827b0d3bd96394ab16fff8ce"
     },
     {
       "skill_id": "software-construction.skill.brownfield-discovery-and-debt",
@@ -825,7 +825,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "solution-architect",
       "role_id": "software-construction.role.solution-architect",
@@ -843,7 +843,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-brownfield-discovery-and-debt",
-      "skill_sha256": "7cf1ec92939f7ff823f45339c7783e3a98f1f5db9c4d517d89a1a5f2800d0cfb"
+      "skill_sha256": "f39ef80e4d0eed57bc1c7f4b94602c048d9c66d14f38a293dcb94bb7e545f12d"
     },
     {
       "skill_id": "software-construction.skill.brownfield-refactoring-and-strangler-patterns",
@@ -869,7 +869,7 @@
       "standard_archetype_candidate": "Transformation / Migration",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-brownfield-refactoring-and-strangler-patterns",
-      "skill_sha256": "2457ba511636a39f23b7de244d00a61c594731068f4c935828223cd68043ebc4"
+      "skill_sha256": "4e42cc172a8264ae842b70e8dff1885d95bb704aa44a8639d6dd19bb5e8aa1bb"
     },
     {
       "skill_id": "software-construction.skill.business-acceptance-and-release-signoff",
@@ -887,8 +887,8 @@
       "skill_root": "roles/product-manager/skills/business-acceptance-and-release-signoff",
       "skill_file": "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
       "identity_source": "roles/*/skills/_index.yaml",
-      "embedded_skill_id": null,
-      "identity_consistency": "INDEX_AUTHORITATIVE_EMBEDDED_MISSING",
+      "embedded_skill_id": "software-construction.skill.business-acceptance-and-release-signoff",
+      "identity_consistency": "MATCH",
       "owned_outputs": [
         "BusinessAcceptanceRecord@1.0.0",
         "ReleaseDecisionEvidencePackage@1.0.0"
@@ -896,7 +896,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-business-acceptance-and-release-signoff",
-      "skill_sha256": "1ffdda54944ec3a5571dba39b3d86d8137934f6eb2b2da6a50eccf9f0a3acb6a"
+      "skill_sha256": "80d85de997cde253da6134922a61de4c143f087105d324749932b6bf0b6d8d9d"
     },
     {
       "skill_id": "software-construction.skill.ci-cd-and-golden-paths",
@@ -904,7 +904,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "platform-engineer",
       "role_id": "software-construction.role.platform-engineer",
@@ -922,7 +922,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-ci-cd-and-golden-paths",
-      "skill_sha256": "cbdd4b1327ce20cc4e42a6cdcc34f5fd5fac79cc0f6bbd7ac9227653404287a3"
+      "skill_sha256": "dfc4f23e2a77040344a2a0f228107d5eff9139c553e0b1e4a4dcfaef0357da53"
     },
     {
       "skill_id": "software-construction.skill.ci-quality-gates-integration",
@@ -930,7 +930,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "quality-engineer",
       "role_id": "software-construction.role.quality-engineer",
@@ -948,7 +948,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-ci-quality-gates-integration",
-      "skill_sha256": "612eab1a7e704e9c5de8bf1b61a6670f8fca6f86e7ef9d4493687dce5422cac5"
+      "skill_sha256": "7e3d0a109ba511fd59a9f3614bdcb6f54b809b5dc62d3a66873d998f3ea81e4c"
     },
     {
       "skill_id": "software-construction.skill.conceptual-logical-physical-modeling",
@@ -956,7 +956,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "data-architect",
       "role_id": "software-construction.role.data-architect",
@@ -974,7 +974,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-conceptual-logical-physical-modeling",
-      "skill_sha256": "a678f0b07852bb6a4452b44057cd56d46bba33cb998b207df5578fcc06d7a8f7"
+      "skill_sha256": "fe417c2573f751ef4d786cb9b66001abac154506ffe1df5c933c7aea6bbf93b9"
     },
     {
       "skill_id": "software-construction.skill.containers-and-iac",
@@ -982,7 +982,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "platform-engineer",
       "role_id": "software-construction.role.platform-engineer",
@@ -1000,7 +1000,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-containers-and-iac",
-      "skill_sha256": "8804a16e47005b676d40fc22c8ab1a814550e98958cb1f6df6f88ecc1121c5d5"
+      "skill_sha256": "414ed2e3976a36b9bb7118535cbffd055c0fda05eebc05895bad4449daba75cd"
     },
     {
       "skill_id": "software-construction.skill.cutover-and-rollback-runbooks",
@@ -1026,7 +1026,7 @@
       "standard_archetype_candidate": "Transformation / Migration",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-cutover-and-rollback-runbooks",
-      "skill_sha256": "f8a5f11a37c4727193eef94916f1e50e8cea17cae37efffe9e5bd72ed8e3883d"
+      "skill_sha256": "8765de792473a0fbad8d184d003d46053b681030556d4a3069a0e45d74c39f2b"
     },
     {
       "skill_id": "software-construction.skill.dag-planning-and-workpackages",
@@ -1034,7 +1034,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Orchestration / Workflow",
-      "declared_archetype_in_skill": "Orchestration / Workflow",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "delivery-orchestrator",
       "role_id": "software-construction.role.delivery-orchestrator",
@@ -1053,7 +1053,7 @@
       "standard_archetype_candidate": "Orchestration / Workflow",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-dag-planning-and-workpackages",
-      "skill_sha256": "ac9f885aeab6db7871055e13fe4c121577847434eefde38aa5dcaca460c008dd"
+      "skill_sha256": "56c979569ab2d8783840cc347c8e92411a4a05caa23a5df21d68ea7143a0c578"
     },
     {
       "skill_id": "software-construction.skill.data-backfill-and-reconciliation",
@@ -1079,7 +1079,7 @@
       "standard_archetype_candidate": "Transformation / Migration",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-data-backfill-and-reconciliation",
-      "skill_sha256": "c245c52f91877f1af507f98072f8a3c5306398c5bb5ff85894f06688a9756e72"
+      "skill_sha256": "e1046ce9a913f27c39bfb5933422e06636d3f4854d21beeea7a2cf09d50b74ef"
     },
     {
       "skill_id": "software-construction.skill.data-classification-and-privacy-design",
@@ -1087,7 +1087,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "data-architect",
       "role_id": "software-construction.role.data-architect",
@@ -1105,7 +1105,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-data-classification-and-privacy-design",
-      "skill_sha256": "791d7f0415cbd2bb495b67c22cbe4f73588b23b9fb5e0cb48e61dd308bbb1d48"
+      "skill_sha256": "752bfd187b00e18f84003435e31cb537f4867740b977e7cb3f6bf0992afcbc35"
     },
     {
       "skill_id": "software-construction.skill.data-lifecycle-and-migration-design",
@@ -1113,7 +1113,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "data-architect",
       "role_id": "software-construction.role.data-architect",
@@ -1131,7 +1131,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-data-lifecycle-and-migration-design",
-      "skill_sha256": "098ee1fb843f2ce3b72fd4da7914c49f6c15131ac070fd7a9c5397ef8f6b9ec6"
+      "skill_sha256": "1c6c4a025d4cf51520dd3f6a3d47e7a2f3c1d7fcc56f89145dba66a3859336ee"
     },
     {
       "skill_id": "software-construction.skill.design-handoff-and-fidelity-review",
@@ -1139,7 +1139,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "ux-ui-designer",
       "role_id": "software-construction.role.ux-ui-designer",
@@ -1158,7 +1158,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-design-handoff-and-fidelity-review",
-      "skill_sha256": "0787ee0cd870d1dafe09fb437bbb450d7a6f7aab77527f5cfb54d7cd9c889d07"
+      "skill_sha256": "764d75c8870c708e42567840a6a04000c919642b659b7035e84a178b6d93f3cd"
     },
     {
       "skill_id": "software-construction.skill.design-system-and-accessibility",
@@ -1166,7 +1166,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "ux-ui-designer",
       "role_id": "software-construction.role.ux-ui-designer",
@@ -1185,7 +1185,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-design-system-and-accessibility",
-      "skill_sha256": "a6d0d6a279043af21e48af781453a8b768c6ece16d4c633ceb44663d6a9cf8dd"
+      "skill_sha256": "a8bd559232b33d521371609dc82e81c168ebbcdc9b1b2b401bb36906ee23bfc5"
     },
     {
       "skill_id": "software-construction.skill.domain-invariants-and-rules",
@@ -1193,7 +1193,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "domain-architect",
       "role_id": "software-construction.role.domain-architect",
@@ -1211,7 +1211,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-domain-invariants-and-rules",
-      "skill_sha256": "69412634a73f055cac2dfdc2f9ab50c6de51b1b7d20eb2a20f6a6050167790d8"
+      "skill_sha256": "954657e56e6bef777b5d2b98a4aa4d71f3ac5de67c7a35cc5de3e3a0dde4c6cc"
     },
     {
       "skill_id": "software-construction.skill.e2e-flow-composition",
@@ -1237,7 +1237,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-e2e-flow-composition",
-      "skill_sha256": "26ef60bddacd3d34c1d2006156dc40b417c622aa4196217d98021d2f9da9fe18"
+      "skill_sha256": "67358f5ebf66e5e02b84da9550283e75c5fa62cd1f0c53b8f8692fcdadcddaef"
     },
     {
       "skill_id": "software-construction.skill.elicitation-and-stakeholder-mapping",
@@ -1245,7 +1245,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Advisory / Research",
-      "declared_archetype_in_skill": "Advisory / Research",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "requirements-analyst",
       "role_id": "software-construction.role.requirements-analyst",
@@ -1264,7 +1264,7 @@
       "standard_archetype_candidate": "Advisory / Research",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-elicitation-and-stakeholder-mapping",
-      "skill_sha256": "d6bbbdd1484bcb46a4ff77e458d75c1bd497a47416a21ccb40d359b10d404b1f"
+      "skill_sha256": "ef755cab1eedda434a1975691bf8f832c57c2dd6e5046e91b3690669230fe348"
     },
     {
       "skill_id": "software-construction.skill.environment-and-secret-hygiene",
@@ -1272,7 +1272,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "platform-engineer",
       "role_id": "software-construction.role.platform-engineer",
@@ -1290,7 +1290,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-environment-and-secret-hygiene",
-      "skill_sha256": "c882130e06d9144ccada568938c612ba51eb646c05afaad2f43ed1ced908c490"
+      "skill_sha256": "985c94f8d7db1a9e4d7799ca4b6787a972ac1ce164fde4405cc1ca2a767a5e4a"
     },
     {
       "skill_id": "software-construction.skill.error-models-and-compatibility",
@@ -1298,7 +1298,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "api-contract-architect",
       "role_id": "software-construction.role.api-contract-architect",
@@ -1316,7 +1316,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-error-models-and-compatibility",
-      "skill_sha256": "d9c97e19997a90e0c6a63620f48d10525a0a852f3408cffa253f7f52b064d7b7"
+      "skill_sha256": "99955cfa6ea9fdda52599c240508ca64f7db4756d909c5866ec6a628e6391070"
     },
     {
       "skill_id": "software-construction.skill.feature-slicing-and-batching",
@@ -1334,15 +1334,15 @@
       "skill_root": "roles/product-manager/skills/feature-slicing-and-batching",
       "skill_file": "roles/product-manager/skills/feature-slicing-and-batching/SKILL.md",
       "identity_source": "roles/*/skills/_index.yaml",
-      "embedded_skill_id": null,
-      "identity_consistency": "INDEX_AUTHORITATIVE_EMBEDDED_MISSING",
+      "embedded_skill_id": "software-construction.skill.feature-slicing-and-batching",
+      "identity_consistency": "MATCH",
       "owned_outputs": [
         "ProductBatchPlan@1.0.0"
       ],
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-feature-slicing-and-batching",
-      "skill_sha256": "5fda95f60e83dcd0cdd4be1e289418a02f0a93d978399f4a01307b5f20231a3b"
+      "skill_sha256": "0039a69ce019bc804f45fd37812db5efcbc8d19e5baa75b1d9c7aa7a4156feea"
     },
     {
       "skill_id": "software-construction.skill.feedback-and-backlog-evolution",
@@ -1360,8 +1360,8 @@
       "skill_root": "roles/product-manager/skills/feedback-and-backlog-evolution",
       "skill_file": "roles/product-manager/skills/feedback-and-backlog-evolution/SKILL.md",
       "identity_source": "roles/*/skills/_index.yaml",
-      "embedded_skill_id": null,
-      "identity_consistency": "INDEX_AUTHORITATIVE_EMBEDDED_MISSING",
+      "embedded_skill_id": "software-construction.skill.feedback-and-backlog-evolution",
+      "identity_consistency": "MATCH",
       "owned_outputs": [
         "ProductBacklogItem@1.0.0",
         "BacklogEvolutionRecord@1.0.0",
@@ -1372,7 +1372,7 @@
       "standard_archetype_candidate": "Advisory / Research",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-feedback-and-backlog-evolution",
-      "skill_sha256": "2a80e53d75749f66fd6cff92284d9582235e47b3b175aeedd1c35d823ab41509"
+      "skill_sha256": "c104c8f581c3710a455a22a47fea81347c8eec32af3a27d16e2e8f9494520c81"
     },
     {
       "skill_id": "software-construction.skill.frontend-ui-tests",
@@ -1398,7 +1398,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-frontend-ui-tests",
-      "skill_sha256": "3eba21c38c35006f5445e948ffb4414cc3371c900888d44c54ddfcb0d4ba384b"
+      "skill_sha256": "672d2c06fa97d425b6070be856c7e5c0a7e83c1d0af3fb88bf880b6daca9281c"
     },
     {
       "skill_id": "software-construction.skill.handoff-and-dependency-control",
@@ -1424,7 +1424,7 @@
       "standard_archetype_candidate": "Orchestration / Workflow",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-handoff-and-dependency-control",
-      "skill_sha256": "cd9ceeefd14b7eecd78ef969a614e3f41b57e606d4fb99ace22785289a9641de"
+      "skill_sha256": "e11389a291a76cf13614fde36779fd94664430db7b42291f71529c9ddbeabd56"
     },
     {
       "skill_id": "software-construction.skill.intake-and-scope-framing",
@@ -1432,7 +1432,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Orchestration / Workflow",
-      "declared_archetype_in_skill": "Orchestration / Workflow",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "delivery-orchestrator",
       "role_id": "software-construction.role.delivery-orchestrator",
@@ -1450,7 +1450,7 @@
       "standard_archetype_candidate": "Orchestration / Workflow",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-intake-and-scope-framing",
-      "skill_sha256": "574f6e7ab5f097e16aba5a196e1583cb6ff8b7d4d6a79d438b058b755c69f9da"
+      "skill_sha256": "92f39fb9c495057d1c2f679473d5d0ad33ee514f027ed218cd186546d8086466"
     },
     {
       "skill_id": "software-construction.skill.integration-resilience-and-retries",
@@ -1476,7 +1476,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-integration-resilience-and-retries",
-      "skill_sha256": "2c8094731fe153b65a0ab2f1f1fd96e8ddb01a26a089df4acbbe0e116cfb83da"
+      "skill_sha256": "b858a3d76c740b63fd0e6fe69beeaab4e4b9ef8b21829641d890dc6d5739e6c3"
     },
     {
       "skill_id": "software-construction.skill.integration-verification",
@@ -1502,7 +1502,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-integration-verification",
-      "skill_sha256": "bfde8ab92c4ece3e491edbfe71840e74f42461e3b19db2b69726f95f950ac7ff"
+      "skill_sha256": "ce60dbce93344062cfa84d8d3394525e5a21bc7550010ab1014d31670170f9ce"
     },
     {
       "skill_id": "software-construction.skill.interaction-and-state-matrices",
@@ -1510,7 +1510,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "ux-ui-designer",
       "role_id": "software-construction.role.ux-ui-designer",
@@ -1529,7 +1529,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-interaction-and-state-matrices",
-      "skill_sha256": "216613c4c8fb5587086b77dba8949293f815e202426fcdca36aabcaec59ec6a6"
+      "skill_sha256": "57380ea388559820308363f0760536215492a7b02d5dcf2e286be9fee13b945a"
     },
     {
       "skill_id": "software-construction.skill.legacy-to-target-mapping",
@@ -1555,7 +1555,7 @@
       "standard_archetype_candidate": "Transformation / Migration",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-legacy-to-target-mapping",
-      "skill_sha256": "03434243e796417ef4453d8e71a39f90552d205c19bc911b2723310002526a44"
+      "skill_sha256": "12026770c8a3285741c6eabd73a5184a57135202e2c4fd26758887b1021f5e72"
     },
     {
       "skill_id": "software-construction.skill.performance-regression-and-contract-testing",
@@ -1563,7 +1563,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "quality-engineer",
       "role_id": "software-construction.role.quality-engineer",
@@ -1581,7 +1581,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-performance-regression-and-contract-testing",
-      "skill_sha256": "800de50548580b19914e54c24c12c9c299eb09b1c0db61eafa285640370a6def"
+      "skill_sha256": "41f059433aed89d1ffa9154d561acfd226932e0679d7508aff89205b0e215850"
     },
     {
       "skill_id": "software-construction.skill.persistence-and-migration-coding",
@@ -1607,7 +1607,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-persistence-and-migration-coding",
-      "skill_sha256": "b3c1afc2fd5bff48ab839a42d9bc7852577510d7eaaa3ceaafbc849679efa69d"
+      "skill_sha256": "d2e2635ab56a0c4947d6dd6b5ce2791328120a362446f3e009696645d9d78a19"
     },
     {
       "skill_id": "software-construction.skill.product-vision-and-prd",
@@ -1625,8 +1625,8 @@
       "skill_root": "roles/product-manager/skills/product-vision-and-prd",
       "skill_file": "roles/product-manager/skills/product-vision-and-prd/SKILL.md",
       "identity_source": "roles/*/skills/_index.yaml",
-      "embedded_skill_id": null,
-      "identity_consistency": "INDEX_AUTHORITATIVE_EMBEDDED_MISSING",
+      "embedded_skill_id": "software-construction.skill.product-vision-and-prd",
+      "identity_consistency": "MATCH",
       "owned_outputs": [
         "software-construction.ProductBrief@1.0.0",
         "ProductBriefControlRecord@1.0.0"
@@ -1634,7 +1634,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-product-vision-and-prd",
-      "skill_sha256": "2aacd64fed657471afec2670b053b935562591efc8a853cfd9cfba1be114b71f"
+      "skill_sha256": "9a54d15c4d1db0307884b1567a50e5ac4a49b6dcb7f4470fb454df5f58ea5e14"
     },
     {
       "skill_id": "software-construction.skill.quality-attributes-and-coupling",
@@ -1642,7 +1642,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "solution-architect",
       "role_id": "software-construction.role.solution-architect",
@@ -1660,7 +1660,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-quality-attributes-and-coupling",
-      "skill_sha256": "128aa51422cd83b1967db85ea14073786c3803170584b565057c50b3b09eb54f"
+      "skill_sha256": "5c8323af493c0d232257fcd88bfc5235eda7956a0c11d000285d29131502b850"
     },
     {
       "skill_id": "software-construction.skill.requirement-change-impact-analysis",
@@ -1668,7 +1668,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Diagnostic / Troubleshooting",
-      "declared_archetype_in_skill": "Diagnostic / Troubleshooting",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "requirements-analyst",
       "role_id": "software-construction.role.requirements-analyst",
@@ -1686,7 +1686,7 @@
       "standard_archetype_candidate": "Diagnostic / Troubleshooting",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-requirement-change-impact-analysis",
-      "skill_sha256": "65be5099434cd284006b9c8d1bcc2afa88128423e6f2587ba3778ae614a55974"
+      "skill_sha256": "103b68f6fae1d47133bf8094f915427a4ea63982377fa13486910ae00161ba31"
     },
     {
       "skill_id": "software-construction.skill.requirement-specification-and-nfrs",
@@ -1694,7 +1694,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "requirements-analyst",
       "role_id": "software-construction.role.requirements-analyst",
@@ -1712,7 +1712,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-requirement-specification-and-nfrs",
-      "skill_sha256": "807ad7a65620717957f6041e8c28737ad3e6e60cb568214c738ae54bd9aee9ba"
+      "skill_sha256": "4bde0ee6c5481d4fab947af2bd091fac13f2bc131cd7547a1b51397d69d4e12b"
     },
     {
       "skill_id": "software-construction.skill.responsive-and-a11y-implementation",
@@ -1738,7 +1738,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-responsive-and-a11y-implementation",
-      "skill_sha256": "7a2e2447dc6ea7b1c512b65133d459fdbe0ee424c3a1f93f46429276930d2273"
+      "skill_sha256": "c012bcbbde4a3f05386daa197dfcfd6ff28ae885e007a2be66351d51d59bd8d6"
     },
     {
       "skill_id": "software-construction.skill.security-controls-and-secure-coding",
@@ -1746,7 +1746,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "security-engineer",
       "role_id": "software-construction.role.security-engineer",
@@ -1764,7 +1764,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-security-controls-and-secure-coding",
-      "skill_sha256": "4fdcebf2d311c62ee7588c60a93a2d9df5ccf037bebc4da70f0e6ea6a57cb174"
+      "skill_sha256": "add53a59e2d5840fb4b76986062940349127cde6bc4ad71564ce6dbec642eec5"
     },
     {
       "skill_id": "software-construction.skill.security-verification-and-qg6-evidence",
@@ -1772,7 +1772,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "security-engineer",
       "role_id": "software-construction.role.security-engineer",
@@ -1790,7 +1790,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-security-verification-and-qg6-evidence",
-      "skill_sha256": "07d9979806b5499b3a4029c8bf75beabffbd5382a08f58494833d58f9a7f0cfa"
+      "skill_sha256": "bb77f593c5b96d5a453d67c53e446abf0a54e421aee8aeda4284a48249b73aa6"
     },
     {
       "skill_id": "software-construction.skill.service-and-handler-implementation",
@@ -1816,7 +1816,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-service-and-handler-implementation",
-      "skill_sha256": "9b691b745ad26e6bfff81fe267eeb713d0832031d47c23c7d8ccc6ace896086d"
+      "skill_sha256": "1e224f88443788f9ace5ac31a9f0bf1f4320cb5309c23c576b2ef2004770c675"
     },
     {
       "skill_id": "software-construction.skill.slis-slos-and-error-budgets",
@@ -1824,7 +1824,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "sre-observability-engineer",
       "role_id": "software-construction.role.sre-observability-engineer",
@@ -1842,7 +1842,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-slis-slos-and-error-budgets",
-      "skill_sha256": "9c007334ed441eb4e4a96adcbf43e15fb4d54bc9ce445c108dcdc944953aa8d3"
+      "skill_sha256": "d247f9dab3e12866fe8adc9308465857fcc4df1567deda2937b6b9afa8288336"
     },
     {
       "skill_id": "software-construction.skill.state-and-api-client-integration",
@@ -1868,7 +1868,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-state-and-api-client-integration",
-      "skill_sha256": "b3d4e45aff140a51b6871ae03f69f214de47668983c30546d4e225926a36f203"
+      "skill_sha256": "25533c8e56a22ba01fcbdf512c3d31f3211297d99ff7137efdb6d790d874306c"
     },
     {
       "skill_id": "software-construction.skill.supply-chain-and-vulnerability-ops",
@@ -1876,7 +1876,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "security-engineer",
       "role_id": "software-construction.role.security-engineer",
@@ -1894,7 +1894,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-supply-chain-and-vulnerability-ops",
-      "skill_sha256": "41f90617b4abf1da580703be0a445eccd785d191e144f0b895f7a7057e6f4f96"
+      "skill_sha256": "dd2d4b84d303058d36203b1657c98dfc77b18387e27c80dd5b5f5ba6cde80323"
     },
     {
       "skill_id": "software-construction.skill.sync-api-contracts",
@@ -1902,7 +1902,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "api-contract-architect",
       "role_id": "software-construction.role.api-contract-architect",
@@ -1920,7 +1920,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-sync-api-contracts",
-      "skill_sha256": "d3465e8ccf344d61dd7b2511c954eeadebced718cfa57a97f7fff5e81eb80354"
+      "skill_sha256": "b4a285f1c407e6034b5154705e808d46466325940a2643b9ecf1175f514b586b"
     },
     {
       "skill_id": "software-construction.skill.system-views-and-adrs",
@@ -1928,7 +1928,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "solution-architect",
       "role_id": "software-construction.role.solution-architect",
@@ -1946,7 +1946,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-system-views-and-adrs",
-      "skill_sha256": "dbbbfe5b41b52702312f4251b569abc8f38ceae46bc152b7dfa671de85affa74"
+      "skill_sha256": "c95dd2693216164bff0c50f2c6015dc25876bd96107b3a150e3315d4d988946e"
     },
     {
       "skill_id": "software-construction.skill.technology-selection-and-architecture-governance",
@@ -1954,7 +1954,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "solution-architect",
       "role_id": "software-construction.role.solution-architect",
@@ -1972,7 +1972,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-technology-selection-and-architecture-governance",
-      "skill_sha256": "1568ef9573617762f8aa57843273ec00fb9d19eecf2761305bfaec70482d91bf"
+      "skill_sha256": "d063f6f94ef04a980ec0d82e266cf71eb7f41c2dcfd5805b6dbcea5fba80b222"
     },
     {
       "skill_id": "software-construction.skill.telemetry-and-otel-instrumentation",
@@ -1980,7 +1980,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Construction / Implementation",
-      "declared_archetype_in_skill": "Construction / Implementation",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "sre-observability-engineer",
       "role_id": "software-construction.role.sre-observability-engineer",
@@ -1998,7 +1998,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-telemetry-and-otel-instrumentation",
-      "skill_sha256": "4e0531e36c5fa89afd98ad088aa75b7d04d218c49bfac7d8a0ddf724de6469fe"
+      "skill_sha256": "f3343861c9b91dcb738b6e2b400dba0ffc06bb0e538805aabc84d9fc1f6cd939"
     },
     {
       "skill_id": "software-construction.skill.test-strategy-and-planning",
@@ -2006,7 +2006,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "quality-engineer",
       "role_id": "software-construction.role.quality-engineer",
@@ -2024,7 +2024,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-test-strategy-and-planning",
-      "skill_sha256": "adfa6e554dbf152bcf2f8495f2c3d57b4915c8a5f1f8e1e26e41d899342d44f7"
+      "skill_sha256": "650aa10df29f19fd4b356c422770db654e0432ea43404ce7d41b35e19cca2844"
     },
     {
       "skill_id": "software-construction.skill.threat-modeling-and-security-design",
@@ -2032,7 +2032,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "security-engineer",
       "role_id": "software-construction.role.security-engineer",
@@ -2050,7 +2050,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-threat-modeling-and-security-design",
-      "skill_sha256": "65588af9df80bdc00a57eb2bbac22e93703043436fbb80e2bcf92943eb00fb7c"
+      "skill_sha256": "6455d0537c2b2a0665df7bd34b986069d1067a5e7732d3e7c598c9fbacba3598"
     },
     {
       "skill_id": "software-construction.skill.transactions-consistency-indexing",
@@ -2058,7 +2058,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "data-architect",
       "role_id": "software-construction.role.data-architect",
@@ -2076,7 +2076,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-transactions-consistency-indexing",
-      "skill_sha256": "4d2c18ce12f1620a6e413089855d9dd837a5ad88135163430fc3688e306ebb39"
+      "skill_sha256": "121ef84cdecdfb5718facab69b929751beeb726008e14fe29a0b6c2449b03bca"
     },
     {
       "skill_id": "software-construction.skill.ubiquitous-language-and-glossary",
@@ -2084,7 +2084,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "domain-architect",
       "role_id": "software-construction.role.domain-architect",
@@ -2102,7 +2102,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-ubiquitous-language-and-glossary",
-      "skill_sha256": "0a7f46f630ede79e86ed208c965781f08bc83ba7103712f4a93b118dee1de046"
+      "skill_sha256": "dcad3f9c131b23606f802d1814cec387b813551f3cc488537d3d624a6baa3617"
     },
     {
       "skill_id": "software-construction.skill.ui-components-and-design-tokens",
@@ -2128,7 +2128,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-ui-components-and-design-tokens",
-      "skill_sha256": "123b0416118fbe0acebabb06f9c5e1b41a3480d96ed69bc00ba135c6b6be4e3c"
+      "skill_sha256": "f6852c1a44efa22408e1d6545e77041d1ae69283b0cc4fb4a94da68813aa9a59"
     },
     {
       "skill_id": "software-construction.skill.user-journeys-and-ia",
@@ -2136,7 +2136,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Design / Specification",
-      "declared_archetype_in_skill": "Design / Specification",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "ux-ui-designer",
       "role_id": "software-construction.role.ux-ui-designer",
@@ -2155,7 +2155,7 @@
       "standard_archetype_candidate": "Design / Specification",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-user-journeys-and-ia",
-      "skill_sha256": "e6b3436bfff643a822c96e33d4bfc383b907757c1174af38ad43cd3320345624"
+      "skill_sha256": "3db0156065cf4b784c2cd147d603cbf518d7a3d1056ca3328ccb2228e948a777"
     },
     {
       "skill_id": "software-construction.skill.wip-and-baseline-governance",
@@ -2163,7 +2163,7 @@
       "version": "1.0.0",
       "status": "Draft",
       "primary_archetype": "Orchestration / Workflow",
-      "declared_archetype_in_skill": "Orchestration / Workflow",
+      "declared_archetype_in_skill": "UNDECLARED",
       "inventory_class": "ROLE_ATOMIC",
       "owner_role": "delivery-orchestrator",
       "role_id": "software-construction.role.delivery-orchestrator",
@@ -2181,7 +2181,7 @@
       "standard_archetype_candidate": "Orchestration / Workflow",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-wip-and-baseline-governance",
-      "skill_sha256": "0eba30a539e0bb11f8e6ffac291097bc8a27df4e3397051af015b8fb684798fd"
+      "skill_sha256": "93a6e8e665e0b47383a51ac4a0ab3f142561af9b3c6ccd57b5b21ce048ddbc9c"
     },
     {
       "skill_id": "software-construction.skill.workers-and-async-processing",
@@ -2207,7 +2207,7 @@
       "standard_archetype_candidate": "Construction / Implementation",
       "archetype_alignment": "MATCH",
       "record_key": "software-construction-skill-workers-and-async-processing",
-      "skill_sha256": "2f9c43255114378acd6eb5331914ab0047b8f84247da1a9e1b966aea2524008e"
+      "skill_sha256": "942357f53e1e7fb09914cdf26f8a0a48adad1b7d09ed4da8e3c874ffa49da2e2"
     }
   ]
 }

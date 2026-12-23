@@ -12,7 +12,7 @@
   "index_path": "roles/requirements-analyst/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/requirements-analyst/skills/requirement-change-impact-analysis/SKILL.md",
-  "skill_sha256": "65be5099434cd284006b9c8d1bcc2afa88128423e6f2587ba3778ae614a55974",
+  "skill_sha256": "103b68f6fae1d47133bf8094f915427a4ea63982377fa13486910ae00161ba31",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -128,10 +128,12 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
         "roles/requirements-analyst/policies/ownership-boundaries.md",
-        "roles/requirements-analyst/skills/_index.yaml",
-        "roles/requirements-analyst/tests/handoff-contract-tests.md"
+        "roles/requirements-analyst/skills/_index.yaml"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -151,13 +153,13 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
         "roles/requirements-analyst/skills/_index.yaml",
         "roles/requirements-analyst/skills/baseline-and-traceability-governance/SKILL.md",
-        "roles/requirements-analyst/skills/baseline-and-traceability-governance/references/decision-checklist.md",
-        "roles/requirements-analyst/skills/baseline-and-traceability-governance/templates/output-template.md",
-        "roles/requirements-analyst/skills/elicitation-and-stakeholder-mapping/SKILL.md",
-        "roles/requirements-analyst/skills/elicitation-and-stakeholder-mapping/references/decision-checklist.md"
+        "roles/requirements-analyst/skills/baseline-and-traceability-governance/references/decision-checklist.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -173,6 +175,7 @@
       "evidence_refs": [],
       "candidate_evidence_paths": [
         "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/skills/_index.yaml",
         "roles/requirements-analyst/skills/baseline-and-traceability-governance/SKILL.md",
         "roles/requirements-analyst/skills/baseline-and-traceability-governance/references/decision-checklist.md",
@@ -182,8 +185,7 @@
         "roles/requirements-analyst/skills/elicitation-and-stakeholder-mapping/templates/output-template.md",
         "roles/requirements-analyst/skills/requirement-change-impact-analysis/SKILL.md",
         "roles/requirements-analyst/skills/requirement-change-impact-analysis/references/decision-checklist.md",
-        "roles/requirements-analyst/skills/requirement-change-impact-analysis/templates/output-template.md",
-        "roles/requirements-analyst/skills/requirement-specification-and-nfrs/SKILL.md"
+        "roles/requirements-analyst/skills/requirement-change-impact-analysis/templates/output-template.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -382,12 +384,12 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
         "roles/requirements-analyst/methods/sop-blocker-escalation.md",
-        "roles/requirements-analyst/methods/sop-brownfield.md",
-        "roles/requirements-analyst/methods/sop-feature-evolution.md",
-        "roles/requirements-analyst/methods/sop-greenfield.md",
-        "roles/requirements-analyst/policies/ownership-boundaries.md"
+        "roles/requirements-analyst/methods/sop-brownfield.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -514,6 +516,7 @@
       "status": "NOT_ASSESSED",
       "evidence_refs": [],
       "candidate_evidence_paths": [
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/tests/acceptance-tests.md",
         "roles/requirements-analyst/tests/evaluation-rubric.md",
         "roles/requirements-analyst/tests/handoff-contract-tests.md"
@@ -535,12 +538,14 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
         "roles/requirements-analyst/skills/baseline-and-traceability-governance/templates/output-template.md",
         "roles/requirements-analyst/skills/elicitation-and-stakeholder-mapping/templates/output-template.md",
         "roles/requirements-analyst/skills/requirement-change-impact-analysis/templates/output-template.md",
-        "roles/requirements-analyst/skills/requirement-specification-and-nfrs/templates/output-template.md",
-        "roles/requirements-analyst/tests/handoff-contract-tests.md"
+        "roles/requirements-analyst/skills/requirement-specification-and-nfrs/templates/output-template.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -627,7 +632,10 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
         "roles/requirements-analyst/tests/handoff-contract-tests.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
@@ -647,7 +655,10 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
         "roles/requirements-analyst/tests/handoff-contract-tests.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
@@ -668,7 +679,10 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
         "roles/requirements-analyst/tests/handoff-contract-tests.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
@@ -734,6 +748,7 @@
       "status": "NOT_ASSESSED",
       "evidence_refs": [],
       "candidate_evidence_paths": [
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/tests/acceptance-tests.md",
         "roles/requirements-analyst/tests/evaluation-rubric.md"
       ],
@@ -803,6 +818,7 @@
       "status": "NOT_ASSESSED",
       "evidence_refs": [],
       "candidate_evidence_paths": [
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/skills/baseline-and-traceability-governance/references/decision-checklist.md",
         "roles/requirements-analyst/skills/elicitation-and-stakeholder-mapping/references/decision-checklist.md",
         "roles/requirements-analyst/skills/requirement-change-impact-analysis/references/decision-checklist.md",
@@ -894,10 +910,10 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
-        "roles/requirements-analyst/methods/sop-blocker-escalation.md",
-        "roles/requirements-analyst/methods/sop-brownfield.md",
-        "roles/requirements-analyst/methods/sop-feature-evolution.md"
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -963,12 +979,12 @@
         "roles/requirements-analyst/contracts/consumes.yaml",
         "roles/requirements-analyst/contracts/handoffs.md",
         "roles/requirements-analyst/contracts/produces.yaml",
+        "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
         "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
+        "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+        "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
         "roles/requirements-analyst/methods/sop-blocker-escalation.md",
-        "roles/requirements-analyst/methods/sop-brownfield.md",
-        "roles/requirements-analyst/methods/sop-feature-evolution.md",
-        "roles/requirements-analyst/methods/sop-greenfield.md",
-        "roles/requirements-analyst/policies/ownership-boundaries.md"
+        "roles/requirements-analyst/methods/sop-brownfield.md"
       ],
       "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
       "gap": null,
@@ -1006,8 +1022,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1054,14 +1070,32 @@
     },
     {
       "path": "roles/requirements-analyst/contracts/produces.yaml",
-      "sha256": "d80ed8c156f20a4d584a5287501f1ddb97bb0aa87a0f083b6915ec8e0939bc79",
-      "size_bytes": 2001,
+      "sha256": "4999d48aeabc837cf90366a64478706a7e050aae3ae8ef44757d45ed14cdb4bc",
+      "size_bytes": 3895,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/requirements-analyst/contracts/schemas/elicitation-evidence-register.schema.json",
+      "sha256": "0a86abdecaf7d0ca1e8df9a216e78a2919beb2a9c49f11b40c69d395f6da84b7",
+      "size_bytes": 1682,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
       "path": "roles/requirements-analyst/contracts/schemas/requirement-change-impact-record.schema.json",
       "sha256": "fea86099a920e519518b62b17dfae7fa390a61f07da34f27cf95c2719d9592d3",
       "size_bytes": 2235,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/requirements-analyst/contracts/schemas/requirements-traceability-matrix.schema.json",
+      "sha256": "59a22d721f4a89512437307a89583769eaead2fc0f20d5005a1ce03f3108128a",
+      "size_bytes": 1672,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/requirements-analyst/contracts/schemas/stakeholder-map.schema.json",
+      "sha256": "0069b6c55ba3df3e4fc426961d41fba2549fc22e72669267e830e9de7d1fe9a0",
+      "size_bytes": 1699,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1126,8 +1160,8 @@
     },
     {
       "path": "roles/requirements-analyst/skills/baseline-and-traceability-governance/SKILL.md",
-      "sha256": "164668d630632932dcb97dd11acc0ebdadce6a0b9fa48662b12c315dca3f5952",
-      "size_bytes": 5292,
+      "sha256": "ccfff78ab2b6dead5eaf9eca79e55609f538a3f450703ffa3e23349a3c511668",
+      "size_bytes": 9132,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1144,8 +1178,8 @@
     },
     {
       "path": "roles/requirements-analyst/skills/elicitation-and-stakeholder-mapping/SKILL.md",
-      "sha256": "d6bbbdd1484bcb46a4ff77e458d75c1bd497a47416a21ccb40d359b10d404b1f",
-      "size_bytes": 5124,
+      "sha256": "ef755cab1eedda434a1975691bf8f832c57c2dd6e5046e91b3690669230fe348",
+      "size_bytes": 8802,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1162,8 +1196,8 @@
     },
     {
       "path": "roles/requirements-analyst/skills/requirement-change-impact-analysis/SKILL.md",
-      "sha256": "65be5099434cd284006b9c8d1bcc2afa88128423e6f2587ba3778ae614a55974",
-      "size_bytes": 4819,
+      "sha256": "103b68f6fae1d47133bf8094f915427a4ea63982377fa13486910ae00161ba31",
+      "size_bytes": 8503,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1180,8 +1214,8 @@
     },
     {
       "path": "roles/requirements-analyst/skills/requirement-specification-and-nfrs/SKILL.md",
-      "sha256": "807ad7a65620717957f6041e8c28737ad3e6e60cb568214c738ae54bd9aee9ba",
-      "size_bytes": 5028,
+      "sha256": "4bde0ee6c5481d4fab947af2bd091fac13f2bc131cd7547a1b51397d69d4e12b",
+      "size_bytes": 8771,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1315,7 +1349,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.832237+00:00",
+  "generated_at": "2026-12-23T20:20:16.139843+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

@@ -90,7 +90,7 @@ var (
 	archetypes        = map[string]struct{}{
 		"Design / Specification": {}, "Construction / Implementation": {}, "Audit / Evaluation": {},
 		"Orchestration / Workflow": {}, "Diagnostic / Troubleshooting": {}, "Transformation / Migration": {},
-		"Advisory / Research": {},
+		"Advisory / Research": {}, "Authoring / Generation": {},
 	}
 	jsonFieldNames = map[string]struct{}{
 		"roles": {}, "role_id": {}, "version": {}, "status": {}, "enabled": {}, "manifest_path": {},

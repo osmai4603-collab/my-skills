@@ -12,7 +12,7 @@
   "index_path": "roles/delivery-orchestrator/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md",
-  "skill_sha256": "0eba30a539e0bb11f8e6ffac291097bc8a27df4e3397051af015b8fb684798fd",
+  "skill_sha256": "93a6e8e665e0b47383a51ac4a0ab3f142561af9b3c6ccd57b5b21ce048ddbc9c",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -1006,8 +1006,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1120,8 +1120,8 @@
     },
     {
       "path": "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
-      "sha256": "f23fd2ada6b16aff56cb5a7b7854826d52dd05f8df87577d33ae88f198a6c751",
-      "size_bytes": 3461,
+      "sha256": "8603a8bd1f354509fb4f285ab7ff43277f8b82e6a063fedc891179031950bc5b",
+      "size_bytes": 10892,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1144,8 +1144,8 @@
     },
     {
       "path": "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
-      "sha256": "ac9f885aeab6db7871055e13fe4c121577847434eefde38aa5dcaca460c008dd",
-      "size_bytes": 4298,
+      "sha256": "56c979569ab2d8783840cc347c8e92411a4a05caa23a5df21d68ea7143a0c578",
+      "size_bytes": 11498,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1162,8 +1162,8 @@
     },
     {
       "path": "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
-      "sha256": "cd9ceeefd14b7eecd78ef969a614e3f41b57e606d4fb99ace22785289a9641de",
-      "size_bytes": 3437,
+      "sha256": "e11389a291a76cf13614fde36779fd94664430db7b42291f71529c9ddbeabd56",
+      "size_bytes": 11094,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1180,8 +1180,8 @@
     },
     {
       "path": "roles/delivery-orchestrator/skills/intake-and-scope-framing/SKILL.md",
-      "sha256": "574f6e7ab5f097e16aba5a196e1583cb6ff8b7d4d6a79d438b058b755c69f9da",
-      "size_bytes": 3778,
+      "sha256": "92f39fb9c495057d1c2f679473d5d0ad33ee514f027ed218cd186546d8086466",
+      "size_bytes": 10879,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1198,8 +1198,8 @@
     },
     {
       "path": "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md",
-      "sha256": "0eba30a539e0bb11f8e6ffac291097bc8a27df4e3397051af015b8fb684798fd",
-      "size_bytes": 3776,
+      "sha256": "93a6e8e665e0b47383a51ac4a0ab3f142561af9b3c6ccd57b5b21ce048ddbc9c",
+      "size_bytes": 10896,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1333,7 +1333,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.969051+00:00",
+  "generated_at": "2026-12-23T20:20:16.367835+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

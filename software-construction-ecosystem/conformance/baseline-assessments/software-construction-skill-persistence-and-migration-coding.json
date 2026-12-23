@@ -12,7 +12,7 @@
   "index_path": "roles/backend-engineer/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
-  "skill_sha256": "b3c1afc2fd5bff48ab839a42d9bc7852577510d7eaaa3ceaafbc849679efa69d",
+  "skill_sha256": "d2e2635ab56a0c4947d6dd6b5ce2791328120a362446f3e009696645d9d78a19",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -1012,8 +1012,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1156,8 +1156,8 @@
     },
     {
       "path": "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
-      "sha256": "12bb6c285b95aa67e43cd96d51db08df7487c0eadfd284dd8917507e3a121a75",
-      "size_bytes": 4321,
+      "sha256": "60a02537f810b9aafc1e5e949d5151154d1863155dea0186b6c81c04d9dc10d8",
+      "size_bytes": 9440,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1174,8 +1174,8 @@
     },
     {
       "path": "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
-      "sha256": "84fb5eaafeb6fed3e1a800f87a4ca45743c6dabfa1365bf9ca990467af0317de",
-      "size_bytes": 4521,
+      "sha256": "672d62694f73eb3aa36b081def3c5f04350752305e883cba5b6db919d1a33752",
+      "size_bytes": 9709,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1192,8 +1192,8 @@
     },
     {
       "path": "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
-      "sha256": "b3c1afc2fd5bff48ab839a42d9bc7852577510d7eaaa3ceaafbc849679efa69d",
-      "size_bytes": 4420,
+      "sha256": "d2e2635ab56a0c4947d6dd6b5ce2791328120a362446f3e009696645d9d78a19",
+      "size_bytes": 9465,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1210,8 +1210,8 @@
     },
     {
       "path": "roles/backend-engineer/skills/service-and-handler-implementation/SKILL.md",
-      "sha256": "9b691b745ad26e6bfff81fe267eeb713d0832031d47c23c7d8ccc6ace896086d",
-      "size_bytes": 4197,
+      "sha256": "1e224f88443788f9ace5ac31a9f0bf1f4320cb5309c23c576b2ef2004770c675",
+      "size_bytes": 9125,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1228,8 +1228,8 @@
     },
     {
       "path": "roles/backend-engineer/skills/workers-and-async-processing/SKILL.md",
-      "sha256": "2f9c43255114378acd6eb5331914ab0047b8f84247da1a9e1b966aea2524008e",
-      "size_bytes": 4262,
+      "sha256": "942357f53e1e7fb09914cdf26f8a0a48adad1b7d09ed4da8e3c874ffa49da2e2",
+      "size_bytes": 9349,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1363,7 +1363,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.801449+00:00",
+  "generated_at": "2026-12-23T20:20:16.092331+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

@@ -88,8 +88,9 @@ def test_product_manager_embedded_id_gaps_are_explicitly_reported():
     skills = [s for s in INV["skills"] if s.get("owner_role") == "product-manager"]
     missing = [s for s in skills if s["identity_consistency"] == "INDEX_AUTHORITATIVE_EMBEDDED_MISSING"]
     assert len(skills) == 4
-    assert len(missing) == 4
-    assert all(s["identity_source"] == "roles/*/skills/_index.yaml" for s in missing)
+    # Gap closed by phase 2.3: all PM atomic skills now embed canonical Skill IDs.
+    assert len(missing) == 0
+    assert all(s["embedded_skill_id"] for s in skills)
 
 
 def test_quality_gate_local_ids_are_not_runtime_ids():

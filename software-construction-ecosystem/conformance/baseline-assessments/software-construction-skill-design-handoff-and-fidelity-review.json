@@ -12,7 +12,7 @@
   "index_path": "roles/ux-ui-designer/skills/_index.yaml",
   "identity_consistency": "MATCH",
   "skill_file": "roles/ux-ui-designer/skills/design-handoff-and-fidelity-review/SKILL.md",
-  "skill_sha256": "0787ee0cd870d1dafe09fb437bbb450d7a6f7aab77527f5cfb54d7cd9c889d07",
+  "skill_sha256": "764d75c8870c708e42567840a6a04000c919642b659b7035e84a178b6d93f3cd",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -973,8 +973,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1021,8 +1021,8 @@
     },
     {
       "path": "roles/ux-ui-designer/contracts/produces.yaml",
-      "sha256": "44de5f3d7022514560eff4be9fb9d497dfc10780afca2449fcbb1de1d15386b8",
-      "size_bytes": 751,
+      "sha256": "9df779dbf092b30e11ae32bbb3fb785d248a88dd3d1f65d6c01510bf7312aed0",
+      "size_bytes": 5231,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1087,8 +1087,8 @@
     },
     {
       "path": "roles/ux-ui-designer/skills/design-handoff-and-fidelity-review/SKILL.md",
-      "sha256": "0787ee0cd870d1dafe09fb437bbb450d7a6f7aab77527f5cfb54d7cd9c889d07",
-      "size_bytes": 5152,
+      "sha256": "764d75c8870c708e42567840a6a04000c919642b659b7035e84a178b6d93f3cd",
+      "size_bytes": 10850,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1105,8 +1105,8 @@
     },
     {
       "path": "roles/ux-ui-designer/skills/design-system-and-accessibility/SKILL.md",
-      "sha256": "a6d0d6a279043af21e48af781453a8b768c6ece16d4c633ceb44663d6a9cf8dd",
-      "size_bytes": 5092,
+      "sha256": "a8bd559232b33d521371609dc82e81c168ebbcdc9b1b2b401bb36906ee23bfc5",
+      "size_bytes": 10734,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1123,8 +1123,8 @@
     },
     {
       "path": "roles/ux-ui-designer/skills/interaction-and-state-matrices/SKILL.md",
-      "sha256": "216613c4c8fb5587086b77dba8949293f815e202426fcdca36aabcaec59ec6a6",
-      "size_bytes": 5115,
+      "sha256": "57380ea388559820308363f0760536215492a7b02d5dcf2e286be9fee13b945a",
+      "size_bytes": 10768,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1141,8 +1141,8 @@
     },
     {
       "path": "roles/ux-ui-designer/skills/user-journeys-and-ia/SKILL.md",
-      "sha256": "e6b3436bfff643a822c96e33d4bfc383b907757c1174af38ad43cd3320345624",
-      "size_bytes": 5053,
+      "sha256": "3db0156065cf4b784c2cd147d603cbf518d7a3d1056ca3328ccb2228e948a777",
+      "size_bytes": 10653,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1276,7 +1276,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.669555+00:00",
+  "generated_at": "2026-12-23T20:20:15.872294+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."

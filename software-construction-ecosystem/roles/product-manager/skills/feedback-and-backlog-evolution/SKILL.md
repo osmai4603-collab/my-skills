@@ -2,6 +2,8 @@
 
 ## 1. الهوية والنمط والملكية
 
+- **Skill ID:** `software-construction.skill.feedback-and-backlog-evolution`
+
 - **النمط الأساسي:** Design / Specification.
 - **النمط الثانوي:** Advisory / Research (تحليل الأدلة وإعداد توصيات المنتج).
 - **الإصدار:** 1.1.0 — Draft.

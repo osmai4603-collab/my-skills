@@ -10,9 +10,9 @@
   "archetype_alignment": "MATCH",
   "identity_source": "roles/*/skills/_index.yaml",
   "index_path": "roles/product-manager/skills/_index.yaml",
-  "identity_consistency": "INDEX_AUTHORITATIVE_EMBEDDED_MISSING",
+  "identity_consistency": "MATCH",
   "skill_file": "roles/product-manager/skills/product-vision-and-prd/SKILL.md",
-  "skill_sha256": "2aacd64fed657471afec2670b053b935562591efc8a853cfd9cfba1be114b71f",
+  "skill_sha256": "9a54d15c4d1db0307884b1567a50e5ac4a49b6dcb7f4470fb454df5f58ea5e14",
   "standard": {
     "id": "SKL-STD-001",
     "version": "1.2.0",
@@ -1153,8 +1153,8 @@
   "candidate_evidence": [
     {
       "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
-      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
-      "size_bytes": 10752,
+      "sha256": "fed73db4a2d62bf6232eb088c441df1051d357b903e35085d05b9825e6aa213d",
+      "size_bytes": 11241,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1423,8 +1423,8 @@
     },
     {
       "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
-      "sha256": "1ffdda54944ec3a5571dba39b3d86d8137934f6eb2b2da6a50eccf9f0a3acb6a",
-      "size_bytes": 15165,
+      "sha256": "80d85de997cde253da6134922a61de4c143f087105d324749932b6bf0b6d8d9d",
+      "size_bytes": 15252,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1477,8 +1477,8 @@
     },
     {
       "path": "roles/product-manager/skills/feature-slicing-and-batching/SKILL.md",
-      "sha256": "5fda95f60e83dcd0cdd4be1e289418a02f0a93d978399f4a01307b5f20231a3b",
-      "size_bytes": 15700,
+      "sha256": "0039a69ce019bc804f45fd37812db5efcbc8d19e5baa75b1d9c7aa7a4156feea",
+      "size_bytes": 15776,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1531,8 +1531,8 @@
     },
     {
       "path": "roles/product-manager/skills/feedback-and-backlog-evolution/SKILL.md",
-      "sha256": "2a80e53d75749f66fd6cff92284d9582235e47b3b175aeedd1c35d823ab41509",
-      "size_bytes": 14287,
+      "sha256": "c104c8f581c3710a455a22a47fea81347c8eec32af3a27d16e2e8f9494520c81",
+      "size_bytes": 14365,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1585,8 +1585,8 @@
     },
     {
       "path": "roles/product-manager/skills/product-vision-and-prd/SKILL.md",
-      "sha256": "2aacd64fed657471afec2670b053b935562591efc8a853cfd9cfba1be114b71f",
-      "size_bytes": 16617,
+      "sha256": "9a54d15c4d1db0307884b1567a50e5ac4a49b6dcb7f4470fb454df5f58ea5e14",
+      "size_bytes": 16687,
       "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
     },
     {
@@ -1750,7 +1750,7 @@
     }
   },
   "exception_refs": [],
-  "generated_at": "2026-12-23T19:39:25.813032+00:00",
+  "generated_at": "2026-12-23T20:20:16.114392+00:00",
   "generator": "validation/skill_conformance.py",
   "notes": [
     "Candidate evidence paths are not evidence verification and must not be counted as compliance."
