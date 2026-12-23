@@ -1,39 +1,39 @@
 ---
 name: integration-resilience-and-retries
-description: "Use when: integration resilience and retries within System Integrator's authorized ownership and approved upstream contracts."
+description: "استخدمها لإعداد المرونة وإعادة المحاولة عند حدود التكامل ضمن صلاحيات مهندس تكامل الأنظمة والعقود المعتمدة."
 ---
 
-# Integration Resilience and Retries
+# مرونة التكامل وإعادة المحاولة
 
-## Identity
-- Skill ID: `software-construction.skill.integration-resilience-and-retries` · Version: `1.0.0` · Status: `Draft — NOT ASSESSED`
-- Role: `software-construction.role.system-integrator` · Archetype: `Construction / Implementation`
-- Standard: `SKL-STD-001 v1.2.0`; `ROLE-PACKAGE-STANDARD-v1.0.0`
+## الهوية
+- معرّف المهارة: `software-construction.skill.integration-resilience-and-retries` · الإصدار: `1.0.0` · الحالة: `Draft — NOT ASSESSED`
+- الدور: `software-construction.role.system-integrator` · النمط: `Construction / Implementation`
+- المعيار: `SKL-STD-001 v1.2.0`؛ `ROLE-PACKAGE-STANDARD-v1.0.0`
 
-## Applicability
-Use only for a bounded task with authorized scope, resolved context profiles, and upstream artifacts identified by ID/version/status.
 
-## Non-goals
-Do not change requirements, domain/data/architecture/API/UX decisions owned upstream; do not infer missing authority, approval, profile support, or successful verification. Do not perform production actions or issue QG verdicts.
+## المسؤولية والمدخلات
+**المخرج المملوك:** `IntegrationResilienceConfiguration@1.0.0`. تهيئة المرونة عند الحدود فقط؛ لا تملك سياسة SLO أو آليات إعادة المحاولة الداخلية للمكونات.
 
-## Responsibility and inputs
-**Owned output:** `IntegrationResilienceConfiguration@1.0.0`. Owns edge resilience configuration, not SLO policy or internal component retries.
+**يستهلك:** `IntegrationTopology@1.0.0`؛ `APIContractArtifact@1.0.0`؛ `SecurityControlSet@1.0.0`. ارفض الأصول غير السليمة أو غير المتوافقة؛ ويعني غياب الصلاحية أو الأدلة أو ملف التعريف أن الحالة `blocked`.
 
-**Consumes:** IntegrationTopology@1.0.0; APIContractArtifact@1.0.0; SecurityControlSet@1.0.0. Reject malformed or incompatible artifacts; missing authority/evidence/profile means `blocked`.
+## الإجراء التفصيلي
+- احصل على ميزانيات المهلة وإعادة المحاولة والأخطاء ومعدل الطلبات وعدم التكرار من الملاك.
+- استخدم تراجعاً زمنياً محدوداً مع jitter؛ وتجنب إعادة محاولة الآثار الجانبية الدائمة أو غير الآمنة وتضخيم المحاولات المتداخلة.
+- اختبر التعافي من الأعطال العابرة والانقطاع المستمر وتحديد المعدل والتسليم المكرر واستنفاد الميزانية.
 
-## Procedure
-1. Establish baseline, ownership, input versions, applicable profile, and path authorization.
-2. Obtain timeout/retry/error/rate/idempotency budgets from owners; use bounded backoff/jitter; avoid retrying permanent or unsafe side effects; avoid nested retry amplification; test transient recovery, persistent outage, rate limiting, duplicate delivery and exhausted budget.
-3. Make the smallest reversible change in the declared role scope; preserve unrelated work and trace decisions.
-4. Run bounded checks against input/output contracts and capture actual outcomes.
-5. Record result, limitations, status, and handoff to the appropriate owner.
 
-## Acceptance and evidence
-- Retry is finite within end-to-end budget; side effects are idempotent or not retried; tests cause no production effects.
-- Record input/version provenance, scope, profile resolution, observed checks, limitations, and handoff state.
-- Separate `Designed`, `Implemented`, `Tested`, and `Verified`; this skill cannot issue a QG verdict.
+1. ثبّت خط الأساس والملكية وإصدارات المدخلات وملف التعريف المنطبق والتفويض لمسارات العمل.
+2. نفّذ العمل المحدد داخل نطاق الدور، مع الالتزام بالعقود والواجهات المعتمدة، وتسجيل الافتراضات والنتائج والقيود.
+3. أجرِ أصغر تغيير قابل للتراجع ضمن نطاق الدور المعلن؛ وحافظ على العمل غير المرتبط وتتبع القرارات.
+4. نفّذ فحوصاً محدودة مقابل عقود المدخلات والمخرجات، وسجّل النتائج الفعلية.
+5. سجّل النتيجة والقيود والحالة والتسليم إلى المالك المناسب.
 
-## Recovery and resources
-Stop on ownership conflict, missing contract, unauthorized path, unsafe side effect, or absent approval. Preserve last known-good state and evidence; resume only after owner resolution.
-- [Implementation guidance](references/implementation-guidance.md)
-- [Work-product template](templates/work-product-template.yaml)
+## القبول والأدلة
+- يجب أن تكون النتيجة قابلة لإعادة الإنتاج أو موسومة بوضوح بأنها استكشافية، مع تحديد الإصدارات والبيئة بدقة؛ والدليل ليس حكماً لبوابة جودة.
+- سجّل مصدر المدخلات وإصداراتها والنطاق وحل ملف التعريف والفحوص المرصودة والقيود وحالة التسليم.
+- افصل بين الحالات `Designed` و`Implemented` و`Tested` و`Verified`؛ ولا تصدر هذه المهارة حكماً لبوابة QG.
+
+## الاسترداد والموارد
+أوقف العمل عند تعارض الملكية أو غياب عقد أو مسار غير مصرح به أو أثر جانبي غير آمن أو غياب الموافقة. احتفظ بآخر حالة سليمة معروفة وبالأدلة، ولا تستأنف إلا بعد حسم المالك.
+- [إرشادات التنفيذ](references/implementation-guidance.md)
+- [قالب مخرج العمل](templates/work-product-template.yaml)

@@ -1,0 +1,36 @@
+skill_id: software-construction.skill.business-acceptance-and-release-signoff
+version: 1.1.0
+status: Draft
+rules:
+  - id: PM-ACC-OWN-01
+    severity: critical
+    rule: Preserve the named single primary owner; never publish or decide an artifact owned by another skill or role.
+    verification: ownership and output registry review
+  - id: PM-ACC-EVD-01
+    severity: high
+    rule: Every material conclusion must retain attributable source references, scope, version, owner and limitations; unknown is not pass.
+    verification: semantic validation and evidence review
+  - id: PM-ACC-AUTH-01
+    severity: critical
+    rule: Do not infer or self-issue human approval, business acceptance, quality verdict or release authorization.
+    verification: negative authorization cases
+  - id: PM-ACC-VER-01
+    severity: high
+    rule: Validate both schema shape and skill-specific semantic invariants before handing off an output.
+    verification: local schema and semantic test suite
+  - id: PM-ACC-CRIT-01
+    severity: high
+    rule: Evaluate criteria only against the approved ProductBrief revision and a traceable criterion source; qualitative criteria require observable conditions rather than fabricated numeric targets.
+    verification: baseline and criterion-source acceptance cases
+  - id: PM-ACC-SUF-01
+    severity: critical
+    rule: A positive recommendation requires valid attributable evidence for every mandatory applicable criterion; missing, contradictory, stale or unverified evidence cannot prove met.
+    verification: evidence sufficiency and contradiction negative tests
+  - id: PM-ACC-DEC-01
+    severity: critical
+    rule: BusinessAcceptanceDecision must be authored by an authorized human approver and separately referenced; the skill may recommend but cannot issue or infer the decision.
+    verification: decision attribution and authority negative tests
+  - id: PM-ACC-REL-01
+    severity: critical
+    rule: ReleaseDecisionEvidencePackage is reference-only; it must not contain a QG verdict or Release Authorization and must identify the external release authority separately.
+    verification: forbidden-verdict and external-authority tests

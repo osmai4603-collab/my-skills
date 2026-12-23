@@ -1,61 +1,53 @@
 ---
 name: bounded-contexts-and-context-map
 description: >-
-  Use when partition domain language into coherent model boundaries and describe explicit relationships between those models. Do not use for implementation, independent
-  audit verdicts, or work outside the owning role's write scope.
+  تُستخدم عند تقسيم لغة المجال إلى حدود نماذج متماسكة ووصف العلاقات الصريحة بين تلك النماذج. لاستخدامها في نمذجة المجال والاتفاق على معانيه. لا تُستخدم للتنفيذ أو لإصدار أحكام تدقيق مستقلة أو للعمل خارج نطاق الكتابة المصرح به للدور المالك.
 ---
 
-# Bounded Contexts and Context Map
+# السياقات المحدودة وخريطة السياقات
 
 **Skill ID:** `software-construction.skill.bounded-contexts-and-context-map`  
-**Skill version:** `1.0.0` · **Lifecycle:** Draft · **Capability:** NOT ASSESSED  
-**Primary archetype:** `Design / Specification` · **Standard:** `SKL-STD-001 v1.2.0`
+**إصدار المهارة:** `1.0.0` · **دورة الحياة:** Draft · **القدرة:** NOT ASSESSED  
+**النمط الأساسي:** `Design / Specification` · **المعيار:** `SKL-STD-001 v1.2.0`
 
-## Responsibility and applicability
+## المسؤولية وقابلية التطبيق
 
-Partition domain language into coherent model boundaries and describe explicit relationships between those models. Apply to an approved system or context and a recorded baseline. Required inputs: accepted glossary, approved outcomes, domain capabilities, team and system ownership evidence.
+تقسيم لغة المجال إلى حدود نماذج متماسكة ووصف العلاقات الصريحة بين تلك النماذج. تُطبق على نظام أو سياق معتمد وله خط أساس مسجل. المدخلات المطلوبة: مسرد المجال وخريطة السياقات المعتمدان، ونتائج الأعمال المقبولة، والمتطلبات/معايير قبولها، وأدلة خبراء المجال وفق نوع المهارة.
 
-Use this skill for a bounded design request with an accountable decision owner. Do not use it to redefine another role's source of truth, implement the design, claim conformance, or issue any QG verdict.
+استخدم هذه المهارة لطلب تصميم محدد النطاق وله مالك قرار مسؤول. لا تستخدمها لإعادة تعريف مصدر حقيقة يملكه دور آخر، أو لتنفيذ التصميم، أو للادعاء بالمطابقة، أو لإصدار أي حكم من أحكام بوابات الجودة (QG).
 
-## Ownership and boundaries
+## الملكية والحدود
 
-- **Sole owned output:** `BoundedContextMap@1.0.0`; the role owns the design record, not downstream implementation.
-- **Output location:** `docs/domain/context-maps/` (within the role's explicitly scoped write patterns).
-- **Consumes:** role-approved input contracts listed in `../../contracts/consumes.yaml`; confirm versions, source, profile, acceptance evidence, and ownership before use.
-- **Does not own:** requirement meaning / baseline, domain semantics, persistence execution, wire consumers' code, operational release, or independent assessment.
+- **المخرج الوحيد المملوك:** `BoundedContextMap@1.0.0`؛ يملك الدور سجل التصميم وليس التنفيذ اللاحق.
+- **موقع المخرج:** ``docs/domain/context-maps/`` (ضمن أنماط الكتابة المحددة صراحةً للدور).
+- **المدخلات المستهلكة:** عقود الإدخال المعتمدة للدور والمدرجة في `../../contracts/consumes.yaml`؛ تحقق من الإصدارات والمصدر والملف التعريفي وأدلة القبول والملكية قبل الاستخدام.
+- **ما لا تملكه:** معنى المتطلبات أو خط أساسها، وتنفيذ الاستمرارية، وشيفرات المستهلكين، والإصدار التشغيلي، والتقييم المستقل.
 
-## Procedure
+## الإجراء
 
-1. Confirm task scope, decision owner, authorization, profile resolution, accepted inputs, and the target output path. Preserve the existing workspace state.
-2. Capture source references and distinguish observed fact, stakeholder assertion, inference, assumption, and unknown.
-3. Perform the focused design work:
-   1. Identify candidate domains and model boundaries from business capabilities, language shifts, and ownership evidence.
-   2. Define each bounded context with purpose, inclusions, exclusions, domain owner, and authoritative language.
-   3. Map relationships and direction of dependency; select a justified pattern such as Customer-Supplier, ACL, or Shared Kernel.
-   4. Record integration expectations and language translation without specifying endpoints, schemas, or storage.
-   5. Validate the map with context owners and trace decisions, assumptions, and unresolved seams.
-4. Use [`templates/design-record.md`](templates/design-record.md); record alternatives and material trade-offs rather than hiding uncertainty.
-5. Review the result against the acceptance checks below, update only the owned design artifact, and prepare a contract-based handoff.
+1. أكد نطاق المهمة ومالك القرار والتفويض وحل الملفات التعريفية والمدخلات المقبولة ومسار المخرج المستهدف. حافظ على حالة مساحة العمل الحالية.
+2. سجّل مراجع المصادر، وميّز بين الحقيقة المرصودة وتصريح صاحب المصلحة والاستنتاج والافتراض والمجهول.
+3. نفّذ أعمال التصميم المحددة: حدد المجالات المرشحة وحدود النماذج من قدرات الأعمال وتغيرات اللغة وأدلة الملكية. عرّف كل سياق محدود بغرضه وما يشمله وما يستثنيه ومالك المجال واللغة المعتمدة. ارسم العلاقات واتجاه الاعتماد واختر نمطاً مبرراً مثل Customer-Supplier أو ACL أو Shared Kernel. سجل توقعات التكامل وترجمة اللغة دون تحديد نقاط النهاية أو المخططات أو التخزين. تحقق من الخريطة مع مالكي السياقات وتتبع القرارات والافتراضات والحدود غير المحسومة.
+4. استخدم [`templates/design-record.md`](templates/design-record.md)، وسجّل البدائل والمفاضلات الجوهرية بدلاً من إخفاء عدم اليقين.
+5. راجع النتيجة وفق اختبارات القبول، ولا تحدّث إلا أصل التصميم الذي تملكه، ثم أعد إحالة تستند إلى العقد.
 
-## Quality and evidence
+## الجودة والأدلة
 
-Accept only when all are true:
-- Each context has a unique accountable owner, purpose, boundary, and explicit exclusions.
-- Every relationship names upstream/downstream direction, pattern, and translation responsibility.
-- Shared Kernel is narrowly scoped and has joint change governance; unknown ownership blocks acceptance.
-- Artifact ID, version, lifecycle status, owner, inputs, profile resolution, source refs, validation scope, limitations, and evidence refs are present.
-- Validation states what was actually checked and by which method; `not_assessed` is retained where no test or independent review occurred.
+لا يُقبل المخرج إلا عند تحقق جميع الشروط التالية:
+- لكل سياق مالك مسؤول فريد وغرض وحدود واستثناءات صريحة. تحدد كل علاقة اتجاه المنبع/المصب والنمط ومسؤولية الترجمة. يظل Shared Kernel محدوداً بدقة وله حوكمة تغيير مشتركة؛ والملكية المجهولة تمنع القبول.
+- تتوفر هوية الأصل وإصداره وحالة دورة حياته ومالكه ومدخلاته وحل ملفه التعريفي ومراجع المصادر ونطاق التحقق والقيود ومراجع الأدلة.
+- يوضح التحقق ما الذي فُحص فعلياً وبأي طريقة؛ وتظل الحالة `not_assessed` عندما لا يوجد اختبار أو مراجعة مستقلة.
 
-## Context profiles
+## ملفات السياق
 
-Resolve role profiles using `../../profiles/supported-profiles.yaml`. Intersect profile constraints; do not silently override conflicts or elevate skill permissions. Unknown, draft, unsupported, or conflicting profiles block only the affected design decision and must be recorded for the authorized owner.
+حلّ ملفات الدور التعريفية باستخدام `../../profiles/supported-profiles.yaml`. اجمع القيود المنطبقة؛ ولا تتجاوز التعارضات بصمت أو ترفع صلاحيات المهارة. الملفات التعريفية المجهولة أو المسودات أو غير المدعومة أو المتعارضة توقف قرار التصميم المتأثر فقط، ويجب تسجيلها للمالك المخول.
 
-## Handoff
+## التسليم
 
-Send the output and traceable evidence using `../../contracts/handoffs.md`. State accepted, rejected, blocked, or completed explicitly. Retain the sender's record and evidence after rejection; route implementation to its owning role.
+أرسل المخرج والأدلة القابلة للتتبع وفق `../../contracts/handoffs.md`. صرّح بوضوح عن الحالة: مقبول أو مرفوض أو محجوب أو مكتمل. احتفظ بسجل المُحيل وأدلته بعد الرفض، وأحِل التنفيذ إلى الدور المالك له.
 
-## References and template
+## المراجع والقالب
 
 - [`references/decision-guide.md`](references/decision-guide.md)
 - [`templates/design-record.md`](templates/design-record.md)
-- `../../policies/ownership-boundaries.md` and `../../policies/rules-catalog.md`
+- `../../policies/ownership-boundaries.md` و`../../policies/rules-catalog.md`

@@ -1,18 +1,102 @@
-role_id: "software-construction.role.product-manager"
+role_id: software-construction.role.product-manager
 produces:
-  - artifact_id: "software-construction.ProductBrief"
-    version: "1.0.0"
-    path: "product-brief.json"
-    schema: "software-construction-ecosystem/contracts/json-schema/product-brief.schema.json"
-    lifecycle_status: "draft | in_review | approved | superseded | retired"
-    primary_owner: "product-manager"
-    minimum_evidence:
-      - "ProjectContext@1.0.0 accepted and its source/version retained."
-      - "Company-owner goals and approval/decision references are traceable."
-      - "All required ProductBrief fields and enumerations validate against the shared schema."
-      - "Value hypotheses include an assumption, target metric, and validation method."
-      - "Each small batch links to one or more hypotheses and defines in-scope, out-of-scope, success criteria, priority, and status."
-      - "ProductBrief handoff identifies requirements-analyst and Requirement@2.0.0 without claiming to author Requirement records."
-    downstream_consumers:
-      - "requirements-analyst"
-      - "ux-ui-designer"
+- artifact_id: software-construction.ProductBrief
+  version: 1.0.0
+  path: product-brief.json
+  schema: software-construction-ecosystem/contracts/json-schema/product-brief.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: product-vision-and-prd
+  minimum_evidence:
+  - Schema-valid exact ProductBrief@1.0.0 payload.
+  - Goal/source provenance and hypothesis-to-batch references are retained.
+  - An approved status is backed by a matching ProductBriefControlRecord approval
+    decision.
+  - Handoff identifies requirements-analyst and Requirement@2.0.0 without authoring
+    Requirement records.
+- artifact_id: ProductBriefControlRecord
+  version: 1.0.0
+  path: product-brief-control-record.json
+  schema: schemas/product-brief-control-record.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: product-vision-and-prd
+  minimum_evidence:
+  - Product Brief control metadata, revision identity, measurement plan and approval
+    provenance.
+  - Schema and semantic checks pass; evidence and decision authority remain attributable.
+- artifact_id: ProductBatchPlan
+  version: 1.0.0
+  path: product-batch-plan.json
+  schema: schemas/product-batch-plan.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: feature-slicing-and-batching
+  minimum_evidence:
+  - Feature/Slice/Batch model with decision owner, scope, value, success signals and
+    dependencies.
+  - Schema and semantic checks pass; evidence and decision authority remain attributable.
+- artifact_id: ProductBacklogItem
+  version: 1.0.0
+  path: product-backlog-item.json
+  schema: schemas/product-backlog-item.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: feedback-and-backlog-evolution
+  minimum_evidence:
+  - Independent backlog item with lifecycle, owner, source and decision references.
+  - Schema and semantic checks pass; evidence and decision authority remain attributable.
+- artifact_id: ProductFeedbackEvidence
+  version: 1.0.0
+  path: product-feedback-evidence.json
+  schema: schemas/product-feedback-evidence.schema.json
+  lifecycle_status: draft | in_review | accepted | superseded | retired
+  primary_owner: feedback-and-backlog-evolution
+  minimum_evidence:
+  - Normalized metadata has source owner, stable source reference, collection context
+    and authorization.
+  - Raw evidence content remains controlled by its source owner and is not unnecessarily
+    copied.
+- artifact_id: BacklogEvolutionRecord
+  version: 1.0.0
+  path: backlog-evolution-record.json
+  schema: schemas/backlog-evolution-record.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: feedback-and-backlog-evolution
+  minimum_evidence:
+  - Evidence-linked observations, interpretations, recommendations and decision status.
+  - Schema and semantic checks pass; evidence and decision authority remain attributable.
+- artifact_id: ProductBriefChangeProposal
+  version: 1.0.0
+  path: product-brief-change-proposal.json
+  schema: schemas/product-brief-change-proposal.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: feedback-and-backlog-evolution
+  minimum_evidence:
+  - Proposal against an exact ProductBrief revision; no direct ProductBrief mutation.
+  - Schema and semantic checks pass; evidence and decision authority remain attributable.
+- artifact_id: ProductOutcomeReviewRecord
+  version: 1.0.0
+  path: product-outcome-review-record.json
+  schema: schemas/product-outcome-review-record.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: feedback-and-backlog-evolution
+  minimum_evidence:
+  - Post-release outcome measurement, limitations, evidence and follow-up ownership.
+  - Schema and semantic checks pass; evidence and decision authority remain attributable.
+- artifact_id: BusinessAcceptanceRecord
+  version: 1.0.0
+  path: business-acceptance-record.json
+  schema: schemas/business-acceptance-record.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: business-acceptance-and-release-signoff
+  minimum_evidence:
+  - Criterion evaluations, evidence sufficiency, recommendation and human decision
+    record.
+  - Schema and semantic checks pass; evidence and decision authority remain attributable.
+- artifact_id: ReleaseDecisionEvidencePackage
+  version: 1.0.0
+  path: release-decision-evidence-package.json
+  schema: schemas/release-decision-evidence-package.schema.json
+  lifecycle_status: draft | in_review | approved | superseded | retired
+  primary_owner: business-acceptance-and-release-signoff
+  minimum_evidence:
+  - Reference-only business, technical, security and operational evidence package
+    for external authority.
+  - Schema and semantic checks pass; evidence and decision authority remain attributable.

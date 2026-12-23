@@ -1,50 +1,43 @@
 ---
 name: design-system-and-accessibility
 description: >-
-  Use when performing design system and accessibility within the ux-ui-designer role; creates scoped, traceable outputs and explicit handoffs.
+  تعريف رموز بصرية متسقة وأنماط تصميم قابلة لإعادة الاستخدام وسلوك متجاوب ومتطلبات إمكانية الوصول منذ التصميم.
 ---
 
-# Design System and Accessibility
+# نظام التصميم وإمكانية الوصول
 
-**Skill ID:** `software-construction.skill.design-system-and-accessibility` · **Version:** `1.0.0` · **Status:** Draft / NOT ASSESSED
-**Parent role:** `software-construction.role.ux-ui-designer` · **Standard:** `ROLE-PACKAGE-STANDARD-v1.0.0` and `SKL-STD-001 v1.2.0`
-**Primary archetype:** `Design / Specification`
+**معرّف المهارة:** `software-construction.skill.design-system-and-accessibility` · **الإصدار:** `1.0.0` · **الحالة:** Draft / NOT ASSESSED
+**الدور الأب:** `software-construction.role.ux-ui-designer` · **المعيار:** `ROLE-PACKAGE-STANDARD-v1.0.0` و`SKL-STD-001 v1.2.0`
+**النمط الأساسي:** `Design / Specification`
 
-## Purpose and activation
+## الغرض والتفعيل
+تعريف رموز بصرية متسقة وأنماط تصميم قابلة لإعادة الاستخدام وسلوك متجاوب ومتطلبات إمكانية الوصول منذ التصميم. لا تستخدم المهارة إلا ضمن صلاحيات الدور الأب ومع سياق مدخلات حالي ومحدد الإصدار. يجوز أن تعمل بصورة مستقلة ضمن مخرجها الذري، دون منح صلاحيات إضافية.
 
-Define coherent visual tokens, reusable design patterns, responsive behavior, and accessibility-by-design requirements.
-Use this skill only when the task falls within the parent role's permissions and a current, versioned input context is available. It may work independently within its atomic output; it does not grant new authority.
+## المدخلات
+- `Requirement@2.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
+- `ProjectContext@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
+- `DesignArtifact@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
 
-## Inputs
+## النطاق والإجراء
+دلالات الرموز واستخدامها؛ ومتغيرات المكونات؛ وإرشادات التباين والطباعة والتركيز وحجم الهدف والدلالات؛ والتوطين واتجاه RTL؛ ونقاط التوقف المتجاوبة وحدود الأدلة.
 
-- `Requirement@2.0.0` — validate owner, version, scope, provenance, and applicability before use.
-- `ProjectContext@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
-- `DesignArtifact@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
+1. أكد صلاحية مقدم الطلب وحدود المهمة وإصدار خط الأساس ومسارات مساحة العمل المسموح بها ونمط دورة الحياة وما لا يدخل في النطاق.
+2. حلّ ملفات التعريف وإصدارات المصادر المنطبقة؛ وسجّل المجهولات والتعارضات بدلاً من استنتاج الوقائع.
+3. افحص الأصول المصدرية المرتبطة وسجّل المعرّفات والإصدارات ومصدر الأدلة والقيود.
+4. أنشئ المخرج المحدد باستخدام `templates/output-template.md`، مع الحفاظ على روابط المتطلبات والمجال والمصادر.
+5. افحص الاكتمال والاتساق الداخلي ومعايير القبول وحدود مسؤولية الملاك.
+6. سجّل أدلة التحقق والشكوك المتبقية، ولا تحدّث إلا الأصول المصرح بها وضمن النطاق.
+7. سلّم إلى المالك اللاحق المسمى، واحتفظ بالحالة حتى تسجيل القبول أو الرفض أو معالجة العائق.
 
-## Scope and procedure
+## المخرجات والقبول
+- `DesignSystemSpecification@1.0.0` — مواصفة نظام تصميم ذات إصدار محدد وقائمة تحقق لإمكانية الوصول، مرتبطة بالتدفقات والمكونات ومعرّفات المتطلبات.
+- `AccessibilityDesignRecord@1.0.0` — مواصفة نظام تصميم ذات إصدار محدد وقائمة تحقق لإمكانية الوصول، مرتبطة بالتدفقات والمكونات ومعرّفات المتطلبات.
 
-Token semantics and usage; component variants; contrast/typography/focus/target-size/semantics guidance; localization and RTL; responsive breakpoints and evidence limits.
+لا يعد المخرج مكتملاً إلا عند تسجيل المعرّفات والإصدارات وروابط المصادر والافتراضات وحالة المراجعة/الاعتماد وأدلة التحقق والقيود. الحالات `Designed` و`Reviewed` و`Tested` و`Verified` منفصلة؛ والتوثيق وحده ليس دليلاً.
 
-1. Confirm requester authority, task boundary, baseline version, allowed workspace paths, lifecycle mode, and non-goals.
-2. Resolve applicable profiles and source versions; record unknowns and conflicts rather than infer facts.
-3. Inspect the linked source artifacts and record identifiers, versions, evidence provenance, and limitations.
-4. Produce the bounded deliverable using `templates/output-template.md`; preserve requirement/domain/source links.
-5. Check completeness, internal consistency, acceptance criteria, and assigned owner boundaries.
-6. Record validation evidence and residual uncertainty; update only authorized scoped artifacts.
-7. Handoff to the named downstream owner; retain state until acceptance, rejection, or blocker disposition is recorded.
+## خارج النطاق والتصعيد
+إرشادات التصميم ليست تنفيذاً ولا حكماً بالمطابقة. اذكر المعيار والإصدار وملف التعريف بدقة، وأحِل التحقق إلى الاختبار أو التدقيق المخوّل.
+لا تتجاوز نطاق `ROLE.yaml`، ولا تغيّر قرارات الملاك المجاورين، ولا توحِ بوجود موافقة، ولا تصدر أحكام QG-1 إلى QG-7. عند غياب قرار أو مصدر أو ملف تعريف أو صلاحية مطلوبة أو تعارضها، صنّف العمل المتأثر `BLOCKED` واحتفظ بالسياق واستخدم `methods/sop-blocker-escalation.md`.
 
-## Outputs and acceptance
-
-- `DesignSystemSpecification@1.0.0` — Versioned design-system specification and accessibility checklist mapped to flows/components and requirement IDs.
-- `AccessibilityDesignRecord@1.0.0` — Versioned design-system specification and accessibility checklist mapped to flows/components and requirement IDs.
-
-A result is complete only when its identifiers, versions, source links, assumptions, review/approval state, validation evidence, and limitations are recorded. `Designed`, `Reviewed`, `Tested`, and `Verified` are distinct states; documentation alone is not proof.
-
-## Out of scope and escalation
-
-Design guidance is not implementation or a conformance verdict. State exact standard/version/profile and defer verification to authorized testing/audit.
-Do not exceed `ROLE.yaml` scope, change adjacent-owner decisions, imply approval, or issue QG-1..QG-7 verdicts. If a required decision, source, profile, or permission is absent or contradictory, mark the affected work `BLOCKED`, preserve context, and use `methods/sop-blocker-escalation.md`.
-
-## References and templates
-
-Load `references/decision-checklist.md` for domain checks and `templates/output-template.md` for the minimum artifact record. Follow role policies and applicable shared contract schemas.
+## المراجع والقوالب
+حمّل `references/decision-checklist.md` لفحوص المجال و`templates/output-template.md` للحد الأدنى لسجل الأثر. اتبع سياسات الدور ومخططات العقود المشتركة المنطبقة.

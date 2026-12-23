@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:product-manager:backlogevolutionrecord:1.0.0",
+  "title": "BacklogEvolutionRecord v1.0.0",
+  "description": "Evidence-based product learning and backlog recommendations, separate from delivery state and business acceptance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "record_id",
+    "project_id",
+    "baseline_brief_ref",
+    "baseline_backlog_refs",
+    "evidence_refs",
+    "observations",
+    "interpretations",
+    "recommendations",
+    "decision_status",
+    "created_at"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "BacklogEvolutionRecord"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "baseline_brief_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "baseline_backlog_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "interpretations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "item_ref",
+          "action",
+          "rationale",
+          "expected_value",
+          "confidence"
+        ],
+        "properties": {
+          "item_ref": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable, attributable reference to a source artifact or controlled evidence."
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "retain",
+              "investigate",
+              "split",
+              "merge",
+              "reprioritize",
+              "defer",
+              "retire",
+              "create_candidate"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opportunity_cost": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "affected_batch_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable, attributable reference to a source artifact or controlled evidence."
+            },
+            "minItems": 0
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "decision_status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "proposed",
+        "approved",
+        "rejected",
+        "partially_approved",
+        "blocked"
+      ]
+    },
+    "decision_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "decision_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision_status": {
+            "enum": [
+              "approved",
+              "rejected",
+              "partially_approved"
+            ]
+          }
+        },
+        "required": [
+          "decision_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "decision_ref",
+          "decision_owner"
+        ]
+      }
+    }
+  ]
+}

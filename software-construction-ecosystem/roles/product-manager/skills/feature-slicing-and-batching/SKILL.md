@@ -1,53 +1,124 @@
----
-name: feature-slicing-and-batching
-description: "Use when decomposing product outcomes or features into prioritized, independently valuable small delivery batches."
----
+# تقسيم الميزات إلى شرائح وتجميعها في دفعات
 
-# Feature Slicing and Batching
+## 1. الهوية والنمط والملكية
 
-## Purpose and ownership
+- **النمط الأساسي:** Design / Specification.
+- **الإصدار:** 1.1.0 — Draft.
+- **المالك:** دور Product Manager؛ تملك هذه المهارة `ProductBatchPlan@1.0.0` المحلي للدور.
 
-Convert an approved or explicitly proposed product outcome into a bounded, ordered set of small batches. Produce a role-local `ProductBatchPlan@1.0.0` working artifact to help populate the `small_batches` array in ProductBrief. This is planning material, not a new shared contract or authorization to build.
+تملك التفكيك والترتيب على مستوى المنتج. لا تؤلف سجلات Requirement الرسمية أو المعمارية التقنية أو مهام الهندسة أو خطط Sprint أو WorkPackages أو تقديرات جهد التنفيذ أو قرارات الإصدار. يظل Product Manager المالك/الناشر الوحيد لـ ProductBrief المشترك.
 
-- **Primary archetype:** Design / Specification.
-- **Standard:** `SKL-STD-001 v1.2.0`; role boundaries are in `../../policies/ownership-boundaries.md`.
+## 2. متى تستخدم / متى لا تستخدم
 
-## Applicability and inputs
+استخدمها عندما تحتاج نتيجة/ميزة معتمدة أو مقترحة صراحةً إلى التفكيك أو حد أدنى ذي قيمة أو تسلسل للتعلم أو خطة دفعات منتج. لا تستخدمها لتحويل كل عنصر Backlog إلى عمل تسليم، أو تقسيم المكونات البرمجية، أو تقدير أيام العمل، أو تأكيد الجدوى التقنية.
 
-Use when the product vision needs a minimum viable increment, roadmap sequence, or feature decomposition. Require `ProjectContext@1.0.0`, a versioned ProductBrief or owner-authorized proposed outcome, linked value hypotheses, constraints, and a decision owner. For an existing product, first establish the baseline via `../../methods/sop-brownfield.md`.
+## 3. نموذج المجال
 
-Do not assume technical feasibility, architecture, or effort estimates. Route these questions to the appropriate technical role.
+- **Feature:** قدرة منتجية أو مجال نتيجة متماسك للمستخدم/الأعمال.
+- **Feature Slice:** زيادة رقيقة متكاملة من البداية إلى النهاية يمكن ملاحظتها على مستوى المنتج، وتقدم قيمة أو تعلماً أو خفضاً للمخاطر أو تلبية امتثال أو تمكيناً تشغيلياً. يجب أن يكون لها ناتج محدد للمستخدم/الأعمال وإشارة قبول قابلة للملاحظة.
+- **Delivery Batch:** اختيار محدود من شريحة واحدة أو أكثر، مرتب للتسليم المنتجّي والتغذية الراجعة. الدفعة ليست Sprint هندسية ولا طبقة تقنية ولا تصريحاً ببدء التنفيذ.
 
-## Procedure
+العلاقة: `Product outcome → Feature → Feature Slice(s) → Delivery Batch(es)`. لا يجوز تسليم شريحة عبر أكثر من دفعة إلا مع بيان السبب والقيمة المرحلية صراحةً؛ ويجب أن تحدد كل دفعة الشرائح التي تضمها بدقة.
 
-1. Confirm that the outcome is traceable to a ProductBrief vision or an authorized owner goal.
-2. Identify user-visible value, target metric, dependencies, constraints, and exclusions.
-3. Slice by independently observable outcome or learning value; avoid batches that are merely layers, components, or technical tasks unless an engineering owner requests them for coordination.
-4. Sequence batches by value, risk, learning, dependencies, and explicit owner priorities. Record trade-offs rather than silently changing priorities.
-5. For each batch, define a unique ID, title, goal, hypothesis IDs, in-scope and out-of-scope items, success criteria, priority, and proposed status.
-6. Check that boundaries are small enough for early feedback, coherent to a user, and not dependent on unsupported technical assumptions.
-7. Review the proposed plan with the product owner; transfer accepted batch data to ProductBrief using the exact shared schema.
+## 4. المدخلات والشروط المسبقة
 
-## Output and evidence
+يلزم `ProjectContext@1.0.0` وProductBrief ذو إصدار أو نتيجة مقترحة مصرح بها ومراجع الفرضيات والنطاق/القيود وحل Profile المنطبق ومالك القرار والالتزامات الحالية. في Brownfield/تطور منتج قائم، أنشئ خط أساس للـ brief/backlog/الالتزامات الحالية قبل اقتراح التغييرات.
 
-- **Role-local working artifact:** batch plan using `templates/batch-plan.md`.
-- **Published artifact:** this skill does not publish an independent shared contract; ProductBrief remains owned by `product-vision-and-prd`.
-- **Evidence:** source ProductBrief version, owner priority decisions, hypothesis links, dependencies, assumptions, exclusions, and rationale for sequencing.
+## 5. سير عمل التنفيذ
 
-## Quality checks
+1. أكد النتيجة وإصدار مصدرها وحدد مالك قرار المنتج وكل القيود.
+2. حدد حدود الميزة حسب نتيجة المستخدم/القدرة، لا حسب وحدات الشيفرة أو الطبقات التقنية.
+3. أنشئ بدائل لتقسيم الشرائح وفق خطوة الرحلة أو القدرة أو حد السياسة أو نتيجة متاحة تدريجياً أو قيمة التعلم أو خفض المخاطر أو الجاهزية التشغيلية عند انطباقها.
+4. لكل شريحة، اذكر نتيجة المستخدم/الأعمال ورابط الفرضية والنطاق/الاستثناءات وإشارة القبول القابلة للملاحظة والافتراضات والقرارات غير المحسومة.
+5. طبق فحوص جودة الشريحة: متماسكة للمستخدم؛ قابلة للاختبار بنتيجة قابلة للملاحظة؛ أصغر زيادة ذات معنى مستقلة؛ متكاملة من البداية إلى النهاية متى أمكن؛ لا تتضمن متطلباً سابقاً مخفياً غير معتمد؛ ولا تكون مجرد مكون داخلي إلا إذا مكّن نتيجة منتج مذكورة.
+6. شخّص الشرائح المفرطة الحجم بسبب كثرة النتائج أو أصحاب المصلحة أو مسارات السياسة أو عدم اليقين أو تأخر التغذية الراجعة. قسّمها عند نتيجة مستقلة قابلة للملاحظة أو حد تعلم. وشخّص التجزئة المفرطة عندما لا تملك الشرائح ملاحظة مستقلة أو تكرر القيمة نفسها أو تخلق تنسيقاً يفوق قيمة تعلمها/قيمتها؛ ثم ادمجها مع المبرر.
+7. اجمع الشرائح في دفعات فقط عندما تكون قيمة/حد القرار والاعتماديات ونقطة التغذية الراجعة متماسكة. أبقها منفصلة عندما يحجب الجمع القيمة المرحلية أو القبول أو المخاطر أو قرار المالك.
+8. أعط الأولوية بصورة منفصلة عن التسلسل. سجل القيمة والإلحاح والمخاطر والتعلم والثقة وتكلفة الفرصة والاعتماديات والأولوية التي حددها المالك. لا تصطنع دقة رقمية أو تقديرات هندسية؛ واشرح التعادلات والمفاضلات.
+9. صنف الاعتماديات `product` أو `decision` أو `external_technical`. تتطلب الاعتماديات التقنية مالكاً تقنياً مسمى ودليلاً/مرجعاً؛ وإلى حين توفير ذلك تظل غير محسومة ولا تدّعِ جدوى مؤكدة. تحقق من عدم وجود اعتماد ذاتي أو عقد مفقودة أو دورات.
+10. احصل على قرار المالك قبل وضع الدفعة في `selected`/`approved`؛ واحتفظ بالتأجيلات والبدائل المرفوضة. مرر حقول الدفعات المقبولة إلى `product-vision-and-prd` لنشرها في ProductBrief.
 
-- Every batch maps to at least one hypothesis and has clear user/business value.
-- Batches have explicit in/out scope, observable acceptance outcomes, unique IDs, and honest status.
-- Dependencies and ordering are visible; no batch is claimed approved without evidence.
-- Product batch boundaries do not prescribe technical architecture or formal Requirement content.
+## 6. المخرج والتحقق
 
-## Failure and referral
+أنتج `ProductBatchPlan@1.0.0` باستخدام `../../contracts/schemas/product-batch-plan.schema.json`. يشمل التحقق الدلالي تفرد معرّفات feature/slice/batch على مستوى الخطة، وصحة مراجع slice→feature وbatch→slice، وصحة أطراف الاعتماديات، وعدم وجود حافة ذاتية/دورة، واستمرارية مواضع التسلسل حيث تلزم، ووجود مالك/دليل للاعتمادية التقنية. اعتماد الخطة لا يصرح بالبناء؛ فأدوار التسليم اللاحقة تملك تخطيط التنفيذ.
 
-Stop if the outcome or priority authority is unclear, dependencies imply unapproved scope, or slicing depends on speculative technical choices. Escalate with a bounded blocker; request feasibility input from the owning architecture/engineering role without transferring product priority ownership.
+## 7. تحميل المراجع والأدلة
 
-## References and checks
+اتبع `references/reference-loading.md`. حمّل ProductBrief/schema وخط الأساس الحالي والنتيجة/الفرضيات المعتمدة ودليل تخطيط الدفعات وقيود Profile المنطبق وأدلة المالك التقني عند الحاجة فقط. لا تستنتج الجدوى من وجود خطة أو تسمية اعتماد.
 
-- `references/small-batch-design-guide.md`
-- `templates/batch-plan.md`
-- Shared contract: `software-construction-ecosystem/contracts/json-schema/product-brief.schema.json`
-- Package tests: `../../tests/acceptance-tests.md`, `../../tests/evaluation-rubric.md`
+## 8. الفشل والصلاحيات والتسليم
+
+احجب عند غموض نتيجة المنتج/سلطة القرار أو تعذر ملاحظة الشريحة أو وجود دورات اعتماد أو افتراض الجدوى التقنية أو تجاوز الخطة إلى جدولة هندسية. أحل الخطة المقترحة إلى `product-vision-and-prd`؛ والمتطلبات إلى `requirements-analyst`؛ والاعتماديات التقنية إلى مالك المعمارية/الهندسة المناسب؛ وجدولة التسليم إلى Orchestrator.
+
+## 9. التقييم والقيود
+
+استخدم `tests/acceptance-cases.md` و`tests/negative-cases.md` و`tests/evaluation-plan.md`. تظل الفحوص مواصفات اختبار إلى حين تنفيذها على حالات منتج ممثلة. لا يُدّعى اعتماد سلوكي في هذا الإصدار Draft.
+
+## 10. ضوابط التشغيل المعيارية وفق SKL-STD-001
+
+### هوية المهارة
+
+تظل هوية المهارة ومعرّفها وإصدارها وحالتها كما هي في `VERSION` و`CHANGELOG.md` وفهرس الدور. لا يغير التعريب المعرّف أو إصدار العقد أو الصلاحيات.
+
+### متى تستخدم / متى لا تستخدم
+
+استخدم المهارة فقط للغرض وشروط دورة الحياة المحددة أعلاه. خارج تلك الشروط، أحِل العمل إلى المهارة/الدور المالك؛ ولا توسّعها لإنتاج مخرج تابع لدور مجاور.
+
+### المسؤولية الأساسية والنطاق والأهداف غير المقصودة
+
+تعد المسؤولية والمخرجات المملوكة والاستثناءات وحدود الكاتب الوحيد أعلاه قواعد ملزمة لهذه المهارة. لا يوسّع النمط الثانوي الصلاحيات، ولا ينطبق إلا على المخرج الاستشاري/التوصية/المواصفة المحدد صراحةً.
+
+### ملفات السياق المدعومة
+
+حل ملفات السياق من السجل المعتمد، ولا تطبق إلا الملفات المتوافقة مع دورة حياة `ProjectContext`. غياب ملف مناسب أو وجود تعارض غير محسوم يمنع القرار المتأثر؛ ولا تستنتج الدعم من اسم الملف.
+
+### المدخلات
+
+المدخلات الإلزامية والشروط المسبقة محددة في قسم قابلية التطبيق. لا تستخدم المدخلات الاختيارية إلا بعد معرفة مصدرها وإصدارها ونطاقها وصلاحية استخدامها. غياب السلطة أو السياق الإلزامي يحجب العملية ولا يعوضه الاستنتاج.
+
+### مصدر الحقيقة للقواعد والقرارات
+
+استخدم `rules-catalog.yaml` لقواعد المهارة، و`../../policies/rules-catalog.md` لقيود الدور، و`../../ROLE.yaml` للصلاحيات، ومخطط العقد المعلن تحديداً لشكل الحمولة. لا يجوز لأي مطالبة أو مصدر أدلة تجاوز هذه المصادر.
+
+### سياسة تحميل المراجع
+
+`references/reference-loading.md` هي سياسة التحميل المرجعية. اقرأ الحد الأدنى من المراجع اللازمة للقرار الحالي وسجل الإصدارات/المراجعات الفعلية للمصادر.
+
+### سياسة الأدوات والصلاحيات
+
+طبّق `../../policies/permissions-and-tools.md`: المستوى T0 للقراءة المصرح بها، وT1 لكتابة المستندات ضمن النطاق، وT2 للتحقق والتحليل غير المدمر، وT3 يمنع الأثر الخارجي/الإنتاجي/المدمر المباشر. نطاق كتابة حزمة العمل في `ROLE.yaml` هو المرجع. لا تستخدم بيانات اعتماد لتجاوز حدود الوصول.
+
+### حل الملفات التعريفية
+
+احسم دورة حياة `ProjectContext` ومعرّفات/إصدارات Profile أولاً. حمّل فقط قابلية التطبيق المطابقة. طبق القيد الأكثر تشدداً، ولا تجمع ملفات متعارضة بالتخمين. سجل المصدر والنطاق والقيود وتسوية التعارض والجهة الحاسمة والوقت. إذا لم يوجد Profile مطابق أو ظل التعارض قائماً، فاحجب العملية.
+
+### سياسة التغيير والاسترداد
+
+لا تستبدل خط أساس معتمداً. استخدم مراجع أصول/مراجعات غير قابلة للتغيير وسبب تغيير صريحاً ومرجع قرار بشري. عند قدم المدخل أو فشل التحقق أو الكتابة الجزئية أو رفض الجهة اللاحقة، حافظ على المصدر والأدلة المولدة، وأوقف الانتقالات التابعة، وحدد مالك الاسترداد، ولا تعد المحاولة إلا بعد خط أساس/قرار صالح جديد. لا تعِد تلقائياً أثراً جانبياً خارجياً.
+
+### قواعد الأدلة والتحقق
+
+افصل حقيقة المصدر والتفسير والافتراض والتوصية والتنفيذ والتحقق والقرار. سجل المالك والمصدر/الإصدار والنطاق والوقت/الشريحة والقيود. صحة المخطط شرط لازم لكنها غير كافية؛ شغّل المدقق الدلالي المنطبق واحتفظ بالنتيجة. المجهول لا يعني النجاح.
+
+### عقود المخرجات وتنسيقها
+
+معرّفات المخرجات وإصداراتها ومسارات مخططاتها مدرجة في `../../contracts/produces.yaml` ومدخل فهرس المهارة. أصدر JSON صالحاً يطابق المخطط المشار إليه، مع مراجع الأدلة/القرارات المرتبطة. لا تخترع حقولاً خارج قيود `additionalProperties` ولا تنشر حمولة محلية للدور بوصفها عقداً مشتركاً.
+
+### التحقق والإكمال
+
+شغّل تحقق JSON Schema والاختبارات الدلالية للمهارة وفحوص المراجع المتبادلة المطلوبة وفحوص التسليم قبل إعلان جاهزية الأصل. يعني الإكمال أن المخرج المحدد أُعد فقط؛ ولا يعني موافقة مستقلة أو حكم جودة أو إصداراً أو نشراً.
+
+### الملكية والتسليم
+
+اتبع `../../policies/ownership-boundaries.md` و`../../contracts/handoffs.md`. انقل المراجع والإصدار/المراجعة والملف التعريفي والمصدر ونتيجة التحقق والأسئلة المفتوحة والمالك؛ ولا ينقل التسليم ملكية الأصل.
+
+### التقييم والمعايرة
+
+استخدم حالات القبول والحالات السلبية وخطة التقييم ومقياس تقييم الدور. لا تدّعِ درجة سلوكية قبل أن ينفذ Adapter موثوق حالات ممثلة ومثبتة، ويُحكم المراجعون المستقلون على الأدلة.
+
+### الإشارات التشغيلية
+
+عند الاستدعاء عبر Runtime/Adapter، سجل معرّف المهارة/إصدارها ومعرّف Profile/إصداره ومعرّفات عقود الإدخال/الإخراج ومعرّف الأصل/مراجعته ومالك القرار ومراجع الأدلة ونتيجة التحقق وطوابع البدء/الانتهاء والحالة وإعادات المحاولة ورمز الحجب. لا تسجل حمولات مصادر حساسة أو بيانات اعتماد. لا توفر حزمة المهارة وحدها قياس Runtime.
+
+### القيود
+
+تحتوي الحزمة على عقود وفحوص دلالية ومواصفات اختبارات؛ لكنها لا تتضمن موصلات حية لأنظمة المصدر أو Adapter موثوقاً للمهارات أو معتمدين بشريين مستقلين أو شهادة تقنية أو تدفق إصدار تشغيلي. تظل القدرة Draft / غير مقيمة سلوكياً حتى إثبات ذلك.

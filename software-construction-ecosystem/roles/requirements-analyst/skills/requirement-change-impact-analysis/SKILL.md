@@ -1,48 +1,47 @@
 ---
 name: requirement-change-impact-analysis
-description: >-
-  Use when performing requirement change impact analysis within the requirements-analyst role; creates scoped, traceable outputs and explicit handoffs.
+description: "استخدمها لتقييم الأثر المباشر والمتعدي لتغيير مقترح في خط الأساس والعقود والتصاميم والاختبارات المرتبطة."
 ---
 
-# Requirement Change Impact Analysis
+# تحليل أثر تغييرات المتطلبات
 
-**Skill ID:** `software-construction.skill.requirement-change-impact-analysis` · **Version:** `1.0.0` · **Status:** Draft / NOT ASSESSED
-**Parent role:** `software-construction.role.requirements-analyst` · **Standard:** `ROLE-PACKAGE-STANDARD-v1.0.0` and `SKL-STD-001 v1.2.0`
-**Primary archetype:** `Diagnostic / Troubleshooting`
+**معرّف المهارة:** `software-construction.skill.requirement-change-impact-analysis` · **الإصدار:** `1.0.0` · **الحالة:** مسودة / NOT ASSESSED  
+**الدور الأب:** `software-construction.role.requirements-analyst` · **المعيار:** `ROLE-PACKAGE-STANDARD-v1.0.0` و`SKL-STD-001 v1.2.0`  
+**النمط الأساسي:** `Diagnostic / Troubleshooting`
 
-## Purpose and activation
+## الغرض والتفعيل
+تقييم الأثر المباشر والمتعدي لتغيير مقترح في خط الأساس الحالي والعقود والتصاميم والاختبارات المرتبطة.
 
-Assess the direct and transitive impact of a proposed change against the current baseline and linked contracts/design/tests.
-Use this skill only when the task falls within the parent role's permissions and a current, versioned input context is available. It may work independently within its atomic output; it does not grant new authority.
+## المدخلات
+- `RequirementsBaseline@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
+- `ChangeRequest@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
 
-## Inputs
+## النطاق والإجراء
+مقارنة إصدارات خط الأساس؛ وتحديد روابط المتطلبات المتأثرة أو المحتمل تأثرها؛ وتصنيف التوافق والمخاطر وفجوات الأدلة وملاك القرارات.
 
-- `RequirementsBaseline@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
-- `ChangeRequest@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
 
-## Scope and procedure
+## الشروط العامة وحدود الصلاحية
+لا تستخدم المهارة إلا ضمن صلاحيات الدور الأب ومع توافر سياق مدخلات حديث ومحدد الإصدار. يجوز تنفيذ المهمة بصورة مستقلة ضمن مخرجها الذري، لكن ذلك لا يمنح صلاحيات جديدة.
 
-Compare baseline versions; identify affected and potentially affected requirement links; classify compatibility, risk, evidence gaps, and decision owners.
+## الإجراء العام
+1. أكد صلاحية مقدم الطلب وحدود المهمة وإصدار خط الأساس ومسارات مساحة العمل المسموح بها ونمط دورة الحياة وما لا يدخل في النطاق.
+2. حلّ ملفات التعريف وإصدارات المصادر المنطبقة؛ وسجّل المجهول والتعارض بدلاً من استنتاج حقائق غير متاحة.
+3. افحص الأصول المصدرية المرتبطة وسجّل المعرّفات والإصدارات ومصدر الأدلة والقيود.
+4. أنشئ المخرج المحدد باستخدام `templates/output-template.md`، مع الحفاظ على روابط المتطلبات والمجال والمصادر.
+5. افحص الاكتمال والاتساق الداخلي ومعايير القبول وحدود مسؤولية الملاك.
+6. سجّل أدلة التحقق والشكوك المتبقية، ولا تحدّث إلا الأصول المصرح بها وضمن النطاق.
+7. سلّم إلى المالك اللاحق المسمى، واحتفظ بالحالة حتى تسجيل القبول أو الرفض أو معالجة العائق.
 
-1. Confirm requester authority, task boundary, baseline version, allowed workspace paths, lifecycle mode, and non-goals.
-2. Resolve applicable profiles and source versions; record unknowns and conflicts rather than infer facts.
-3. Inspect the linked source artifacts and record identifiers, versions, evidence provenance, and limitations.
-4. Produce the bounded deliverable using `templates/output-template.md`; preserve requirement/domain/source links.
-5. Check completeness, internal consistency, acceptance criteria, and assigned owner boundaries.
-6. Record validation evidence and residual uncertainty; update only authorized scoped artifacts.
-7. Handoff to the named downstream owner; retain state until acceptance, rejection, or blocker disposition is recorded.
+## معايير اكتمال المخرج
+لا يعد المخرج مكتملاً إلا عند تسجيل معرّفاته وإصداراته وروابط مصادره وافتراضاته وحالة مراجعته/اعتماده وأدلة التحقق وقيوده. الحالات `Designed` و`Reviewed` و`Tested` و`Verified` منفصلة؛ والتوثيق وحده ليس دليلاً على التحقق.
 
-## Outputs and acceptance
+## حدود العمل والتصعيد
+لا تتجاوز نطاق `ROLE.yaml`، ولا تغيّر قرارات الملاك المجاورين، ولا توحِ بوجود موافقة، ولا تصدر أحكام QG-1 إلى QG-7. عند غياب قرار أو مصدر أو ملف تعريف أو إذن مطلوب أو عند تعارضه، اجعل العمل المتأثر `BLOCKED`، واحتفظ بالسياق، واستخدم `methods/sop-blocker-escalation.md`.
 
-- `RequirementChangeImpactRecord@1.0.0` — Change-impact record with before/after references, affected owners, recommended sequencing, required approvals, and rollback/recovery conditions.
+## المراجع والقوالب
+حمّل `references/decision-checklist.md` لفحوص المجال و`templates/output-template.md` للحد الأدنى لسجل الأثر. اتبع سياسات الدور ومخططات العقود المشتركة المنطبقة.
 
-A result is complete only when its identifiers, versions, source links, assumptions, review/approval state, validation evidence, and limitations are recorded. `Designed`, `Reviewed`, `Tested`, and `Verified` are distinct states; documentation alone is not proof.
+## المخرجات والقبول
+- `RequirementChangeImpactRecord@1.0.0` — سجل أثر التغيير مع مراجع ما قبل التغيير وما بعده والملاك المتأثرين والتسلسل الموصى به والموافقات المطلوبة وشروط التراجع/الاسترداد.
 
-## Out of scope and escalation
-
-Analysis is not approval. Block if baseline or change authority is unresolved; hand off API/data changes to their owners.
-Do not exceed `ROLE.yaml` scope, change adjacent-owner decisions, imply approval, or issue QG-1..QG-7 verdicts. If a required decision, source, profile, or permission is absent or contradictory, mark the affected work `BLOCKED`, preserve context, and use `methods/sop-blocker-escalation.md`.
-
-## References and templates
-
-Load `references/decision-checklist.md` for domain checks and `templates/output-template.md` for the minimum artifact record. Follow role policies and applicable shared contract schemas.
+التحليل ليس موافقة. أوقف العمل إذا لم تُحسم صلاحية خط الأساس أو التغيير، وأحِل تغييرات API والبيانات إلى ملاكها.

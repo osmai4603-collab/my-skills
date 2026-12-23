@@ -1,7 +1,7 @@
 # Product Manager Role Package
 
 - **Role ID:** `software-construction.role.product-manager`
-- **Package version:** `1.0.0`
+- **Package version:** `1.1.0`
 - **Status:** Draft
 - **Plane:** Product & Discovery
 **Governing references:** `ROLE-PACKAGE-STANDARD-v1.0.0.md`, `SKL-STD-001 v1.2.0`
@@ -15,6 +15,12 @@ Translate the company owner's goals and the project context into a coherent prod
 The role produces `software-construction.ProductBrief@1.0.0` in the exact shape defined by `software-construction-ecosystem/contracts/json-schema/product-brief.schema.json`. The brief includes a product vision, measurable value hypotheses, prioritized small batches, and a handoff to `requirements-analyst` identifying `software-construction.Requirement@2.0.0` as the downstream requirement contract. It does not produce Requirement records.
 
 The role consumes `ProjectContext@1.0.0` and traceable company-owner goals. It may collaborate with `ux-ui-designer` using the same brief, but does not own UX artifacts, technical architecture, implementation, independent verification, or release authority. `ROLE.yaml` sets `can_issue_verdict: false`.
+
+## 1.1.0 domain and control model
+
+`product-vision-and-prd` remains the only writer/publisher of `ProductBrief@1.0.0`. Artifact revision, metric baselines, detailed measurement definitions, and human approval evidence are stored in the role-local `ProductBriefControlRecord@1.0.0` sidecar and linked by stable references; the shared ProductBrief schema is unchanged.
+
+`feature-slicing-and-batching` owns the product-level `Feature → Feature Slice → Delivery Batch` decomposition and `ProductBatchPlan@1.0.0`; it does not estimate engineering effort or authorize implementation. `feedback-and-backlog-evolution` owns the role-local Product Backlog lifecycle, evidence normalization, change proposals, and outcome follow-up; it proposes ProductBrief changes but cannot publish them. `business-acceptance-and-release-signoff` evaluates business criteria against evidence and records recommendations/authorized decisions without issuing quality verdicts or release authorization.
 
 ## Package map
 

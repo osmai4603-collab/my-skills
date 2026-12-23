@@ -1,50 +1,43 @@
 ---
 name: user-journeys-and-ia
 description: >-
-  Use when performing user journeys and information architecture within the ux-ui-designer role; creates scoped, traceable outputs and explicit handoffs.
+  تحويل احتياجات المستخدم وقيود المجال إلى رحلات وتدفقات وملاحة ومعمارية معلومات موجهة بالمهام.
 ---
 
-# User Journeys and Information Architecture
+# رحلات المستخدم ومعمارية المعلومات
 
-**Skill ID:** `software-construction.skill.user-journeys-and-ia` · **Version:** `1.0.0` · **Status:** Draft / NOT ASSESSED
-**Parent role:** `software-construction.role.ux-ui-designer` · **Standard:** `ROLE-PACKAGE-STANDARD-v1.0.0` and `SKL-STD-001 v1.2.0`
-**Primary archetype:** `Design / Specification`
+**معرّف المهارة:** `software-construction.skill.user-journeys-and-ia` · **الإصدار:** `1.0.0` · **الحالة:** Draft / NOT ASSESSED
+**الدور الأب:** `software-construction.role.ux-ui-designer` · **المعيار:** `ROLE-PACKAGE-STANDARD-v1.0.0` و`SKL-STD-001 v1.2.0`
+**النمط الأساسي:** `Design / Specification`
 
-## Purpose and activation
+## الغرض والتفعيل
+تحويل احتياجات المستخدم وقيود المجال إلى رحلات وتدفقات وملاحة ومعمارية معلومات موجهة بالمهام. لا تستخدم المهارة إلا ضمن صلاحيات الدور الأب ومع سياق مدخلات حالي ومحدد الإصدار. يجوز أن تعمل بصورة مستقلة ضمن مخرجها الذري، دون منح صلاحيات إضافية.
 
-Translate user needs and domain constraints into task-oriented journeys, flows, navigation, and information architecture.
-Use this skill only when the task falls within the parent role's permissions and a current, versioned input context is available. It may work independently within its atomic output; it does not grant new authority.
+## المدخلات
+- `Requirement@2.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
+- `DomainModel@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
+- `ProjectContext@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
 
-## Inputs
+## النطاق والإجراء
+الشخصيات فقط عندما تستند إلى الأدلة؛ وأهداف المستخدم ومعايير الدخول والخروج وتدفقات المهام وتسلسل المحتوى والملاحة والمصطلحات ومسارات الاستثناء.
 
-- `Requirement@2.0.0` — validate owner, version, scope, provenance, and applicability before use.
-- `DomainModel@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
-- `ProjectContext@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
+1. أكد صلاحية مقدم الطلب وحدود المهمة وإصدار خط الأساس ومسارات مساحة العمل المسموح بها ونمط دورة الحياة وما لا يدخل في النطاق.
+2. حلّ ملفات التعريف وإصدارات المصادر المنطبقة؛ وسجّل المجهولات والتعارضات بدلاً من استنتاج الوقائع.
+3. افحص الأصول المصدرية المرتبطة وسجّل المعرّفات والإصدارات ومصدر الأدلة والقيود.
+4. أنشئ المخرج المحدد باستخدام `templates/output-template.md`، مع الحفاظ على روابط المتطلبات والمجال والمصادر.
+5. افحص الاكتمال والاتساق الداخلي ومعايير القبول وحدود مسؤولية الملاك.
+6. سجّل أدلة التحقق والشكوك المتبقية، ولا تحدّث إلا الأصول المصرح بها وضمن النطاق.
+7. سلّم إلى المالك اللاحق المسمى، واحتفظ بالحالة حتى تسجيل القبول أو الرفض أو معالجة العائق.
 
-## Scope and procedure
+## المخرجات والقبول
+- `JourneyMap@1.0.0` — خرائط الرحلات والتدفقات مرتبطة بمعرّفات المتطلبات؛ وشجرة معمارية المعلومات والملاحة؛ والافتراضات ومصدر البحث والأسئلة المفتوحة.
+- `InformationArchitectureSpecification@1.0.0` — خرائط الرحلات والتدفقات مرتبطة بمعرّفات المتطلبات؛ وشجرة معمارية المعلومات والملاحة؛ والافتراضات ومصدر البحث والأسئلة المفتوحة.
 
-Personas only when evidence-backed; user goals, entry/exit criteria, task flows, content hierarchy, navigation, terminology, exception paths.
+لا يعد المخرج مكتملاً إلا عند تسجيل المعرّفات والإصدارات وروابط المصادر والافتراضات وحالة المراجعة/الاعتماد وأدلة التحقق والقيود. الحالات `Designed` و`Reviewed` و`Tested` و`Verified` منفصلة؛ والتوثيق وحده ليس دليلاً.
 
-1. Confirm requester authority, task boundary, baseline version, allowed workspace paths, lifecycle mode, and non-goals.
-2. Resolve applicable profiles and source versions; record unknowns and conflicts rather than infer facts.
-3. Inspect the linked source artifacts and record identifiers, versions, evidence provenance, and limitations.
-4. Produce the bounded deliverable using `templates/output-template.md`; preserve requirement/domain/source links.
-5. Check completeness, internal consistency, acceptance criteria, and assigned owner boundaries.
-6. Record validation evidence and residual uncertainty; update only authorized scoped artifacts.
-7. Handoff to the named downstream owner; retain state until acceptance, rejection, or blocker disposition is recorded.
+## خارج النطاق والتصعيد
+لا تعامل الشخصيات الافتراضية على أنها دليل بحثي ولا تعِد تعريف نتائج المنتج؛ وتحقق من المصطلحات الجوهرية مع ملاك المجال والمنتج.
+لا تتجاوز نطاق `ROLE.yaml`، ولا تغيّر قرارات الملاك المجاورين، ولا توحِ بوجود موافقة، ولا تصدر أحكام QG-1 إلى QG-7. عند غياب قرار أو مصدر أو ملف تعريف أو صلاحية مطلوبة أو تعارضها، صنّف العمل المتأثر `BLOCKED` واحتفظ بالسياق واستخدم `methods/sop-blocker-escalation.md`.
 
-## Outputs and acceptance
-
-- `JourneyMap@1.0.0` — Journey and flow maps linked to requirement IDs; IA/navigation tree; assumptions, research provenance and open questions.
-- `InformationArchitectureSpecification@1.0.0` — Journey and flow maps linked to requirement IDs; IA/navigation tree; assumptions, research provenance and open questions.
-
-A result is complete only when its identifiers, versions, source links, assumptions, review/approval state, validation evidence, and limitations are recorded. `Designed`, `Reviewed`, `Tested`, and `Verified` are distinct states; documentation alone is not proof.
-
-## Out of scope and escalation
-
-Do not treat fictional personas as research evidence or redefine product outcomes; validate material terminology with domain/product owners.
-Do not exceed `ROLE.yaml` scope, change adjacent-owner decisions, imply approval, or issue QG-1..QG-7 verdicts. If a required decision, source, profile, or permission is absent or contradictory, mark the affected work `BLOCKED`, preserve context, and use `methods/sop-blocker-escalation.md`.
-
-## References and templates
-
-Load `references/decision-checklist.md` for domain checks and `templates/output-template.md` for the minimum artifact record. Follow role policies and applicable shared contract schemas.
+## المراجع والقوالب
+حمّل `references/decision-checklist.md` لفحوص المجال و`templates/output-template.md` للحد الأدنى لسجل الأثر. اتبع سياسات الدور ومخططات العقود المشتركة المنطبقة.

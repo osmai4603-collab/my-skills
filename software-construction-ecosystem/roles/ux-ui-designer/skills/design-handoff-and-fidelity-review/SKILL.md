@@ -1,50 +1,43 @@
 ---
 name: design-handoff-and-fidelity-review
 description: >-
-  Use when performing design handoff and fidelity review within the ux-ui-designer role; creates scoped, traceable outputs and explicit handoffs.
+  تجهيز قرارات التصميم ذات الإصدارات المحددة لتنفيذ الواجهة الأمامية ومراجعة مطابقة التنفيذ المرصود دون تولي مسؤولية التنفيذ.
 ---
 
-# Design Handoff and Fidelity Review
+# تسليم التصميم ومراجعة المطابقة
 
-**Skill ID:** `software-construction.skill.design-handoff-and-fidelity-review` · **Version:** `1.0.0` · **Status:** Draft / NOT ASSESSED
-**Parent role:** `software-construction.role.ux-ui-designer` · **Standard:** `ROLE-PACKAGE-STANDARD-v1.0.0` and `SKL-STD-001 v1.2.0`
-**Primary archetype:** `Design / Specification`
+**معرّف المهارة:** `software-construction.skill.design-handoff-and-fidelity-review` · **الإصدار:** `1.0.0` · **الحالة:** Draft / NOT ASSESSED
+**الدور الأب:** `software-construction.role.ux-ui-designer` · **المعيار:** `ROLE-PACKAGE-STANDARD-v1.0.0` و`SKL-STD-001 v1.2.0`
+**النمط الأساسي:** `Design / Specification`
 
-## Purpose and activation
+## الغرض والتفعيل
+تجهيز قرارات التصميم ذات الإصدارات المحددة لتنفيذ الواجهة الأمامية ومراجعة مطابقة التنفيذ المرصود دون تولي مسؤولية التنفيذ. لا تستخدم المهارة إلا ضمن صلاحيات الدور الأب ومع سياق مدخلات حالي ومحدد الإصدار. يجوز أن تعمل بصورة مستقلة ضمن مخرجها الذري، دون منح صلاحيات إضافية.
 
-Package versioned design decisions for frontend implementation and review observed implementation fidelity without taking implementation ownership.
-Use this skill only when the task falls within the parent role's permissions and a current, versioned input context is available. It may work independently within its atomic output; it does not grant new authority.
+## المدخلات
+- `DesignArtifact@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
+- `Requirement@2.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
+- `ProjectContext@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
 
-## Inputs
+## النطاق والإجراء
+اكتمال التسليم؛ وروابط المتطلبات المصدرية؛ ومراجع المكونات والحالات والرموز؛ وملاحظات الاستجابة والتوطين وإمكانية الوصول؛ وشدة الاختلافات وملكيتها.
 
-- `DesignArtifact@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
-- `Requirement@2.0.0` — validate owner, version, scope, provenance, and applicability before use.
-- `ProjectContext@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
+1. أكد صلاحية مقدم الطلب وحدود المهمة وإصدار خط الأساس ومسارات مساحة العمل المسموح بها ونمط دورة الحياة وما لا يدخل في النطاق.
+2. حلّ ملفات التعريف وإصدارات المصادر المنطبقة؛ وسجّل المجهولات والتعارضات بدلاً من استنتاج الوقائع.
+3. افحص الأصول المصدرية المرتبطة وسجّل المعرّفات والإصدارات ومصدر الأدلة والقيود.
+4. أنشئ المخرج المحدد باستخدام `templates/output-template.md`، مع الحفاظ على روابط المتطلبات والمجال والمصادر.
+5. افحص الاكتمال والاتساق الداخلي ومعايير القبول وحدود مسؤولية الملاك.
+6. سجّل أدلة التحقق والشكوك المتبقية، ولا تحدّث إلا الأصول المصرح بها وضمن النطاق.
+7. سلّم إلى المالك اللاحق المسمى، واحتفظ بالحالة حتى تسجيل القبول أو الرفض أو معالجة العائق.
 
-## Scope and procedure
+## المخرجات والقبول
+- `FrontendHandoff@1.0.0` — حزمة DesignArtifact جاهزة للواجهة الأمامية، ونتائج مراجعة مطابقة مدعومة بالأدلة مع المالك والأثر وشرط القبول ومحفز إعادة الفحص.
+- `FidelityReviewRecord@1.0.0` — حزمة DesignArtifact جاهزة للواجهة الأمامية، ونتائج مراجعة مطابقة مدعومة بالأدلة مع المالك والأثر وشرط القبول ومحفز إعادة الفحص.
 
-Handoff completeness; source requirement links; component/state/token references; responsive/localization/accessibility notes; discrepancy severity and ownership.
+لا يعد المخرج مكتملاً إلا عند تسجيل المعرّفات والإصدارات وروابط المصادر والافتراضات وحالة المراجعة/الاعتماد وأدلة التحقق والقيود. الحالات `Designed` و`Reviewed` و`Tested` و`Verified` منفصلة؛ والتوثيق وحده ليس دليلاً.
 
-1. Confirm requester authority, task boundary, baseline version, allowed workspace paths, lifecycle mode, and non-goals.
-2. Resolve applicable profiles and source versions; record unknowns and conflicts rather than infer facts.
-3. Inspect the linked source artifacts and record identifiers, versions, evidence provenance, and limitations.
-4. Produce the bounded deliverable using `templates/output-template.md`; preserve requirement/domain/source links.
-5. Check completeness, internal consistency, acceptance criteria, and assigned owner boundaries.
-6. Record validation evidence and residual uncertainty; update only authorized scoped artifacts.
-7. Handoff to the named downstream owner; retain state until acceptance, rejection, or blocker disposition is recorded.
+## خارج النطاق والتصعيد
+مهندس الواجهة الأمامية يملك الشيفرة وإصلاحات التنفيذ. أبلغ عن الانحرافات؛ ولا تعدّل شيفرة الإنتاج أو تغيّر اعتماد التصميم بصمت.
+لا تتجاوز نطاق `ROLE.yaml`، ولا تغيّر قرارات الملاك المجاورين، ولا توحِ بوجود موافقة، ولا تصدر أحكام QG-1 إلى QG-7. عند غياب قرار أو مصدر أو ملف تعريف أو صلاحية مطلوبة أو تعارضها، صنّف العمل المتأثر `BLOCKED` واحتفظ بالسياق واستخدم `methods/sop-blocker-escalation.md`.
 
-## Outputs and acceptance
-
-- `FrontendHandoff@1.0.0` — Frontend-ready DesignArtifact package and evidence-backed fidelity findings with owner, impact, acceptance condition, and recheck trigger.
-- `FidelityReviewRecord@1.0.0` — Frontend-ready DesignArtifact package and evidence-backed fidelity findings with owner, impact, acceptance condition, and recheck trigger.
-
-A result is complete only when its identifiers, versions, source links, assumptions, review/approval state, validation evidence, and limitations are recorded. `Designed`, `Reviewed`, `Tested`, and `Verified` are distinct states; documentation alone is not proof.
-
-## Out of scope and escalation
-
-Frontend engineer owns code and implementation fixes. Report deviations; do not patch production code or silently change design approval.
-Do not exceed `ROLE.yaml` scope, change adjacent-owner decisions, imply approval, or issue QG-1..QG-7 verdicts. If a required decision, source, profile, or permission is absent or contradictory, mark the affected work `BLOCKED`, preserve context, and use `methods/sop-blocker-escalation.md`.
-
-## References and templates
-
-Load `references/decision-checklist.md` for domain checks and `templates/output-template.md` for the minimum artifact record. Follow role policies and applicable shared contract schemas.
+## المراجع والقوالب
+حمّل `references/decision-checklist.md` لفحوص المجال و`templates/output-template.md` للحد الأدنى لسجل الأثر. اتبع سياسات الدور ومخططات العقود المشتركة المنطبقة.

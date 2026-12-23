@@ -1,26 +1,24 @@
-# WIP and Baseline Governance
+# حوكمة العمل الجاري وخط الأساس
 
-**Skill ID:** `software-construction.skill.wip-and-baseline-governance`
-**Version:** `1.0.0` (role package version; skill lifecycle is Draft)
-**Status:** Draft — NOT ASSESSED
-**Primary archetype:** Orchestration / Workflow
-**Standard:** Compatible with `SKL-STD-001 v1.2.0`
+**Skill ID:** `software-construction.skill.wip-and-baseline-governance`  
+**الإصدار:** `1.0.0` (إصدار حزمة الدور؛ دورة حياة المهارة Draft)  
+**الحالة:** Draft — NOT ASSESSED  
+**النمط الأساسي:** Orchestration / Workflow  
+**المعيار:** متوافق مع `SKL-STD-001 v1.2.0`
 
-## Responsibility and ownership
-Coordinate declared WIP limits, readiness queues, resource/write-set conflict checks, and Brownfield baseline references. Own `WIPBaselineRegister@1.0.0`, which is a coordination ledger, not a lock service or executor baseline. The executor remains responsible for capturing workspace state, actual changes, and recovery.
+## المسؤولية والملكية
 
-**Consumes:** scope/plan records, owner-declared capacity/WIP policy, graph and resource/write-set declarations, executor-owned baseline/dirty-path/ChangeSet references, and run transitions.
+تنسيق حدود WIP المعلنة وقوائم الانتظار الجاهزة وفحوص تعارض الموارد/مجموعات الكتابة ومراجع خط الأساس لمشروعات Brownfield. تملك `WIPBaselineRegister@1.0.0`، وهو سجل تنسيق لا خدمة أقفال ولا خط أساس ينشئه المنفذ. يظل المنفذ مسؤولاً عن التقاط حالة مساحة العمل والتغييرات الفعلية والاسترداد.
 
-## Procedure
-1. Record who set each WIP limit, its unit/scope, rationale, current active load, queued items, and exceptions requiring approval.
-2. Before scheduling, compare candidate ready nodes for shared mutable artifact/resource, write-set, decision, and contract-version conflicts.
-3. Permit parallel work only with evidence of independent ownership, ready inputs, WIP capacity, safe write isolation, and explicit synchronization points; default to sequential when uncertain.
-4. For Brownfield, require the executor's current baseline identity/revision/time, dirty/protected paths, relevant tests/contracts, and recovery owner before write dispatch.
-5. Recheck baseline freshness and write-set conflicts at dispatch and agreed checkpoints. On drift, pause affected work and ask the executor to reconcile before proceeding.
-6. Track in-progress, waiting, blocked, complete, and cancelled work distinctly; when at capacity, queue or escalate rather than silently exceed WIP.
-7. Record changes to limits, baseline evidence, and parallel plan with authority/source and impact. This skill cannot create a lock, capture baseline on behalf of the executor, or perform rollback.
+**المدخلات المستهلكة:** سجلات النطاق/الخطة، وسياسة السعة/WIP التي يعلنها المالكون، وإعلانات الرسم البياني والموارد/مجموعات الكتابة، ومراجع خط الأساس/المسارات المتغيرة/`ChangeSet` التي يملكها المنفذ، وانتقالات التشغيل.
 
-## Acceptance and evidence
-Ledger includes WIP limits and owner, active assignments and status, conflict check, executor-owned baseline reference for Brownfield, protected/dirty paths, freshness, and next review point. Any unclassified drift or unsafe shared writer blocks the affected branch.
+## الإجراء
 
-Use [WIP and baseline controls](references/wip-and-baseline-controls.md) and [ledger template](templates/wip-baseline-ledger.md).
+1. سجل من وضع كل حد WIP ووحدته/نطاقه ومبرره والحمل النشط الحالي والعناصر المنتظرة والاستثناءات التي تتطلب موافقة. قبل الجدولة قارن العقد الجاهزة المرشحة بحثاً عن أصل/مورد مشترك قابل للتعديل أو تعارض مجموعات الكتابة أو القرارات أو إصدارات العقود. لا تسمح بالعمل المتوازي إلا بدليل على استقلال الملكية وجاهزية المدخلات وسعة WIP وعزل الكتابة الآمن ونقاط مزامنة صريحة؛ واجعل التنفيذ متسلسلاً عند الشك. في Brownfield اطلب هوية/مراجعة/وقت خط الأساس الحالي للمنفذ والمسارات المتغيرة/المحمية والاختبارات/العقود ذات الصلة ومالك الاسترداد قبل إرسال الكتابة. أعد فحص حداثة خط الأساس وتعارضات مجموعات الكتابة عند الإرسال ونقاط التحقق المتفق عليها. عند الانحراف أوقف العمل المتأثر واطلب من المنفذ التوفيق قبل المتابعة. تتبع العمل الجاري والمنتظر والمحجوب والمكتمل والملغى بصورة منفصلة؛ وعند بلوغ السعة ضع العناصر في قائمة الانتظار أو صعّد بدلاً من تجاوز WIP بصمت. سجل تغييرات الحدود وأدلة خط الأساس والخطة المتوازية مع السلطة/المصدر والأثر. لا تنشئ هذه المهارة قفلاً، ولا تلتقط خط الأساس نيابة عن المنفذ، ولا تنفذ التراجع.。
+2. 
+
+## القبول والحدود
+
+يتضمن السجل حدود WIP ومالكها والتعيينات النشطة وحالتها وفحص التعارض ومرجع خط الأساس الذي يملكه المنفذ في Brownfield والمسارات المحمية/المتغيرة والحداثة وموعد المراجعة التالي. وأي انحراف غير مصنف أو كاتب مشترك غير آمن يحجب الفرع المتأثر.
+
+استخدم [`wip-and-baseline-controls.md`](references/wip-and-baseline-controls.md) و[`wip-baseline-ledger.md`](templates/wip-baseline-ledger.md). 

@@ -1,39 +1,39 @@
 ---
 name: integration-verification
-description: "Use when: integration verification within System Integrator's authorized ownership and approved upstream contracts."
+description: "استخدمها لتنفيذ والتحقق من سيناريوهات التكامل ضمن صلاحيات مهندس تكامل الأنظمة والعقود المعتمدة."
 ---
 
-# Integration Verification
+# التحقق من التكامل
 
-## Identity
-- Skill ID: `software-construction.skill.integration-verification` · Version: `1.0.0` · Status: `Draft — NOT ASSESSED`
-- Role: `software-construction.role.system-integrator` · Archetype: `Construction / Implementation`
-- Standard: `SKL-STD-001 v1.2.0`; `ROLE-PACKAGE-STANDARD-v1.0.0`
+## الهوية
+- معرّف المهارة: `software-construction.skill.integration-verification` · الإصدار: `1.0.0` · الحالة: `Draft — NOT ASSESSED`
+- الدور: `software-construction.role.system-integrator` · النمط: `Construction / Implementation`
+- المعيار: `SKL-STD-001 v1.2.0`؛ `ROLE-PACKAGE-STANDARD-v1.0.0`
 
-## Applicability
-Use only for a bounded task with authorized scope, resolved context profiles, and upstream artifacts identified by ID/version/status.
 
-## Non-goals
-Do not change requirements, domain/data/architecture/API/UX decisions owned upstream; do not infer missing authority, approval, profile support, or successful verification. Do not perform production actions or issue QG verdicts.
+## المسؤولية والمدخلات
+**المخرج المملوك:** `IntegrationVerificationEvidence@1.0.0`. تنفيذ سيناريوهات التكامل وأدلتها؛ ويحدد مهندس الجودة الاستراتيجية وتحتفظ بوابات التدقيق بالأحكام.
 
-## Responsibility and inputs
-**Owned output:** `IntegrationVerificationEvidence@1.0.0`. Owns integration scenario implementation/evidence; QE defines strategy and audit gates retain verdicts.
+**يستهلك:** `BackendImplementation@1.0.0`؛ `FrontendImplementation@1.0.0`؛ `APIContractArtifact@1.0.0`؛ `IntegrationTopology@1.0.0`. ارفض الأصول غير السليمة أو غير المتوافقة؛ ويعني غياب الصلاحية أو الأدلة أو ملف التعريف أن الحالة `blocked`.
 
-**Consumes:** BackendImplementation@1.0.0; FrontendImplementation@1.0.0; APIContractArtifact@1.0.0; IntegrationTopology@1.0.0. Reject malformed or incompatible artifacts; missing authority/evidence/profile means `blocked`.
+## الإجراء التفصيلي
+- اربط السيناريوهات بالمتطلبات وإصدارات العقود.
+- اعزل بيئة محلية أو وهمية أو معتمدة، واختبر التوافق والتسلسل والمهلة وإعادة المحاولة والفشل الجزئي والاسترداد.
+- سجّل الإعداد والأوامر والنتائج والقيود؛ وأحِل العيب إلى مالك المكون دون تعديل تفاصيله الداخلية.
 
-## Procedure
-1. Establish baseline, ownership, input versions, applicable profile, and path authorization.
-2. Trace scenarios to requirements and contract versions; isolate local/mocked/approved environment; exercise compatibility, sequencing, timeout, retry, partial failure and recovery; record setup/commands/results/limits; route defect to component owner without editing its internals.
-3. Make the smallest reversible change in the declared role scope; preserve unrelated work and trace decisions.
-4. Run bounded checks against input/output contracts and capture actual outcomes.
-5. Record result, limitations, status, and handoff to the appropriate owner.
 
-## Acceptance and evidence
-- Results are reproducible or exploratory-labeled; versions/environment are exact; evidence is not a QG verdict.
-- Record input/version provenance, scope, profile resolution, observed checks, limitations, and handoff state.
-- Separate `Designed`, `Implemented`, `Tested`, and `Verified`; this skill cannot issue a QG verdict.
+1. ثبّت خط الأساس والملكية وإصدارات المدخلات وملف التعريف المنطبق والتفويض لمسارات العمل.
+2. نفّذ العمل المحدد داخل نطاق الدور، مع الالتزام بالعقود والواجهات المعتمدة، وتسجيل الافتراضات والنتائج والقيود.
+3. أجرِ أصغر تغيير قابل للتراجع ضمن نطاق الدور المعلن؛ وحافظ على العمل غير المرتبط وتتبع القرارات.
+4. نفّذ فحوصاً محدودة مقابل عقود المدخلات والمخرجات، وسجّل النتائج الفعلية.
+5. سجّل النتيجة والقيود والحالة والتسليم إلى المالك المناسب.
 
-## Recovery and resources
-Stop on ownership conflict, missing contract, unauthorized path, unsafe side effect, or absent approval. Preserve last known-good state and evidence; resume only after owner resolution.
-- [Implementation guidance](references/implementation-guidance.md)
-- [Work-product template](templates/work-product-template.yaml)
+## القبول والأدلة
+- يجب أن تكون النتيجة قابلة لإعادة الإنتاج أو موسومة بوضوح بأنها استكشافية، مع تحديد الإصدارات والبيئة بدقة؛ والدليل ليس حكماً لبوابة جودة.
+- سجّل مصدر المدخلات وإصداراتها والنطاق وحل ملف التعريف والفحوص المرصودة والقيود وحالة التسليم.
+- افصل بين الحالات `Designed` و`Implemented` و`Tested` و`Verified`؛ ولا تصدر هذه المهارة حكماً لبوابة QG.
+
+## الاسترداد والموارد
+أوقف العمل عند تعارض الملكية أو غياب عقد أو مسار غير مصرح به أو أثر جانبي غير آمن أو غياب الموافقة. احتفظ بآخر حالة سليمة معروفة وبالأدلة، ولا تستأنف إلا بعد حسم المالك.
+- [إرشادات التنفيذ](references/implementation-guidance.md)
+- [قالب مخرج العمل](templates/work-product-template.yaml)

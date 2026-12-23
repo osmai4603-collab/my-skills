@@ -1,4 +1,27 @@
+# سجل تغييرات منظومة إنشاء البرمجيات
+
+## 2.2.0 — 2026-12-23
+
+- إصدار تعريب عربي لتعريفات المهارات الأساسية في المنظومة.
+- ترجمة جميع ملفات `SKILL.md` وعددها 80: خمسة عشر تعريفاً علوياً وخمسة وستون تعريفاً تخصصياً تابعاً للأدوار.
+- الحفاظ على معرّفات المهارات وأسماء الملفات ومساراتها وإصدارات العقود ومفاتيح JSON/YAML ومعرفات القواعد والقيم البرمجية وحالات دورة الحياة دون تغيير.
+- إضافة سجل توطين عربي يربط معرّفات المهارات بعناوينها العربية ومسارات ملفاتها.
+- ترجمة README الرئيسي وإضافة بيان واضح لنطاق التعريب وحدوده.
+- لم يتغير أي مخطط عقد أو ملف JSON/YAML تشغيلي أو شيفرة Runtime بسبب التعريب.
+- لا يغير هذا الإصدار حالات Draft / NOT ASSESSED ولا يمنح اعتماداً سلوكياً أو تشغيلياً أو إنتاجياً.
+- ملفات المراجع والقوالب والأمثلة والاختبارات والسياسات والمعايير المضمنة ليست كلها مترجمة في هذا الإصدار؛ يظل هذا النطاق موثقاً ضمن بيان التعريب.
+
 # Changelog — Software Construction Skills Ecosystem
+
+## 2.1.0 — 2026-12-23
+
+- Upgraded the Product Manager role package to 1.1.0 and all four Product Manager skills to 1.1.0 (Draft).
+- Added role-local versioned control/evidence contracts, semantic validation, examples, and skill-specific acceptance, negative, and evaluation cases.
+- Formalized ProductBrief single-writer ownership, sidecar revision/approval control, product-level slicing and batch semantics, independent Product Backlog lifecycle, feedback/outcome follow-up, business acceptance, and separate release authorization.
+- Reconciled the requirements-analyst ProductBrief consumer with the exact shared ProductBrief@1.0.0 schema; removed the obsolete ambiguous ProductBrief alias.
+- Kept shared ProductBrief@1.0.0 unchanged for compatibility.
+- No skill behavioral approval, QG verdict, release authorization, or production readiness is claimed; behavioral adapters and independent evaluation remain external prerequisites.
+
 
 ## 2.0.0 — 2026-12-22
 

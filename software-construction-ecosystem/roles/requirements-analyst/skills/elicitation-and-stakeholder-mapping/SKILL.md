@@ -1,49 +1,48 @@
 ---
 name: elicitation-and-stakeholder-mapping
-description: >-
-  Use when performing elicitation and stakeholder mapping within the requirements-analyst role; creates scoped, traceable outputs and explicit handoffs.
+description: "استخدمها لرسم خريطة أصحاب المصلحة والصلاحيات والاحتياجات والمصادر والشكوك، وتخطيط الاستنباط القائم على الأدلة وتوثيقه."
 ---
 
-# Elicitation and Stakeholder Mapping
+# الاستنباط ورسم خريطة أصحاب المصلحة
 
-**Skill ID:** `software-construction.skill.elicitation-and-stakeholder-mapping` · **Version:** `1.0.0` · **Status:** Draft / NOT ASSESSED
-**Parent role:** `software-construction.role.requirements-analyst` · **Standard:** `ROLE-PACKAGE-STANDARD-v1.0.0` and `SKL-STD-001 v1.2.0`
-**Primary archetype:** `Advisory / Research`
+**معرّف المهارة:** `software-construction.skill.elicitation-and-stakeholder-mapping` · **الإصدار:** `1.0.0` · **الحالة:** مسودة / NOT ASSESSED  
+**الدور الأب:** `software-construction.role.requirements-analyst` · **المعيار:** `ROLE-PACKAGE-STANDARD-v1.0.0` و`SKL-STD-001 v1.2.0`  
+**النمط الأساسي:** `Advisory / Research`
 
-## Purpose and activation
+## الغرض والتفعيل
+رسم خريطة أصحاب المصلحة وصلاحياتهم واحتياجاتهم ومصادرهم ونقاط عدم اليقين؛ والتخطيط لعمليات الاستنباط القائمة على الأدلة وتسجيلها.
 
-Map stakeholders, authority, needs, sources, and uncertainty; plan and record evidence-based elicitation.
-Use this skill only when the task falls within the parent role's permissions and a current, versioned input context is available. It may work independently within its atomic output; it does not grant new authority.
+## المدخلات
+- `ProductBrief@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
+- `ProjectContext@1.0.0` — تحقّق من المالك والإصدار والنطاق ومصدر الأثر والانطباق قبل الاستخدام.
 
-## Inputs
+## النطاق والإجراء
+أدوار أصحاب المصلحة وصلاحية اتخاذ القرار؛ والتخطيط للمقابلات وورش العمل والملاحظة؛ ومصدر الأدلة والموافقة والتعارضات والأصوات الغائبة.
 
-- `ProductBrief@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
-- `ProjectContext@1.0.0` — validate owner, version, scope, provenance, and applicability before use.
 
-## Scope and procedure
+## الشروط العامة وحدود الصلاحية
+لا تستخدم المهارة إلا ضمن صلاحيات الدور الأب ومع توافر سياق مدخلات حديث ومحدد الإصدار. يجوز تنفيذ المهمة بصورة مستقلة ضمن مخرجها الذري، لكن ذلك لا يمنح صلاحيات جديدة.
 
-Stakeholder roles and decision authority; interview/workshop/observation planning; provenance, consent, conflicts, and missing voices.
+## الإجراء العام
+1. أكد صلاحية مقدم الطلب وحدود المهمة وإصدار خط الأساس ومسارات مساحة العمل المسموح بها ونمط دورة الحياة وما لا يدخل في النطاق.
+2. حلّ ملفات التعريف وإصدارات المصادر المنطبقة؛ وسجّل المجهول والتعارض بدلاً من استنتاج حقائق غير متاحة.
+3. افحص الأصول المصدرية المرتبطة وسجّل المعرّفات والإصدارات ومصدر الأدلة والقيود.
+4. أنشئ المخرج المحدد باستخدام `templates/output-template.md`، مع الحفاظ على روابط المتطلبات والمجال والمصادر.
+5. افحص الاكتمال والاتساق الداخلي ومعايير القبول وحدود مسؤولية الملاك.
+6. سجّل أدلة التحقق والشكوك المتبقية، ولا تحدّث إلا الأصول المصرح بها وضمن النطاق.
+7. سلّم إلى المالك اللاحق المسمى، واحتفظ بالحالة حتى تسجيل القبول أو الرفض أو معالجة العائق.
 
-1. Confirm requester authority, task boundary, baseline version, allowed workspace paths, lifecycle mode, and non-goals.
-2. Resolve applicable profiles and source versions; record unknowns and conflicts rather than infer facts.
-3. Inspect the linked source artifacts and record identifiers, versions, evidence provenance, and limitations.
-4. Produce the bounded deliverable using `templates/output-template.md`; preserve requirement/domain/source links.
-5. Check completeness, internal consistency, acceptance criteria, and assigned owner boundaries.
-6. Record validation evidence and residual uncertainty; update only authorized scoped artifacts.
-7. Handoff to the named downstream owner; retain state until acceptance, rejection, or blocker disposition is recorded.
+## معايير اكتمال المخرج
+لا يعد المخرج مكتملاً إلا عند تسجيل معرّفاته وإصداراته وروابط مصادره وافتراضاته وحالة مراجعته/اعتماده وأدلة التحقق وقيوده. الحالات `Designed` و`Reviewed` و`Tested` و`Verified` منفصلة؛ والتوثيق وحده ليس دليلاً على التحقق.
 
-## Outputs and acceptance
+## حدود العمل والتصعيد
+لا تتجاوز نطاق `ROLE.yaml`، ولا تغيّر قرارات الملاك المجاورين، ولا توحِ بوجود موافقة، ولا تصدر أحكام QG-1 إلى QG-7. عند غياب قرار أو مصدر أو ملف تعريف أو إذن مطلوب أو عند تعارضه، اجعل العمل المتأثر `BLOCKED`، واحتفظ بالسياق، واستخدم `methods/sop-blocker-escalation.md`.
 
-- `StakeholderMap@1.0.0` — Stakeholder map, source register, elicitation plan, evidence log, assumptions and unresolved-question records.
-- `ElicitationEvidenceRegister@1.0.0` — Stakeholder map, source register, elicitation plan, evidence log, assumptions and unresolved-question records.
+## المراجع والقوالب
+حمّل `references/decision-checklist.md` لفحوص المجال و`templates/output-template.md` للحد الأدنى لسجل الأثر. اتبع سياسات الدور ومخططات العقود المشتركة المنطبقة.
 
-A result is complete only when its identifiers, versions, source links, assumptions, review/approval state, validation evidence, and limitations are recorded. `Designed`, `Reviewed`, `Tested`, and `Verified` are distinct states; documentation alone is not proof.
+## المخرجات والقبول
+- `StakeholderMap@1.0.0` — خريطة أصحاب المصلحة وسجل المصادر وخطة الاستنباط وسجل الأدلة وسجلات الافتراضات والأسئلة غير المحسومة.
+- `ElicitationEvidenceRegister@1.0.0` — خريطة أصحاب المصلحة وسجل المصادر وخطة الاستنباط وسجل الأدلة وسجلات الافتراضات والأسئلة غير المحسومة.
 
-## Out of scope and escalation
-
-Do not infer consent, authority, or facts. Mark unverified statements as claims and route policy choices to the authorized product owner.
-Do not exceed `ROLE.yaml` scope, change adjacent-owner decisions, imply approval, or issue QG-1..QG-7 verdicts. If a required decision, source, profile, or permission is absent or contradictory, mark the affected work `BLOCKED`, preserve context, and use `methods/sop-blocker-escalation.md`.
-
-## References and templates
-
-Load `references/decision-checklist.md` for domain checks and `templates/output-template.md` for the minimum artifact record. Follow role policies and applicable shared contract schemas.
+لا تفترض الموافقة أو الصلاحية أو صحة الوقائع. صنّف العبارات غير المتحقق منها على أنها ادعاءات، وأحِل خيارات السياسات إلى مالك المنتج المخوّل.

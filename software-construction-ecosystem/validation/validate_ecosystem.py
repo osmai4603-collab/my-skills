@@ -414,15 +414,25 @@ new_files = [
     'tests/acceptance-tests.md',
     'evaluations/evaluation-plan.md',
 ]
+# Bilingual section assertions: English legacy headings or Arabic localization headings.
 required_skill_sections = [
-    'Skill Identity', 'When to Use', 'When Not to Use',
-    'Primary Responsibility, Scope & Ownership',
-    'Supported Context Profiles', 'Execution Workflow',
-    'Rules & Decision Source of Truth', 'Reference Loading Policy',
-    'Tool & Permission Policy', 'Change & Recovery Policy',
-    'Evidence & Verification Rules', 'Output Contracts',
-    'Validation & Completion', 'Ownership & Handoff',
-    'Evaluation & Calibration', 'Operational Signals', 'Limitations',
+    ('Skill Identity', 'هوية المهارة'),
+    ('When to Use', 'الغرض ومتى تستخدم', 'متى تستخدم'),
+    ('When Not to Use', 'متى لا تستخدم'),
+    ('Primary Responsibility, Scope & Ownership', 'المسؤولية والنطاق والملكية'),
+    ('Supported Context Profiles', 'ملفات تعريف السياق المدعومة'),
+    ('Execution Workflow', 'سير العمل التنفيذي'),
+    ('Rules & Decision Source of Truth', 'القواعد ومصدر الحقيقة للقرار'),
+    ('Reference Loading Policy', 'سياسة تحميل المراجع'),
+    ('Tool & Permission Policy', 'سياسة الأدوات والصلاحيات'),
+    ('Change & Recovery Policy', 'سياسة التغيير والتعافي'),
+    ('Evidence & Verification Rules', 'قواعد الأدلة والتحقق'),
+    ('Output Contracts', 'عقود المخرجات'),
+    ('Validation & Completion', 'التحقق والإكمال'),
+    ('Ownership & Handoff', 'الملكية والتسليم'),
+    ('Evaluation & Calibration', 'التقييم والمعايرة'),
+    ('Operational Signals', 'الإشارات التشغيلية'),
+    ('Limitations', 'القيود'),
 ]
 for skill_id in pilot_skills:
     base = ROOT / 'skills' / skill_id
@@ -459,9 +469,11 @@ if sre_entry.is_file():
                 errors.append(f'MISSING_SRE_V1_2_SECTION: {marker[0]}')
         elif marker not in sre_text:
             errors.append(f'MISSING_SRE_V1_2_SECTION: {marker}')
-    for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'NOT ASSESSED', 'Do not issue a QG gate verdict.', 'Requirement@2.0.0', 'RequirementsBaseline@1.0.0']:
+    for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'NOT ASSESSED', 'Requirement@2.0.0', 'RequirementsBaseline@1.0.0']:
         if marker not in sre_text:
             errors.append(f'MISSING_SRE_V1_2_MARKER: {marker}')
+    if 'Do not issue a QG gate verdict.' not in sre_text and 'لا تصدر حكماً مستقلاً لأي بوابة جودة QG.' not in sre_text:
+        errors.append('MISSING_SRE_V1_2_MARKER: QG independence boundary')
 
 for slug in new_skills:
     base = ROOT / 'skills' / slug
@@ -480,7 +492,7 @@ for slug in new_skills:
         for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'ChangeSet v1.1.0', 'NOT ASSESSED']:
             if marker not in content:
                 errors.append(f'MISSING_V1_2_SKILL_MARKER: {slug}: {marker}')
-        if 'Do not issue a QG gate verdict.' not in content:
+        if 'Do not issue a QG gate verdict.' not in content and 'لا تصدر حكماً مستقلاً لأي بوابة جودة QG.' not in content:
             errors.append(f'MISSING_AUDIT_INDEPENDENCE_BOUNDARY: {slug}')
 
 # Validate the separate Orchestrator skill package (not counted as a specialist skill).
@@ -502,11 +514,13 @@ orch_entry = orchestrator / 'SKILL.md'
 if orch_entry.is_file():
     orch_content = orch_entry.read_text(encoding='utf-8')
     for marker in required_skill_sections:
-        if marker not in orch_content:
-            errors.append(f'MISSING_ORCHESTRATOR_SECTION: {marker}')
-    for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'ChangeSet v1.1.0', 'NOT ASSESSED', 'Do not issue a QG gate verdict.']:
+        if not any(option in orch_content for option in marker):
+            errors.append(f'MISSING_ORCHESTRATOR_SECTION: {marker[0]}')
+    for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'ChangeSet v1.1.0', 'NOT ASSESSED']:
         if marker not in orch_content:
             errors.append(f'MISSING_ORCHESTRATOR_MARKER: {marker}')
+    if 'Do not issue a QG gate verdict.' not in orch_content and 'لا تصدر حكماً مستقلاً لأي بوابة جودة QG.' not in orch_content:
+        errors.append('MISSING_ORCHESTRATOR_MARKER: QG independence boundary')
 
 # Verify upgraded SRE registry entry remains disabled until independent capability approval.
 registry_path = ROOT / 'orchestrator-runtime' / 'config' / 'skill-registry.json'

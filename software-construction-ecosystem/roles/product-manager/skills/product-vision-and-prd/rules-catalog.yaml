@@ -1,0 +1,36 @@
+skill_id: software-construction.skill.product-vision-and-prd
+version: 1.1.0
+status: Draft
+rules:
+  - id: PM-VIS-OWN-01
+    severity: critical
+    rule: Preserve the named single primary owner; never publish or decide an artifact owned by another skill or role.
+    verification: ownership and output registry review
+  - id: PM-VIS-EVD-01
+    severity: high
+    rule: Every material conclusion must retain attributable source references, scope, version, owner and limitations; unknown is not pass.
+    verification: semantic validation and evidence review
+  - id: PM-VIS-AUTH-01
+    severity: critical
+    rule: Do not infer or self-issue human approval, business acceptance, quality verdict or release authorization.
+    verification: negative authorization cases
+  - id: PM-VIS-VER-01
+    severity: high
+    rule: Validate both schema shape and skill-specific semantic invariants before handing off an output.
+    verification: local schema and semantic test suite
+  - id: PM-VIS-HYP-01
+    severity: high
+    rule: Every material value hypothesis must be falsifiable and define applicable metric, baseline, target, cohort, time horizon, validation method, evidence source and measurement owner; unknown values remain unknown.
+    verification: hypothesis schema and semantic completeness checks
+  - id: PM-VIS-REV-01
+    severity: critical
+    rule: ProductBrief revisions and approval metadata must be controlled by the sole ProductBrief publisher through a matching ProductBriefControlRecord; do not silently overwrite approved revisions.
+    verification: control-record matching and approval-attribution tests
+  - id: PM-VIS-BAT-01
+    severity: high
+    rule: ProductBrief batches may reference only defined value hypotheses and must not become approved solely because a ProductBatchPlan exists.
+    verification: cross-reference and lifecycle semantic tests
+  - id: PM-VIS-CHANGE-01
+    severity: high
+    rule: Apply a ProductBriefChangeProposal only when its target revision is current and its authorized decision, source evidence and impact are attributable.
+    verification: stale-proposal and missing-decision negative tests

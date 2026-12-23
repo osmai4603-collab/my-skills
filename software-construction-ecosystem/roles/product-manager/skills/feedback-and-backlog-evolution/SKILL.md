@@ -1,58 +1,120 @@
----
-name: feedback-and-backlog-evolution
-description: "Use when synthesizing user or business feedback into evidence-based product learning, backlog changes, and ProductBrief evolution."
----
+# التغذية الراجعة وتطور قائمة الأعمال
 
-# Feedback and Backlog Evolution
+## 1. الهوية والنمط والملكية
 
-## Purpose and ownership
+- **النمط الأساسي:** Design / Specification.
+- **النمط الثانوي:** Advisory / Research (تحليل الأدلة وإعداد توصيات المنتج).
+- **الإصدار:** 1.1.0 — Draft.
+- **المالك:** دور Product Manager؛ تملك هذه المهارة `BacklogEvolutionRecord@1.0.0` و`ProductBacklogItem@1.0.0` المحليين وفق فهرس العقود.
 
-Turn authorized feedback, usage evidence, and business signals into traceable product learning and proposed backlog evolution. Produce a role-local `BacklogEvolutionRecord@1.0.0` using `templates/feedback-triage.md`; update product-owned vision, hypotheses, and priority only after the appropriate owner decision. The record is an internal work product, not a shared contract.
+حلل أدلة التغذية الراجعة وإشارات المنتج، وصنفها، وحدد ما يستحق البحث أو الإضافة إلى Backlog أو الدمج أو التأجيل أو الإغلاق، واقترح تغييرات في الأولويات/الدفعات. لا تكتب ProductBrief أو تنشره؛ فـ `product-vision-and-prd` هو الكاتب/الناشر الوحيد. ولا تنشئ متطلبات رسمية أو مهام تنفيذية أو أحكام جودة أو موافقات إصدار.
 
-- **Primary archetype:** Advisory / Research.
-- **Standard:** `SKL-STD-001 v1.2.0`; package boundaries are in `../../policies/ownership-boundaries.md`.
+## 2. المسؤوليات والحدود
 
-## Applicability and inputs
+- Backlog سجل مستقل منطقياً عن `ProductBrief.small_batches`; ليس كل عنصر مرشحاً للتنفيذ ولا يتحول تلقائياً إلى دفعة.
+- `ProductFeedbackEvidence@1.0.0` عقد محلي للدور، يحتفظ بمرجع المصدر ومصدرية الدليل وقيوده؛ ولا ينقل ملكية نظام المصدر إلى Product Manager.
+- تنتج هذه المهارة تحليلاً وتوصية وتحديثاً مقترحاً لـ Backlog، ولا تعدل ProductBrief المعتمد مباشرةً.
+- تبقى مراجعة Outcome Follow-up وقياس النتائج بعد الإطلاق ضمن مسؤولية هذه المهارة؛ بينما يملك القبول التجاري تقييم معايير القبول والقرار المرتبط بها.
 
-Use for a feedback cycle, metric review, roadmap reprioritization, or an incoming product change request. Require:
+## 3. المدخلات والشروط المسبقة
 
-- `ProjectContext@1.0.0` and current versioned ProductBrief/backlog baseline.
-- Authorized, provenance-bearing feedback or outcome data with privacy restrictions respected.
-- Time period, cohort/segment definitions, known sampling limitations, and decision owner.
+استخدم ProjectContext وProductBrief/مراجعته الحالية وسجل التحكم ومراجع فرضيات القيمة وسجلات Backlog الحالية وأدلة تغذية راجعة مصرحاً بها وقابلة للإسناد ومراجع القرارات السابقة وملفات Profile المعتمدة. لا تستخدم أدلة مجهولة المصدر أو غير مسموح بها؛ ولا تستنتج تمثيل العينة أو ثقتها عند غيابها.
 
-Never treat anecdotes as representative evidence without qualification. Do not request or copy unnecessary personal or secret data.
+## 4. سير عمل التنفيذ
 
-## Procedure
+1. تحقق من هوية المنتج وخط الأساس الحالي ومراجعة ProductBrief وحالة Backlog والقرارات السابقة ونطاق العمل.
+2. طبّع أدلة المصادر إلى `ProductFeedbackEvidence@1.0.0` مع الحفاظ على `source_ref` والمالك والتوقيت والسياق والشريحة وطريقة الجمع والقيود وبيانات الخصوصية.
+3. ميّز الملاحظة عن التفسير والفرضية والتوصية والقرار. لا تحول طلب صاحب مصلحة إلى حقيقة مثبتة.
+4. صنّف الإشارات واربط الأدلة المتشابهة مع الحفاظ على التعارضات والأدلة المضادة. لا تسمح لتكرار الشكاوى وحده بإثبات حجم الأثر دون معلومات عينة ومصدر.
+5. أنشئ أو حدّث `ProductBacklogItem@1.0.0` محلياً مع نوع العنصر والحالة والفرضيات والأدلة والمالك والقرار ومراجع الدفعة إن وجدت.
+6. استخدم دورة الحياة `captured` و`triaged` و`under_discovery` و`candidate` و`selected` و`deferred` و`rejected` و`merged` و`superseded` و`closed` وفق شروط الانتقال. لا تخلط حالة عنصر Backlog بحالة التسليم.
+7. رتب الأولويات باستخدام القيمة والثقة والإلحاح والمخاطر والتعلم وتكلفة الفرصة والاعتماديات، مع ذكر المبرر وعدم اليقين؛ ولا تنتج تقديراً هندسياً.
+8. اقترح تغييرات على ProductBrief عبر `ProductBriefChangeProposal@1.0.0` فقط. أرسل الاقتراح إلى `product-vision-and-prd`؛ ولا تكتب/تعدل/تنشر ProductBrief بنفسك.
+9. نفذ Outcome Follow-up وفق نافذة القياس والمالك والمقياس وخط الأساس والهدف ومصدر البيانات. سجّل `not_measured` عندما لم يحن القياس؛ ولا تخلط المتابعة بقياس قبول الإصدار.
+10. احتفظ بالمصدرية وسجل القرارات وسجل التغييرات؛ وحدّث الحالة فقط بدليل وقرار مخول عند اشتراط ذلك.
 
-1. Establish the current approved product baseline and capture its version, priorities, and commitments.
-2. Classify incoming items by user segment, need/outcome, signal type, evidence quality, recency, and confidence.
-3. Separate observed facts, interpreted patterns, hypotheses, and requests; identify bias, missing context, and contradictory evidence.
-4. Compare signals to existing value hypotheses and target metrics. Record whether they support, weaken, or fail to address a hypothesis.
-5. Propose a bounded backlog action: retain, investigate, split, re-prioritize, defer, or retire. State expected value, opportunity cost, impacted batches, and evidence.
-6. Obtain the authorized owner decision before changing an approved ProductBrief or commitment.
-7. Update ProductBrief through its owning skill/process and revalidate schema; preserve superseded versions and source references.
-8. Communicate decision and rationale to relevant stakeholders without claiming technical feasibility or release completion.
+## 5. المخرجات والتحقق
 
-## Output and evidence
+المخرجات المحلية تشمل `BacklogEvolutionRecord@1.0.0` و`ProductBacklogItem@1.0.0` و`ProductFeedbackEvidence@1.0.0` و`ProductBriefChangeProposal@1.0.0` وفق الفهرس والمخططات المشار إليها. تحقق من تفرد المعرفات وصحة المراجع وحالات دورة الحياة وملكية الأدلة والخصوصية ومصدر القرار وعدم وجود دورات في علاقات العناصر/الدفعات. لا تضف Backlog إلى مخطط ProductBrief المشترك في هذا الإصدار.
 
-- **Role-local working artifact:** traceable feedback and backlog evolution record.
-- **Evidence:** source references, collection context, sample limitations, metric definition, comparison window, decisions, and affected brief/batch IDs.
-- **Retention:** preserve rejected proposals and rationale where authorized; redact sensitive data and link to controlled sources rather than copying it.
+## 6. قواعد القرار والفشل
 
-## Quality checks
+احجب عند غياب الصلاحية أو خط الأساس أو دليل مصدره/استخدامه غير مسموح أو تضارب الأدلة غير المحسوم أو اعتماد غير صحيح أو طلب تعديل ProductBrief مباشرةً. لا تحول `unknown` أو `not_measured` إلى نجاح. لا تعني `selected` بدء التنفيذ؛ ولا تعني توصية المهارة قراراً معتمداً.
 
-- Evidence is distinguishable from interpretation and recommendation.
-- Prioritization explains value, confidence, urgency, and opportunity cost.
-- Approved scope changes have owner decision evidence and a ProductBrief revision.
-- Feedback cannot override company-owner priorities or policy by itself.
+## 7. تحميل المراجع والتسليم
 
-## Failure and referral
+اتبع `references/reference-loading.md`، وحمّل أدلة المصدر ومرجع ProductBrief/Backlog والسياسات والمقاييس ذات الصلة فقط. أحل قرار نشر ProductBrief إلى `product-vision-and-prd`، والتقسيم إلى `feature-slicing-and-batching`، والقبول التجاري إلى `business-acceptance-and-release-signoff`، والقرارات التقنية إلى مالكيها.
 
-Block when provenance, privacy authority, metric meaning, or decision ownership is unclear. Refer requirement-level impact to requirements-analyst, technical feasibility to the technical owner, and privacy/security concerns to the authorized control role.
+## 8. التقييم والقيود
 
-## References and checks
+استخدم حالات القبول والسلبية وخطة التقييم. لا تثبت هذه الحزمة Draft تكاملات حية لمصادر البيانات أو دقة التحليل أو صلاحية قرارات الأعمال أو تنفيذ Outcome Follow-up في بيئة تشغيلية.
 
-- `references/feedback-evidence-guide.md`
-- `templates/feedback-triage.md`
-- `../../methods/sop-brownfield.md`
-- Package tests: `../../tests/acceptance-tests.md`, `../../tests/handoff-contract-tests.md`
+## 10. ضوابط التشغيل المعيارية وفق SKL-STD-001
+
+### هوية المهارة
+
+تظل هوية المهارة ومعرّفها وإصدارها وحالتها كما هي في `VERSION` و`CHANGELOG.md` وفهرس الدور. لا يغير التعريب المعرّف أو إصدار العقد أو الصلاحيات.
+
+### متى تستخدم / متى لا تستخدم
+
+استخدم المهارة فقط للغرض وشروط دورة الحياة المحددة أعلاه. خارج تلك الشروط، أحِل العمل إلى المهارة/الدور المالك؛ ولا توسّعها لإنتاج مخرج تابع لدور مجاور.
+
+### المسؤولية الأساسية والنطاق والأهداف غير المقصودة
+
+تعد المسؤولية والمخرجات المملوكة والاستثناءات وحدود الكاتب الوحيد أعلاه قواعد ملزمة لهذه المهارة. لا يوسّع النمط الثانوي الصلاحيات، ولا ينطبق إلا على المخرج الاستشاري/التوصية/المواصفة المحدد صراحةً.
+
+### ملفات السياق المدعومة
+
+حل ملفات السياق من السجل المعتمد، ولا تطبق إلا الملفات المتوافقة مع دورة حياة `ProjectContext`. غياب ملف مناسب أو وجود تعارض غير محسوم يمنع القرار المتأثر؛ ولا تستنتج الدعم من اسم الملف.
+
+### المدخلات
+
+المدخلات الإلزامية والشروط المسبقة محددة في قسم قابلية التطبيق. لا تستخدم المدخلات الاختيارية إلا بعد معرفة مصدرها وإصدارها ونطاقها وصلاحية استخدامها. غياب السلطة أو السياق الإلزامي يحجب العملية ولا يعوضه الاستنتاج.
+
+### مصدر الحقيقة للقواعد والقرارات
+
+استخدم `rules-catalog.yaml` لقواعد المهارة، و`../../policies/rules-catalog.md` لقيود الدور، و`../../ROLE.yaml` للصلاحيات، ومخطط العقد المعلن تحديداً لشكل الحمولة. لا يجوز لأي مطالبة أو مصدر أدلة تجاوز هذه المصادر.
+
+### سياسة تحميل المراجع
+
+`references/reference-loading.md` هي سياسة التحميل المرجعية. اقرأ الحد الأدنى من المراجع اللازمة للقرار الحالي وسجل الإصدارات/المراجعات الفعلية للمصادر.
+
+### سياسة الأدوات والصلاحيات
+
+طبّق `../../policies/permissions-and-tools.md`: المستوى T0 للقراءة المصرح بها، وT1 لكتابة المستندات ضمن النطاق، وT2 للتحقق والتحليل غير المدمر، وT3 يمنع الأثر الخارجي/الإنتاجي/المدمر المباشر. نطاق كتابة حزمة العمل في `ROLE.yaml` هو المرجع. لا تستخدم بيانات اعتماد لتجاوز حدود الوصول.
+
+### حل الملفات التعريفية
+
+احسم دورة حياة `ProjectContext` ومعرّفات/إصدارات Profile أولاً. حمّل فقط قابلية التطبيق المطابقة. طبق القيد الأكثر تشدداً، ولا تجمع ملفات متعارضة بالتخمين. سجل المصدر والنطاق والقيود وتسوية التعارض والجهة الحاسمة والوقت. إذا لم يوجد Profile مطابق أو ظل التعارض قائماً، فاحجب العملية.
+
+### سياسة التغيير والاسترداد
+
+لا تستبدل خط أساس معتمداً. استخدم مراجع أصول/مراجعات غير قابلة للتغيير وسبب تغيير صريحاً ومرجع قرار بشري. عند قدم المدخل أو فشل التحقق أو الكتابة الجزئية أو رفض الجهة اللاحقة، حافظ على المصدر والأدلة المولدة، وأوقف الانتقالات التابعة، وحدد مالك الاسترداد، ولا تعد المحاولة إلا بعد خط أساس/قرار صالح جديد. لا تعِد تلقائياً أثراً جانبياً خارجياً.
+
+### قواعد الأدلة والتحقق
+
+افصل حقيقة المصدر والتفسير والافتراض والتوصية والتنفيذ والتحقق والقرار. سجل المالك والمصدر/الإصدار والنطاق والوقت/الشريحة والقيود. صحة المخطط شرط لازم لكنها غير كافية؛ شغّل المدقق الدلالي المنطبق واحتفظ بالنتيجة. المجهول لا يعني النجاح.
+
+### عقود المخرجات وتنسيقها
+
+معرّفات المخرجات وإصداراتها ومسارات مخططاتها مدرجة في `../../contracts/produces.yaml` ومدخل فهرس المهارة. أصدر JSON صالحاً يطابق المخطط المشار إليه، مع مراجع الأدلة/القرارات المرتبطة. لا تخترع حقولاً خارج قيود `additionalProperties` ولا تنشر حمولة محلية للدور بوصفها عقداً مشتركاً.
+
+### التحقق والإكمال
+
+شغّل تحقق JSON Schema والاختبارات الدلالية للمهارة وفحوص المراجع المتبادلة المطلوبة وفحوص التسليم قبل إعلان جاهزية الأصل. يعني الإكمال أن المخرج المحدد أُعد فقط؛ ولا يعني موافقة مستقلة أو حكم جودة أو إصداراً أو نشراً.
+
+### الملكية والتسليم
+
+اتبع `../../policies/ownership-boundaries.md` و`../../contracts/handoffs.md`. انقل المراجع والإصدار/المراجعة والملف التعريفي والمصدر ونتيجة التحقق والأسئلة المفتوحة والمالك؛ ولا ينقل التسليم ملكية الأصل.
+
+### التقييم والمعايرة
+
+استخدم حالات القبول والحالات السلبية وخطة التقييم ومقياس تقييم الدور. لا تدّعِ درجة سلوكية قبل أن ينفذ Adapter موثوق حالات ممثلة ومثبتة، ويُحكم المراجعون المستقلون على الأدلة.
+
+### الإشارات التشغيلية
+
+عند الاستدعاء عبر Runtime/Adapter، سجل معرّف المهارة/إصدارها ومعرّف Profile/إصداره ومعرّفات عقود الإدخال/الإخراج ومعرّف الأصل/مراجعته ومالك القرار ومراجع الأدلة ونتيجة التحقق وطوابع البدء/الانتهاء والحالة وإعادات المحاولة ورمز الحجب. لا تسجل حمولات مصادر حساسة أو بيانات اعتماد. لا توفر حزمة المهارة وحدها قياس Runtime.
+
+### القيود
+
+تحتوي الحزمة على عقود وفحوص دلالية ومواصفات اختبارات؛ لكنها لا تتضمن موصلات حية لأنظمة المصدر أو Adapter موثوقاً للمهارات أو معتمدين بشريين مستقلين أو شهادة تقنية أو تدفق إصدار تشغيلي. تظل القدرة Draft / غير مقيمة سلوكياً حتى إثبات ذلك.

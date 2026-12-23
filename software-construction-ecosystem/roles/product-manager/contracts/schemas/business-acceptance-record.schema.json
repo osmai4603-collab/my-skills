@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:product-manager:businessacceptancerecord:1.0.0",
+  "title": "BusinessAcceptanceRecord v1.0.0",
+  "description": "Business acceptance assessment and decision evidence. A positive recommendation requires every mandatory in-scope criterion to be met with attributable evidence; the human approver owns the decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "record_id",
+    "project_id",
+    "product_brief_ref",
+    "brief_revision",
+    "batch_ref",
+    "criteria_evaluations",
+    "recommendation",
+    "decision_status",
+    "prepared_by",
+    "created_at"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "BusinessAcceptanceRecord"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "product_brief_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "brief_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "batch_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "criteria_evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "criterion_type",
+          "measurement_method",
+          "mandatory",
+          "evaluation_status",
+          "criterion_source_ref"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable unique identifier."
+          },
+          "criterion_type": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "functional_business",
+              "workflow",
+              "user_acceptance",
+              "business_outcome",
+              "commercial_outcome",
+              "operational_constraint"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "measurement_method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mandatory": {
+            "type": "boolean"
+          },
+          "evaluation_status": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "met",
+              "not_met",
+              "not_measured",
+              "blocked",
+              "not_applicable"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable, attributable reference to a source artifact or controlled evidence."
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "measurement_due_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criterion_source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criterion_approval_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "evaluation_status": {
+                  "const": "met"
+                }
+              },
+              "required": [
+                "evaluation_status"
+              ]
+            },
+            "then": {
+              "required": [
+                "evidence_refs"
+              ],
+              "properties": {
+                "evidence_refs": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evaluation_status": {
+                  "const": "not_measured"
+                }
+              },
+              "required": [
+                "evaluation_status"
+              ]
+            },
+            "then": {
+              "required": [
+                "measurement_due_at",
+                "owner"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evaluation_status": {
+                  "const": "blocked"
+                }
+              },
+              "required": [
+                "evaluation_status"
+              ]
+            },
+            "then": {
+              "required": [
+                "rationale",
+                "owner"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "evaluation_status": {
+                  "const": "not_applicable"
+                }
+              },
+              "required": [
+                "evaluation_status"
+              ]
+            },
+            "then": {
+              "required": [
+                "rationale",
+                "criterion_approval_ref"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "recommendation": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "recommend_accept",
+        "recommend_conditional_accept",
+        "recommend_reject",
+        "no_recommendation",
+        "blocked"
+      ]
+    },
+    "decision_status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "requested",
+        "accepted",
+        "accepted_with_conditions",
+        "rejected",
+        "blocked",
+        "superseded"
+      ]
+    },
+    "mandatory_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable unique identifier."
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "prepared_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decision_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "condition_id",
+          "description",
+          "owner",
+          "due_at"
+        ],
+        "properties": {
+          "condition_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "due_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision_status": {
+            "enum": [
+              "accepted",
+              "accepted_with_conditions"
+            ]
+          }
+        },
+        "required": [
+          "decision_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "decision_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recommendation": {
+            "const": "recommend_conditional_accept"
+          }
+        },
+        "required": [
+          "recommendation"
+        ]
+      },
+      "then": {
+        "required": [
+          "conditions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recommendation": {
+            "const": "recommend_accept"
+          }
+        },
+        "required": [
+          "recommendation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "criteria_evaluations": {
+            "items": {
+              "properties": {
+                "mandatory": {
+                  "const": true
+                },
+                "evaluation_status": {
+                  "const": "met"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

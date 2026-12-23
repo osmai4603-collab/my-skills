@@ -1,61 +1,60 @@
 ---
 name: api-security-and-rate-limit-contracts
 description: >-
-  Use when declare wire-level authentication, authorization, data exposure, abuse controls, and rate-limit behavior for implementation and security review. Do not use for implementation, independent
-  audit verdicts, or work outside the owning role's write scope.
+  تُستخدم عند تحديد المصادقة والتفويض وكشف البيانات وضوابط إساءة الاستخدام وسلوك تحديد المعدل على مستوى البروتوكول، بغرض التنفيذ والمراجعة الأمنية. لا تُستخدم للتنفيذ أو لإصدار أحكام تدقيق مستقلة أو للعمل خارج نطاق الكتابة المصرح به للدور المالك.
 ---
 
-# API Security and Rate-Limit Contracts
+# عقود أمن واجهات API وتحديد معدل الطلبات
 
 **Skill ID:** `software-construction.skill.api-security-and-rate-limit-contracts`  
-**Skill version:** `1.0.0` · **Lifecycle:** Draft · **Capability:** NOT ASSESSED  
-**Primary archetype:** `Design / Specification` · **Standard:** `SKL-STD-001 v1.2.0`
+**إصدار المهارة:** `1.0.0` · **دورة الحياة:** Draft · **القدرة:** NOT ASSESSED  
+**النمط الأساسي:** `Design / Specification` · **المعيار:** `SKL-STD-001 v1.2.0`
 
-## Responsibility and applicability
+## المسؤولية وقابلية التطبيق
 
-Declare wire-level authentication, authorization, data exposure, abuse controls, and rate-limit behavior for implementation and security review. Apply to an approved system or context and a recorded baseline. Required inputs: API surface, consumer identities, data classification, threat-model inputs, availability / quota requirements.
+تحديد متطلبات المصادقة والتفويض وكشف البيانات وضوابط إساءة الاستخدام وسلوك تحديد معدل الطلبات على مستوى البروتوكول، لتكون أساساً للتنفيذ والمراجعة الأمنية. تُطبق على نظام أو سياق معتمد وله خط أساس مسجل. المدخلات المطلوبة: واجهات API، وهويات المستهلكين، وتصنيف البيانات، ومدخلات نموذج التهديد، ومتطلبات الإتاحة والحصص.
 
-Use this skill for a bounded design request with an accountable decision owner. Do not use it to redefine another role's source of truth, implement the design, claim conformance, or issue any QG verdict.
+استخدم هذه المهارة لطلب تصميم محدد النطاق وله مالك قرار مسؤول. لا تستخدمها لإعادة تعريف مصدر حقيقة يملكه دور آخر، أو لتنفيذ التصميم، أو للادعاء بالمطابقة، أو لإصدار أي حكم من أحكام بوابات الجودة (QG).
 
-## Ownership and boundaries
+## الملكية والحدود
 
-- **Sole owned output:** `APISecurityAndRateLimitContract@1.0.0`; the role owns the design record, not downstream implementation.
-- **Output location:** `contracts/api/policies/security-rate-limits/` (within the role's explicitly scoped write patterns).
-- **Consumes:** role-approved input contracts listed in `../../contracts/consumes.yaml`; confirm versions, source, profile, acceptance evidence, and ownership before use.
-- **Does not own:** requirement meaning / baseline, domain semantics, persistence execution, wire consumers' code, operational release, or independent assessment.
+- **المخرج الوحيد المملوك:** `APISecurityAndRateLimitContract@1.0.0`؛ يملك الدور سجل التصميم، وليس التنفيذ اللاحق.
+- **موقع المخرج:** `contracts/api/policies/security-rate-limits/` (ضمن أنماط الكتابة المحددة صراحةً للدور).
+- **المدخلات المستهلكة:** عقود الإدخال المعتمدة للدور والمدرجة في `../../contracts/consumes.yaml`؛ تحقق من الإصدارات والمصدر والملف التعريفي وأدلة القبول والملكية قبل الاستخدام.
+- **ما لا تملكه:** معنى المتطلبات أو خط أساسها، ودلالات المجال، وتنفيذ التخزين، وشيفرات مستهلكي البروتوكول، والإصدار التشغيلي، والتقييم المستقل.
 
-## Procedure
+## الإجراء
 
-1. Confirm task scope, decision owner, authorization, profile resolution, accepted inputs, and the target output path. Preserve the existing workspace state.
-2. Capture source references and distinguish observed fact, stakeholder assertion, inference, assumption, and unknown.
-3. Perform the focused design work:
-   1. Map operations and channels to consumer identities, authentication schemes, authorization requirements, and trust boundaries.
-   2. Specify scopes / permissions and object-level authorization expectations using approved policy; do not invent access rights.
-   3. Declare sensitive-data handling, transport expectations, security-related errors, and auditability requirements.
-   4. Define quota dimensions, limit behavior, response metadata, retry guidance, burst / sustained windows, and exception owner.
-   5. Submit security assumptions and contract draft to Security Engineering and verify compatibility with consumer requirements.
-4. Use [`templates/design-record.md`](templates/design-record.md); record alternatives and material trade-offs rather than hiding uncertainty.
-5. Review the result against the acceptance checks below, update only the owned design artifact, and prepare a contract-based handoff.
+1. أكد نطاق المهمة ومالك القرار والتفويض وحل الملفات التعريفية والمدخلات المقبولة ومسار المخرج المستهدف. حافظ على حالة مساحة العمل الحالية.
+2. سجّل مراجع المصادر، وميّز بين الحقيقة المرصودة، وتصريح صاحب المصلحة، والاستنتاج، والافتراض، والمعلومة المجهولة.
+3. نفّذ أعمال التصميم المحددة:
+   1. اربط العمليات والقنوات بهويات المستهلكين وآليات المصادقة ومتطلبات التفويض وحدود الثقة.
+   2. حدد النطاقات والصلاحيات وتوقعات التفويض على مستوى الكائن، بالاستناد إلى السياسة المعتمدة؛ لا تختلق حقوق وصول.
+   3. صرّح بمتطلبات التعامل مع البيانات الحساسة والنقل وأخطاء الأمن وقابلية التدقيق.
+   4. عرّف أبعاد الحصص وسلوك الحدود والبيانات الوصفية للاستجابة وإرشادات إعادة المحاولة ونوافذ الاندفاع/الاستخدام المستمر ومالك الاستثناء.
+   5. أحِل الافتراضات الأمنية ومسودة العقد إلى هندسة الأمن، وتحقق من توافقها مع متطلبات المستهلكين.
+4. استخدم [`templates/design-record.md`](templates/design-record.md)، وسجّل البدائل والمفاضلات الجوهرية بدلاً من إخفاء عدم اليقين.
+5. راجع النتيجة وفق اختبارات القبول أدناه، ولا تحدّث إلا أصل التصميم الذي تملكه، ثم أعد إحالة تستند إلى العقد.
 
-## Quality and evidence
+## الجودة والأدلة
 
-Accept only when all are true:
-- Each operation / channel declares applicable security and data exposure requirements or an explicit reason for public access.
-- Rate-limit units, scope, window, response behavior, and exception authority are unambiguous.
-- The contract specifies requirements only; it does not implement or independently approve security controls.
-- Artifact ID, version, lifecycle status, owner, inputs, profile resolution, source refs, validation scope, limitations, and evidence refs are present.
-- Validation states what was actually checked and by which method; `not_assessed` is retained where no test or independent review occurred.
+لا يُقبل المخرج إلا عند تحقق جميع الشروط التالية:
+- تحدد كل عملية/قناة متطلبات الأمن وكشف البيانات المنطبقة، أو تذكر سبباً صريحاً لإتاحتها للعامة.
+- تكون وحدات تحديد المعدل ونطاقه ونافذته وسلوك الاستجابة وصلاحية الاستثناء واضحة بلا التباس.
+- يحدد العقد المتطلبات فقط؛ ولا ينفذ ضوابط الأمن ولا يعتمدها بصورة مستقلة.
+- تتوفر هوية الأصل وإصداره وحالة دورة حياته ومالكه ومدخلاته وحل ملفه التعريفي ومراجع المصادر ونطاق التحقق والقيود ومراجع الأدلة.
+- يوضح التحقق ما الذي فُحص فعلياً وبأي طريقة؛ وتظل الحالة `not_assessed` عندما لا يوجد اختبار أو مراجعة مستقلة.
 
-## Context profiles
+## ملفات السياق
 
-Resolve role profiles using `../../profiles/supported-profiles.yaml`. Intersect profile constraints; do not silently override conflicts or elevate skill permissions. Unknown, draft, unsupported, or conflicting profiles block only the affected design decision and must be recorded for the authorized owner.
+حلّ ملفات الدور التعريفية باستخدام `../../profiles/supported-profiles.yaml`. اجمع القيود المنطبقة؛ ولا تتجاوز التعارضات بصمت أو ترفع صلاحيات المهارة. الملفات التعريفية المجهولة أو المسودات أو غير المدعومة أو المتعارضة توقف قرار التصميم المتأثر فقط، ويجب تسجيلها للمالك المخول.
 
-## Handoff
+## التسليم
 
-Send the output and traceable evidence using `../../contracts/handoffs.md`. State accepted, rejected, blocked, or completed explicitly. Retain the sender's record and evidence after rejection; route implementation to its owning role.
+أرسل المخرج والأدلة القابلة للتتبع وفق `../../contracts/handoffs.md`. صرّح بوضوح عن الحالة: مقبول أو مرفوض أو محجوب أو مكتمل. احتفظ بسجل المُحيل وأدلته بعد الرفض، وأحِل التنفيذ إلى الدور المالك له.
 
-## References and template
+## المراجع والقالب
 
 - [`references/decision-guide.md`](references/decision-guide.md)
 - [`templates/design-record.md`](templates/design-record.md)
-- `../../policies/ownership-boundaries.md` and `../../policies/rules-catalog.md`
+- `../../policies/ownership-boundaries.md` و`../../policies/rules-catalog.md`

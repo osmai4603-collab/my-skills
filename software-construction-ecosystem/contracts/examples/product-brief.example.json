@@ -4,7 +4,7 @@
   "brief_id": "PB-SALES-001",
   "project_id": "CASHFLOW-ERP",
   "producer_role": "product-manager",
-  "status": "approved",
+  "status": "draft",
   "vision": {
     "statement": "Give sales operations teams a fast, controlled way to approve validated invoices.",
     "target_users": [
@@ -50,7 +50,7 @@
         "The approved transition is recorded with actor and timestamp"
       ],
       "priority": "high",
-      "status": "approved"
+      "status": "proposed"
     }
   ],
   "handoff": {
@@ -65,7 +65,8 @@
     ]
   },
   "source_refs": [
-    "SRC-WORKSHOP-SALES-2026-12-20"
+    "SRC-WORKSHOP-SALES-2026-12-20",
+    "ProductBriefControlRecord:PBCR-001"
   ],
   "created_at": "2026-12-20T06:00:00+03:00",
   "updated_at": "2026-12-20T06:00:00+03:00"

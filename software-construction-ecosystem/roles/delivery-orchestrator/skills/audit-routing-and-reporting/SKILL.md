@@ -1,25 +1,24 @@
-# Audit Routing and Reporting
+# توجيه التدقيق وإعداد التقارير
 
-**Skill ID:** `software-construction.skill.audit-routing-and-reporting`
-**Version:** `1.0.0` (role package version; skill lifecycle is Draft)
-**Status:** Draft — NOT ASSESSED
-**Primary archetype:** Orchestration / Workflow
-**Standard:** Compatible with `SKL-STD-001 v1.2.0`
+**Skill ID:** `software-construction.skill.audit-routing-and-reporting`  
+**الإصدار:** `1.0.0` (إصدار حزمة الدور؛ دورة حياة المهارة Draft)  
+**الحالة:** Draft — NOT ASSESSED  
+**النمط الأساسي:** Orchestration / Workflow  
+**المعيار:** متوافق مع `SKL-STD-001 v1.2.0`
 
-## Responsibility and ownership
-Package and route evidence to the applicable independent QG owner; preserve source verdict/report references unchanged; produce an evidence-based construction completion report. Own coordination records `AuditReferralRegister@1.0.0` and `ConstructionCompletionReport@1.0.0`. Does not own evidence contents, evaluation criteria, findings, or verdict.
+## المسؤولية والملكية
 
-**Consumes:** accepted handoff/WorkPackage states, owner-produced validation and artifact evidence, workflow-run state, independent QG report/reference, and scope/acceptance criteria.
+تجميع الأدلة وإحالتها إلى مالك بوابة الجودة (QG) المستقل المنطبق، مع إبقاء أحكام المصدر ومراجع تقاريره دون تغيير، وإعداد تقرير إكمال الإنشاء القائم على الأدلة. يملك سجلي التنسيق `AuditReferralRegister@1.0.0` و`ConstructionCompletionReport@1.0.0` فقط، ولا يملك محتوى الأدلة أو معايير التقييم أو النتائج أو الأحكام.
 
-## Procedure
-1. Determine applicable gates and required evidence from the governing integration reference and gate owner. If routing authority/source is unavailable, mark unresolved and request it.
-2. Assemble only authorized, minimum necessary evidence with IDs, versions, owners, status, provenance, and access constraints. Do not alter source evidence.
-3. Create a referral to the named independent gate owner with scope, criterion/evidence mapping, known limitations, and requested evaluation; submission is not a gate result.
-4. Record referral lifecycle separately from returned gate status. Copy the owner's report/status and reference verbatim; if absent, state `Not Assessed`/`Not Available`.
-5. Build completion report against declared WorkPackage acceptance checks and required branches. Reconcile planned versus actual scope, owner-reported outputs, validations, partial work, blockers, approvals, and next actions.
-6. Keep workflow, implementation, verification, handoff, QG, release, and production-readiness states distinct. Never score or infer a QG pass.
+**المدخلات المستهلكة:** حالات التسليم/حزم العمل المقبولة، وأدلة التحقق والأصول الصادرة عن مالكيها، وحالة تشغيل سير العمل، وتقرير/مرجع QG المستقل، والنطاق ومعايير القبول.
 
-## Acceptance and limits
-Each referral has an independent owner and traceable evidence. Completion claims cite objective checks and owner evidence. Reports distinguish completed/partial/blocked/failed/cancelled work and disclose missing/stale evidence and residual uncertainty.
+## الإجراء
 
-Use [audit independence/reporting rules](references/audit-routing-and-reporting-rules.md), [audit referral template](templates/audit-referral.md), and [completion report template](templates/construction-completion-report.md).
+1. حدد البوابات المنطبقة والأدلة المطلوبة من مرجع التكامل الحاكم ومالك البوابة. إذا تعذر الوصول إلى سلطة الإحالة أو مصدرها، فسجلها غير محسومة واطلبها. اجمع الحد الأدنى المصرح به من الأدلة، مع المعرّفات والإصدارات والمالكين والحالة والمصدر وقيود الوصول، ولا تعدل الأدلة الأصلية. أنشئ إحالة إلى مالك البوابة المستقل المسمى تتضمن النطاق وربط المعايير بالأدلة والقيود المعروفة والتقييم المطلوب؛ فالإرسال لا يمثل نتيجة للبوابة. سجل دورة حياة الإحالة منفصلة عن حالة البوابة المعادة. انسخ تقرير/حالة المالك ومرجعه حرفياً؛ وإذا غاب فاذكر `Not Assessed`/`Not Available`. أعد تقرير الإكمال وفق اختبارات قبول حزم العمل والفروع المطلوبة، ووفّق النطاق المخطط والفعلي ومخرجات المالكين والتحققات والعمل الجزئي والعوائق والموافقات والإجراءات التالية. أبقِ حالات سير العمل والتنفيذ والتحقق والتسليم وQG والإصدار والجاهزية الإنتاجية منفصلة. لا تمنح درجة نجاح لبوابة QG ولا تستنتجها.。
+2. 
+
+## القبول والحدود
+
+لكل إحالة مالك مستقل وأدلة قابلة للتتبع. تستند ادعاءات الإكمال إلى فحوص موضوعية وأدلة المالك. تميز التقارير العمل المكتمل/الجزئي/المحجوب/الفاشل/الملغى، وتكشف الأدلة المفقودة أو القديمة وما تبقى من عدم يقين.
+
+استخدم [`audit-routing-and-reporting-rules.md`](references/audit-routing-and-reporting-rules.md) و[`audit-referral.md`](templates/audit-referral.md). templates/construction-completion-report.md

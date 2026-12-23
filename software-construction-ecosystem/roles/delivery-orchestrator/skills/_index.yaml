@@ -22,7 +22,7 @@ skills:
       - "WorkPackageSet@1.0.0"
     consumes:
       - "CoordinationScopeRecord@1.0.0"
-      - "ProductBrief@1.0.0"
+      - "software-construction.ProductBrief@1.0.0"
       - "WorkPackage@1.0.0"
     depends_on:
       - "intake-and-scope-framing"

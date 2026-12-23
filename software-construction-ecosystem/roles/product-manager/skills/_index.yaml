@@ -1,55 +1,77 @@
-role_id: "software-construction.role.product-manager"
-role_version: "1.0.0"
+role_id: software-construction.role.product-manager
+role_version: 1.1.0
 skills:
-  - skill_id: "software-construction.skill.product-vision-and-prd"
-    name: "product-vision-and-prd"
-    path: "skills/product-vision-and-prd/"
-    primary_archetype: "Design / Specification"
-    owned_outputs:
-      - "software-construction.ProductBrief@1.0.0"
-    consumes:
-      - "ProjectContext@1.0.0"
-      - "CompanyOwnerGoals@1.0.0"
-    depends_on: []
-    status: "Draft"
-  - skill_id: "software-construction.skill.feature-slicing-and-batching"
-    name: "feature-slicing-and-batching"
-    path: "skills/feature-slicing-and-batching/"
-    primary_archetype: "Design / Specification"
-    owned_outputs:
-      - "ProductBatchPlan@1.0.0"
-    # Role-local planning artifact; not a shared ecosystem contract.
-    consumes:
-      - "ProjectContext@1.0.0"
-      - "software-construction.ProductBrief@1.0.0"
-    depends_on:
-      - "product-vision-and-prd"
-    status: "Draft"
-  - skill_id: "software-construction.skill.feedback-and-backlog-evolution"
-    name: "feedback-and-backlog-evolution"
-    path: "skills/feedback-and-backlog-evolution/"
-    primary_archetype: "Advisory / Research"
-    owned_outputs:
-      - "BacklogEvolutionRecord@1.0.0"
-    consumes:
-      - "ProjectContext@1.0.0"
-      - "software-construction.ProductBrief@1.0.0"
-      - "ProductFeedbackEvidence@1.0.0"
-    depends_on:
-      - "product-vision-and-prd"
-      - "feature-slicing-and-batching"
-    status: "Draft"
-  - skill_id: "software-construction.skill.business-acceptance-and-release-signoff"
-    name: "business-acceptance-and-release-signoff"
-    path: "skills/business-acceptance-and-release-signoff/"
-    primary_archetype: "Design / Specification"
-    owned_outputs:
-      - "BusinessAcceptanceRecord@1.0.0"
-    consumes:
-      - "ProjectContext@1.0.0"
-      - "software-construction.ProductBrief@1.0.0"
-      - "BusinessOutcomeEvidence@1.0.0 (role-local input)"
-    depends_on:
-      - "product-vision-and-prd"
-      - "feature-slicing-and-batching"
-    status: "Draft"
+- skill_id: software-construction.skill.product-vision-and-prd
+  name: product-vision-and-prd
+  path: skills/product-vision-and-prd/
+  primary_archetype: Design / Specification
+  owned_outputs:
+  - software-construction.ProductBrief@1.0.0
+  - ProductBriefControlRecord@1.0.0
+  consumes:
+  - ProjectContext@1.0.0
+  - CompanyOwnerGoals@1.0.0
+  - ProductBriefChangeProposal@1.0.0 (input only)
+  - ProductBatchPlan@1.0.0 (reviewed input)
+  depends_on: []
+  status: Draft
+  skill_version: 1.1.0
+  secondary_archetypes:
+  - Advisory / Research
+- skill_id: software-construction.skill.feature-slicing-and-batching
+  name: feature-slicing-and-batching
+  path: skills/feature-slicing-and-batching/
+  primary_archetype: Design / Specification
+  owned_outputs:
+  - ProductBatchPlan@1.0.0
+  consumes:
+  - ProjectContext@1.0.0
+  - software-construction.ProductBrief@1.0.0
+  - ProductBriefControlRecord@1.0.0
+  depends_on:
+  - product-vision-and-prd
+  status: Draft
+  skill_version: 1.1.0
+  secondary_archetypes: []
+- skill_id: software-construction.skill.feedback-and-backlog-evolution
+  name: feedback-and-backlog-evolution
+  path: skills/feedback-and-backlog-evolution/
+  primary_archetype: Advisory / Research
+  owned_outputs:
+  - ProductBacklogItem@1.0.0
+  - BacklogEvolutionRecord@1.0.0
+  - ProductBriefChangeProposal@1.0.0
+  - ProductOutcomeReviewRecord@1.0.0
+  - ProductFeedbackEvidence@1.0.0
+  consumes:
+  - ProjectContext@1.0.0
+  - software-construction.ProductBrief@1.0.0
+  - ProductBriefControlRecord@1.0.0
+  - EvidenceReference@1.0.0
+  depends_on:
+  - product-vision-and-prd
+  - feature-slicing-and-batching
+  status: Draft
+  skill_version: 1.1.0
+  secondary_archetypes:
+  - Design / Specification
+- skill_id: software-construction.skill.business-acceptance-and-release-signoff
+  name: business-acceptance-and-release-signoff
+  path: skills/business-acceptance-and-release-signoff/
+  primary_archetype: Design / Specification
+  owned_outputs:
+  - BusinessAcceptanceRecord@1.0.0
+  - ReleaseDecisionEvidencePackage@1.0.0
+  consumes:
+  - ProjectContext@1.0.0
+  - software-construction.ProductBrief@1.0.0
+  - ProductBriefControlRecord@1.0.0
+  - EvidenceReference@1.0.0
+  - BusinessAcceptanceDecision@1.0.0 (human-owned decision input)
+  depends_on:
+  - product-vision-and-prd
+  - feature-slicing-and-batching
+  status: Draft
+  skill_version: 1.1.0
+  secondary_archetypes:
+  - Advisory / Research

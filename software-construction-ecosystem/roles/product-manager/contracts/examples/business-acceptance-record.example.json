@@ -1,0 +1,31 @@
+{
+  "contract_id": "BusinessAcceptanceRecord",
+  "contract_version": "1.0.0",
+  "record_id": "BAR-001",
+  "project_id": "CASHFLOW-ERP",
+  "product_brief_ref": "ProductBrief:PB-SALES-001@rev1",
+  "brief_revision": 1,
+  "batch_ref": "SB-QUEUE",
+  "criteria_evaluations": [
+    {
+      "criterion_id": "AC-001",
+      "criterion_type": "workflow",
+      "description": "Authorized approver can see pending invoices assigned to them.",
+      "measurement_method": "Observed business workflow test evidence.",
+      "target_condition": "All agreed pilot scenarios can identify pending approvals.",
+      "mandatory": true,
+      "evaluation_status": "met",
+      "evidence_refs": [
+        "test-report://business/UAT-001"
+      ],
+      "owner": "business-owner",
+      "rationale": "Evidence mapped to the exact pilot batch.",
+      "criterion_source_ref": "approved-criterion-snapshot:PB-SALES-001:SB-QUEUE:AC-001"
+    }
+  ],
+  "recommendation": "recommend_accept",
+  "decision_status": "requested",
+  "mandatory_gaps": [],
+  "prepared_by": "product-manager",
+  "created_at": "2026-12-23T09:00:00Z"
+}

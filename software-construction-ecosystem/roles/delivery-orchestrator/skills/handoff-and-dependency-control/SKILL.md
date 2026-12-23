@@ -1,26 +1,24 @@
-# Handoff and Dependency Control
+# التحكم في التسليم والاعتماديات
 
-**Skill ID:** `software-construction.skill.handoff-and-dependency-control`
-**Version:** `1.0.0` (role package version; skill lifecycle is Draft)
-**Status:** Draft — NOT ASSESSED
-**Primary archetype:** Orchestration / Workflow
-**Standard:** Compatible with `SKL-STD-001 v1.2.0`
+**Skill ID:** `software-construction.skill.handoff-and-dependency-control`  
+**الإصدار:** `1.0.0` (إصدار حزمة الدور؛ دورة حياة المهارة Draft)  
+**الحالة:** Draft — NOT ASSESSED  
+**النمط الأساسي:** Orchestration / Workflow  
+**المعيار:** متوافق مع `SKL-STD-001 v1.2.0`
 
-## Responsibility and ownership
-Maintain explicit handoff records and dependency readiness from plan through receiver disposition. Own only `HandoffRegister@1.0.0`; do not own the transferred specialist artifacts, decide their semantic acceptance, or override the receiving owner's response.
+## المسؤولية والملكية
 
-**Consumes:** versioned `WorkflowPlan@1.0.0`/`WorkPackage@1.0.0`, shared `Handoff@1.0.0`, owner-produced `ValidationResult@1.0.0` and `ChangeSet@1.1.0`, artifact inventory, and receiver responses.
+إدارة سجلات تسليم صريحة وجاهزية الاعتماديات من التخطيط حتى تحديد موقف المستلم. تملك `HandoffRegister@1.0.0` فقط؛ ولا تملك أصول الاختصاصيين المنقولة، ولا تقرر قبولها الدلالي، ولا تتجاوز استجابة المالك المستلم.
 
-## Procedure
-1. Before dispatch, verify sender/receiver, authorized scope, required inputs, contract/version, freshness/status, acceptance criteria, evidence, profile, approvals, and dependencies.
-2. Create a handoff record with unique ID, reason, explicit requested outcome, artifact versions/owners, evidence provenance, constraints, decision owner, and next action.
-3. Set `requested` only after a complete transfer is recorded. Send to the trusted receiver; never treat dispatch, silence, or timeout as acceptance.
-4. Record the receiver's explicit `accepted`, `rejected`, `blocked`, or `completed` response with actor, timestamp, and rationale. Keep the sender's record and preserve revision history.
-5. On rejection, return the defect to the proper owner without losing original context. On block, hold dependent work and escalate to an authorized decision owner.
-6. Reconcile upstream version changes, stale evidence, cycles, baseline drift, and partial failure before any retry or downstream readiness decision.
-7. Track workflow, handoff, artifact, implementation, verification, and QG states independently. Completed handoff does not imply verification or gate pass.
+**المدخلات المستهلكة:** `WorkflowPlan@1.0.0`/`WorkPackage@1.0.0` ذات الإصدارات، والعقد المشترك `Handoff@1.0.0`، و`ValidationResult@1.0.0` و`ChangeSet@1.1.0` الصادران عن المالكين، وجرد الأصول، واستجابات المستلمين.
 
-## Acceptance and evidence
-Every handoff has explicit current state, contract/version and owner, evidence refs, scope/profile, receiver rationale, and next action. Retries are bounded and idempotency-aware; uncertain side effects require reconciliation, not automatic retry.
+## الإجراء
 
-Read [handoff lifecycle](references/handoff-lifecycle.md) and use [handoff register template](templates/handoff-register.md). Gate authority and specialist acceptance remain external.
+1. قبل الإرسال تحقق من المرسل/المستلم والنطاق المصرح والمدخلات المطلوبة والعقد/الإصدار والحداثة/الحالة ومعايير القبول والأدلة والملف التعريفي والموافقات والاعتماديات. أنشئ سجل تسليم بمعرّف فريد وسبب ونتيجة مطلوبة صراحةً وإصدارات الأصول ومالكيها ومصدر الأدلة والقيود ومالك القرار والإجراء التالي. لا تضبط الحالة `requested` إلا بعد تسجيل نقل مكتمل. أرسل إلى المستلم الموثوق؛ ولا تعتبر الإرسال أو الصمت أو انتهاء المهلة قبولاً. سجل استجابة المستلم الصريحة `accepted` أو `rejected` أو `blocked` أو `completed` مع الفاعل والطابع الزمني والمبرر. احتفظ بسجل المرسل وسجل تاريخ المراجعات. عند الرفض أعد العيب إلى المالك الصحيح دون فقد السياق الأصلي. وعند الحجب أوقف العمل المعتمد عليه وصعّد إلى مالك قرار مخول. وفّق تغييرات الإصدارات السابقة والأدلة القديمة والدورات وانحراف خط الأساس والفشل الجزئي قبل أي إعادة محاولة أو قرار جاهزية لاحق. تتبع حالات سير العمل والتسليم والأصل والتنفيذ والتحقق وQG بصورة مستقلة. اكتمال التسليم لا يعني التحقق أو اجتياز البوابة.。
+2. 
+
+## القبول والحدود
+
+لكل تسليم حالة حالية صريحة وعقد/إصدار ومالك ومراجع أدلة ونطاق/ملف تعريفي ومبرر من المستلم وإجراء تالٍ. تكون إعادة المحاولة محدودة ومراعية لعدم تكرار الأثر؛ وتتطلب الآثار الجانبية غير المؤكدة التوفيق والمراجعة لا إعادة المحاولة التلقائية.
+
+استخدم [`handoff-lifecycle.md`](references/handoff-lifecycle.md) و[`handoff-register.md`](templates/handoff-register.md). 

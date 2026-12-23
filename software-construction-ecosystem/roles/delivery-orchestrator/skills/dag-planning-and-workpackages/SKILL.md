@@ -1,27 +1,24 @@
-# DAG Planning and WorkPackages
+# تخطيط رسم الاعتماديات الموجّه غير الدوري وحزم العمل
 
-**Skill ID:** `software-construction.skill.dag-planning-and-workpackages`
-**Version:** `1.0.0` (role package version; skill lifecycle is Draft)
-**Status:** Draft — NOT ASSESSED
-**Primary archetype:** Orchestration / Workflow
-**Standard:** Compatible with `SKL-STD-001 v1.2.0`
+**Skill ID:** `software-construction.skill.dag-planning-and-workpackages`  
+**الإصدار:** `1.0.0` (إصدار حزمة الدور؛ دورة حياة المهارة Draft)  
+**الحالة:** Draft — NOT ASSESSED  
+**النمط الأساسي:** Orchestration / Workflow  
+**المعيار:** متوافق مع `SKL-STD-001 v1.2.0`
 
-## Responsibility and ownership
-Convert a valid scope record into a minimum-sufficient specialist selection, versioned dependency DAG, topological plan, and bounded WorkPackage set. Own `WorkflowPlan@1.0.0` and `WorkPackageSet@1.0.0` as coordination records only. A WorkPackage assigns a specialist-owned output; it does not transfer its primary ownership or grant permission.
+## المسؤولية والملكية
 
-**Consumes:** accepted `CoordinationScopeRecord@1.0.0`, ownership/skill registry, current artifact inventory, `ProductBrief@1.0.0` as relevant, versioned input/output contract declarations, and explicit decision dependencies.
+تحويل سجل نطاق صالح إلى أقل مجموعة كافية من الاختصاصيين، ورسم اعتماديات DAG ذي إصدارات، وخطة مرتبة طوبولوجياً، ومجموعة حزم عمل محددة الحدود. يملك سجلي التنسيق `WorkflowPlan@1.0.0` و`WorkPackageSet@1.0.0` فقط. حزمة العمل تعيّن مخرجاً يملكه اختصاصي؛ ولا تنقل الملكية الأساسية أو تمنح صلاحية.
 
-## Procedure
-1. Validate scope, authority, profile status, required outcomes, artifact ownership, and evidence criteria. Return blockers to intake; do not plan around missing mandatory decisions.
-2. Select the smallest available skill/role set that can provide every requested output. Record rationale and material exclusions; availability is not proof of capability.
-3. For every requested output, identify one primary specialist owner, authoritative contract/version, existing artifact state, consumers, required acceptance evidence, and approvals.
-4. Create nodes only for independently owned outputs/decisions. Create hard, soft, or synchronization edges from a contract, artifact, decision, or explicit constraint; include edge rationale and source refs.
-5. Validate IDs, unique owners, known hard prerequisites, version/freshness, cycles, and external prerequisite owners. Stop affected scheduling for unknown prerequisites or cycles.
-6. Build bounded WorkPackages with objective, in/out scope, one owner, inputs, expected output, dependency IDs, acceptance checks, allowed operations, approval requirements, evidence, risks, recovery constraints, and due date only if supplied.
-7. Produce topological waves. Parallelize only after WIP, shared write-set/resource, decision, version, and synchronization checks establish safety; otherwise serialize.
-8. Assign run/plan version and maintain immutable plan revisions; changes to scope or contracts require an explicit change and impact check.
+**المدخلات المستهلكة:** سجل `CoordinationScopeRecord@1.0.0` مقبول، وسجل الملكية/المهارات، وجرد الأصول الحالي، و`ProductBrief@1.0.0` عند الصلة، وإعلانات عقود الإدخال/الإخراج ذات الإصدارات، واعتماديات القرارات الصريحة.
 
-## Acceptance and limits
-Every required output has one owner and an explainable path through the DAG. No dangling hard edge, unresolved cycle, stale required input, or implicit approval is marked ready. The skill creates no specialist artifact and does not implement an executable scheduler.
+## الإجراء
 
-Use [DAG and WorkPackage rules](references/dag-and-workpackage-rules.md) and [workflow plan template](templates/workflow-plan.md). Role-wide ownership rules and the P2-07 contract review govern external bindings.
+1. تحقق من النطاق والسلطة وحالة الملف التعريفي والنتائج المطلوبة وملكية الأصول ومعايير الأدلة. أعد العوائق إلى الاستقبال؛ ولا تخطط بالالتفاف على قرارات إلزامية مفقودة. اختر أصغر مجموعة متاحة من المهارات/الأدوار القادرة على توفير كل المخرجات المطلوبة، وسجل المبررات والاستبعادات الجوهرية؛ فالتوفر لا يثبت القدرة. لكل مخرج مطلوب حدد مالكاً اختصاصياً أساسياً واحداً والعقد/الإصدار المرجعي وحالة الأصل الحالي والمستهلكين وأدلة القبول والموافقات المطلوبة. أنشئ عقداً فقط للمخرجات/القرارات ذات الملكية المستقلة. أنشئ حوافاً صلبة أو مرنة أو لنقاط المزامنة انطلاقاً من عقد أو أصل أو قرار أو قيد صريح، مع مبرر الحافة ومراجع المصدر. تحقق من المعرّفات وتفرد المالكين والمتطلبات الصلبة المعروفة والإصدار/الحداثة والدورات ومالكي المتطلبات الخارجية. أوقف الجدولة المتأثرة عند وجود متطلبات سابقة مجهولة أو دورات. أنشئ حزم عمل محددة تشمل الهدف والنطاق الداخلي/الخارجي ومالكاً واحداً والمدخلات والمخرج المتوقع ومعرّفات الاعتماديات وفحوص القبول والعمليات المسموحة والموافقات والأدلة والمخاطر وقيود الاسترداد وتاريخ الاستحقاق إذا كان مقدماً. أنشئ موجات مرتبة طوبولوجياً. لا تسمح بالتوازي إلا بعد التحقق من WIP ومجموعات الكتابة/الموارد المشتركة والقرارات والإصدارات والمزامنة؛ وإلا فاجعل التنفيذ متسلسلاً. أصدر رقم نسخة للتشغيل/الخطة واحتفظ بمراجعات غير قابلة للتغيير؛ وتتطلب تغييرات النطاق أو العقود تغييراً صريحاً وفحص أثر.。
+2. 
+
+## القبول والحدود
+
+لكل مخرج مطلوب مالك واحد ومسار مفسر عبر DAG. لا تُعد أي خطة جاهزة مع حافة صلبة معلقة أو دورة غير محسومة أو مدخل إلزامي قديم أو موافقة ضمنية. لا تنشئ المهارة أصول الاختصاصيين ولا تنفذ مجدولاً قابلاً للتشغيل.
+
+استخدم [`dag-and-workpackage-rules.md`](references/dag-and-workpackage-rules.md) و[`workflow-plan.md`](templates/workflow-plan.md). 

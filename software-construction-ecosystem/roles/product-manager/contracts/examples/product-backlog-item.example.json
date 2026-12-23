@@ -1,0 +1,19 @@
+{
+  "contract_id": "ProductBacklogItem",
+  "contract_version": "1.0.0",
+  "item_id": "PBI-001",
+  "project_id": "CASHFLOW-ERP",
+  "item_type": "user_problem",
+  "title": "Difficulty identifying pending approvals",
+  "description": "Approvers rely on disconnected views to determine pending work.",
+  "status": "captured",
+  "source_refs": [
+    "PFE-001"
+  ],
+  "hypothesis_refs": [
+    "VH-SALES-001"
+  ],
+  "owner": "product-manager",
+  "created_at": "2026-12-23T09:00:00Z",
+  "product_brief_ref": "ProductBrief:PB-SALES-001@rev1"
+}

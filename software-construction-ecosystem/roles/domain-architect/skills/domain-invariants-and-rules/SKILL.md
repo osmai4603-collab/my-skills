@@ -1,61 +1,53 @@
 ---
 name: domain-invariants-and-rules
 description: >-
-  Use when express business facts, lifecycle rules, and consistency boundaries as testable domain constraints without prescribing persistence implementation. Do not use for implementation, independent
-  audit verdicts, or work outside the owning role's write scope.
+  تُستخدم عند صياغة حقائق الأعمال وقواعد دورة الحياة وحدود الاتساق كقيود مجال قابلة للاختبار، دون فرض تنفيذ طبقة الاستمرارية. لاستخدامها في نمذجة المجال والاتفاق على معانيه. لا تُستخدم للتنفيذ أو لإصدار أحكام تدقيق مستقلة أو للعمل خارج نطاق الكتابة المصرح به للدور المالك.
 ---
 
-# Domain Invariants and Rules
+# ثوابت المجال وقواعده
 
 **Skill ID:** `software-construction.skill.domain-invariants-and-rules`  
-**Skill version:** `1.0.0` · **Lifecycle:** Draft · **Capability:** NOT ASSESSED  
-**Primary archetype:** `Design / Specification` · **Standard:** `SKL-STD-001 v1.2.0`
+**إصدار المهارة:** `1.0.0` · **دورة الحياة:** Draft · **القدرة:** NOT ASSESSED  
+**النمط الأساسي:** `Design / Specification` · **المعيار:** `SKL-STD-001 v1.2.0`
 
-## Responsibility and applicability
+## المسؤولية وقابلية التطبيق
 
-Express business facts, lifecycle rules, and consistency boundaries as testable domain constraints without prescribing persistence implementation. Apply to an approved system or context and a recorded baseline. Required inputs: approved domain glossary and context map, requirement acceptance criteria, domain-expert evidence.
+صياغة حقائق الأعمال وقواعد دورة الحياة وحدود الاتساق كقيود مجال قابلة للاختبار، دون فرض تنفيذ طبقة الاستمرارية. تُطبق على نظام أو سياق معتمد وله خط أساس مسجل. المدخلات المطلوبة: مسرد المجال وخريطة السياقات المعتمدان، ونتائج الأعمال المقبولة، والمتطلبات/معايير قبولها، وأدلة خبراء المجال وفق نوع المهارة.
 
-Use this skill for a bounded design request with an accountable decision owner. Do not use it to redefine another role's source of truth, implement the design, claim conformance, or issue any QG verdict.
+استخدم هذه المهارة لطلب تصميم محدد النطاق وله مالك قرار مسؤول. لا تستخدمها لإعادة تعريف مصدر حقيقة يملكه دور آخر، أو لتنفيذ التصميم، أو للادعاء بالمطابقة، أو لإصدار أي حكم من أحكام بوابات الجودة (QG).
 
-## Ownership and boundaries
+## الملكية والحدود
 
-- **Sole owned output:** `DomainInvariants@1.0.0`; the role owns the design record, not downstream implementation.
-- **Output location:** `docs/domain/invariants/` (within the role's explicitly scoped write patterns).
-- **Consumes:** role-approved input contracts listed in `../../contracts/consumes.yaml`; confirm versions, source, profile, acceptance evidence, and ownership before use.
-- **Does not own:** requirement meaning / baseline, domain semantics, persistence execution, wire consumers' code, operational release, or independent assessment.
+- **المخرج الوحيد المملوك:** `DomainInvariants@1.0.0`؛ يملك الدور سجل التصميم وليس التنفيذ اللاحق.
+- **موقع المخرج:** ``docs/domain/invariants/`` (ضمن أنماط الكتابة المحددة صراحةً للدور).
+- **المدخلات المستهلكة:** عقود الإدخال المعتمدة للدور والمدرجة في `../../contracts/consumes.yaml`؛ تحقق من الإصدارات والمصدر والملف التعريفي وأدلة القبول والملكية قبل الاستخدام.
+- **ما لا تملكه:** معنى المتطلبات أو خط أساسها، وتنفيذ الاستمرارية، وشيفرات المستهلكين، والإصدار التشغيلي، والتقييم المستقل.
 
-## Procedure
+## الإجراء
 
-1. Confirm task scope, decision owner, authorization, profile resolution, accepted inputs, and the target output path. Preserve the existing workspace state.
-2. Capture source references and distinguish observed fact, stakeholder assertion, inference, assumption, and unknown.
-3. Perform the focused design work:
-   1. Identify business facts that must remain true across valid state transitions and scope each rule to its context.
-   2. Name domain concepts and lifecycle states using the approved ubiquitous language.
-   3. Specify preconditions, triggering event or operation, postconditions, and observable violation behavior.
-   4. Describe aggregate / consistency boundaries only as domain design hypotheses with rationale.
-   5. Trace rules to requirements and source evidence; refer persistence enforcement choices to Data Architecture.
-4. Use [`templates/design-record.md`](templates/design-record.md); record alternatives and material trade-offs rather than hiding uncertainty.
-5. Review the result against the acceptance checks below, update only the owned design artifact, and prepare a contract-based handoff.
+1. أكد نطاق المهمة ومالك القرار والتفويض وحل الملفات التعريفية والمدخلات المقبولة ومسار المخرج المستهدف. حافظ على حالة مساحة العمل الحالية.
+2. سجّل مراجع المصادر، وميّز بين الحقيقة المرصودة وتصريح صاحب المصلحة والاستنتاج والافتراض والمجهول.
+3. نفّذ أعمال التصميم المحددة: حدد حقائق الأعمال التي يجب أن تظل صحيحة عبر انتقالات الحالة الصحيحة، وحدد نطاق كل قاعدة ضمن سياقها. سمِّ مفاهيم المجال وحالات دورة الحياة باستخدام اللغة الموحدة المعتمدة. حدد الشروط المسبقة والحدث/العملية المحفزة والشروط اللاحقة والسلوك المرصود عند انتهاك القاعدة. صف حدود التجميع/الاتساق بوصفها فرضيات تصميم مجال مع مبرراتها فقط. اربط القواعد بالمتطلبات وأدلة المصدر؛ وأحل خيارات فرضها في طبقة التخزين إلى هندسة البيانات.
+4. استخدم [`templates/design-record.md`](templates/design-record.md)، وسجّل البدائل والمفاضلات الجوهرية بدلاً من إخفاء عدم اليقين.
+5. راجع النتيجة وفق اختبارات القبول، ولا تحدّث إلا أصل التصميم الذي تملكه، ثم أعد إحالة تستند إلى العقد.
 
-## Quality and evidence
+## الجودة والأدلة
 
-Accept only when all are true:
-- Each invariant is unambiguous, falsifiable, context-scoped, and linked to an owner and source.
-- Rules distinguish universal invariants from policy choices, examples, and unresolved assumptions.
-- No database constraint, transaction, aggregate implementation, or endpoint is declared as implemented.
-- Artifact ID, version, lifecycle status, owner, inputs, profile resolution, source refs, validation scope, limitations, and evidence refs are present.
-- Validation states what was actually checked and by which method; `not_assessed` is retained where no test or independent review occurred.
+لا يُقبل المخرج إلا عند تحقق جميع الشروط التالية:
+- كل ثابت واضح وغير ملتبس وقابل للدحض ومحدد السياق ومرتبط بمالك ومصدر. تميز القواعد بين الثوابت العامة وخيارات السياسة والأمثلة والافتراضات غير المحسومة. لا يُعلن تنفيذ قيد قاعدة بيانات أو معاملة أو تجميع أو نقطة نهاية.
+- تتوفر هوية الأصل وإصداره وحالة دورة حياته ومالكه ومدخلاته وحل ملفه التعريفي ومراجع المصادر ونطاق التحقق والقيود ومراجع الأدلة.
+- يوضح التحقق ما الذي فُحص فعلياً وبأي طريقة؛ وتظل الحالة `not_assessed` عندما لا يوجد اختبار أو مراجعة مستقلة.
 
-## Context profiles
+## ملفات السياق
 
-Resolve role profiles using `../../profiles/supported-profiles.yaml`. Intersect profile constraints; do not silently override conflicts or elevate skill permissions. Unknown, draft, unsupported, or conflicting profiles block only the affected design decision and must be recorded for the authorized owner.
+حلّ ملفات الدور التعريفية باستخدام `../../profiles/supported-profiles.yaml`. اجمع القيود المنطبقة؛ ولا تتجاوز التعارضات بصمت أو ترفع صلاحيات المهارة. الملفات التعريفية المجهولة أو المسودات أو غير المدعومة أو المتعارضة توقف قرار التصميم المتأثر فقط، ويجب تسجيلها للمالك المخول.
 
-## Handoff
+## التسليم
 
-Send the output and traceable evidence using `../../contracts/handoffs.md`. State accepted, rejected, blocked, or completed explicitly. Retain the sender's record and evidence after rejection; route implementation to its owning role.
+أرسل المخرج والأدلة القابلة للتتبع وفق `../../contracts/handoffs.md`. صرّح بوضوح عن الحالة: مقبول أو مرفوض أو محجوب أو مكتمل. احتفظ بسجل المُحيل وأدلته بعد الرفض، وأحِل التنفيذ إلى الدور المالك له.
 
-## References and template
+## المراجع والقالب
 
 - [`references/decision-guide.md`](references/decision-guide.md)
 - [`templates/design-record.md`](templates/design-record.md)
-- `../../policies/ownership-boundaries.md` and `../../policies/rules-catalog.md`
+- `../../policies/ownership-boundaries.md` و`../../policies/rules-catalog.md`

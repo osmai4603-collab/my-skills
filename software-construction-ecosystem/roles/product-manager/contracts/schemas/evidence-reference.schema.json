@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:product-manager:evidencereference:1.0.0",
+  "title": "EvidenceReference v1.0.0",
+  "description": "Reference-only evidence metadata. The source system remains the authoritative owner of evidence payload and access controls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence_id",
+    "source_ref",
+    "source_owner",
+    "evidence_type",
+    "collected_at",
+    "scope_ref",
+    "verification_status"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "source_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_type": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "interview",
+        "support_case",
+        "analytics",
+        "survey",
+        "sales_signal",
+        "usability_research",
+        "business_record",
+        "test_result",
+        "operational_record",
+        "other"
+      ]
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "observation_window": {
+      "type": "string",
+      "minLength": 1
+    },
+    "population_or_cohort": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "verification_status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "unverified",
+        "source_checked",
+        "independently_verified",
+        "rejected",
+        "unknown"
+      ]
+    },
+    "privacy_classification": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted",
+        "personal_data"
+      ]
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    }
+  }
+}

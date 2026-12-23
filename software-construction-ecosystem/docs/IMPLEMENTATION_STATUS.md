@@ -1,25 +1,36 @@
 # Implementation Status — Software Construction Skills Ecosystem
 
-**Release:** `2.0.0`
-**Date:** `2026-12-22`  
+**Release:** `2.1.0`
+**Date:** `2026-12-23`  
 **Status:** `16 role packages + 15 legacy compatibility skill packages + 1 separate Runtime Technical Preview`
 **Skill construction standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`; no operational or Runtime approval implied)
 
 > **Historical v0.8.0 summary (2026-12-22):** v0.8.0 added a frozen Gold Dataset qualification queue and two-evaluator scoring tool, full static Profile inventory/owner review queue, and Runtime API/security regression coverage plus a fixture-only three-stage integration test. At that release, all 126 Gold executions were recorded `BLOCKED_NO_ADAPTER`; all 14 evaluation roles and all 105 canonical Profile identities remained `NOT ASSESSED`. Real skill execution and independent behavioral review were not claimed.
 
-## Current release — Ecosystem v2.0.0 (2026-12-22)
+## Current release — Ecosystem v2.1.0 (2026-12-23)
 
-The role-based reconstruction defines 16 role packages, adds role registry
-loading and `write_scope` runtime enforcement, and extends ecosystem validation
-for role structures. P1 through P4 acceptance evidence and P5 compatibility
-mapping are present.
+This release upgrades the Product Manager package to 1.1.0 and all four owned skills to 1.1.0 (Draft). It adds eleven role-local JSON Schemas and positive examples, skill-local rule/reference/evaluation assets, semantic checks for ProductBrief approval/revision, batch dependency graph integrity, backlog lifecycle, outcome follow-up, business acceptance evidence sufficiency, and release-decision separation. The ProductBrief@1.0.0 shared schema is unchanged. Requirements Analyst, Delivery Orchestrator, Domain Architect and UX/UI consumer declarations now use the canonical ProductBrief contract shape.
 
-This is not an operational capability claim: role entries remain
-disabled/draft, the legacy skill packages remain in place, QG-1 through QG-7
-remain independent and `NOT ASSESSED`, and no production or release approval is
-claimed.
+Product Manager-specific semantic tests: 17 passed. Ecosystem structural/schema/link validator: PASS, 0 errors, 16/16 role manifests validated, 41 schemas checked, 0 broken Markdown links. Focused test groups completed all 60 collected Python validation tests; the single monolithic pytest invocation exceeded its execution limit and is not claimed as complete. Runtime `go test ./...`, `go test -race ./...`, and `go vet ./...` passed. Skills remain Draft and are not certified for operational or production use.
+
+### Product Manager v2.1.0 verification detail
+
+- 37 passed: contract, Product Manager semantic, Profile and role ecosystem test groups.
+- 16 passed: qualification and adapter-runner test groups.
+- 6 passed: remediation checks excluding the separately executed Runtime race wrapper.
+- 1 passed: Runtime race-test wrapper.
+- Go Runtime: `go test ./...`, `go test -race ./...`, and `go vet ./...` passed.
+- Product Manager targeted semantic suite: 17 passed, including all 11 local schema/example pairs.
+- No trusted skill execution adapter or independent behavior evaluation was run; behavioral assessment remains `NOT ASSESSED`.
+
+
+The ecosystem continues to contain 16 role packages with role-registry loading and `write_scope` runtime enforcement. Product Manager artifacts and the four skills remain Draft; role registry execution remains disabled pending independent evaluation and the applicable approvals. QG-1 through QG-7 remain independent; no production, QG or release approval is claimed.
 
 > **Standard policy:** `SKL-STD-001 v1.2.0` is a Published Engineering Reference only. Historical adoption/temporary-effective records are not current gates and do not require formal completion.
+
+## Historical release — Ecosystem v2.0.0 (2026-12-22)
+
+The role-based reconstruction defined 16 Draft role packages and added role registry loading and write-scope enforcement. It is the predecessor baseline for v2.1.0.
 
 ## Historical release — Ecosystem v0.8.0 (2026-12-22)
 

@@ -58,7 +58,7 @@
     },
     {
       "role_id": "software-construction.role.product-manager",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "draft",
       "enabled": false,
       "manifest_path": "product-manager/ROLE.yaml"

@@ -1,61 +1,60 @@
 ---
 name: async-event-contracts
 description: >-
-  Use when specify event, message, webhook, and asynchronous interaction contracts including delivery and evolution semantics. Do not use for implementation, independent
-  audit verdicts, or work outside the owning role's write scope.
+  تُستخدم عند تحديد عقود الأحداث والرسائل وWebhooks والتفاعلات غير المتزامنة، بما يشمل دلالات التسليم والتطور. لا تُستخدم للتنفيذ أو لإصدار أحكام تدقيق مستقلة أو للعمل خارج نطاق الكتابة المصرح به للدور المالك.
 ---
 
-# Asynchronous Event Contracts
+# عقود الأحداث غير المتزامنة
 
 **Skill ID:** `software-construction.skill.async-event-contracts`  
-**Skill version:** `1.0.0` · **Lifecycle:** Draft · **Capability:** NOT ASSESSED  
-**Primary archetype:** `Design / Specification` · **Standard:** `SKL-STD-001 v1.2.0`
+**إصدار المهارة:** `1.0.0` · **دورة الحياة:** Draft · **القدرة:** NOT ASSESSED  
+**النمط الأساسي:** `Design / Specification` · **المعيار:** `SKL-STD-001 v1.2.0`
 
-## Responsibility and applicability
+## المسؤولية وقابلية التطبيق
 
-Specify event, message, webhook, and asynchronous interaction contracts including delivery and evolution semantics. Apply to an approved system or context and a recorded baseline. Required inputs: approved event intent, producers and consumers, domain vocabulary, delivery and ordering constraints.
+تحديد عقود الأحداث والرسائل وWebhooks والتفاعلات غير المتزامنة، بما يشمل دلالات التسليم وتطور العقد. تُطبق على نظام أو سياق معتمد وله خط أساس مسجل. المدخلات المطلوبة: الغرض المعتمد للحدث، والمنتجون والمستهلكون، ومفردات المجال، وقيود التسليم والترتيب.
 
-Use this skill for a bounded design request with an accountable decision owner. Do not use it to redefine another role's source of truth, implement the design, claim conformance, or issue any QG verdict.
+استخدم هذه المهارة لطلب تصميم محدد النطاق وله مالك قرار مسؤول. لا تستخدمها لإعادة تعريف مصدر حقيقة يملكه دور آخر، أو لتنفيذ التصميم، أو للادعاء بالمطابقة، أو لإصدار أي حكم من أحكام بوابات الجودة (QG).
 
-## Ownership and boundaries
+## الملكية والحدود
 
-- **Sole owned output:** `AsyncEventContract@1.0.0`; the role owns the design record, not downstream implementation.
-- **Output location:** `contracts/api/asyncapi/` (within the role's explicitly scoped write patterns).
-- **Consumes:** role-approved input contracts listed in `../../contracts/consumes.yaml`; confirm versions, source, profile, acceptance evidence, and ownership before use.
-- **Does not own:** requirement meaning / baseline, domain semantics, persistence execution, wire consumers' code, operational release, or independent assessment.
+- **المخرج الوحيد المملوك:** `AsyncEventContract@1.0.0`؛ يملك الدور سجل التصميم، وليس التنفيذ اللاحق.
+- **موقع المخرج:** `contracts/api/asyncapi/` (ضمن أنماط الكتابة المحددة صراحةً للدور).
+- **المدخلات المستهلكة:** عقود الإدخال المعتمدة للدور والمدرجة في `../../contracts/consumes.yaml`؛ تحقق من الإصدارات والمصدر والملف التعريفي وأدلة القبول والملكية قبل الاستخدام.
+- **ما لا تملكه:** معنى المتطلبات أو خط أساسها، ودلالات المجال، وتنفيذ التخزين، وشيفرات مستهلكي البروتوكول، والإصدار التشغيلي، والتقييم المستقل.
 
-## Procedure
+## الإجراء
 
-1. Confirm task scope, decision owner, authorization, profile resolution, accepted inputs, and the target output path. Preserve the existing workspace state.
-2. Capture source references and distinguish observed fact, stakeholder assertion, inference, assumption, and unknown.
-3. Perform the focused design work:
-   1. Identify message intent, producer, consumer groups, channel, protocol, and business event meaning.
-   2. Define envelope, payload schema, identity, correlation, causation, timestamps, and schema version.
-   3. State delivery guarantees, ordering / partition assumptions, acknowledgement, retry, duplicate, and dead-letter behavior.
-   4. Define retention, replay, privacy, compatibility, and deprecation requirements with responsible owners.
-   5. Validate the AsyncAPI document and examples; record schema and toolchain versions and unresolved broker constraints.
-4. Use [`templates/design-record.md`](templates/design-record.md); record alternatives and material trade-offs rather than hiding uncertainty.
-5. Review the result against the acceptance checks below, update only the owned design artifact, and prepare a contract-based handoff.
+1. أكد نطاق المهمة ومالك القرار والتفويض وحل الملفات التعريفية والمدخلات المقبولة ومسار المخرج المستهدف. حافظ على حالة مساحة العمل الحالية.
+2. سجّل مراجع المصادر، وميّز بين الحقيقة المرصودة، وتصريح صاحب المصلحة، والاستنتاج، والافتراض، والمعلومة المجهولة.
+3. نفّذ أعمال التصميم المحددة:
+   1. حدد غرض الرسالة والمنتج ومجموعات المستهلكين والقناة والبروتوكول والمعنى التجاري للحدث.
+   2. عرّف الغلاف (Envelope) ومخطط الحمولة والهوية والارتباط والسبب والطوابع الزمنية وإصدار المخطط.
+   3. وضّح ضمانات التسليم وافتراضات الترتيب/التقسيم والإقرار وإعادة المحاولة والتكرار وسلوك الرسائل الميتة (Dead Letter).
+   4. حدد متطلبات الاحتفاظ وإعادة التشغيل والخصوصية والتوافق والإهمال التدريجي، مع تعيين المالكين المسؤولين.
+   5. تحقق من مستند AsyncAPI وأمثلته؛ وسجّل إصدارات المخططات وسلسلة الأدوات وقيود وسيط الرسائل التي لم تُحسم.
+4. استخدم [`templates/design-record.md`](templates/design-record.md)، وسجّل البدائل والمفاضلات الجوهرية بدلاً من إخفاء عدم اليقين.
+5. راجع النتيجة وفق اختبارات القبول أدناه، ولا تحدّث إلا أصل التصميم الذي تملكه، ثم أعد إحالة تستند إلى العقد.
 
-## Quality and evidence
+## الجودة والأدلة
 
-Accept only when all are true:
-- Every message has an accountable producer, consumer, purpose, and versioned schema.
-- Delivery, ordering, duplicate handling, replay, and failure expectations are explicit and testable.
-- No broker, worker, consumer, or webhook handler implementation is created or claimed.
-- Artifact ID, version, lifecycle status, owner, inputs, profile resolution, source refs, validation scope, limitations, and evidence refs are present.
-- Validation states what was actually checked and by which method; `not_assessed` is retained where no test or independent review occurred.
+لا يُقبل المخرج إلا عند تحقق جميع الشروط التالية:
+- لكل رسالة منتج مسؤول ومستهلك وغرض ومخطط ذو إصدار.
+- تكون توقعات التسليم والترتيب ومعالجة التكرار وإعادة التشغيل والفشل صريحة وقابلة للاختبار.
+- لا يُنشأ تنفيذ لوسيط الرسائل أو العامل أو المستهلك أو معالج Webhook، ولا يُدّعى إنجازه.
+- تتوفر هوية الأصل وإصداره وحالة دورة حياته ومالكه ومدخلاته وحل ملفه التعريفي ومراجع المصادر ونطاق التحقق والقيود ومراجع الأدلة.
+- يوضح التحقق ما الذي فُحص فعلياً وبأي طريقة؛ وتظل الحالة `not_assessed` عندما لا يوجد اختبار أو مراجعة مستقلة.
 
-## Context profiles
+## ملفات السياق
 
-Resolve role profiles using `../../profiles/supported-profiles.yaml`. Intersect profile constraints; do not silently override conflicts or elevate skill permissions. Unknown, draft, unsupported, or conflicting profiles block only the affected design decision and must be recorded for the authorized owner.
+حلّ ملفات الدور التعريفية باستخدام `../../profiles/supported-profiles.yaml`. اجمع القيود المنطبقة؛ ولا تتجاوز التعارضات بصمت أو ترفع صلاحيات المهارة. الملفات التعريفية المجهولة أو المسودات أو غير المدعومة أو المتعارضة توقف قرار التصميم المتأثر فقط، ويجب تسجيلها للمالك المخول.
 
-## Handoff
+## التسليم
 
-Send the output and traceable evidence using `../../contracts/handoffs.md`. State accepted, rejected, blocked, or completed explicitly. Retain the sender's record and evidence after rejection; route implementation to its owning role.
+أرسل المخرج والأدلة القابلة للتتبع وفق `../../contracts/handoffs.md`. صرّح بوضوح عن الحالة: مقبول أو مرفوض أو محجوب أو مكتمل. احتفظ بسجل المُحيل وأدلته بعد الرفض، وأحِل التنفيذ إلى الدور المالك له.
 
-## References and template
+## المراجع والقالب
 
 - [`references/decision-guide.md`](references/decision-guide.md)
 - [`templates/design-record.md`](templates/design-record.md)
-- `../../policies/ownership-boundaries.md` and `../../policies/rules-catalog.md`
+- `../../policies/ownership-boundaries.md` و`../../policies/rules-catalog.md`

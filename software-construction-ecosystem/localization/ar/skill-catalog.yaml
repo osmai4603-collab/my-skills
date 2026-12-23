@@ -1,0 +1,411 @@
+# سجل تعريب المهارات — العربية
+
+locale: ar
+release: 2.2.0
+baseline_release: 2.1.0
+translation_scope: skill-definition-files-only
+skill_definition_count: 80
+top_level_skill_count: 15
+role_specialist_skill_count: 65
+preserved_identifiers: true
+items:
+  - skill_id: "software-construction.skill.api-security-and-rate-limit-contracts"
+    slug: "api-security-and-rate-limit-contracts"
+    arabic_title: "عقود أمن واجهات API وتحديد معدل الطلبات"
+    source_path: "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.async-event-contracts"
+    slug: "async-event-contracts"
+    arabic_title: "عقود الأحداث غير المتزامنة"
+    source_path: "roles/api-contract-architect/skills/async-event-contracts/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.error-models-and-compatibility"
+    slug: "error-models-and-compatibility"
+    arabic_title: "نماذج الأخطاء والتوافق"
+    source_path: "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.sync-api-contracts"
+    slug: "sync-api-contracts"
+    arabic_title: "عقود واجهات API المتزامنة"
+    source_path: "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.backend-security-and-error-handling"
+    slug: "backend-security-and-error-handling"
+    arabic_title: "أمن الواجهة الخلفية ومعالجة الأخطاء"
+    source_path: "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.backend-unit-and-integration-tests"
+    slug: "backend-unit-and-integration-tests"
+    arabic_title: "اختبارات الوحدة والتكامل للواجهة الخلفية"
+    source_path: "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.persistence-and-migration-coding"
+    slug: "persistence-and-migration-coding"
+    arabic_title: "برمجة الاستمرارية وترحيل البيانات"
+    source_path: "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.service-and-handler-implementation"
+    slug: "service-and-handler-implementation"
+    arabic_title: "تنفيذ الخدمات والمعالجات"
+    source_path: "roles/backend-engineer/skills/service-and-handler-implementation/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.workers-and-async-processing"
+    slug: "workers-and-async-processing"
+    arabic_title: "العوامل والمعالجة غير المتزامنة"
+    source_path: "roles/backend-engineer/skills/workers-and-async-processing/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.conceptual-logical-physical-modeling"
+    slug: "conceptual-logical-physical-modeling"
+    arabic_title: "النمذجة المفاهيمية والمنطقية والمادية للبيانات"
+    source_path: "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.data-classification-and-privacy-design"
+    slug: "data-classification-and-privacy-design"
+    arabic_title: "تصميم تصنيف البيانات والخصوصية"
+    source_path: "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.data-lifecycle-and-migration-design"
+    slug: "data-lifecycle-and-migration-design"
+    arabic_title: "تصميم دورة حياة البيانات والترحيل"
+    source_path: "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.transactions-consistency-indexing"
+    slug: "transactions-consistency-indexing"
+    arabic_title: "المعاملات والاتساق والفهرسة"
+    source_path: "roles/data-architect/skills/transactions-consistency-indexing/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.audit-routing-and-reporting"
+    slug: "audit-routing-and-reporting"
+    arabic_title: "توجيه التدقيق وإعداد التقارير"
+    source_path: "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.dag-planning-and-workpackages"
+    slug: "dag-planning-and-workpackages"
+    arabic_title: "تخطيط رسم الاعتماديات الموجّه غير الدوري وحزم العمل"
+    source_path: "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.handoff-and-dependency-control"
+    slug: "handoff-and-dependency-control"
+    arabic_title: "التحكم في التسليم والاعتماديات"
+    source_path: "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.intake-and-scope-framing"
+    slug: "intake-and-scope-framing"
+    arabic_title: "استقبال الطلب وتحديد النطاق"
+    source_path: "roles/delivery-orchestrator/skills/intake-and-scope-framing/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.wip-and-baseline-governance"
+    slug: "wip-and-baseline-governance"
+    arabic_title: "حوكمة العمل الجاري وخط الأساس"
+    source_path: "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.bounded-contexts-and-context-map"
+    slug: "bounded-contexts-and-context-map"
+    arabic_title: "السياقات المحدودة وخريطة السياقات"
+    source_path: "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.domain-invariants-and-rules"
+    slug: "domain-invariants-and-rules"
+    arabic_title: "ثوابت المجال وقواعده"
+    source_path: "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.ubiquitous-language-and-glossary"
+    slug: "ubiquitous-language-and-glossary"
+    arabic_title: "اللغة الموحدة ومسرد المصطلحات"
+    source_path: "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.app-shell-and-routing"
+    slug: "app-shell-and-routing"
+    arabic_title: "هيكل التطبيق والتوجيه"
+    source_path: "roles/frontend-engineer/skills/app-shell-and-routing/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.frontend-ui-tests"
+    slug: "frontend-ui-tests"
+    arabic_title: "اختبارات واجهة المستخدم الأمامية"
+    source_path: "roles/frontend-engineer/skills/frontend-ui-tests/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.responsive-and-a11y-implementation"
+    slug: "responsive-and-a11y-implementation"
+    arabic_title: "تنفيذ الاستجابة وإمكانية الوصول"
+    source_path: "roles/frontend-engineer/skills/responsive-and-a11y-implementation/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.state-and-api-client-integration"
+    slug: "state-and-api-client-integration"
+    arabic_title: "تكامل الحالة وعميل API"
+    source_path: "roles/frontend-engineer/skills/state-and-api-client-integration/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.ui-components-and-design-tokens"
+    slug: "ui-components-and-design-tokens"
+    arabic_title: "مكونات واجهة المستخدم ورموز التصميم"
+    source_path: "roles/frontend-engineer/skills/ui-components-and-design-tokens/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.brownfield-refactoring-and-strangler-patterns"
+    slug: "brownfield-refactoring-and-strangler-patterns"
+    arabic_title: "تنسيق إعادة هيكلة الأنظمة القائمة ونمط Strangler"
+    source_path: "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.cutover-and-rollback-runbooks"
+    slug: "cutover-and-rollback-runbooks"
+    arabic_title: "أدلة التحويل والتراجع التشغيلي"
+    source_path: "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.data-backfill-and-reconciliation"
+    slug: "data-backfill-and-reconciliation"
+    arabic_title: "إعادة تعبئة البيانات والمطابقة"
+    source_path: "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.legacy-to-target-mapping"
+    slug: "legacy-to-target-mapping"
+    arabic_title: "مطابقة النظام القديم مع النظام المستهدف"
+    source_path: "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.artifact-provenance-and-release"
+    slug: "artifact-provenance-and-release"
+    arabic_title: "مصدرية الأصول والإصدار"
+    source_path: "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.ci-cd-and-golden-paths"
+    slug: "ci-cd-and-golden-paths"
+    arabic_title: "مسارات CI/CD المعيارية القابلة لإعادة الاستخدام"
+    source_path: "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.containers-and-iac"
+    slug: "containers-and-iac"
+    arabic_title: "الحاويات والبنية التحتية كشيفرة"
+    source_path: "roles/platform-engineer/skills/containers-and-iac/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.environment-and-secret-hygiene"
+    slug: "environment-and-secret-hygiene"
+    arabic_title: "تهيئة البيئة ونظافة الأسرار"
+    source_path: "roles/platform-engineer/skills/environment-and-secret-hygiene/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.business-acceptance-and-release-signoff"
+    slug: "business-acceptance-and-release-signoff"
+    arabic_title: "القبول التجاري واعتماد الإصدار"
+    source_path: "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.feature-slicing-and-batching"
+    slug: "feature-slicing-and-batching"
+    arabic_title: "تقسيم الميزات إلى شرائح وتجميعها في دفعات"
+    source_path: "roles/product-manager/skills/feature-slicing-and-batching/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.feedback-and-backlog-evolution"
+    slug: "feedback-and-backlog-evolution"
+    arabic_title: "التغذية الراجعة وتطور قائمة الأعمال"
+    source_path: "roles/product-manager/skills/feedback-and-backlog-evolution/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.product-vision-and-prd"
+    slug: "product-vision-and-prd"
+    arabic_title: "رؤية المنتج ووثيقة متطلبات المنتج (PRD)"
+    source_path: "roles/product-manager/skills/product-vision-and-prd/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.automated-test-suites-and-fixtures"
+    slug: "automated-test-suites-and-fixtures"
+    arabic_title: "مجموعات الاختبارات الآلية وتجهيزاتها"
+    source_path: "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.ci-quality-gates-integration"
+    slug: "ci-quality-gates-integration"
+    arabic_title: "دمج بوابات الجودة في التكامل المستمر"
+    source_path: "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.performance-regression-and-contract-testing"
+    slug: "performance-regression-and-contract-testing"
+    arabic_title: "اختبار تراجعات الأداء والعقود"
+    source_path: "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.test-strategy-and-planning"
+    slug: "test-strategy-and-planning"
+    arabic_title: "استراتيجية الاختبار والتخطيط له"
+    source_path: "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.baseline-and-traceability-governance"
+    slug: "baseline-and-traceability-governance"
+    arabic_title: "حوكمة خط الأساس وإمكانية التتبع"
+    source_path: "roles/requirements-analyst/skills/baseline-and-traceability-governance/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.elicitation-and-stakeholder-mapping"
+    slug: "elicitation-and-stakeholder-mapping"
+    arabic_title: "الاستنباط ورسم خريطة أصحاب المصلحة"
+    source_path: "roles/requirements-analyst/skills/elicitation-and-stakeholder-mapping/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.requirement-change-impact-analysis"
+    slug: "requirement-change-impact-analysis"
+    arabic_title: "تحليل أثر تغييرات المتطلبات"
+    source_path: "roles/requirements-analyst/skills/requirement-change-impact-analysis/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.requirement-specification-and-nfrs"
+    slug: "requirement-specification-and-nfrs"
+    arabic_title: "مواصفات المتطلبات والمتطلبات غير الوظيفية"
+    source_path: "roles/requirements-analyst/skills/requirement-specification-and-nfrs/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.security-controls-and-secure-coding"
+    slug: "security-controls-and-secure-coding"
+    arabic_title: "الضوابط الأمنية والبرمجة الآمنة"
+    source_path: "roles/security-engineer/skills/security-controls-and-secure-coding/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.security-verification-and-qg6-evidence"
+    slug: "security-verification-and-qg6-evidence"
+    arabic_title: "التحقق الأمني وأدلة QG-6"
+    source_path: "roles/security-engineer/skills/security-verification-and-qg6-evidence/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.supply-chain-and-vulnerability-ops"
+    slug: "supply-chain-and-vulnerability-ops"
+    arabic_title: "عمليات سلسلة التوريد والثغرات الأمنية"
+    source_path: "roles/security-engineer/skills/supply-chain-and-vulnerability-ops/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.threat-modeling-and-security-design"
+    slug: "threat-modeling-and-security-design"
+    arabic_title: "نمذجة التهديدات والتصميم الأمني"
+    source_path: "roles/security-engineer/skills/threat-modeling-and-security-design/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.brownfield-discovery-and-debt"
+    slug: "brownfield-discovery-and-debt"
+    arabic_title: "الاكتشاف في الأنظمة القائمة والديون التقنية"
+    source_path: "roles/solution-architect/skills/brownfield-discovery-and-debt/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.quality-attributes-and-coupling"
+    slug: "quality-attributes-and-coupling"
+    arabic_title: "سمات الجودة والاقتران"
+    source_path: "roles/solution-architect/skills/quality-attributes-and-coupling/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.system-views-and-adrs"
+    slug: "system-views-and-adrs"
+    arabic_title: "مناظير النظام وسجلات القرارات المعمارية"
+    source_path: "roles/solution-architect/skills/system-views-and-adrs/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.technology-selection-and-architecture-governance"
+    slug: "technology-selection-and-architecture-governance"
+    arabic_title: "اختيار التقنيات وحوكمة المعمارية"
+    source_path: "roles/solution-architect/skills/technology-selection-and-architecture-governance/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.alerting-runbooks-and-recovery"
+    slug: "alerting-runbooks-and-recovery"
+    arabic_title: "التنبيهات وأدلة التشغيل والاسترداد"
+    source_path: "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.slis-slos-and-error-budgets"
+    slug: "slis-slos-and-error-budgets"
+    arabic_title: "مؤشرات الخدمة وأهدافها وميزانيات الأخطاء"
+    source_path: "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.telemetry-and-otel-instrumentation"
+    slug: "telemetry-and-otel-instrumentation"
+    arabic_title: "القياس عن بُعد والتهيئة باستخدام OpenTelemetry"
+    source_path: "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.adapters-and-protocol-bridges"
+    slug: "adapters-and-protocol-bridges"
+    arabic_title: "المهايئات وجسور البروتوكولات"
+    source_path: "roles/system-integrator/skills/adapters-and-protocol-bridges/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.e2e-flow-composition"
+    slug: "e2e-flow-composition"
+    arabic_title: "تركيب التدفقات من البداية إلى النهاية"
+    source_path: "roles/system-integrator/skills/e2e-flow-composition/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.integration-resilience-and-retries"
+    slug: "integration-resilience-and-retries"
+    arabic_title: "مرونة التكامل وإعادة المحاولة"
+    source_path: "roles/system-integrator/skills/integration-resilience-and-retries/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.integration-verification"
+    slug: "integration-verification"
+    arabic_title: "التحقق من التكامل"
+    source_path: "roles/system-integrator/skills/integration-verification/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.design-handoff-and-fidelity-review"
+    slug: "design-handoff-and-fidelity-review"
+    arabic_title: "تسليم التصميم ومراجعة المطابقة"
+    source_path: "roles/ux-ui-designer/skills/design-handoff-and-fidelity-review/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.design-system-and-accessibility"
+    slug: "design-system-and-accessibility"
+    arabic_title: "نظام التصميم وإمكانية الوصول"
+    source_path: "roles/ux-ui-designer/skills/design-system-and-accessibility/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.interaction-and-state-matrices"
+    slug: "interaction-and-state-matrices"
+    arabic_title: "مصفوفات التفاعل والحالات"
+    source_path: "roles/ux-ui-designer/skills/interaction-and-state-matrices/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.skill.user-journeys-and-ia"
+    slug: "user-journeys-and-ia"
+    arabic_title: "رحلات المستخدم ومعمارية المعلومات"
+    source_path: "roles/ux-ui-designer/skills/user-journeys-and-ia/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.api-integration-contract-engineer"
+    slug: "api-integration-contract-engineer"
+    arabic_title: "مهندس عقود API والتكامل"
+    source_path: "skills/api-integration-contract-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.backend-construction-engineer"
+    slug: "backend-construction-engineer"
+    arabic_title: "مهندس بناء الأنظمة الخلفية"
+    source_path: "skills/backend-construction-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.data-architecture-engineer"
+    slug: "data-architecture-engineer"
+    arabic_title: "مهندس معمارية البيانات"
+    source_path: "skills/data-architecture-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.domain-modeling-engineer"
+    slug: "domain-modeling-engineer"
+    arabic_title: "مهندس نمذجة المجال"
+    source_path: "skills/domain-modeling-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.frontend-construction-engineer"
+    slug: "frontend-construction-engineer"
+    arabic_title: "مهندس بناء الواجهات الأمامية"
+    source_path: "skills/frontend-construction-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.observability-operations-engineering"
+    slug: "observability-operations-engineering"
+    arabic_title: "هندسة قابلية الرصد والعمليات"
+    source_path: "skills/observability-operations-engineering/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.platform-delivery-engineering"
+    slug: "platform-delivery-engineering"
+    arabic_title: "هندسة المنصة والتسليم"
+    source_path: "skills/platform-delivery-engineering/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.quality-engineering"
+    slug: "quality-engineering"
+    arabic_title: "هندسة الجودة"
+    source_path: "skills/quality-engineering/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.security-engineering"
+    slug: "security-engineering"
+    arabic_title: "هندسة الأمن"
+    source_path: "skills/security-engineering/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.software-construction-orchestrator"
+    slug: "software-construction-orchestrator"
+    arabic_title: "منسّق إنشاء البرمجيات"
+    source_path: "skills/software-construction-orchestrator/SKILL.md"
+    language: ar
+  - skill_id: "solution-architecture-engineer"
+    slug: "solution-architecture-engineer"
+    arabic_title: "مهندس معمارية الحلول"
+    source_path: "skills/solution-architecture-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.system-integration-engineer"
+    slug: "system-integration-engineer"
+    arabic_title: "مهندس تكامل الأنظمة"
+    source_path: "skills/system-integration-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.system-requirements-engineer"
+    slug: "system-requirements-engineer"
+    arabic_title: "مهندس متطلبات الأنظمة"
+    source_path: "skills/system-requirements-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.transformation-migration-engineer"
+    slug: "transformation-migration-engineer"
+    arabic_title: "مهندس التحول والترحيل"
+    source_path: "skills/transformation-migration-engineer/SKILL.md"
+    language: ar
+  - skill_id: "software-construction.ux-ui-design-engineer"
+    slug: "ux-ui-design-engineer"
+    arabic_title: "مهندس تصميم UX/UI"
+    source_path: "skills/ux-ui-design-engineer/SKILL.md"
+    language: ar

@@ -1,39 +1,39 @@
 ---
 name: brownfield-refactoring-and-strangler-patterns
-description: "Use when: brownfield refactoring and strangler patterns within Migration Evolution Engineer's authorized ownership and approved upstream contracts."
+description: "تُستخدم عند تنسيق إعادة هيكلة الأنظمة القائمة ونمط Strangler ضمن الملكية المصرح بها والعقود السابقة المعتمدة."
 ---
 
-# Brownfield Refactoring and Strangler Patterns
+# تنسيق إعادة هيكلة الأنظمة القائمة ونمط Strangler
 
-## Identity
-- Skill ID: `software-construction.skill.brownfield-refactoring-and-strangler-patterns` · Version: `1.0.0` · Status: `Draft — NOT ASSESSED`
-- Role: `software-construction.role.migration-evolution-engineer` · Archetype: `Transformation / Migration`
-- Standard: `SKL-STD-001 v1.2.0`; `ROLE-PACKAGE-STANDARD-v1.0.0`
+## الهوية
+- Skill ID: `software-construction.skill.brownfield-refactoring-and-strangler-patterns` · الإصدار: `1.0.0` · الحالة: `Draft — NOT ASSESSED`
+- الدور: `software-construction.role.migration-evolution-engineer` · النمط: `Transformation / Migration`
+- المعيار: `SKL-STD-001 v1.2.0`؛ `ROLE-PACKAGE-STANDARD-v1.0.0`
 
-## Applicability
-Use only for a bounded task with authorized scope, resolved context profiles, and upstream artifacts identified by ID/version/status.
+## قابلية التطبيق
+لا تستخدم المهارة إلا لمهمة محددة النطاق ومصرح بها، مع حسم ملفات السياق التعريفية وتحديد الأصول السابقة باستخدام المعرّف/الإصدار/الحالة.
 
-## Non-goals
-Do not change requirements, domain/data/architecture/API/UX decisions owned upstream; do not infer missing authority, approval, profile support, or successful verification. Do not perform production actions or issue QG verdicts.
+## الأهداف غير المقصودة
+لا تغيّر المتطلبات أو قرارات المجال/البيانات/المعمارية/API/UX التي يملكها أصحاب المخرجات السابقة؛ ولا تستنتج صلاحية أو موافقة أو دعماً لملف تعريفي أو نجاح تحقق مفقود. لا تنفذ إجراءات إنتاجية ولا تصدر أحكام QG.
 
-## Responsibility and inputs
-**Owned output:** `BrownfieldEvolutionCoordinationPlan@1.0.0`. Owns transition sequencing, compatibility window and handoff only; not architecture or specialist refactoring.
+## المسؤولية والمدخلات
+**المخرج المملوك:** ``BrownfieldEvolutionCoordinationPlan@1.0.0``. تقتصر الملكية على التنسيق الموصوف؛ ولا تنتقل ملكية المعمارية أو التنفيذ أو حكم القبول إلى هذه المهارة.
 
-**Consumes:** SystemInventory@1.0.0; ArchitectureDecision@1.0.0; APIContractArtifact@1.0.0; RequirementsBaseline@1.0.0. Reject malformed or incompatible artifacts; missing authority/evidence/profile means `blocked`.
+**المدخلات المستهلكة:** `SystemInventory@1.0.0` و`ArchitectureDecision@1.0.0` و`APIContractArtifact@1.0.0` و`RequirementsBaseline@1.0.0`. ارفض الأصول المشوهة أو غير المتوافقة؛ ويعني غياب التفويض أو الدليل أو الملف التعريفي أن الحالة `blocked`.
 
-## Procedure
-1. Establish baseline, ownership, input versions, applicable profile, and path authorization.
-2. Capture actual baseline/dependencies/owners/versions; sequence bounded transition slices only from approved architecture; route decomposition/data/API/security/operations decisions to owners; define checkpoints/recovery dependencies; keep implementation and Platform release outside role.
-3. Make the smallest reversible change in the declared role scope; preserve unrelated work and trace decisions.
-4. Run bounded checks against input/output contracts and capture actual outcomes.
-5. Record result, limitations, status, and handoff to the appropriate owner.
+## الإجراء
+1. أنشئ خط الأساس، وحدد الملكية وإصدارات المدخلات والملف التعريفي المنطبق وتفويض مسار الكتابة.
+2. التقط خط الأساس الفعلي والاعتماديات والمالكين والإصدارات. رتّب شرائح انتقال محددة النطاق انطلاقاً من معمارية معتمدة فقط. أحل قرارات التفكيك والبيانات وAPI والأمن والتشغيل إلى مالكيها. حدد نقاط التحقق واعتماديات الاسترداد؛ وأبقِ التنفيذ وإصدار المنصة خارج هذا الدور.
+3. نفّذ أصغر تغيير قابل للعكس ضمن نطاق الدور المعلن؛ وحافظ على العمل غير المرتبط وتتبع القرارات.
+4. شغّل فحوصاً محددة النطاق مقابل عقود الإدخال/الإخراج، وسجّل النتائج الفعلية.
+5. سجّل النتيجة والقيود والحالة والتسليم إلى المالك المناسب.
 
-## Acceptance and evidence
-- Topology is approved; each work package has specialist owner/interface/evidence; coordination plan is not represented as executed migration.
-- Record input/version provenance, scope, profile resolution, observed checks, limitations, and handoff state.
-- Separate `Designed`, `Implemented`, `Tested`, and `Verified`; this skill cannot issue a QG verdict.
+## القبول والأدلة
+- الطوبولوجيا معتمدة؛ ولكل حزمة عمل اختصاصي مسؤول وواجهة وأدلة؛ ولا يُعرض مخطط التنسيق على أنه ترحيل منفذ.
+- سجل مصدر المدخلات وإصداراتها والنطاق وحل الملف التعريفي والفحوص المرصودة والقيود وحالة التسليم.
+- افصل بين `Designed` و`Implemented` و`Tested` و`Verified`؛ ولا تملك هذه المهارة صلاحية إصدار حكم QG.
 
-## Recovery and resources
-Stop on ownership conflict, missing contract, unauthorized path, unsafe side effect, or absent approval. Preserve last known-good state and evidence; resume only after owner resolution.
-- [Implementation guidance](references/implementation-guidance.md)
-- [Work-product template](templates/work-product-template.yaml)
+## الاسترداد والموارد
+توقف عند تعارض الملكية أو غياب العقد أو عدم التصريح بالمسار أو وجود أثر جانبي غير آمن أو غياب الموافقة. حافظ على آخر حالة سليمة معروفة وأدلتها؛ ولا تستأنف إلا بعد حسم المالك.
+- [إرشادات التنفيذ](references/implementation-guidance.md)
+- [قالب مخرج العمل](templates/work-product-template.yaml)

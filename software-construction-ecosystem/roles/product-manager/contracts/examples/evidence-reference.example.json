@@ -1,0 +1,17 @@
+{
+  "evidence_id": "EV-001",
+  "source_ref": "analytics://project/metric-snapshot/001",
+  "source_owner": "product-analytics",
+  "evidence_type": "analytics",
+  "collected_at": "2026-12-23T09:00:00Z",
+  "scope_ref": "project:CASHFLOW-ERP:pilot",
+  "observation_window": "2026-12-01/2026-12-22",
+  "population_or_cohort": "pilot cohort",
+  "sample_size": 42,
+  "limitations": [
+    "Pilot sample; not representative of all customers."
+  ],
+  "verification_status": "source_checked",
+  "privacy_classification": "internal",
+  "authorization_ref": "DEC-ANALYTICS-001"
+}

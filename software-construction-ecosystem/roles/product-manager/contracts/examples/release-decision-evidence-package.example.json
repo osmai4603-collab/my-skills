@@ -1,0 +1,23 @@
+{
+  "contract_id": "ReleaseDecisionEvidencePackage",
+  "contract_version": "1.0.0",
+  "package_id": "RDEP-001",
+  "project_id": "CASHFLOW-ERP",
+  "product_brief_ref": "ProductBrief:PB-SALES-001@rev1",
+  "business_acceptance_record_ref": "BAR-001",
+  "technical_evidence_refs": [
+    "engineering-evidence://build/001"
+  ],
+  "security_evidence_refs": [
+    "security-evidence://assessment/001"
+  ],
+  "operational_evidence_refs": [
+    "operations-evidence://readiness/001"
+  ],
+  "known_gaps": [
+    "Release authority decision has not yet been made."
+  ],
+  "release_authority_ref": "authority:release-board",
+  "compiled_by": "product-manager",
+  "compiled_at": "2026-12-23T09:00:00Z"
+}

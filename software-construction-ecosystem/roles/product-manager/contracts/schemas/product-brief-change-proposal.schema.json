@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:product-manager:productbriefchangeproposal:1.0.0",
+  "title": "ProductBriefChangeProposal v1.0.0",
+  "description": "Proposal only. Product Vision and PRD remains the sole writer that applies accepted changes to ProductBrief.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "proposal_id",
+    "project_id",
+    "target_brief_id",
+    "target_revision",
+    "requested_changes",
+    "rationale",
+    "evidence_refs",
+    "impact_summary",
+    "approval_state",
+    "proposed_by",
+    "created_at"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "ProductBriefChangeProposal"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "proposal_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "target_brief_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "target_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "requested_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "change_type",
+          "description"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change_type": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "add",
+              "modify",
+              "remove"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "before_ref": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable, attributable reference to a source artifact or controlled evidence."
+          },
+          "after_value": {},
+          "related_hypothesis_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable unique identifier."
+            },
+            "minItems": 0
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "impact_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_state": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "proposed",
+        "approved_for_application",
+        "rejected",
+        "superseded",
+        "blocked"
+      ]
+    },
+    "decision_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "decision_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proposed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approval_state": {
+            "const": "approved_for_application"
+          }
+        },
+        "required": [
+          "approval_state"
+        ]
+      },
+      "then": {
+        "required": [
+          "decision_ref",
+          "decision_owner"
+        ]
+      }
+    }
+  ]
+}

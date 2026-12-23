@@ -1,0 +1,27 @@
+{
+  "contract_id": "ProductBriefChangeProposal",
+  "contract_version": "1.0.0",
+  "proposal_id": "PBCH-001",
+  "project_id": "CASHFLOW-ERP",
+  "target_brief_id": "PB-SALES-001",
+  "target_revision": 1,
+  "requested_changes": [
+    {
+      "path": "vision.desired_outcomes",
+      "change_type": "modify",
+      "description": "Clarify approval traceability as a desired outcome.",
+      "before_ref": "ProductBrief:PB-SALES-001@rev1",
+      "related_hypothesis_refs": [
+        "VH-SALES-001"
+      ]
+    }
+  ],
+  "rationale": "New evidence indicates traceability is part of user-perceived value.",
+  "evidence_refs": [
+    "PFE-001"
+  ],
+  "impact_summary": "Changes the outcome wording; no batch scope change proposed.",
+  "approval_state": "proposed",
+  "proposed_by": "product-manager",
+  "created_at": "2026-12-23T09:00:00Z"
+}

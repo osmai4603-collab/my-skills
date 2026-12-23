@@ -1,0 +1,32 @@
+{
+  "contract_id": "BacklogEvolutionRecord",
+  "contract_version": "1.0.0",
+  "record_id": "BER-001",
+  "project_id": "CASHFLOW-ERP",
+  "baseline_brief_ref": "ProductBrief:PB-SALES-001@rev1",
+  "baseline_backlog_refs": [
+    "PBI-001"
+  ],
+  "evidence_refs": [
+    "PFE-001"
+  ],
+  "observations": [
+    "Interview participant used multiple reports to locate pending approvals."
+  ],
+  "interpretations": [
+    "This suggests workflow visibility may be a usability problem; prevalence is unknown."
+  ],
+  "recommendations": [
+    {
+      "item_ref": "PBI-001",
+      "action": "investigate",
+      "rationale": "Collect additional evidence across approver cohorts.",
+      "expected_value": "Clarify whether queue visibility is a repeated need.",
+      "opportunity_cost": "Additional discovery effort.",
+      "confidence": "medium"
+    }
+  ],
+  "decision_status": "proposed",
+  "decision_owner": "company-owner",
+  "created_at": "2026-12-23T09:00:00Z"
+}

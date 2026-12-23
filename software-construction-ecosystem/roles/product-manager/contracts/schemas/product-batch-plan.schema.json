@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:product-manager:productbatchplan:1.0.0",
+  "title": "ProductBatchPlan v1.0.0",
+  "description": "Product-level Feature → Slice → Batch model. It does not authorize engineering work or claim technical feasibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "plan_id",
+    "project_id",
+    "source_brief_ref",
+    "source_brief_revision",
+    "features",
+    "slices",
+    "batches",
+    "dependencies",
+    "decision_owner",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "ProductBatchPlan"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "source_brief_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "source_brief_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feature_id",
+          "title",
+          "outcome_ref"
+        ],
+        "properties": {
+          "feature_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable unique identifier."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome_ref": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable, attributable reference to a source artifact or controlled evidence."
+          },
+          "hypothesis_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable unique identifier."
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "slices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slice_id",
+          "feature_id",
+          "user_outcome",
+          "value_type",
+          "acceptance_observation"
+        ],
+        "properties": {
+          "slice_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable unique identifier."
+          },
+          "feature_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable unique identifier."
+          },
+          "user_outcome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value_type": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "usable_value",
+              "risk_reduction",
+              "learning",
+              "compliance_need",
+              "operational_enablement"
+            ]
+          },
+          "acceptance_observation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hypothesis_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable unique identifier."
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "in_scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "out_of_scope": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sizing_assessment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "signals",
+              "disposition",
+              "rationale"
+            ],
+            "properties": {
+              "signals": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "multiple_distinct_outcomes",
+                    "too_many_actor_groups",
+                    "unresolved_policy_paths",
+                    "excessive_feedback_delay",
+                    "no_independent_observation",
+                    "duplicate_value",
+                    "high_uncertainty"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "disposition": {
+                "enum": [
+                  "retain",
+                  "split",
+                  "merge",
+                  "defer",
+                  "exception"
+                ]
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              },
+              "split_candidate_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "merge_candidate_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "disposition": {
+                      "const": "split"
+                    }
+                  },
+                  "required": [
+                    "disposition"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "split_candidate_refs": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "disposition": {
+                      "const": "merge"
+                    }
+                  },
+                  "required": [
+                    "disposition"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "merge_candidate_refs": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "batches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "batch_id",
+          "slice_ids",
+          "goal",
+          "success_criteria",
+          "priority",
+          "sequence",
+          "status",
+          "priority_rationale",
+          "priority_confidence",
+          "sequence_rationale"
+        ],
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable unique identifier."
+          },
+          "slice_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable unique identifier."
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "success_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "priority": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "deferred"
+            ]
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "proposed",
+              "selected",
+              "deferred",
+              "rejected",
+              "approved"
+            ]
+          },
+          "decision_ref": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable, attributable reference to a source artifact or controlled evidence."
+          },
+          "sizing_rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "feedback_checkpoint": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority_rationale": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority_confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "not_assessed"
+            ]
+          },
+          "sequence_rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "selected",
+                    "approved"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "decision_ref"
+              ]
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from_batch_id",
+          "to_batch_id",
+          "dependency_type",
+          "description",
+          "owner_role"
+        ],
+        "properties": {
+          "from_batch_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable unique identifier."
+          },
+          "to_batch_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable unique identifier."
+          },
+          "dependency_type": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "product",
+              "decision",
+              "external_technical"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "technical_evidence_ref": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable, attributable reference to a source artifact or controlled evidence."
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "unresolved",
+              "confirmed",
+              "rejected",
+              "waived"
+            ]
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "decision_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "draft",
+        "in_review",
+        "approved",
+        "superseded"
+      ]
+    },
+    "decision_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

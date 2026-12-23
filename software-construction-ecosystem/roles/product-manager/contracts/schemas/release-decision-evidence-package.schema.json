@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:product-manager:releasedecisionevidencepackage:1.0.0",
+  "title": "ReleaseDecisionEvidencePackage v1.0.0",
+  "description": "Reference package for an independently authorized release decision. The Product Manager skill does not decide or authorize release.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "package_id",
+    "project_id",
+    "product_brief_ref",
+    "business_acceptance_record_ref",
+    "technical_evidence_refs",
+    "security_evidence_refs",
+    "operational_evidence_refs",
+    "known_gaps",
+    "release_authority_ref",
+    "compiled_by",
+    "compiled_at"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "ReleaseDecisionEvidencePackage"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "package_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "product_brief_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "business_acceptance_record_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "technical_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "security_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "operational_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "known_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "release_authority_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "compiled_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compiled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "external_release_decision_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    }
+  }
+}

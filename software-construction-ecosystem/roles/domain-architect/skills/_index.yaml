@@ -8,7 +8,7 @@ skills:
     owned_outputs:
       - "DomainGlossary@1.0.0"
     consumes:
-      - "ProductBrief@1.0.0"
+      - "software-construction.ProductBrief@1.0.0"
       - "Requirement@2.0.0"
       - "ProjectContext@1.0.0"
       - "ContextProfile@2.0.0"
@@ -21,7 +21,7 @@ skills:
     owned_outputs:
       - "BoundedContextMap@1.0.0"
     consumes:
-      - "ProductBrief@1.0.0"
+      - "software-construction.ProductBrief@1.0.0"
       - "Requirement@2.0.0"
       - "ProjectContext@1.0.0"
       - "ContextProfile@2.0.0"
@@ -34,7 +34,7 @@ skills:
     owned_outputs:
       - "DomainInvariants@1.0.0"
     consumes:
-      - "ProductBrief@1.0.0"
+      - "software-construction.ProductBrief@1.0.0"
       - "Requirement@2.0.0"
       - "ProjectContext@1.0.0"
       - "ContextProfile@2.0.0"

@@ -1,111 +1,81 @@
-# Software Construction Skills Ecosystem
+# منظومة إنشاء البرمجيات
 
-- **Ecosystem version:** `2.0.0`
-- **Release status:** `Role-Based Reconstruction — Draft / Not Production Approved`
-- **Release date:** `2026-12-22`
-- **Skill construction reference:** `SKL-STD-001 v1.2.0` — `Published — Engineering Reference`
+- **إصدار المنظومة:** `2.2.0`
+- **حالة الإصدار:** نسخة تعريب عربية للمهارات — مسودة / غير معتمدة للإنتاج
+- **تاريخ الإصدار:** `2026-12-23`
+- **مرجع بناء المهارات:** `SKL-STD-001 v1.2.0` — `Published — Engineering Reference`
+- **لغة تعريفات المهارات:** العربية، مع الإبقاء على المعرفات والرموز التقنية والعقود كما هي.
 
-## Purpose
+## الغرض
 
-A modular, contract-oriented ecosystem for designing, constructing, integrating, validating and preparing software systems. It separates specialist artifact ownership from orchestration and from independent quality-gate verdicts. It complements rather than replaces the seven `software-levels` audit skills.
+منظومة معيارية قائمة على العقود لتصميم أنظمة البرمجيات وبنائها ودمجها والتحقق منها وإعدادها للتشغيل. تفصل ملكية الأصول المتخصصة عن التنسيق، كما تفصل كليهما عن أحكام بوابات الجودة المستقلة. وهي تكمل مهارات التدقيق السبعة في `software-levels` ولا تحل محلها.
 
-## Role-based ecosystem v2.0.0
+## إصدار التعريب العربي v2.2.0
 
-The current architecture defines 16 role packages under `roles/<role-slug>/`,
-each with a role manifest, skill index, SOPs, contracts, profiles, policies,
-and tests. The legacy `skills/` packages remain for compatibility and are
-mapped in [`skills/DEPRECATION_INDEX.md`](skills/DEPRECATION_INDEX.md).
+يمثل هذا الإصدار تعريباً لجميع تعريفات المهارات التشغيلية الأساسية في المنظومة. تمت ترجمة ملفات `SKILL.md` البالغ عددها **80 ملفاً**:
 
-The role reconstruction has completed P1 through P4 structural and
-integration work. P3 runtime scope enforcement and P4 local vertical slices
-remain separate from independent operational approval, QG verdict execution,
-security review and production authorization. QG-1 through QG-7 remain
-independently owned and `NOT ASSESSED`.
+- **15 تعريف مهارة عليا** ضمن `skills/`.
+- **65 تعريف مهارة تخصصية** ضمن `roles/<role>/skills/`.
 
-## Inventory and lifecycle truth
+حافظ التعريب على أسماء المجلدات والملفات والمعرّفات وإصدارات العقود ومفاتيح JSON/YAML وأسماء الأدوات والقيم البرمجية وحالات دورة الحياة مثل `blocked` و`approved` كما هي؛ لأنها عناصر واجهة وتوافق آلي وليست نصوصاً للترجمة. أضيف سجل توطين عربي في `localization/ar/` يربط معرّفات المهارات بعناوينها العربية ومساراتها.
 
-The role-based structure contains **16 role packages** (15 specialist roles
-and one separate delivery-orchestration role). The **15 legacy `skills/`
-packages** remain as a compatibility and historical-reference layer; their
-mapping is recorded in [`skills/DEPRECATION_INDEX.md`](skills/DEPRECATION_INDEX.md).
-The original flat skill registry and the new role registry are separate
-runtime inputs.
+**حدود نطاق التعريب:** يخص هذا الإصدار ملفات تعريف المهارات `SKILL.md` وسجل عناوينها العربية والوثائق التعريفية العليا. لا يدّعي تعريب كل ملفات المراجع والقوالب والأمثلة والاختبارات والسياسات والمعايير المضمنة؛ فقد بقيت هذه الملفات بلغتها المصدرية حين يكون تغييرها خارج نطاق تعريف المهارة أو قد يؤثر في العقود/الأدوات. يجب الرجوع إليها كما هي إلى أن يصدر لها مشروع تعريب مستقل.
 
-| Component | Count | Current state |
+## بنية المنظومة المبنية على الأدوار
+
+تعرّف البنية الحالية **16 حزمة دور** ضمن `roles/<role-slug>/`، ويحتوي كل دور على بيان الدور وفهرس المهارات وإجراءات التشغيل والعقود وملفات التعريف والسياسات والاختبارات. تبقى حزم `skills/` العليا محتفظاً بها للتوافق والمرجعية التاريخية، ويُسجل ربطها في [`skills/DEPRECATION_INDEX.md`](skills/DEPRECATION_INDEX.md).
+
+اكتمل إعادة بناء الأدوار من P1 إلى P4 من حيث البنية والتكامل. ولا تعني هذه الحالة اعتماداً تشغيلياً مستقلاً أو تنفيذ أحكام QG أو مراجعة أمنية أو تصريحاً للإنتاج. تظل QG-1 إلى QG-7 ذات ملكية مستقلة وحالتها `NOT ASSESSED` ما لم يوجد سجل تقييم معتمد.
+
+## الجرد والحقيقة التشغيلية
+
+تحتوي البنية المعتمدة على **16 حزمة دور** (15 دوراً تخصصياً ودوراً منفصلاً لتنسيق التسليم). وتبقى **15 حزمة مهارة عليا** في `skills/` طبقة توافق ومرجع تاريخي؛ ويُسجل ربطها في [`skills/DEPRECATION_INDEX.md`](skills/DEPRECATION_INDEX.md). سجل المهارات المسطح وسجل الأدوار مدخلان منفصلان لوقت التشغيل.
+
+| المكون | العدد | الحالة |
 |---|---:|---|
-| Role packages | 16 | Present; all role manifests `Draft`; role registry disabled |
-| Legacy skill packages | 15 | Retained for compatibility; no removal authorized |
-| Flat registry entries | 13 | Legacy baseline specialist entries; `draft` / `not_assessed`, disabled |
-| Role registry entries | 16 | Loaded by Runtime; `draft` and disabled by default |
-| Executable Orchestrator Runtime | 1 | Go technical preview `0.1.2`; not production-approved |
+| حزم الأدوار | 16 | موجودة؛ جميع بيانات الأدوار Draft؛ سجل الأدوار معطل افتراضياً |
+| حزم المهارات العليا | 15 | محفوظة للتوافق؛ لم يُصرّح بحذفها |
+| مدخلات السجل المسطح | 13 | Draft / NOT ASSESSED ومعطلة |
+| مدخلات سجل الأدوار | 16 | محملة في Runtime؛ Draft ومعطلة افتراضياً |
+| بيئة Orchestrator Runtime | 1 | معاينة تقنية Go `0.1.2`؛ غير معتمدة للإنتاج |
 
-The 13 legacy baseline specialist packages remain available for compatibility:
+وجود المهارة في الحزمة لا يعد دليلاً على قدرتها التشغيلية.
 
-| Skill | Primary archetype | Package version | Current capability status |
-|---|---|---:|---|
-| `system-requirements-engineer` | Design / Specification | `0.2.0` | Draft / NOT ASSESSED |
-| `domain-modeling-engineer` | Design / Specification | `0.2.0` | Draft / NOT ASSESSED |
-| `solution-architecture-engineer` | Design / Specification | `0.2.0` | Draft / NOT ASSESSED; legacy ID preserved |
-| `data-architecture-engineer` | Design / Specification | `0.1.0` | Draft / NOT ASSESSED |
-| `api-integration-contract-engineer` | Design / Specification | `0.1.0` | Draft / NOT ASSESSED |
-| `ux-ui-design-engineer` | Design / Specification | `0.1.0` | Draft / NOT ASSESSED |
-| `backend-construction-engineer` | Construction / Implementation | `0.1.0` | Draft / NOT ASSESSED |
-| `frontend-construction-engineer` | Construction / Implementation | `0.1.0` | Draft / NOT ASSESSED |
-| `system-integration-engineer` | Construction / Implementation | `0.1.0` | Draft / NOT ASSESSED |
-| `quality-engineering` | Construction / Implementation | `0.1.0` | Draft / NOT ASSESSED |
-| `security-engineering` | Design / Specification | `0.1.0` | Draft / NOT ASSESSED |
-| `platform-delivery-engineering` | Construction / Implementation | `0.1.0` | Draft / NOT ASSESSED |
-| `observability-operations-engineering` | Construction / Implementation | `0.1.0` | Draft / NOT ASSESSED |
+## حزمة مدير المنتج — v1.1.0
 
-The flat skill registry remains limited to the 13 baseline specialist
-packages. The separate role registry contains the 16 role identities. Both
-registries are disabled/draft by default; package presence must never be
-interpreted as evidence of operational capability.
+تم تحسين دور `product-manager` ومهاراته الأربع في إصدار المنظومة `v2.1.0`. تفاصيل التنفيذ وأدلة التحقق والعوائق الباقية محفوظة في [`docs/PRODUCT_MANAGER_V2.1.0_IMPLEMENTATION_REPORT.md`](docs/PRODUCT_MANAGER_V2.1.0_IMPLEMENTATION_REPORT.md)، وتقييم مرجعية الهندسة بنداً بنداً في [`docs/PRODUCT_MANAGER_SKL_STD_001_V1.2.0_CONFORMANCE_MATRIX.md`](docs/PRODUCT_MANAGER_SKL_STD_001_V1.2.0_CONFORMANCE_MATRIX.md). لا تزال المهارات الأربع Draft إلى حين استكمال التقييم السلوكي والمراجعة المستقلة.
 
-## Architecture and governance
+## المعمارية والحوكمة
 
-- `architecture/SOFTWARE_CONSTRUCTION_SKILLS_ARCHITECTURE.md` — system architecture and specialist ownership.
-- `architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md` — artifact boundaries and cross-skill handoffs.
-- `architecture/ARCHITECTURE_DECISIONS.md` — recorded architecture decisions.
-- `governance/STANDARD-REFERENCE-POLICY.md` — current policy for the skill construction reference.
-- `standards/SKL-STD-001-v1.2.0.md` — reusable engineering reference for building, changing and improving skills.
+- `architecture/SOFTWARE_CONSTRUCTION_SKILLS_ARCHITECTURE.md` — معمارية النظام وملكية التخصصات.
+- `architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md` — حدود الأصول والتسليمات بين المهارات.
+- `architecture/ARCHITECTURE_DECISIONS.md` — قرارات المعمارية المسجلة.
+- `governance/STANDARD-REFERENCE-POLICY.md` — سياسة مرجع بناء المهارات.
+- `standards/SKL-STD-001-v1.2.0.md` — مرجع هندسي قابل لإعادة الاستخدام لبناء المهارات وتغييرها وتحسينها.
 
-`SKL-STD-001 v1.2.0` is **only an Engineering Reference**. It is not an ecosystem approval, skill certification, Runtime acceptance, release approval or production authorization. There is no required adoption/effective-date ceremony for using this reference. Historical adoption and simulation records remain historical records only. Each skill, Profile, integration and Runtime capability must be evaluated independently before any supported/approved claim.
+`SKL-STD-001 v1.2.0` مرجع هندسي فقط، وليس اعتماداً للمنظومة أو شهادة للمهارات أو قبولاً لوقت التشغيل أو موافقة إنتاجية. يجب تقييم كل مهارة وملف تعريف وتكامل وقدرة تشغيلية بصورة مستقلة قبل الادعاء بدعمها أو اعتمادها.
 
-## Contracts and Context Profiles
+## العقود وملفات تعريف السياق
 
-Machine-readable schemas use JSON Schema Draft 2020-12. Contract versions are independent of skill package versions. `ContextProfile@1.0.0` is retained unchanged for legacy consumers. `ContextProfile@2.0.0` is the canonical schema for current Profile records; it uses normalized dimensions, strict shape validation and explicit ownership, compatibility, composition and assessment fields. `ProfileResolutionRecord` records the deterministic result of a selection and is not evidence that a Profile is supported.
+تستخدم المخططات القابلة للقراءة آلياً JSON Schema Draft 2020-12. إصدارات العقود مستقلة عن إصدارات حزم المهارات. يبقى `ContextProfile@1.0.0` دون تغيير للمستهلكين القدامى، ويظل `ContextProfile@2.0.0` المخطط المعتمد لسجلات ملفات التعريف الحالية. يسجل `ProfileResolutionRecord` نتيجة الاختيار الحتمية، ولا يثبت وحده أن ملف التعريف مدعوم تشغيلياً.
 
-See `contracts/CONTRACTS_OVERVIEW.md` and `contracts/profile-compatibility-matrix.md`. All 110 local Profile definitions remain `draft` / `not_assessed`; the resolver is fail-closed and will not treat them as operationally supported.
+راجع `contracts/CONTRACTS_OVERVIEW.md` و`contracts/profile-compatibility-matrix.md`. لا تزال تعريفات ملفات التعريف المحلية الـ110 في حالة `draft` / `not_assessed`، ويعمل المحلل بمبدأ الإيقاف الآمن عند وجود غموض.
 
-## Evaluation and qualification status
+## التقييم والتأهيل
 
-The Gold Dataset contains **126 structured synthetic scenario specifications**
-(14 evaluation roles × 9 risk/behavior classes). The v0.8.0 historical release
-added a frozen-case queue, adapter protocol, evidence records and
-two-evaluator scoring. Preflight passes for all 126 cases, but actual skill
-executions remain `BLOCKED_NO_ADAPTER`: no trusted model/agent gateway is
-connected. Source cases remain `NOT_RUN`; evaluated capabilities remain
-`NOT_ASSESSED`.
+تحتوي Gold Dataset على **126 مواصفة سيناريو اصطناعية منظمة** (14 دور تقييم × 9 فئات مخاطر/سلوك). اجتازت جميع الحالات الفحص المسبق، لكن تنفيذ المهارات الفعلي لا يزال `BLOCKED_NO_ADAPTER` لعدم اتصال بوابة موثوقة للنماذج/الوكلاء. الحالات المصدرية `NOT_RUN` والقدرات `NOT_ASSESSED`.
 
-All 110 local Context Profiles pass static schema/identity/source/owner consistency and are exercised through 105 singleton plus 5,460 pairwise fail-closed resolver tests. This is not semantic approval. The owner-review queue contains 85 P0, 17 P1 and 8 P2 entries; no Profile is operationally supported.
+تجتاز ملفات التعريف المحلية الـ110 فحوص المخطط والهوية والمصدر والمالك، كما اختُبرت تركيبات المحلل. هذا ليس اعتماداً دلالياً. ولا يوجد ملف تعريف مدعوم تشغيلياً حتى إتمام مراجعات الملاك.
 
 ## Orchestrator Runtime
 
-`orchestrator-runtime/` contains a single-process Go technical preview with
-plan/run APIs, DAG readiness, bounded worker dispatch, trusted skill and role
-registries, append-only local journal, retry/cancellation and restart
-recovery. The v2.0.0 integration loads role manifests and enforces declared
-`write_scope` boundaries and role-scope conflict serialization; role entries
-remain disabled/draft by default. The Runtime does not execute Markdown skills
-directly: each enabled skill version needs a separately trusted adapter.
-Delivery is at-least-once; adapters must provide durable idempotency.
+يحتوي `orchestrator-runtime/` على معاينة تقنية Go أحادية العملية تقدم واجهات التخطيط والتشغيل وجاهزية DAG وتوزيع العمال محدود العدد وسجلات المهارات والأدوار الموثوقة وسجلاً محلياً إلحاقياً وإعادة المحاولة والإلغاء والاسترداد بعد إعادة التشغيل. دمج v2.1.0 يحمّل بيانات الأدوار ويفرض حدود `write_scope` المعلنة وتسلسل تعارضات نطاق الدور؛ وتبقى عناصر الأدوار Draft ومعطلة افتراضياً.
 
-Safe defaults in `0.1.2` bind to loopback only. Binding to a non-loopback interface requires explicit opt-in. The HTTP preview still lacks a built-in human approval/identity service, RBAC, tenant isolation, distributed persistence, telemetry stack, automated backup/retention/compaction and production security review. Do not expose it directly to the public Internet or use it for production changes.
+لا ينفذ Runtime ملفات Markdown مباشرة؛ إذ تحتاج كل نسخة مهارة مفعلة إلى Adapter موثوق مستقل. التسليم من نوع at-least-once، ولذلك يجب على Adapters توفير idempotency دائمة. لا تزال معاينة HTTP تفتقر إلى خدمة موافقات وهوية بشرية مدمجة وRBAC وعزل المستأجرين والتخزين الموزع ومنظومة القياس والنسخ الاحتياطي ومراجعة أمنية إنتاجية. لا تعرضها مباشرة للإنترنت العام ولا تستخدمها لإجراء تغييرات إنتاجية.
 
-## Validation
+## التحقق
 
-Run from the extracted package root:
+شغّل من جذر الحزمة المستخرجة:
 
 ```bash
 python3 -m pip install -r validation/requirements-dev.txt
@@ -115,21 +85,12 @@ python3 validation/test_runner.py
 (cd orchestrator-runtime && go vet ./...)
 ```
 
-The unified runner invokes the structural/schema/link validator and the Python validation suite using the active interpreter. The coverage manifest documents required suites and confirms that no external plan file or hard-coded virtual-environment path is required.
+يشغّل المنفذ الموحد مدقق البنية والمخططات والروابط ومجموعة اختبارات Python باستخدام مفسر البيئة النشط. توثق ملفات التغطية مجموعات الاختبار المطلوبة. تثبت هذه الفحوص المسارات التي تغطيها فقط؛ ولا تثبت جودة سلوك المهارات أو دعم كل ملفات التعريف أو اكتمال الأمن أو الجاهزية للإنتاج.
 
-The v0.8.0 package validation evidence is recorded in
-`docs/PACKAGE_QA_REPORT-v0.8.0.md`; qualification status is in
-`qualification/QUALIFICATION_STATUS-v0.8.0.md`. See `qualification/README.md`
-for the Gold adapter and evaluator protocol, and
-`qualification/profile-owner-review-guide.md` for the 110-Profile review
-queue. These checks prove only the paths covered by the tests; they do not
-prove behavioral skill quality, universal Profile support, security
-completeness or production readiness.
+## قرار الإصدار
 
-## Release decision
+**الاستخدام المسموح:** تطوير المعمارية والوثائق، وتطوير العقود وملفات التعريف، واختبار Runtime محلياً، وتجارب تنسيق خطة العمل في بيئة معزولة.
 
-**Use for:** architecture/document development, contract and Profile development, local Runtime testing, and plan-only orchestration experiments in an isolated environment.
+**الاستخدام غير المسموح:** تفعيل مهارات دون تقييم مستقل وAdapters موثوقة، أو الادعاء بأن المنظومة قادرة ذاتياً على تسليم تطبيق حقيقي كامل، أو النشر والترحيل والتنسيق الإنتاجي.
 
-**Do not use for:** activating skills without independent evaluation and trusted adapters, asserting that the ecosystem can autonomously deliver a complete real application, production deployment/migration, or production orchestration.
-
-See `docs/REMEDIATION_REPORT-v0.8.0.md` for changes since v0.7.0. No 10/10 readiness claim is made.
+لا يصدر هذا الإصدار ادعاء جاهزية 10/10 أو اعتماد إنتاجي. تعريب ملفات المهارات لا يغير حالة دورة حياتها أو صلاحياتها.

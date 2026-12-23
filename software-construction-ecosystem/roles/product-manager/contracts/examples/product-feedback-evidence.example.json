@@ -1,0 +1,28 @@
+{
+  "contract_id": "ProductFeedbackEvidence",
+  "contract_version": "1.0.0",
+  "evidence_id": "PFE-001",
+  "project_id": "CASHFLOW-ERP",
+  "source_type": "interview",
+  "source_ref": "research://interviews/INT-101",
+  "source_owner": "user-research",
+  "collection_method": "moderated interview",
+  "collected_at": "2026-12-22T10:00:00Z",
+  "observation": "Participant needed multiple reports to identify pending invoice approvals.",
+  "context": "Sales operations pilot discovery.",
+  "evidence_type": "qualitative",
+  "signal_category": "workflow_visibility",
+  "population": "sales operations users",
+  "cohort": "pilot customers",
+  "segment": "invoice approvers",
+  "confidence": "medium",
+  "bias": [
+    "Small purposive sample."
+  ],
+  "limitations": [
+    "Do not infer prevalence from one interview."
+  ],
+  "privacy_classification": "confidential",
+  "authorization_ref": "CONSENT-INT-101",
+  "retention_policy_ref": "POLICY-RESEARCH-02"
+}

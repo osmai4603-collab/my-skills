@@ -1,61 +1,53 @@
 ---
 name: ubiquitous-language-and-glossary
 description: >-
-  Use when establish a shared, precise vocabulary for domain concepts across product, domain experts, and delivery teams. Do not use for implementation, independent
-  audit verdicts, or work outside the owning role's write scope.
+  تُستخدم عند إنشاء مفردات مشتركة ودقيقة لمفاهيم المجال بين المنتج وخبراء المجال وفرق التسليم. لاستخدامها في نمذجة المجال والاتفاق على معانيه. لا تُستخدم للتنفيذ أو لإصدار أحكام تدقيق مستقلة أو للعمل خارج نطاق الكتابة المصرح به للدور المالك.
 ---
 
-# Ubiquitous Language and Glossary
+# اللغة الموحدة ومسرد المصطلحات
 
 **Skill ID:** `software-construction.skill.ubiquitous-language-and-glossary`  
-**Skill version:** `1.0.0` · **Lifecycle:** Draft · **Capability:** NOT ASSESSED  
-**Primary archetype:** `Design / Specification` · **Standard:** `SKL-STD-001 v1.2.0`
+**إصدار المهارة:** `1.0.0` · **دورة الحياة:** Draft · **القدرة:** NOT ASSESSED  
+**النمط الأساسي:** `Design / Specification` · **المعيار:** `SKL-STD-001 v1.2.0`
 
-## Responsibility and applicability
+## المسؤولية وقابلية التطبيق
 
-Establish a shared, precise vocabulary for domain concepts across product, domain experts, and delivery teams. Apply to an approved system or context and a recorded baseline. Required inputs: approved product outcomes, domain terminology, stakeholder usage, and source references.
+إنشاء مفردات مشتركة ودقيقة لمفاهيم المجال بين المنتج وخبراء المجال وفرق التسليم. تُطبق على نظام أو سياق معتمد وله خط أساس مسجل. المدخلات المطلوبة: مسرد المجال وخريطة السياقات المعتمدان، ونتائج الأعمال المقبولة، والمتطلبات/معايير قبولها، وأدلة خبراء المجال وفق نوع المهارة.
 
-Use this skill for a bounded design request with an accountable decision owner. Do not use it to redefine another role's source of truth, implement the design, claim conformance, or issue any QG verdict.
+استخدم هذه المهارة لطلب تصميم محدد النطاق وله مالك قرار مسؤول. لا تستخدمها لإعادة تعريف مصدر حقيقة يملكه دور آخر، أو لتنفيذ التصميم، أو للادعاء بالمطابقة، أو لإصدار أي حكم من أحكام بوابات الجودة (QG).
 
-## Ownership and boundaries
+## الملكية والحدود
 
-- **Sole owned output:** `DomainGlossary@1.0.0`; the role owns the design record, not downstream implementation.
-- **Output location:** `docs/domain/glossary/` (within the role's explicitly scoped write patterns).
-- **Consumes:** role-approved input contracts listed in `../../contracts/consumes.yaml`; confirm versions, source, profile, acceptance evidence, and ownership before use.
-- **Does not own:** requirement meaning / baseline, domain semantics, persistence execution, wire consumers' code, operational release, or independent assessment.
+- **المخرج الوحيد المملوك:** `DomainGlossary@1.0.0`؛ يملك الدور سجل التصميم وليس التنفيذ اللاحق.
+- **موقع المخرج:** ``docs/domain/glossary/`` (ضمن أنماط الكتابة المحددة صراحةً للدور).
+- **المدخلات المستهلكة:** عقود الإدخال المعتمدة للدور والمدرجة في `../../contracts/consumes.yaml`؛ تحقق من الإصدارات والمصدر والملف التعريفي وأدلة القبول والملكية قبل الاستخدام.
+- **ما لا تملكه:** معنى المتطلبات أو خط أساسها، وتنفيذ الاستمرارية، وشيفرات المستهلكين، والإصدار التشغيلي، والتقييم المستقل.
 
-## Procedure
+## الإجراء
 
-1. Confirm task scope, decision owner, authorization, profile resolution, accepted inputs, and the target output path. Preserve the existing workspace state.
-2. Capture source references and distinguish observed fact, stakeholder assertion, inference, assumption, and unknown.
-3. Perform the focused design work:
-   1. Collect terms from approved sources and identify the speaker, context, and provenance for each usage.
-   2. Normalize synonyms without erasing meaningful differences; distinguish homonyms by context.
-   3. Define each accepted term with a concise meaning, examples, counterexamples, and accountable steward.
-   4. Review disputed or overloaded terms with domain experts and record unresolved alternatives as explicit questions.
-   5. Publish a versioned glossary and trace each consequential definition to its source and affected requirements.
-4. Use [`templates/design-record.md`](templates/design-record.md); record alternatives and material trade-offs rather than hiding uncertainty.
-5. Review the result against the acceptance checks below, update only the owned design artifact, and prepare a contract-based handoff.
+1. أكد نطاق المهمة ومالك القرار والتفويض وحل الملفات التعريفية والمدخلات المقبولة ومسار المخرج المستهدف. حافظ على حالة مساحة العمل الحالية.
+2. سجّل مراجع المصادر، وميّز بين الحقيقة المرصودة وتصريح صاحب المصلحة والاستنتاج والافتراض والمجهول.
+3. نفّذ أعمال التصميم المحددة: اجمع المصطلحات من المصادر المعتمدة، وحدد المتحدث والسياق ومصدر الاستخدام لكل منها. وحّد المرادفات دون محو الفروق ذات المعنى، وميز الألفاظ المتجانسة بحسب السياق. عرّف كل مصطلح مقبول بمعنى موجز وأمثلة وأمثلة مضادة وقيّم مسؤول. راجع المصطلحات المتنازع عليها أو متعددة المعنى مع خبراء المجال وسجل البدائل غير المحسومة كأسئلة صريحة. انشر مسرداً ذا إصدار واربط كل تعريف مؤثر بمصدره والمتطلبات المتأثرة.
+4. استخدم [`templates/design-record.md`](templates/design-record.md)، وسجّل البدائل والمفاضلات الجوهرية بدلاً من إخفاء عدم اليقين.
+5. راجع النتيجة وفق اختبارات القبول، ولا تحدّث إلا أصل التصميم الذي تملكه، ثم أعد إحالة تستند إلى العقد.
 
-## Quality and evidence
+## الجودة والأدلة
 
-Accept only when all are true:
-- Every accepted term has one context-scoped definition, source, and owner.
-- Synonyms and rejected terms point to the canonical term and preserve reason and provenance.
-- No technical storage or API naming is presented as authoritative business meaning.
-- Artifact ID, version, lifecycle status, owner, inputs, profile resolution, source refs, validation scope, limitations, and evidence refs are present.
-- Validation states what was actually checked and by which method; `not_assessed` is retained where no test or independent review occurred.
+لا يُقبل المخرج إلا عند تحقق جميع الشروط التالية:
+- لكل مصطلح مقبول تعريف واحد محدد السياق ومصدر ومالك. تشير المرادفات والمصطلحات المرفوضة إلى المصطلح المعياري وتحفظ السبب والمصدر. لا يُعرض اسم التخزين التقني أو API بوصفه معنى تجارياً مرجعياً.
+- تتوفر هوية الأصل وإصداره وحالة دورة حياته ومالكه ومدخلاته وحل ملفه التعريفي ومراجع المصادر ونطاق التحقق والقيود ومراجع الأدلة.
+- يوضح التحقق ما الذي فُحص فعلياً وبأي طريقة؛ وتظل الحالة `not_assessed` عندما لا يوجد اختبار أو مراجعة مستقلة.
 
-## Context profiles
+## ملفات السياق
 
-Resolve role profiles using `../../profiles/supported-profiles.yaml`. Intersect profile constraints; do not silently override conflicts or elevate skill permissions. Unknown, draft, unsupported, or conflicting profiles block only the affected design decision and must be recorded for the authorized owner.
+حلّ ملفات الدور التعريفية باستخدام `../../profiles/supported-profiles.yaml`. اجمع القيود المنطبقة؛ ولا تتجاوز التعارضات بصمت أو ترفع صلاحيات المهارة. الملفات التعريفية المجهولة أو المسودات أو غير المدعومة أو المتعارضة توقف قرار التصميم المتأثر فقط، ويجب تسجيلها للمالك المخول.
 
-## Handoff
+## التسليم
 
-Send the output and traceable evidence using `../../contracts/handoffs.md`. State accepted, rejected, blocked, or completed explicitly. Retain the sender's record and evidence after rejection; route implementation to its owning role.
+أرسل المخرج والأدلة القابلة للتتبع وفق `../../contracts/handoffs.md`. صرّح بوضوح عن الحالة: مقبول أو مرفوض أو محجوب أو مكتمل. احتفظ بسجل المُحيل وأدلته بعد الرفض، وأحِل التنفيذ إلى الدور المالك له.
 
-## References and template
+## المراجع والقالب
 
 - [`references/decision-guide.md`](references/decision-guide.md)
 - [`templates/design-record.md`](templates/design-record.md)
-- `../../policies/ownership-boundaries.md` and `../../policies/rules-catalog.md`
+- `../../policies/ownership-boundaries.md` و`../../policies/rules-catalog.md`

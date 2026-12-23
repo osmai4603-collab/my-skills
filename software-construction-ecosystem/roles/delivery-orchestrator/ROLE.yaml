@@ -38,7 +38,7 @@ interaction_modes:
     contract: "ProjectContext@1.0.0"
   - target_role: "product-manager"
     mode: "X-as-a-Service"
-    contract: "ProductBrief@1.0.0"
+    contract: "software-construction.ProductBrief@1.0.0"
   - target_role: "requirements-analyst"
     mode: "X-as-a-Service"
     contract: "WorkPackage@1.0.0"

@@ -1,45 +1,41 @@
-role_id: "software-construction.role.product-manager"
-version: "1.0.0"
-status: "Draft"
-plane: "Product"
-team_topology: "Stream-aligned"
-
+role_id: software-construction.role.product-manager
+version: 1.1.0
+status: Draft
+plane: Product
+team_topology: Stream-aligned
 properties:
   sfia_level: 5
-  primary_archetype: "Design / Specification"
+  primary_archetype: Design / Specification
   secondary_archetypes:
-    - "Advisory / Research"
-  autonomy_mode: "bounded-autonomous"
-  cognitive_load_limit: "one-product-outcome-and-its-near-term-batches"
-  concurrency_policy: "parallel-discovery; serialize changes to the same approved ProductBrief"
-
+    - Advisory / Research
+  autonomy_mode: bounded-autonomous
+  cognitive_load_limit: one-product-outcome-and-its-near-term-batches
+  concurrency_policy: parallel-discovery; serialize changes to the same approved ProductBrief
 authority_and_permissions:
-  default_workspace_access: "read-only"
+  default_workspace_access: read-only
   write_scope:
-    - "software-construction-ecosystem/roles/product-manager/**"
-    - "authorized product-artifact paths explicitly granted by the work package"
+  - software-construction-ecosystem/roles/product-manager/**
+  - authorized product-artifact paths explicitly granted by the work package
   forbidden_actions:
-    - "issue-audit-verdict-or-quality-gate-decision"
-    - "author-or-approve-technical-architecture"
-    - "author-or-own-Requirement-records"
-    - "write-production-code-or-change-technical-configuration"
-    - "silently-change-approved-product-scope-or-contracts"
-    - "claim-business-acceptance-without-authorized-evidence"
+  - issue-audit-verdict-or-quality-gate-decision
+  - author-or-approve-technical-architecture
+  - author-or-own-Requirement-records
+  - write-production-code-or-change-technical-configuration
+  - silently-change-approved-product-scope-or-contracts
+  - claim-business-acceptance-without-authorized-evidence
   human_approval_required_for:
-    - "product-vision-or-business-goal-change"
-    - "priority-or-scope-change-that-affects-an-approved-baseline"
-    - "business-acceptance-or-release-signoff"
-    - "external-release-or-commercial-commitment"
-
+  - product-vision-or-business-goal-change
+  - priority-or-scope-change-that-affects-an-approved-baseline
+  - business-acceptance-or-release-signoff
+  - external-release-or-commercial-commitment
 interaction_modes:
-  - target_role: "requirements-analyst"
-    mode: "X-as-a-Service"
-    contract: "software-construction.ProductBrief@1.0.0"
-  - target_role: "ux-ui-designer"
-    mode: "Collaboration"
-    contract: "software-construction.ProductBrief@1.0.0"
-
+- target_role: requirements-analyst
+  mode: X-as-a-Service
+  contract: software-construction.ProductBrief@1.0.0
+- target_role: ux-ui-designer
+  mode: Collaboration
+  contract: software-construction.ProductBrief@1.0.0
 audit_routing:
   evidence_for_gates:
-    - "QG-1"
+  - QG-1
   can_issue_verdict: false

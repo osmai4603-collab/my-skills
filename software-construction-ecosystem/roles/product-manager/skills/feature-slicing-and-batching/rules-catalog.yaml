@@ -1,0 +1,36 @@
+skill_id: software-construction.skill.feature-slicing-and-batching
+version: 1.1.0
+status: Draft
+rules:
+  - id: PM-BAT-OWN-01
+    severity: critical
+    rule: Preserve the named single primary owner; never publish or decide an artifact owned by another skill or role.
+    verification: ownership and output registry review
+  - id: PM-BAT-EVD-01
+    severity: high
+    rule: Every material conclusion must retain attributable source references, scope, version, owner and limitations; unknown is not pass.
+    verification: semantic validation and evidence review
+  - id: PM-BAT-AUTH-01
+    severity: critical
+    rule: Do not infer or self-issue human approval, business acceptance, quality verdict or release authorization.
+    verification: negative authorization cases
+  - id: PM-BAT-VER-01
+    severity: high
+    rule: Validate both schema shape and skill-specific semantic invariants before handing off an output.
+    verification: local schema and semantic test suite
+  - id: PM-BAT-MODEL-01
+    severity: high
+    rule: Keep Feature, Feature Slice and Delivery Batch as separate concepts with traceable identity and explicit relationships; do not treat a batch as an engineering task or sprint.
+    verification: schema shape and feature-slice-batch reference tests
+  - id: PM-BAT-SIZE-01
+    severity: high
+    rule: Evaluate slice independence, cohesion, observable product value and sizing; split oversized slices and avoid fragments that cannot be independently evaluated without documenting the exception.
+    verification: acceptance and negative slicing cases
+  - id: PM-BAT-DEP-01
+    severity: critical
+    rule: Dependency references must resolve, contain no self-edge or directed cycle, and distinguish product decisions from externally owned technical dependencies.
+    verification: dependency graph semantic tests
+  - id: PM-BAT-EST-01
+    severity: critical
+    rule: Do not invent engineering effort, technical feasibility or implementation sequence; record product priority rationale separately from engineering scheduling and sequence rationale.
+    verification: boundary-compliance cases and plan review

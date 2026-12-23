@@ -1,0 +1,36 @@
+skill_id: software-construction.skill.feedback-and-backlog-evolution
+version: 1.1.0
+status: Draft
+rules:
+  - id: PM-FDB-OWN-01
+    severity: critical
+    rule: Preserve the named single primary owner; never publish or decide an artifact owned by another skill or role.
+    verification: ownership and output registry review
+  - id: PM-FDB-EVD-01
+    severity: high
+    rule: Every material conclusion must retain attributable source references, scope, version, owner and limitations; unknown is not pass.
+    verification: semantic validation and evidence review
+  - id: PM-FDB-AUTH-01
+    severity: critical
+    rule: Do not infer or self-issue human approval, business acceptance, quality verdict or release authorization.
+    verification: negative authorization cases
+  - id: PM-FDB-VER-01
+    severity: high
+    rule: Validate both schema shape and skill-specific semantic invariants before handing off an output.
+    verification: local schema and semantic test suite
+  - id: PM-FDB-SRC-01
+    severity: critical
+    rule: Normalize only authorized evidence; retain source owner, provenance, collection context, privacy classification and limitations without taking ownership of source-system records.
+    verification: evidence contract and privacy/provenance negative cases
+  - id: PM-FDB-BKL-01
+    severity: high
+    rule: Keep ProductBacklog and ProductBrief small_batches distinct; selected backlog items require a batch reference and an attributable decision, while selection does not imply delivery started.
+    verification: backlog lifecycle and batch relationship semantic tests
+  - id: PM-FDB-PBR-01
+    severity: critical
+    rule: Produce ProductBriefChangeProposal only; never write or publish ProductBrief or alter ProductBatchPlan, which remain owned by their designated skills.
+    verification: ownership and unauthorized-write negative cases
+  - id: PM-FDB-OUT-01
+    severity: high
+    rule: Post-release outcome reviews must distinguish not_measured from supported or weakened conclusions; measured conclusions require evidence and not_measured must not contain an observed result.
+    verification: outcome-state semantic tests

@@ -1,0 +1,24 @@
+{
+  "contract_id": "ProductOutcomeReviewRecord",
+  "contract_version": "1.0.0",
+  "review_id": "POR-001",
+  "project_id": "CASHFLOW-ERP",
+  "product_brief_ref": "ProductBrief:PB-SALES-001@rev1",
+  "hypothesis_id": "VH-SALES-001",
+  "review_window": "2027-01-01/2027-01-28 pilot",
+  "metric_definition": "Median elapsed time from invoice validation to business approval.",
+  "baseline_value": 4.0,
+  "target_value": 2.8,
+  "observed_result": null,
+  "unit": "days",
+  "outcome_assessment": "not_measured",
+  "evidence_refs": [
+    "analytics://invoice-approval/pilot-window"
+  ],
+  "limitations": [
+    "The pilot measurement window has not started."
+  ],
+  "learning_summary": "No outcome conclusion can be made before measurement.",
+  "review_owner": "product-manager",
+  "created_at": "2026-12-23T09:00:00Z"
+}

@@ -1,61 +1,53 @@
 ---
 name: brownfield-discovery-and-debt
 description: >-
-  Use when build an evidence-based as-is architecture baseline and prioritize architectural debt without confusing observation with redesign. Do not use for implementation, independent
-  audit verdicts, or work outside the owning role's write scope.
+  استخدمها لبناء خط أساس معماري للحالة الراهنة قائم على الأدلة وترتيب الديون المعمارية دون الخلط بين الملاحظة وإعادة التصميم. لا تستخدمها للتنفيذ أو إصدار أحكام تدقيق مستقلة أو العمل خارج نطاق الكتابة المملوك للدور.
 ---
 
-# Brownfield Discovery and Technical Debt
+# الاكتشاف في الأنظمة القائمة والديون التقنية
 
-**Skill ID:** `software-construction.skill.brownfield-discovery-and-debt`  
-**Skill version:** `1.0.0` · **Lifecycle:** Draft · **Capability:** NOT ASSESSED  
-**Primary archetype:** `Design / Specification` · **Standard:** `SKL-STD-001 v1.2.0`
+**معرّف المهارة:** `software-construction.skill.brownfield-discovery-and-debt`  
+**إصدار المهارة:** `1.0.0` · **دورة الحياة:** Draft · **القدرة:** NOT ASSESSED  
+**النمط الأساسي:** `Design / Specification` · **المعيار:** `SKL-STD-001 v1.2.0`
 
-## Responsibility and applicability
+## المسؤولية والانطباق
+استخدمها لبناء خط أساس معماري للحالة الراهنة قائم على الأدلة وترتيب الديون المعمارية دون الخلط بين الملاحظة وإعادة التصميم. لا تستخدمها للتنفيذ أو إصدار أحكام تدقيق مستقلة أو العمل خارج نطاق الكتابة المملوك للدور. تطبق على نظام أو سياق معتمد وخط أساس مسجل.
 
-Build an evidence-based as-is architecture baseline and prioritize architectural debt without confusing observation with redesign. Apply to an approved system or context and a recorded baseline. Required inputs: workspace and system inventory, existing architecture records, runtime / deployment evidence, approved change scope.
+## الملكية والحدود
+- **المخرج الوحيد المملوك:** `ArchitectureDebtAssessment@1.0.0`؛ يملك الدور سجل التصميم، لا التنفيذ اللاحق.
+- **مسار المخرج:** `docs/architecture/debt/` (ضمن أنماط الكتابة المحددة صراحة للدور).
+- **المدخلات:** عقود الإدخال المعتمدة للدور والمذكورة في `../../contracts/consumes.yaml`؛ أكّد الإصدارات والمصدر وملف التعريف وأدلة القبول والملكية قبل الاستخدام.
+- **ما لا يملكه الدور:** معنى المتطلبات أو خط أساسها، أو دلالات المجال، أو تنفيذ الاستمرارية، أو شيفرة المستهلكين، أو الإصدار التشغيلي، أو التقييم المستقل.
 
-Use this skill for a bounded design request with an accountable decision owner. Do not use it to redefine another role's source of truth, implement the design, claim conformance, or issue any QG verdict.
+## الإجراء
+1. أكد نطاق المهمة ومالك القرار والتفويض وحل ملفات التعريف والمدخلات المقبولة ومسار المخرج المستهدف. حافظ على حالة مساحة العمل القائمة.
+2. اجمع مراجع المصادر وميّز الوقائع المرصودة عن إفادات أصحاب المصلحة والاستنتاجات والافتراضات والمجهولات.
+3. نفّذ عمل التصميم المحدد:
+   1. احصر المستودعات والخدمات والاعتماديات والإعدادات ووثائق المعمارية المتاحة.
+   2. أنشئ خط أساس قابل لإعادة الإنتاج للحالة الراهنة مع مصدره؛ وصنّف المجهولات بدلاً من اعتبار غياب الدليل دليلاً على الغياب.
+   3. قارن البنية المرصودة بالقيود المقصودة، وسجّل الانحرافات مع أثرها ودرجة الثقة.
+   4. رتّب الديون حسب المخاطر المدعومة بالأدلة وتكلفة التغيير والعواقب التشغيلية واعتماديات المعالجة.
+   5. اقترح خيارات محددة واحتياجات التراجع أو الاستكشاف؛ وحافظ على خط الأساس وأحِل التنفيذ إلى الفرق المالكة.
+4. استخدم [`templates/design-record.md`](templates/design-record.md)، وسجّل البدائل والمفاضلات الجوهرية بدلاً من إخفاء عدم اليقين.
+5. راجع النتيجة وفق فحوص القبول أدناه، ولا تحدّث إلا أثر التصميم المملوك، وجهّز تسليماً قائماً على العقد.
 
-## Ownership and boundaries
+## الجودة والأدلة
+لا تقبل المخرج إلا عند تحقق جميع الآتي:
+- تميّز الملاحظات بين الدليل المباشر والاستنتاج والمجهول، وتذكر الإصدار والمسار والتاريخ.
+- تتضمن عناصر الدين الأثر والثقة والمالك والاعتماديات ومبرر الأولوية.
+- لا تنفذ تنظيفاً شاملاً للمستودعات أو إعادة هيكلة أو ترحيلاً أو تعديلاً للشيفرة ضمن صلاحية الاستكشاف.
+- يحتوي الأثر على المعرّف والإصدار والحالة والمالك والمدخلات وحل ملفات التعريف ومراجع المصادر ونطاق التحقق والقيود والأدلة.
+- تتضمن بيانات الأثر المعرّف والإصدار وحالة دورة الحياة والمالك والمدخلات وحل ملفات التعريف ومراجع المصادر ونطاق التحقق والقيود ومراجع الأدلة.
+- يذكر التحقق ما فُحص فعلياً وبأي طريقة؛ وتظل الحالة `not_assessed` عند عدم إجراء اختبار أو مراجعة مستقلة.
 
-- **Sole owned output:** `ArchitectureDebtAssessment@1.0.0`; the role owns the design record, not downstream implementation.
-- **Output location:** `docs/architecture/debt/` (within the role's explicitly scoped write patterns).
-- **Consumes:** role-approved input contracts listed in `../../contracts/consumes.yaml`; confirm versions, source, profile, acceptance evidence, and ownership before use.
-- **Does not own:** requirement meaning / baseline, domain semantics, persistence execution, wire consumers' code, operational release, or independent assessment.
 
-## Procedure
+## ملفات التعريف والسياق
+حلّ ملفات تعريف الدور باستخدام `../../profiles/supported-profiles.yaml`. اجمع القيود المنطبقة ولا تتجاوز التعارضات بصمت أو ترفع صلاحيات المهارة. ملفات التعريف المجهولة أو المسودة أو غير المدعومة أو المتعارضة توقف القرار التصميمي المتأثر فقط، ويجب تسجيلها للمالك المخوّل.
 
-1. Confirm task scope, decision owner, authorization, profile resolution, accepted inputs, and the target output path. Preserve the existing workspace state.
-2. Capture source references and distinguish observed fact, stakeholder assertion, inference, assumption, and unknown.
-3. Perform the focused design work:
-   1. Inventory accessible repositories, services, dependencies, configurations, and existing architecture documentation.
-   2. Capture a reproducible as-is baseline with provenance; label unknowns instead of treating missing evidence as absence.
-   3. Compare observed structure with intended constraints and record deviations with impact and confidence.
-   4. Prioritize debt by evidence-backed risk, change cost, operational consequence, and remediation dependencies.
-   5. Propose bounded options and rollback / discovery needs; preserve baseline and refer implementation to owning teams.
-4. Use [`templates/design-record.md`](templates/design-record.md); record alternatives and material trade-offs rather than hiding uncertainty.
-5. Review the result against the acceptance checks below, update only the owned design artifact, and prepare a contract-based handoff.
+## التسليم
+أرسل المخرج والأدلة القابلة للتتبع باستخدام `../../contracts/handoffs.md`. صرّح بوضوح هل الحالة accepted أو rejected أو blocked أو completed. احتفظ بسجل المرسل وأدلته بعد الرفض، وأحِل التنفيذ إلى الدور المالك له.
 
-## Quality and evidence
-
-Accept only when all are true:
-- Observations distinguish direct evidence, inference, and unknowns and cite version / path / date.
-- Debt items include impact, confidence, owner, dependencies, and a rationale for priority.
-- No repository-wide cleanup, refactor, migration, or code modification is performed under discovery authority.
-- Artifact ID, version, lifecycle status, owner, inputs, profile resolution, source refs, validation scope, limitations, and evidence refs are present.
-- Validation states what was actually checked and by which method; `not_assessed` is retained where no test or independent review occurred.
-
-## Context profiles
-
-Resolve role profiles using `../../profiles/supported-profiles.yaml`. Intersect profile constraints; do not silently override conflicts or elevate skill permissions. Unknown, draft, unsupported, or conflicting profiles block only the affected design decision and must be recorded for the authorized owner.
-
-## Handoff
-
-Send the output and traceable evidence using `../../contracts/handoffs.md`. State accepted, rejected, blocked, or completed explicitly. Retain the sender's record and evidence after rejection; route implementation to its owning role.
-
-## References and template
-
+## المراجع والقالب
 - [`references/decision-guide.md`](references/decision-guide.md)
 - [`templates/design-record.md`](templates/design-record.md)
-- `../../policies/ownership-boundaries.md` and `../../policies/rules-catalog.md`
+- `../../policies/ownership-boundaries.md` و`../../policies/rules-catalog.md`

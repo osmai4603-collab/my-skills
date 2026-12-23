@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:product-manager:productoutcomereviewrecord:1.0.0",
+  "title": "ProductOutcomeReviewRecord v1.0.0",
+  "description": "Post-release value/outcome follow-up. This is not a pre-release business acceptance record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "review_id",
+    "project_id",
+    "product_brief_ref",
+    "hypothesis_id",
+    "review_window",
+    "metric_definition",
+    "observed_result",
+    "outcome_assessment",
+    "evidence_refs",
+    "review_owner",
+    "created_at"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "ProductOutcomeReviewRecord"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "review_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "product_brief_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "hypothesis_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "review_window": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric_definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline_value": {},
+    "target_value": {},
+    "observed_result": {
+      "type": [
+        "null",
+        "number",
+        "string",
+        "object",
+        "array",
+        "boolean"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome_assessment": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "supported",
+        "weakened",
+        "inconclusive",
+        "not_measured",
+        "blocked"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "learning_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommended_backlog_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "follow_up_due_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome_assessment": {
+            "const": "not_measured"
+          }
+        },
+        "required": [
+          "outcome_assessment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "observed_result": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

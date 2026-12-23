@@ -1,0 +1,118 @@
+{
+  "contract_id": "ProductBatchPlan",
+  "contract_version": "1.0.0",
+  "plan_id": "PBP-001",
+  "project_id": "CASHFLOW-ERP",
+  "source_brief_ref": "ProductBrief:PB-SALES-001@rev1",
+  "source_brief_revision": 1,
+  "features": [
+    {
+      "feature_id": "FEAT-APPROVAL",
+      "title": "Invoice approval experience",
+      "outcome_ref": "outcome:invoice-approval-cycle",
+      "hypothesis_ids": [
+        "VH-SALES-001"
+      ]
+    }
+  ],
+  "slices": [
+    {
+      "slice_id": "SLICE-QUEUE",
+      "feature_id": "FEAT-APPROVAL",
+      "user_outcome": "Approvers can identify pending invoices needing action.",
+      "value_type": "usable_value",
+      "acceptance_observation": "Approver sees valid pending invoices filtered by assigned authority.",
+      "hypothesis_ids": [
+        "VH-SALES-001"
+      ],
+      "in_scope": [
+        "Pending approval list",
+        "Status visibility"
+      ],
+      "out_of_scope": [
+        "Bulk approval"
+      ],
+      "sizing_assessment": {
+        "signals": [],
+        "disposition": "retain",
+        "rationale": "One user outcome, a bounded scope and an independently observable feedback point."
+      }
+    },
+    {
+      "slice_id": "SLICE-ACTION",
+      "feature_id": "FEAT-APPROVAL",
+      "user_outcome": "Authorized approvers can record a decision.",
+      "value_type": "usable_value",
+      "acceptance_observation": "Authorized decision is recorded and attributable.",
+      "hypothesis_ids": [
+        "VH-SALES-001"
+      ],
+      "in_scope": [
+        "Approve or reject action",
+        "Decision audit trail"
+      ],
+      "out_of_scope": [
+        "Workflow redesign"
+      ],
+      "sizing_assessment": {
+        "signals": [],
+        "disposition": "retain",
+        "rationale": "One user outcome, a bounded scope and an independently observable feedback point."
+      }
+    }
+  ],
+  "batches": [
+    {
+      "batch_id": "SB-QUEUE",
+      "slice_ids": [
+        "SLICE-QUEUE"
+      ],
+      "goal": "Make pending work visible.",
+      "success_criteria": [
+        "Approvers can locate pending invoices."
+      ],
+      "priority": "high",
+      "sequence": 1,
+      "status": "proposed",
+      "sizing_rationale": "One observable user outcome and a narrow workflow boundary.",
+      "feedback_checkpoint": "Review pilot usability.",
+      "priority_rationale": "Owner priority aligns with near-term workflow visibility and feedback value.",
+      "priority_confidence": "medium",
+      "sequence_rationale": "Deliver a visible workflow increment before enabling the dependent action."
+    },
+    {
+      "batch_id": "SB-ACTION",
+      "slice_ids": [
+        "SLICE-ACTION"
+      ],
+      "goal": "Enable authorized approval action.",
+      "success_criteria": [
+        "Authorized decision is recorded with actor and time."
+      ],
+      "priority": "high",
+      "sequence": 2,
+      "status": "proposed",
+      "sizing_rationale": "Separates action and audit outcome from queue visibility.",
+      "feedback_checkpoint": "Review decision completion and exception feedback.",
+      "priority_rationale": "Owner priority aligns with near-term workflow visibility and feedback value.",
+      "priority_confidence": "medium",
+      "sequence_rationale": "Sequence after queue visibility to preserve a coherent end-to-end user flow."
+    }
+  ],
+  "dependencies": [
+    {
+      "from_batch_id": "SB-ACTION",
+      "to_batch_id": "SB-QUEUE",
+      "dependency_type": "product",
+      "description": "The decision action is presented in the pending-work flow.",
+      "owner_role": "product-manager",
+      "status": "unresolved"
+    }
+  ],
+  "decision_owner": "company-owner",
+  "status": "draft",
+  "assumptions": [
+    "Technical feasibility is unassessed."
+  ],
+  "created_at": "2026-12-23T09:00:00Z"
+}

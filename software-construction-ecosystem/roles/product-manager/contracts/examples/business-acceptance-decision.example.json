@@ -1,0 +1,16 @@
+{
+  "contract_id": "BusinessAcceptanceDecision",
+  "contract_version": "1.0.0",
+  "decision_id": "BAD-001",
+  "project_id": "CASHFLOW-ERP",
+  "acceptance_record_ref": "BAR-001",
+  "product_brief_ref": "ProductBrief:PB-SALES-001@rev1",
+  "brief_revision": 1,
+  "batch_ref": "SB-QUEUE",
+  "decision": "accepted",
+  "approver": "authorized-business-owner",
+  "authority_ref": "authority:business-owner",
+  "scope_ref": "scope:CASHFLOW-ERP:SB-QUEUE",
+  "decided_at": "2026-12-23T11:00:00Z",
+  "reason": "Business acceptance granted for the stated batch scope."
+}

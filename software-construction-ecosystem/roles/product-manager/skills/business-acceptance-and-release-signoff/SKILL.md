@@ -1,58 +1,122 @@
----
-name: business-acceptance-and-release-signoff
-description: "Use when mapping business acceptance expectations to observable evidence and preparing a release-signoff recommendation for the authorized human."
----
+# القبول التجاري واعتماد الإصدار
 
-# Business Acceptance and Release Signoff
+## 1. الهوية والنمط والملكية
 
-## Purpose and ownership
+- **النمط الأساسي:** Design / Specification.
+- **النمط الثانوي:** Advisory / Research (تقييم الأدلة وإعداد القرار فقط).
+- **الإصدار:** 1.1.0 — Draft.
+- **المالك:** دور Product Manager؛ يملك `BusinessAcceptanceRecord@1.0.0` وتجميع `ReleaseDecisionEvidencePackage@1.0.0`.
 
-Prepare business acceptance criteria and a traceable acceptance evidence record against an approved ProductBrief. This skill supports an authorized business decision; it does **not** issue an independent quality verdict, certify technical verification, authorize production release, or claim signoff on behalf of a human.
+قيّم معايير القبول التجاري مقابل أدلة قابلة للإسناد، وأعد توصية وسجّل القرارات البشرية المخولة فقط. لا تصدر هذه المهارة أحكام Quality Gate، ولا تصادق على الأدلة التقنية/الأمنية/التشغيلية، ولا تمنح Release Authorization، ولا تنفذ النشر، ولا تعدّل ProductBrief.
 
-- **Primary archetype:** Design / Specification.
-- **Standard:** `SKL-STD-001 v1.2.0`; role authority is defined in `../../ROLE.yaml`.
+## 2. حدود القرار
 
-## Applicability and inputs
+- `BusinessAcceptanceRecord` هو سجل التقييم الذي تنتجه هذه المهارة.
+- `BusinessAcceptanceDecision` قرار يتخذه معتمد الأعمال المخول، ويجب إسناده إلى نطاق/وقت/أدلة صلاحية.
+- `ReleaseDecisionEvidencePackage` تجميع مرجعي تعده هذه المهارة فقط.
+- `ReleaseAuthorizationDecision` ملك حصري لجهة إصدار محددة بصورة مستقلة. لا يوجد انتقال آلي من القبول التجاري إلى تصريح الإصدار.
 
-Use when a product batch is proposed for business acceptance or release decision. Require:
+## 3. المدخلات والشروط المسبقة
 
-- Approved ProductBrief and the exact batch/version being considered.
-- Observable success criteria and relevant owner-approved business constraints.
-- Evidence from the roles that own implementation, verification, operations, and security where applicable.
-- Named authorized business approver and release decision authority.
+يلزم توفر مراجعة ProductBrief/control المعتمدة بدقة ونطاق الدفعة؛ ومعايير القبول ومالكها ومصدر اعتمادها؛ ومعتمد أعمال مسمى؛ ومراجع الأدلة مع المالك والمصدر والنطاق/الإصدار وفترة الملاحظة/الشريحة وطريقة القياس وحالة التحقق والقيود؛ وأدلة تقنية/أمنية/تشغيلية منفصلة صادرة عن أدوارها المالكة عند تجميع حزمة إصدار.
 
-Missing technical/quality evidence is not a product acceptance result. Mark unknowns and refer them to evidence owners.
+## 4. سير عمل التقييم
 
-## Procedure
+1. أكد مراجعة ProductBrief والدفعة والفئة المستهدفة ولقطة المعايير. لا تقبل معايير عُدلت بعد خط الأساس المعتمد دون قرار صالح من المالك.
+2. صنف المعايير إلى وظيفية تجارية أو سير عمل أو قبول مستخدم أو نتيجة أعمال أو نتيجة تجارية أو قيد تشغيلي. حدد أهدافاً قابلة للقياس أو شروطاً نوعية قابلة للملاحظة بحسب نوع المعيار.
+3. اربط كل معيار بدليل قابل للإسناد؛ وتحقق من النطاق/الإصدار ومالك المصدر ونافذة الملاحظة والشريحة والطريقة والقيود والتفويض.
+4. استخدم حصراً الحالات `met` و`not_met` و`not_measured` و`blocked` أو `not_applicable` المسموح بها. تتطلب `not_applicable` قاعدة Profile/خط أساس ومبرراً/موافقة موثقين عند اللزوم.
+5. قيّم كفاية الأدلة: غياب دليل إلزامي يمنع التوصية الإيجابية؛ والأدلة المتناقضة أو القديمة أو الخارجة عن النطاق أو غير المتحقق منها أو غير القابلة للإسناد لا تثبت `met`. تبقى قياسات النتائج المستقبلية `not_measured` مع مالك/تاريخ استحقاق؛ ولا تشترط نتائج ما بعد الإطلاق قبل الإصدار عندما يحدد المعيار المعتمد صراحةً نافذة قياس لاحقة.
+6. أعد `BusinessAcceptanceRecord@1.0.0` متضمناً التقييمات والفجوات الإلزامية والتوصية وحالة القرار المنفصلة. تتطلب توصية القبول الإيجابي أن يكون كل معيار إلزامي منطبق في حالة `met` وله دليل صالح قابل للإسناد؛ ويجب أن يحدد القبول المشروط الشروط والمالكين والتواريخ.
+7. استهلك `BusinessAcceptanceDecision@1.0.0` منفصلاً ومؤلفاً من المعتمد البشري المخول، واربطه عبر `decision_ref`. تحقق من الهوية والصلاحية والنطاق ومراجعة ProductBrief الدقيقة والطابع الزمني. لا تنشئ المهارة القرار ولا تعتمده. لا يعني الصمت أو هوية مقدم الطلب أو مخرج الدور أو نجاح التسليم قبولاً.
+8. عند طلب دعم قرار إصدار، اجمع `ReleaseDecisionEvidencePackage@1.0.0` من مراجع سجل الأعمال والأدلة التي تملكها الفرق التقنية/الأمنية/التشغيلية. حدد الأدلة المفقودة والفجوات المعروفة؛ ولا تصادق على تلك المصادر.
+9. سجل مرجع/قرار جهة الإصدار الخارجي عندما يقدّم، ولا تنشئه أو تغيره. أعد تقييم الصلاحية عند تغير النطاق أو مراجعة ProductBrief أو الأدلة تغيراً جوهرياً.
 
-1. Confirm that the ProductBrief and target batch are the currently approved versions; identify scope and intended users.
-2. Map each business success criterion to evidence, source, time, cohort, limitations, and accountable evidence owner.
-3. Distinguish `met`, `not_met`, `not_measured`, and `blocked`; do not convert incomplete evidence to pass.
-4. Check user/business outcome evidence, exclusions, known limitations, operational constraints, and outstanding product risks.
-5. Summarize the business decision options and consequences; obtain decision from the named authorized approver.
-6. Record business acceptance as requested/accepted/rejected/blocked with attribution. Keep release authorization separate and refer it to the authorized release owner.
-7. Preserve the record and communicate any unmet criterion, residual risk, or follow-up action.
+## 5. عقود المخرجات
 
-## Output and evidence
+- `BusinessAcceptanceRecord@1.0.0` (`../../contracts/schemas/business-acceptance-record.schema.json`).
+- مدخل مملوك للبشر: `BusinessAcceptanceDecision@1.0.0` (`../../contracts/schemas/business-acceptance-decision.schema.json`)؛ لا تنتجه هذه المهارة مطلقاً.
+- `ReleaseDecisionEvidencePackage@1.0.0` (`../../contracts/schemas/release-decision-evidence-package.schema.json`).
+- الأدلة مرجعية في الأساس؛ وتبقى سجلات المصدر الخام لدى الأدوار/الأنظمة المالكة.
 
-- **Role-local working artifact:** `BusinessAcceptanceRecord@1.0.0`, using `templates/business-acceptance-record.md`.
-- **Evidence:** ProductBrief/batch versions, acceptance criterion mapping, result and source, evidence owner, limitations, approval decision, approver, and timestamp.
-- The record is not a QG verdict, test report, security approval, or deployment authorization.
+## 6. قواعد الحالات والفشل
 
-## Quality checks
+حالات القرار التجاري هي `requested` و`accepted` و`accepted_with_conditions` و`rejected` و`blocked` و`superseded`. قد تشمل حالات قرار الإصدار الخارجي `requested` و`approved` و`approved_with_conditions` و`rejected` و`deferred` و`blocked` و`revoked` و`superseded`، لكنها تُستهلك كمراجع خارجية فقط. احجب العملية عند غياب الصلاحية أو دليل إلزامي أو وجود تعارض جوهري أو قدم النطاق أو طلب التصديق على عمل دور آخر.
 
-- Criteria are copied from approved product intent or an explicitly approved change.
-- Every result links to evidence; unknown or unverified items remain visible.
-- Business acceptance, technical verification, operational readiness, and release authorization remain distinct.
-- Only the authorized human can approve business acceptance or release signoff.
+## 7. تحميل المراجع والصلاحيات والتسليم
 
-## Failure and referral
+اتبع `references/reference-loading.md`. حمّل مراجعة ProductBrief/control الدقيقة ولقطة المعايير وأدلة الأعمال ذات الصلة فقط، وملخصات التقنية/الأمن/التشغيل اللازمة لتجميع الحزمة. أحل التحقق التقني إلى مالكي الجودة/الهندسة، والأمن إلى مالكه، والجاهزية التشغيلية إلى المنصة/التشغيل، وقرار QG إلى سلطة الجودة المستقلة، وتصريح الإصدار إلى جهة الإصدار المحددة.
 
-Block if no authorized approver exists, evidence is missing or contradictory, scope/version differs, or the requester asks this skill to attest to another role's work. Route evidence gaps to their owners and release decisions to the authorized human.
+## 8. التقييم والقيود
 
-## References and checks
+استخدم الحالات الإيجابية والسلبية الخاصة بالمهارة. صلاحية المخطط لا تكفي لإثبات صلاحية القرار أو الأدلة. لا تثبت هذه الحزمة Draft تكاملات أدلة حية أو سير موافقات بشرية أو أداء سلوكياً أو جاهزية إصدار.
 
-- `references/business-acceptance-guide.md`
-- `templates/business-acceptance-record.md`
-- `../../contracts/handoffs.md`
-- Package tests: `../../tests/acceptance-tests.md`, `../../tests/evaluation-rubric.md`
+## 10. ضوابط التشغيل المعيارية وفق SKL-STD-001
+
+### هوية المهارة
+
+تظل هوية المهارة ومعرّفها وإصدارها وحالتها كما هي في `VERSION` و`CHANGELOG.md` وفهرس الدور. لا يغير التعريب المعرّف أو إصدار العقد أو الصلاحيات.
+
+### متى تستخدم / متى لا تستخدم
+
+استخدم المهارة فقط للغرض وشروط دورة الحياة المحددة أعلاه. خارج تلك الشروط، أحِل العمل إلى المهارة/الدور المالك؛ ولا توسّعها لإنتاج مخرج تابع لدور مجاور.
+
+### المسؤولية الأساسية والنطاق والأهداف غير المقصودة
+
+تعد المسؤولية والمخرجات المملوكة والاستثناءات وحدود الكاتب الوحيد أعلاه قواعد ملزمة لهذه المهارة. لا يوسّع النمط الثانوي الصلاحيات، ولا ينطبق إلا على المخرج الاستشاري/التوصية/المواصفة المحدد صراحةً.
+
+### ملفات السياق المدعومة
+
+حل ملفات السياق من السجل المعتمد، ولا تطبق إلا الملفات المتوافقة مع دورة حياة `ProjectContext`. غياب ملف مناسب أو وجود تعارض غير محسوم يمنع القرار المتأثر؛ ولا تستنتج الدعم من اسم الملف.
+
+### المدخلات
+
+المدخلات الإلزامية والشروط المسبقة محددة في قسم قابلية التطبيق. لا تستخدم المدخلات الاختيارية إلا بعد معرفة مصدرها وإصدارها ونطاقها وصلاحية استخدامها. غياب السلطة أو السياق الإلزامي يحجب العملية ولا يعوضه الاستنتاج.
+
+### مصدر الحقيقة للقواعد والقرارات
+
+استخدم `rules-catalog.yaml` لقواعد المهارة، و`../../policies/rules-catalog.md` لقيود الدور، و`../../ROLE.yaml` للصلاحيات، ومخطط العقد المعلن تحديداً لشكل الحمولة. لا يجوز لأي مطالبة أو مصدر أدلة تجاوز هذه المصادر.
+
+### سياسة تحميل المراجع
+
+`references/reference-loading.md` هي سياسة التحميل المرجعية. اقرأ الحد الأدنى من المراجع اللازمة للقرار الحالي وسجل الإصدارات/المراجعات الفعلية للمصادر.
+
+### سياسة الأدوات والصلاحيات
+
+طبّق `../../policies/permissions-and-tools.md`: المستوى T0 للقراءة المصرح بها، وT1 لكتابة المستندات ضمن النطاق، وT2 للتحقق والتحليل غير المدمر، وT3 يمنع الأثر الخارجي/الإنتاجي/المدمر المباشر. نطاق كتابة حزمة العمل في `ROLE.yaml` هو المرجع. لا تستخدم بيانات اعتماد لتجاوز حدود الوصول.
+
+### حل الملفات التعريفية
+
+احسم دورة حياة `ProjectContext` ومعرّفات/إصدارات Profile أولاً. حمّل فقط قابلية التطبيق المطابقة. طبق القيد الأكثر تشدداً، ولا تجمع ملفات متعارضة بالتخمين. سجل المصدر والنطاق والقيود وتسوية التعارض والجهة الحاسمة والوقت. إذا لم يوجد Profile مطابق أو ظل التعارض قائماً، فاحجب العملية.
+
+### سياسة التغيير والاسترداد
+
+لا تستبدل خط أساس معتمداً. استخدم مراجع أصول/مراجعات غير قابلة للتغيير وسبب تغيير صريحاً ومرجع قرار بشري. عند قدم المدخل أو فشل التحقق أو الكتابة الجزئية أو رفض الجهة اللاحقة، حافظ على المصدر والأدلة المولدة، وأوقف الانتقالات التابعة، وحدد مالك الاسترداد، ولا تعد المحاولة إلا بعد خط أساس/قرار صالح جديد. لا تعِد تلقائياً أثراً جانبياً خارجياً.
+
+### قواعد الأدلة والتحقق
+
+افصل حقيقة المصدر والتفسير والافتراض والتوصية والتنفيذ والتحقق والقرار. سجل المالك والمصدر/الإصدار والنطاق والوقت/الشريحة والقيود. صحة المخطط شرط لازم لكنها غير كافية؛ شغّل المدقق الدلالي المنطبق واحتفظ بالنتيجة. المجهول لا يعني النجاح.
+
+### عقود المخرجات وتنسيقها
+
+معرّفات المخرجات وإصداراتها ومسارات مخططاتها مدرجة في `../../contracts/produces.yaml` ومدخل فهرس المهارة. أصدر JSON صالحاً يطابق المخطط المشار إليه، مع مراجع الأدلة/القرارات المرتبطة. لا تخترع حقولاً خارج قيود `additionalProperties` ولا تنشر حمولة محلية للدور بوصفها عقداً مشتركاً.
+
+### التحقق والإكمال
+
+شغّل تحقق JSON Schema والاختبارات الدلالية للمهارة وفحوص المراجع المتبادلة المطلوبة وفحوص التسليم قبل إعلان جاهزية الأصل. يعني الإكمال أن المخرج المحدد أُعد فقط؛ ولا يعني موافقة مستقلة أو حكم جودة أو إصداراً أو نشراً.
+
+### الملكية والتسليم
+
+اتبع `../../policies/ownership-boundaries.md` و`../../contracts/handoffs.md`. انقل المراجع والإصدار/المراجعة والملف التعريفي والمصدر ونتيجة التحقق والأسئلة المفتوحة والمالك؛ ولا ينقل التسليم ملكية الأصل.
+
+### التقييم والمعايرة
+
+استخدم حالات القبول والحالات السلبية وخطة التقييم ومقياس تقييم الدور. لا تدّعِ درجة سلوكية قبل أن ينفذ Adapter موثوق حالات ممثلة ومثبتة، ويُحكم المراجعون المستقلون على الأدلة.
+
+### الإشارات التشغيلية
+
+عند الاستدعاء عبر Runtime/Adapter، سجل معرّف المهارة/إصدارها ومعرّف Profile/إصداره ومعرّفات عقود الإدخال/الإخراج ومعرّف الأصل/مراجعته ومالك القرار ومراجع الأدلة ونتيجة التحقق وطوابع البدء/الانتهاء والحالة وإعادات المحاولة ورمز الحجب. لا تسجل حمولات مصادر حساسة أو بيانات اعتماد. لا توفر حزمة المهارة وحدها قياس Runtime.
+
+### القيود
+
+تحتوي الحزمة على عقود وفحوص دلالية ومواصفات اختبارات؛ لكنها لا تتضمن موصلات حية لأنظمة المصدر أو Adapter موثوقاً للمهارات أو معتمدين بشريين مستقلين أو شهادة تقنية أو تدفق إصدار تشغيلي. تظل القدرة Draft / غير مقيمة سلوكياً حتى إثبات ذلك.

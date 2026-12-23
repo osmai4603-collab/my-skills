@@ -32,7 +32,7 @@ authority_and_permissions:
 interaction_modes:
   - target_role: "requirements-analyst"
     mode: "X-as-a-Service"
-    contract: "ProductBrief@1.0.0"
+    contract: "software-construction.ProductBrief@1.0.0"
   - target_role: "solution-architect"
     mode: "X-as-a-Service"
     contract: "DomainArchitectureArtifact@1.0.0"

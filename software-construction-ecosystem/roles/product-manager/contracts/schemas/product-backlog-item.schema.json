@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:product-manager:productbacklogitem:1.0.0",
+  "title": "ProductBacklogItem v1.0.0",
+  "description": "Independent Product Backlog item; selection does not imply delivery start or creation of an engineering ticket.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "item_id",
+    "project_id",
+    "item_type",
+    "title",
+    "description",
+    "status",
+    "source_refs",
+    "owner",
+    "created_at"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "ProductBacklogItem"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "item_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "item_type": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "user_problem",
+        "unmet_need",
+        "business_opportunity",
+        "ux_improvement",
+        "feature_request",
+        "hypothesis",
+        "experiment",
+        "technical_referral"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "captured",
+        "triaged",
+        "under_discovery",
+        "candidate",
+        "selected",
+        "deferred",
+        "rejected",
+        "merged",
+        "superseded",
+        "closed"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable, attributable reference to a source artifact or controlled evidence."
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "hypothesis_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable unique identifier."
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "selected_batch_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Stable unique identifier."
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "merged_into": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "supersedes": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable unique identifier."
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    },
+    "decision_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_due_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "product_brief_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable, attributable reference to a source artifact or controlled evidence."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "selected"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "selected_batch_refs",
+          "decision_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "merged"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "merged_into"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "deferred",
+              "rejected",
+              "closed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "decision_ref",
+          "decision_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "superseded"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "supersedes",
+          "decision_reason"
+        ]
+      }
+    }
+  ]
+}

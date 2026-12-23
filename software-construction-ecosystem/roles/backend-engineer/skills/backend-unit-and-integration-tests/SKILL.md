@@ -1,39 +1,39 @@
 ---
 name: backend-unit-and-integration-tests
-description: "Use when: backend unit and integration tests within Backend Engineer's authorized ownership and approved upstream contracts."
+description: "تُستخدم عند: إنشاء اختبارات الوحدة والتكامل الخاصة بالواجهة الخلفية ضمن نطاق ملكية مهندس الواجهة الخلفية والعقود السابقة المعتمدة."
 ---
 
-# Backend Unit and Integration Tests
+# اختبارات الوحدة والتكامل للواجهة الخلفية
 
-## Identity
-- Skill ID: `software-construction.skill.backend-unit-and-integration-tests` · Version: `1.0.0` · Status: `Draft — NOT ASSESSED`
-- Role: `software-construction.role.backend-engineer` · Archetype: `Construction / Implementation`
-- Standard: `SKL-STD-001 v1.2.0`; `ROLE-PACKAGE-STANDARD-v1.0.0`
+## الهوية
+- Skill ID: `software-construction.skill.backend-unit-and-integration-tests` · الإصدار: `1.0.0` · الحالة: `Draft — NOT ASSESSED`
+- الدور: `software-construction.role.backend-engineer` · النمط: `Construction / Implementation`
+- المعيار: `SKL-STD-001 v1.2.0`؛ `ROLE-PACKAGE-STANDARD-v1.0.0`
 
-## Applicability
-Use only for a bounded task with authorized scope, resolved context profiles, and upstream artifacts identified by ID/version/status.
+## قابلية التطبيق
+لا تستخدم المهارة إلا لمهمة محددة النطاق ومصرح بها، مع حسم ملفات السياق التعريفية وتحديد الأصول السابقة باستخدام المعرّف/الإصدار/الحالة.
 
-## Non-goals
-Do not change requirements, domain/data/architecture/API/UX decisions owned upstream; do not infer missing authority, approval, profile support, or successful verification. Do not perform production actions or issue QG verdicts.
+## الأهداف غير المقصودة
+لا تغيّر المتطلبات أو قرارات المجال/البيانات/المعمارية/API/UX التي يملكها أصحاب المخرجات السابقة؛ ولا تستنتج صلاحية أو موافقة أو دعماً لملف تعريفي أو نجاح تحقق مفقود. لا تنفذ إجراءات إنتاجية ولا تصدر أحكام QG.
 
-## Responsibility and inputs
-**Owned output:** `BackendTestEvidence@1.0.0`. Owns backend-local tests/evidence; Quality Engineering owns strategy, QG-3 owns evaluation.
+## المسؤولية والمدخلات
+**المخرج المملوك:** `BackendTestEvidence@1.0.0`. تملك المهارة الاختبارات والأدلة المحلية للواجهة الخلفية؛ وتتولى هندسة الجودة الاستراتيجية، وتتولى QG-3 التقييم.
 
-**Consumes:** BackendServiceImplementation@1.0.0; BackendPersistenceImplementation@1.0.0; BackendAsyncImplementation@1.0.0; APIContractArtifact@1.0.0. Reject malformed or incompatible artifacts; missing authority/evidence/profile means `blocked`.
+**المدخلات المستهلكة:** `BackendServiceImplementation@1.0.0` و`BackendPersistenceImplementation@1.0.0` و`BackendAsyncImplementation@1.0.0` و`APIContractArtifact@1.0.0`. ارفض الأصول المشوهة أو غير المتوافقة؛ ويعني غياب التفويض أو الدليل أو الملف التعريفي أن الحالة `blocked`.
 
-## Procedure
-1. Establish baseline, ownership, input versions, applicable profile, and path authorization.
-2. Select unit/repository/handler boundaries; use deterministic synthetic fixtures; cover contract cases, invariants, transaction failures, authorization and async errors; record command, profile, versions, results and exclusions; route cross-component flows to Integration/QE.
-3. Make the smallest reversible change in the declared role scope; preserve unrelated work and trace decisions.
-4. Run bounded checks against input/output contracts and capture actual outcomes.
-5. Record result, limitations, status, and handoff to the appropriate owner.
+## الإجراء
+1. أنشئ خط الأساس، وحدد الملكية وإصدارات المدخلات والملف التعريفي المنطبق وتفويض مسار الكتابة.
+2. اختر حدود اختبارات الوحدة والمستودعات والمعالجات؛ واستخدم fixtures اصطناعية حتمية؛ وغطِّ حالات العقود وثوابت المجال وإخفاقات المعاملات والتفويض وأخطاء المعالجة غير المتزامنة. سجل الأمر والملف التعريفي والإصدارات والنتائج والاستثناءات؛ وأحل تدفقات المكونات المتعددة إلى التكامل/هندسة الجودة.
+3. نفّذ أصغر تغيير قابل للعكس ضمن نطاق الدور المعلن؛ وحافظ على العمل غير المرتبط وتتبع القرارات.
+4. شغّل فحوصاً محددة النطاق مقابل عقود الإدخال/الإخراج، وسجّل النتائج الفعلية.
+5. سجّل النتيجة والقيود والحالة والتسليم إلى المالك المناسب.
 
-## Acceptance and evidence
-- Repeatable tests do not access live systems; failures/exclusions are preserved; test passes are evidence, not verdicts.
-- Record input/version provenance, scope, profile resolution, observed checks, limitations, and handoff state.
-- Separate `Designed`, `Implemented`, `Tested`, and `Verified`; this skill cannot issue a QG verdict.
+## القبول والأدلة
+- تكون الاختبارات قابلة للتكرار ولا تتصل بأنظمة حية؛ وتُحفظ الإخفاقات والاستثناءات؛ واجتياز الاختبار دليل وليس حكماً. سجل مصدر المدخلات وإصداراتها والنطاق وحل الملف التعريفي والفحوص المرصودة والقيود وحالة التسليم.
+- سجل مصدر المدخلات وإصداراتها والنطاق وحل الملف التعريفي والفحوص المرصودة والقيود وحالة التسليم.
+- افصل بين `Designed` و`Implemented` و`Tested` و`Verified`؛ ولا تملك هذه المهارة صلاحية إصدار حكم QG.
 
-## Recovery and resources
-Stop on ownership conflict, missing contract, unauthorized path, unsafe side effect, or absent approval. Preserve last known-good state and evidence; resume only after owner resolution.
-- [Implementation guidance](references/implementation-guidance.md)
-- [Work-product template](templates/work-product-template.yaml)
+## الاسترداد والموارد
+توقف عند تعارض الملكية أو غياب العقد أو عدم التصريح بالمسار أو وجود أثر جانبي غير آمن أو غياب الموافقة. حافظ على آخر حالة سليمة معروفة وأدلتها؛ ولا تستأنف إلا بعد حسم المالك.
+- [إرشادات التنفيذ](references/implementation-guidance.md)
+- [قالب مخرج العمل](templates/work-product-template.yaml)

@@ -1,0 +1,32 @@
+{
+  "contract_id": "ProductBriefControlRecord",
+  "contract_version": "1.0.0",
+  "control_id": "PBCR-001",
+  "project_id": "CASHFLOW-ERP",
+  "brief_id": "PB-SALES-001",
+  "brief_contract_version": "1.0.0",
+  "artifact_revision": 1,
+  "artifact_version": "1.0.0+rev.1",
+  "lifecycle_state": "draft",
+  "change_reason": "Initial ProductBrief control metadata.",
+  "primary_owner": "product-manager",
+  "source_refs": [
+    "SRC-WORKSHOP-SALES-2026-12-20"
+  ],
+  "hypothesis_measurements": [
+    {
+      "hypothesis_id": "VH-SALES-001",
+      "metric_definition": "Median elapsed time between valid invoice submission and business approval.",
+      "baseline_value": "4.0 days",
+      "target_value": "2.8 days",
+      "unit": "days",
+      "cohort": "pilot sales operations teams",
+      "time_horizon": "4-week pilot",
+      "decision_threshold": "At least 30% reduction without increased invalid approvals.",
+      "measurement_method": "Compare event telemetry for matched pre/post cohorts.",
+      "evidence_source_ref": "analytics://invoice-approval/events",
+      "measurement_owner": "product-analytics"
+    }
+  ],
+  "created_at": "2026-12-23T09:00:00Z"
+}
