@@ -1,0 +1,1312 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-brownfield-refactoring-and-strangler-patterns-001",
+  "skill_id": "software-construction.skill.brownfield-refactoring-and-strangler-patterns",
+  "skill_name": "brownfield-refactoring-and-strangler-patterns",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Transformation / Migration",
+  "standard_archetype_candidate": "Transformation / Migration",
+  "archetype_alignment": "MATCH",
+  "identity_source": "roles/*/skills/_index.yaml",
+  "index_path": "roles/migration-evolution-engineer/skills/_index.yaml",
+  "identity_consistency": "MATCH",
+  "skill_file": "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+  "skill_sha256": "2457ba511636a39f23b7de244d00a61c594731068f4c935828223cd68043ebc4",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/ROLE.yaml",
+        "roles/migration-evolution-engineer/policies/ownership-boundaries.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/ROLE.yaml",
+        "roles/migration-evolution-engineer/policies/ownership-boundaries.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/migration-evolution-engineer/ROLE.yaml",
+        "roles/migration-evolution-engineer/contracts/consumes.yaml",
+        "roles/migration-evolution-engineer/contracts/handoffs.md",
+        "roles/migration-evolution-engineer/contracts/produces.yaml",
+        "roles/migration-evolution-engineer/contracts/schemas/backfillReconciliationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/brownfieldEvolutionCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/cutoverCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/migrationMappingRegister-schema.json",
+        "roles/migration-evolution-engineer/policies/ownership-boundaries.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/migration-evolution-engineer/contracts/consumes.yaml",
+        "roles/migration-evolution-engineer/contracts/handoffs.md",
+        "roles/migration-evolution-engineer/contracts/produces.yaml",
+        "roles/migration-evolution-engineer/contracts/schemas/backfillReconciliationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/brownfieldEvolutionCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/cutoverCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/migrationMappingRegister-schema.json",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/CHANGELOG.md",
+        "roles/migration-evolution-engineer/methods/sop-blocker-escalation.md",
+        "roles/migration-evolution-engineer/methods/sop-brownfield.md",
+        "roles/migration-evolution-engineer/methods/sop-feature-evolution.md",
+        "roles/migration-evolution-engineer/methods/sop-greenfield.md",
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/ROLE.yaml",
+        "roles/migration-evolution-engineer/contracts/handoffs.md",
+        "roles/migration-evolution-engineer/policies/ownership-boundaries.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/migration-evolution-engineer/policies/rules-catalog.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/references/implementation-guidance.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/migration-evolution-engineer/policies/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/references/implementation-guidance.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/migration-evolution-engineer/CHANGELOG.md",
+        "roles/migration-evolution-engineer/methods/sop-blocker-escalation.md",
+        "roles/migration-evolution-engineer/methods/sop-brownfield.md",
+        "roles/migration-evolution-engineer/methods/sop-feature-evolution.md",
+        "roles/migration-evolution-engineer/methods/sop-greenfield.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/references/implementation-guidance.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/methods/sop-blocker-escalation.md",
+        "roles/migration-evolution-engineer/methods/sop-brownfield.md",
+        "roles/migration-evolution-engineer/methods/sop-feature-evolution.md",
+        "roles/migration-evolution-engineer/methods/sop-greenfield.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/policies/permissions-and-tools.md",
+        "roles/migration-evolution-engineer/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/migration-evolution-engineer/contracts/consumes.yaml",
+        "roles/migration-evolution-engineer/contracts/handoffs.md",
+        "roles/migration-evolution-engineer/contracts/produces.yaml",
+        "roles/migration-evolution-engineer/contracts/schemas/backfillReconciliationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/brownfieldEvolutionCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/cutoverCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/migrationMappingRegister-schema.json",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/README.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/migration-evolution-engineer/contracts/consumes.yaml",
+        "roles/migration-evolution-engineer/contracts/handoffs.md",
+        "roles/migration-evolution-engineer/contracts/produces.yaml",
+        "roles/migration-evolution-engineer/contracts/schemas/backfillReconciliationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/brownfieldEvolutionCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/cutoverCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/migrationMappingRegister-schema.json",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/migration-evolution-engineer/contracts/consumes.yaml",
+        "roles/migration-evolution-engineer/contracts/handoffs.md",
+        "roles/migration-evolution-engineer/contracts/produces.yaml",
+        "roles/migration-evolution-engineer/contracts/schemas/backfillReconciliationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/brownfieldEvolutionCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/cutoverCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/migrationMappingRegister-schema.json",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/migration-evolution-engineer/CHANGELOG.md",
+        "roles/migration-evolution-engineer/contracts/consumes.yaml",
+        "roles/migration-evolution-engineer/contracts/handoffs.md",
+        "roles/migration-evolution-engineer/contracts/produces.yaml",
+        "roles/migration-evolution-engineer/contracts/schemas/backfillReconciliationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/brownfieldEvolutionCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/cutoverCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/migrationMappingRegister-schema.json",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/CHANGELOG.md",
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/CHANGELOG.md",
+        "roles/migration-evolution-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/migration-evolution-engineer/ROLE.yaml",
+        "roles/migration-evolution-engineer/policies/ownership-boundaries.md",
+        "roles/migration-evolution-engineer/policies/threat-appendix.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/migration-evolution-engineer/ROLE.yaml",
+        "roles/migration-evolution-engineer/policies/ownership-boundaries.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/migration-evolution-engineer/ROLE.yaml",
+        "roles/migration-evolution-engineer/contracts/consumes.yaml",
+        "roles/migration-evolution-engineer/contracts/handoffs.md",
+        "roles/migration-evolution-engineer/contracts/produces.yaml",
+        "roles/migration-evolution-engineer/contracts/schemas/backfillReconciliationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/brownfieldEvolutionCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/cutoverCoordinationPlan-schema.json",
+        "roles/migration-evolution-engineer/contracts/schemas/migrationMappingRegister-schema.json",
+        "roles/migration-evolution-engineer/policies/ownership-boundaries.md",
+        "roles/migration-evolution-engineer/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/CHANGELOG.md",
+        "roles/migration-evolution-engineer/policies/permissions-and-tools.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md",
+        "roles/migration-evolution-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/migration-evolution-engineer/CHANGELOG.md",
+        "roles/migration-evolution-engineer/policies/rules-catalog.md",
+        "roles/migration-evolution-engineer/policies/threat-appendix.md",
+        "roles/migration-evolution-engineer/profiles/supported-profiles.yaml",
+        "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+        "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/references/implementation-guidance.md",
+        "roles/migration-evolution-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/CHANGELOG.md",
+      "sha256": "05184bc855b43fb58e510bbba35b201be3a576951498cdb5775bcb9c80d348c2",
+      "size_bytes": 333,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/README.md",
+      "sha256": "5b57295c0ad80f0da85a83f5895fb0a832c0641caffcb348af6b600c6033edf6",
+      "size_bytes": 1265,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/ROLE.yaml",
+      "sha256": "86347481b2676a82daa9bc5f704ca5e6ba0c70a14305e88b86ad661e468bac77",
+      "size_bytes": 2042,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/contracts/consumes.yaml",
+      "sha256": "259f8437f08f005c5b05070b9580d92eba600bdbc61034f860442cb89be2a637",
+      "size_bytes": 11625,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/contracts/handoffs.md",
+      "sha256": "b50f9ef3752c855f52675790bbc010ca0df2c3de8e40e8ee0e17a12897c8f73a",
+      "size_bytes": 1136,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/contracts/produces.yaml",
+      "sha256": "66908ddcbc6892c6e66e89f900f4c0555faaabb1cac70785afc2ac72c22d21c3",
+      "size_bytes": 2201,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/contracts/schemas/backfillReconciliationPlan-schema.json",
+      "sha256": "cc44d96e148f2cb4d4f9f5f4f556f8a0fa5837054a3833f918f4988ca50ebde6",
+      "size_bytes": 1179,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/contracts/schemas/brownfieldEvolutionCoordinationPlan-schema.json",
+      "sha256": "e340779de22d83273ef4576b4a964e3ee1d1759f8d86dce944779c1f36345cc5",
+      "size_bytes": 1206,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/contracts/schemas/cutoverCoordinationPlan-schema.json",
+      "sha256": "30d0c61e5168c42e9ac5b503d8573beed27c974fe6d3fcf1220a6eb8ccb0d882",
+      "size_bytes": 1170,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/contracts/schemas/migrationMappingRegister-schema.json",
+      "sha256": "2fc29d5fc26315f36f8129fbf642308d801d3f85b2296a3b1bca9cd6201294e8",
+      "size_bytes": 1173,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/methods/sop-blocker-escalation.md",
+      "sha256": "21ab61eaf6bdced18278e4c42bc37e76fcb0e6b71dbde77c6bfa62cc5b9756a5",
+      "size_bytes": 1525,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/methods/sop-brownfield.md",
+      "sha256": "9465a578dd23f37294e528b46b876ae04fa0e871af51db8f657ea6e29877aacd",
+      "size_bytes": 1818,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/methods/sop-feature-evolution.md",
+      "sha256": "f722209effba49f4c4420d04e0e125e9b27998cc8bd341579d66263ecf9c571b",
+      "size_bytes": 1669,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/methods/sop-greenfield.md",
+      "sha256": "d9f953f5536c0a3ea4581aac4337812c520b0aa79d8906219f1f6d04c1ce9cbf",
+      "size_bytes": 1779,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/policies/ownership-boundaries.md",
+      "sha256": "07d8cb5034425461006dcf5ae31641db9157826474258015862f395570676464",
+      "size_bytes": 1847,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/policies/permissions-and-tools.md",
+      "sha256": "49bca3d8e41c23eaca1ec9888bb6c543adc8bd9256c10863b8abb78e5f115912",
+      "size_bytes": 1119,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/policies/rules-catalog.md",
+      "sha256": "ec75bbf1df24c66e5a2723bc0dcaa2ead014c5944ba705aec0c914298fa16bee",
+      "size_bytes": 1839,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/policies/threat-appendix.md",
+      "sha256": "d09fa0ba0f54a7ec5321d6fab28ce166374f600328ad2d436b0f5f53519700f0",
+      "size_bytes": 1214,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/profiles/supported-profiles.yaml",
+      "sha256": "8da883e46dada3d329ed23909971f4b5fb6729d3687e00e4d029425487c047c1",
+      "size_bytes": 1002,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/_index.yaml",
+      "sha256": "3339cee0991869e484b4daef1374d9ae8dda409a6a7f976169df726dbe707b88",
+      "size_bytes": 1844,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/SKILL.md",
+      "sha256": "2457ba511636a39f23b7de244d00a61c594731068f4c935828223cd68043ebc4",
+      "size_bytes": 4230,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/references/implementation-guidance.md",
+      "sha256": "6e3ef4c682ad67da2388102073eae5fd583b4c57f70c54b862203a9018b39de4",
+      "size_bytes": 1361,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/brownfield-refactoring-and-strangler-patterns/templates/work-product-template.yaml",
+      "sha256": "a1718f3938171b82ac47241f2778ea04301bace6b0fc4921bdac88489db29dc1",
+      "size_bytes": 927,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/SKILL.md",
+      "sha256": "f8a5f11a37c4727193eef94916f1e50e8cea17cae37efffe9e5bd72ed8e3883d",
+      "size_bytes": 4171,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/references/implementation-guidance.md",
+      "sha256": "b6a17f68580223bac8207be09a981f30245e9c1afd061bff55d44ca8487fbed0",
+      "size_bytes": 1319,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/cutover-and-rollback-runbooks/templates/work-product-template.yaml",
+      "sha256": "a454baf2f35e7c37ec0072a3224b9033ce31b45fd47ef9a1969c4acb306978ba",
+      "size_bytes": 909,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/SKILL.md",
+      "sha256": "c245c52f91877f1af507f98072f8a3c5306398c5bb5ff85894f06688a9756e72",
+      "size_bytes": 4242,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/references/implementation-guidance.md",
+      "sha256": "b41842898cb594bd024c61412e9a74dcb05dfb6f4baa1aa516447589c7672ff1",
+      "size_bytes": 1396,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/data-backfill-and-reconciliation/templates/work-product-template.yaml",
+      "sha256": "9617d5abd9373321ababef9efa639c6930011b3521ac35d296bd3f22ed5be509",
+      "size_bytes": 920,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/SKILL.md",
+      "sha256": "03434243e796417ef4453d8e71a39f90552d205c19bc911b2723310002526a44",
+      "size_bytes": 4194,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/references/implementation-guidance.md",
+      "sha256": "fd111ed1458591e49769426fa438e0f7090c16778ffaaf5a3ccbc7616e4c2a0e",
+      "size_bytes": 1360,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/skills/legacy-to-target-mapping/templates/work-product-template.yaml",
+      "sha256": "70fc77886e97cfa92293c2e7c7b31b1a9f9f7e83ca6006e83d65f5dc8b76ba9e",
+      "size_bytes": 899,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/tests/acceptance-tests.md",
+      "sha256": "25c7eec79735dc4e2f413168f08b1a4add02a259672ebc14eb974dd470b3dcbe",
+      "size_bytes": 1571,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/tests/evaluation-rubric.md",
+      "sha256": "5b1d0229755e0f198698e567892b97737366b13f412d193c6e89647e80b4e023",
+      "size_bytes": 1220,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/migration-evolution-engineer/tests/handoff-contract-tests.md",
+      "sha256": "e0ef6a5a2932e6126790b32ed98181fb9f1e6bc365458fbe6c558e8b22b60dce",
+      "size_bytes": 1042,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.585612+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

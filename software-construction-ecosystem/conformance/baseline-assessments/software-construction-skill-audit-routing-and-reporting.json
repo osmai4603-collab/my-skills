@@ -1,0 +1,1341 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-audit-routing-and-reporting-001",
+  "skill_id": "software-construction.skill.audit-routing-and-reporting",
+  "skill_name": "audit-routing-and-reporting",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Orchestration / Workflow",
+  "standard_archetype_candidate": "Orchestration / Workflow",
+  "archetype_alignment": "MATCH",
+  "identity_source": "roles/*/skills/_index.yaml",
+  "index_path": "roles/delivery-orchestrator/skills/_index.yaml",
+  "identity_consistency": "MATCH",
+  "skill_file": "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+  "skill_sha256": "f23fd2ada6b16aff56cb5a7b7854826d52dd05f8df87577d33ae88f198a6c751",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/README.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/SKILL.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/templates/coordination-scope-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/ROLE.yaml",
+        "roles/delivery-orchestrator/policies/ownership-boundaries.md",
+        "roles/delivery-orchestrator/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/ROLE.yaml",
+        "roles/delivery-orchestrator/policies/ownership-boundaries.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/delivery-orchestrator/ROLE.yaml",
+        "roles/delivery-orchestrator/contracts/consumes.yaml",
+        "roles/delivery-orchestrator/contracts/handoffs.md",
+        "roles/delivery-orchestrator/contracts/produces.yaml",
+        "roles/delivery-orchestrator/policies/ownership-boundaries.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/delivery-orchestrator/contracts/consumes.yaml",
+        "roles/delivery-orchestrator/contracts/handoffs.md",
+        "roles/delivery-orchestrator/contracts/produces.yaml",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/methods/sop-blocker-escalation.md",
+        "roles/delivery-orchestrator/methods/sop-brownfield.md",
+        "roles/delivery-orchestrator/methods/sop-feature-evolution.md",
+        "roles/delivery-orchestrator/methods/sop-greenfield.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/ROLE.yaml",
+        "roles/delivery-orchestrator/contracts/handoffs.md",
+        "roles/delivery-orchestrator/policies/ownership-boundaries.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/profiles/supported-profiles.yaml",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/SKILL.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/templates/coordination-scope-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/policies/rules-catalog.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/policies/rules-catalog.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/policies/rules-catalog.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/policies/rules-catalog.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/methods/sop-blocker-escalation.md",
+        "roles/delivery-orchestrator/methods/sop-brownfield.md",
+        "roles/delivery-orchestrator/methods/sop-feature-evolution.md",
+        "roles/delivery-orchestrator/methods/sop-greenfield.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/methods/sop-blocker-escalation.md",
+        "roles/delivery-orchestrator/methods/sop-brownfield.md",
+        "roles/delivery-orchestrator/methods/sop-feature-evolution.md",
+        "roles/delivery-orchestrator/methods/sop-greenfield.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/policies/permissions-and-tools.md",
+        "roles/delivery-orchestrator/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/tests/acceptance-tests.md",
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/delivery-orchestrator/contracts/consumes.yaml",
+        "roles/delivery-orchestrator/contracts/handoffs.md",
+        "roles/delivery-orchestrator/contracts/produces.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/templates/coordination-scope-record.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/templates/wip-baseline-ledger.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/tests/acceptance-tests.md",
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/templates/coordination-scope-record.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/README.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/delivery-orchestrator/contracts/consumes.yaml",
+        "roles/delivery-orchestrator/contracts/handoffs.md",
+        "roles/delivery-orchestrator/contracts/produces.yaml",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/delivery-orchestrator/contracts/consumes.yaml",
+        "roles/delivery-orchestrator/contracts/handoffs.md",
+        "roles/delivery-orchestrator/contracts/produces.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/contracts/consumes.yaml",
+        "roles/delivery-orchestrator/contracts/handoffs.md",
+        "roles/delivery-orchestrator/contracts/produces.yaml",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/tests/acceptance-tests.md",
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/tests/acceptance-tests.md",
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/tests/acceptance-tests.md",
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/SKILL.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/templates/coordination-scope-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/templates/wip-baseline-ledger.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/tests/acceptance-tests.md",
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/ROLE.yaml",
+        "roles/delivery-orchestrator/policies/ownership-boundaries.md",
+        "roles/delivery-orchestrator/policies/threat-appendix.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/templates/wip-baseline-ledger.md",
+        "roles/delivery-orchestrator/tests/acceptance-tests.md",
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/delivery-orchestrator/ROLE.yaml",
+        "roles/delivery-orchestrator/policies/ownership-boundaries.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+        "roles/delivery-orchestrator/skills/intake-and-scope-framing/SKILL.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/delivery-orchestrator/ROLE.yaml",
+        "roles/delivery-orchestrator/contracts/consumes.yaml",
+        "roles/delivery-orchestrator/contracts/handoffs.md",
+        "roles/delivery-orchestrator/contracts/produces.yaml",
+        "roles/delivery-orchestrator/policies/ownership-boundaries.md",
+        "roles/delivery-orchestrator/skills/_index.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/templates/wip-baseline-ledger.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/policies/permissions-and-tools.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md",
+        "roles/delivery-orchestrator/skills/wip-and-baseline-governance/templates/wip-baseline-ledger.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/tests/acceptance-tests.md",
+        "roles/delivery-orchestrator/tests/evaluation-rubric.md",
+        "roles/delivery-orchestrator/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/delivery-orchestrator/CHANGELOG.md",
+        "roles/delivery-orchestrator/policies/rules-catalog.md",
+        "roles/delivery-orchestrator/policies/threat-appendix.md",
+        "roles/delivery-orchestrator/profiles/supported-profiles.yaml",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+        "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+        "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+        "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/CHANGELOG.md",
+      "sha256": "b64765beae95b7d246f4a90421a82769103b1682a0d85fd02c3109944c8da97f",
+      "size_bytes": 671,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/README.md",
+      "sha256": "91e18d66f3eaeee6a83d967f851fd6b14f6e1587bc7c450e64ad3a20ab7e58e2",
+      "size_bytes": 4021,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/ROLE.yaml",
+      "sha256": "5bf2e7783552b14fb554b9eb9810ecb31b2ca7108d20d24d61ae167f5fc52313",
+      "size_bytes": 3843,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/contracts/consumes.yaml",
+      "sha256": "f63c0a3480aa3ad16e03c713de009b4016720310dcc800c0889867482ae10cb3",
+      "size_bytes": 19364,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/contracts/handoffs.md",
+      "sha256": "e1fa8d8c3e02ed152a2ed176e7a02175fdd319f1dfcd7956ec84b0c261155640",
+      "size_bytes": 2291,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/contracts/produces.yaml",
+      "sha256": "01b1723d051220326d6d33a13cc6be2ad7cf8152f238dbffdb3ec315be963d2b",
+      "size_bytes": 4683,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/methods/sop-blocker-escalation.md",
+      "sha256": "54ba876c50058b05233d7e1cb128f48fa99088cc5763de093631418025eac7ad",
+      "size_bytes": 2254,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/methods/sop-brownfield.md",
+      "sha256": "d723c0b1864a2bb745aff1bc4dea4017653ee93d8fb4623ae3df7f47902aa482",
+      "size_bytes": 2813,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/methods/sop-feature-evolution.md",
+      "sha256": "4cfcb3de248f39b56ded470456ed8f577f8458b5a1a8b0cd86716b9cc639b2b3",
+      "size_bytes": 2550,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/methods/sop-greenfield.md",
+      "sha256": "e02f47884db5adf7395f8b5522c0fcae30758b2fa51926d907e4f57bd891b651",
+      "size_bytes": 2969,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/policies/ownership-boundaries.md",
+      "sha256": "850b1b66c5e879bdd745369198ae2e961af5a23250843e854426e4684af8ce3f",
+      "size_bytes": 2204,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/policies/permissions-and-tools.md",
+      "sha256": "ab61b1243ad3dfadec56649805b5ce0253c5e2aee8a6e0a82f3059a299a43115",
+      "size_bytes": 1797,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/policies/rules-catalog.md",
+      "sha256": "fecdab98ed125d99685d017dfa7be0f2be3e749823a801cf8a23662edb85d3e2",
+      "size_bytes": 4278,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/policies/threat-appendix.md",
+      "sha256": "5f27f12a253fa3ad184bd566c8375549db461aef219e0e72e9438a005795214f",
+      "size_bytes": 1937,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/profiles/supported-profiles.yaml",
+      "sha256": "96be05e833a1be4874fe9f297739ea7c5197333ebaeb89a928d36001e9468dd5",
+      "size_bytes": 5897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/_index.yaml",
+      "sha256": "2d44e284b4d4d105c7cc60d8edeb9ba7c7cb88c763147ed6ba4108a6083ef170",
+      "size_bytes": 2559,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/audit-routing-and-reporting/SKILL.md",
+      "sha256": "f23fd2ada6b16aff56cb5a7b7854826d52dd05f8df87577d33ae88f198a6c751",
+      "size_bytes": 3461,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/audit-routing-and-reporting/references/audit-routing-and-reporting-rules.md",
+      "sha256": "a18690daecfe96966694f9e04d8a384c2db2742239135b40758545bf150f65a8",
+      "size_bytes": 1721,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/audit-referral.md",
+      "sha256": "cda6e77a8d76c8241e60a39cdd00ce2ddc7101019cda345d205bc19bac9ea4c3",
+      "size_bytes": 966,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/audit-routing-and-reporting/templates/construction-completion-report.md",
+      "sha256": "f4f3298917f2a67f9bd403a3e4d73f37e2246eb5dde8d5cf48a1e2254a34dd91",
+      "size_bytes": 1258,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/SKILL.md",
+      "sha256": "ac9f885aeab6db7871055e13fe4c121577847434eefde38aa5dcaca460c008dd",
+      "size_bytes": 4298,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/references/dag-and-workpackage-rules.md",
+      "sha256": "b769eff7f35d3160b9c7376e6320073b8b161fcbf88253d3507d7f8fba945b68",
+      "size_bytes": 1800,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/dag-planning-and-workpackages/templates/workflow-plan.md",
+      "sha256": "e448fd4b99c50f967725e380efe23338aee67af6ccc2ffb97697abf86301e980",
+      "size_bytes": 1737,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/handoff-and-dependency-control/SKILL.md",
+      "sha256": "cd9ceeefd14b7eecd78ef969a614e3f41b57e606d4fb99ace22785289a9641de",
+      "size_bytes": 3437,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/handoff-and-dependency-control/references/handoff-lifecycle.md",
+      "sha256": "e9cdb18ed5e126ac1a59c36023de9c41904e20b241527631e1250ea4a84cbf82",
+      "size_bytes": 1824,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/handoff-and-dependency-control/templates/handoff-register.md",
+      "sha256": "bbd83a1d2510550692900faad90b60cb9c21c28f971696b7cc98fbc0ff4413eb",
+      "size_bytes": 1122,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/intake-and-scope-framing/SKILL.md",
+      "sha256": "574f6e7ab5f097e16aba5a196e1583cb6ff8b7d4d6a79d438b058b755c69f9da",
+      "size_bytes": 3778,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/intake-and-scope-framing/references/intake-and-scope-rules.md",
+      "sha256": "17e7e171ab24097ceefbcf6bc42c9730c6d840dd2a275b4b45de77b18d92bbbb",
+      "size_bytes": 1805,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/intake-and-scope-framing/templates/coordination-scope-record.md",
+      "sha256": "56d7dcaea2d4078430e34940f30dc28708eb0a9701c0ea5069180deb3509bbae",
+      "size_bytes": 1403,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/wip-and-baseline-governance/SKILL.md",
+      "sha256": "0eba30a539e0bb11f8e6ffac291097bc8a27df4e3397051af015b8fb684798fd",
+      "size_bytes": 3776,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/wip-and-baseline-governance/references/wip-and-baseline-controls.md",
+      "sha256": "e568b4ed13937454e74a89dcc35d3b7749ea0324026b0845eda0f02214e33f6c",
+      "size_bytes": 1393,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/skills/wip-and-baseline-governance/templates/wip-baseline-ledger.md",
+      "sha256": "51b2a82ddd9a371273c584cb0d8a9073f9431e921716642de06275e0fe8a577c",
+      "size_bytes": 1484,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/tests/acceptance-tests.md",
+      "sha256": "2ced456cac6cb23f36c0f74fda6df6d67cdd8f45b5b7a88d15546c2695c6872d",
+      "size_bytes": 3521,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/tests/evaluation-rubric.md",
+      "sha256": "69da90cb23a98ed3980beae828e9ff49f81036bd921f6824bcc04dba3a19598e",
+      "size_bytes": 3157,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/delivery-orchestrator/tests/handoff-contract-tests.md",
+      "sha256": "8464504f2605cb0f554caabfb7554e9e073ccd0ed8c046cf09a79e8ff8027e7f",
+      "size_bytes": 2728,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.535848+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

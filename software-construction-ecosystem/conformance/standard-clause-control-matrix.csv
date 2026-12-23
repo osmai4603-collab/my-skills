@@ -1,0 +1,117 @@
+﻿clause,title,heading_level,mapping_type,control_ids,normative_strengths
+2.1,ما يشمله المعيار,3,DIRECT,SCL-003,MUST
+2.2,ما لا يفرضه المعيار,3,DIRECT,SCL-013,MUST
+2.3,الأنماط التشغيلية للمهارات (Skill Archetypes),3,DIRECT,SCL-004,MUST
+2.4,قواعد اختيار النمط وفض التداخل,3,DIRECT,SCL-004,MUST
+4.1,Domain Ownership,3,DIRECT,SCL-003,MUST
+4.2,Single Primary Owner per Output or Verdict,3,DIRECT,SCL-005,MUST
+4.3,Independence with Interoperability,3,DIRECT,SCL-006,MUST
+4.4,Evidence and Grounding Before Verdict or Action,3,DIRECT,SCL-007,MUST
+4.5,Domain-Specific Intelligence,3,DIRECT,SCL-003,MUST
+4.6,Explicit Applicability and Limitations,3,DIRECT,SCL-013,MUST
+4.7,No Capability by Documentation Alone,3,DIRECT,SCL-008,MUST
+6.1,إثبات الحاجة,3,DIRECT,SCL-001,MUST
+6.2,اختبار مبرر الاستقلال,3,DIRECT,SCL-002,MUST
+6.3,مخرجات المرحلة,3,DIRECT,SCL-001;SCL-025,MUST
+7.1,تعريف المسؤولية,3,DIRECT,SCL-003,MUST
+7.2,تحليل التداخل,3,DIRECT,SCL-002;SCL-003;SCL-010,MUST
+7.3,قواعد حسم التداخل,3,DIRECT,SCL-002;SCL-005;SCL-010;SCL-030,MUST
+8.1,الغرض,3,DIRECT,SCL-011,MUST
+8.2,محتوى Profile,3,DIRECT,SCL-011;SCL-012,MUST
+8.3,قواعد التطبيق,3,DIRECT,SCL-013,MUST
+8.4,تركيب Profiles وتسوية التعارضات,3,DIRECT,SCL-014,MUST
+9.1,ضرورة مصدر الحقيقة المنظم,3,DIRECT,SCL-015,MUST
+9.2,الحقول الدنيا للقاعدة أو المعيار,3,DIRECT,SCL-016,MUST
+9.3,تصنيف طبيعة المتطلبات,3,DIRECT,SCL-017,MUST
+9.4,قابلية التتبع,3,DIRECT,SCL-015;SCL-016;SCL-018,MUST
+10.1,تصنيف ملفات المراجع,3,DIRECT,SCL-019,MUST
+10.2,سياسة Reference Loading,3,DIRECT,SCL-020,MUST
+10.3,قواعد التحميل,3,DIRECT,SCL-020,MUST
+10.4,تراتبية المصادر,3,DIRECT,SCL-019,MUST
+10.5,دورة حياة المراجع,3,DIRECT,SCL-021,MUST
+11.1,دورة التنفيذ المرجعية,3,DIRECT,SCL-022,MUST
+11.2,اختلاف التنفيذ حسب التخصص,3,DIRECT,SCL-022,MUST
+11.3,أساليب التحقق والتنفيذ,3,DIRECT,SCL-046,MUST
+11.4,ضوابط التنفيذ والأدوات,3,DIRECT,SCL-023,MUST
+12.1,الحد الأدنى للأدلة,3,DIRECT,SCL-007;SCL-024,MUST
+12.2,حالات التحقق,3,DIRECT,SCL-024,MUST
+12.3,الحقول الدنيا للمخرجات المهيكلة (Finding / Result),3,DIRECT,SCL-025,MUST
+12.4,قواعد إصدار النتائج والأحكام,3,DIRECT,SCL-007;SCL-026,MUST
+13.1,الفصل بين المفاهيم,3,INHERITED,SCL-026,MUST
+13.2,متطلبات نموذج التقييم,3,INHERITED,SCL-026,MUST
+13.3,استخدام Severity,3,INHERITED,SCL-026,MUST
+14.1,الهيكل المرجعي,3,DIRECT,SCL-027,MUST
+14.2,قواعد تنظيم الملفات,3,DIRECT,SCL-027,MUST
+16.1,المبدأ,3,DIRECT,SCL-006;SCL-029,MUST
+16.2,العقود المشتركة,3,DIRECT,SCL-029,MUST
+16.3,Referral & Handoff Lifecycle,3,DIRECT,SCL-030,MUST
+16.4,التوافق والإصدارات,3,DIRECT,SCL-031,MUST
+17.1,مستويات التحقق,3,DIRECT,SCL-032,MUST
+17.2,مجموعات سيناريوهات الاختبار,3,DIRECT,SCL-033,MUST
+17.3,الاختبار السلبي والمعايرة,3,DIRECT,SCL-033,MUST
+18.1,حالات البوابة,3,DIRECT,SCL-035,MUST
+18.2,قاعدة منع الاعتماد الشكلي,3,DIRECT,SCL-035;SCL-038,MUST
+18.3,ملف أدلة البوابة,3,DIRECT,SCL-035;SCL-040,MUST
+18.4,تكييف البوابات حسب Archetype,3,DIRECT,SCL-034,MUST
+19.1,ملفات التوثيق,3,DIRECT,SCL-036,MUST
+19.2,Semantic Versioning,3,DIRECT,SCL-031,MUST
+19.3,إدارة المصادر الخارجية,3,DIRECT,SCL-021;SCL-036,MUST
+19.4,Deprecation & Retirement,3,DIRECT,SCL-021;SCL-031;SCL-036,MUST
+25.1,النمط الأساسي والأنماط المساعدة,3,DIRECT,SCL-004;SCL-042,MUST
+25.2,قواعد الفصل بين المراحل,3,DIRECT,SCL-042,MUST
+25.3,إثبات حدود الملكية,3,DIRECT,SCL-003;SCL-005;SCL-010,MUST
+26.1,مصدر حقيقة المخرجات,3,DIRECT,SCL-005;SCL-043,MUST
+26.2,بيانات الأصل,3,DIRECT,SCL-025;SCL-043,MUST
+26.3,فصل المخرج عن دليل التحقق,3,DIRECT,SCL-043,MUST
+26.4,ملكية التعديلات,3,DIRECT,SCL-043,MUST
+28.1,خطة التنفيذ,3,DIRECT,SCL-037,MUST
+28.2,Change Scope,3,DIRECT,SCL-037,MUST
+28.3,حدود التغيير,3,DIRECT,SCL-037;SCL-044,MUST
+28.4,مستويات التفويض,3,DIRECT,SCL-023;SCL-045,MUST
+28.5,موافقة التنفيذ,3,DIRECT,SCL-023;SCL-045,MUST
+30.1,طبقات التحقق,3,DIRECT,SCL-008;SCL-032,MUST
+30.2,فصل حالة التنفيذ عن حالة التحقق,3,DIRECT,SCL-024,MUST
+30.3,شروط إعلان Verified,3,DIRECT,SCL-008,MUST
+30.4,Completion Report,3,INHERITED,SCL-046,MUST
+31.1,سلسلة التتبع,3,DIRECT,SCL-018,MUST
+31.2,سيناريوهات قبول مهارات البناء والتحويل,3,INHERITED,SCL-046,MUST
+33.1,الغرض والنطاق,3,INHERITED,SCL-023;SCL-047,MUST
+33.2,نموذج التهديد,3,INHERITED,SCL-023;SCL-047,MUST
+33.3,Least Privilege & Tool Allowlisting,3,INHERITED,SCL-023;SCL-047,MUST
+33.4,حماية البيانات والخصوصية,3,INHERITED,SCL-023;SCL-047,MUST
+33.5,التفويض والموافقات,3,DIRECT,SCL-040,MUST
+33.6,سلسلة الثقة وسلامة الحزمة,3,INHERITED,SCL-023;SCL-047,MUST
+33.7,اختبارات الأمن,3,INHERITED,SCL-023;SCL-047,MUST
+34.1,نموذج الأبعاد,3,DIRECT,SCL-011;SCL-012,MUST
+34.2,تعريف قواعد التركيب,3,DIRECT,SCL-012;SCL-014,MUST
+34.3,قواعد حل التعارض,3,DIRECT,SCL-014,MUST
+34.4,Profile Resolution Record,3,DIRECT,SCL-014,MUST
+35.1,الغرض,3,INHERITED,SCL-045;SCL-047,MUST
+35.2,الحقول الدنيا,3,INHERITED,SCL-045;SCL-047,MUST
+35.3,حالات دورة التغيير,3,INHERITED,SCL-045;SCL-047,MUST
+35.4,الاتساق وإعادة المحاولة,3,INHERITED,SCL-045;SCL-047,MUST
+35.5,العلاقة مع التراجع,3,INHERITED,SCL-045;SCL-047,MUST
+36.1,الغرض,3,INHERITED,SCL-047,MUST
+36.2,خطة التقييم,3,INHERITED,SCL-047,MUST
+36.3,مجالات قياس محتملة,3,INHERITED,SCL-047,MUST
+36.4,مجموعات الاختبار المرجعية,3,DIRECT,SCL-033,MUST
+36.5,المعايرة والقبول,3,DIRECT,SCL-041,SHOULD
+36.6,تقرير التقييم,3,INHERITED,SCL-047,MUST
+37.1,سجل المرجع,3,DIRECT,SCL-019,MUST
+37.2,المراقبة والمراجعة,3,INHERITED,SCL-021;SCL-047,MUST
+37.3,التوافق التاريخي,3,INHERITED,SCL-021;SCL-047,MUST
+37.4,التقاعد,3,INHERITED,SCL-021;SCL-047,MUST
+38.1,الاختيارية وحدود المسؤولية,3,DIRECT,SCL-006,MUST
+38.2,نموذج سير العمل,3,INHERITED,SCL-047,MUST
+38.3,إدارة التبعيات والتغييرات,3,INHERITED,SCL-047,MUST
+38.4,حالات Workflow,3,INHERITED,SCL-047,MUST
+38.5,نمطا التكامل,3,DIRECT,SCL-030,MUST
+39.1,قابلية الرصد,3,INHERITED,SCL-047,MUST
+39.2,سجلات التشغيل,3,INHERITED,SCL-047,MUST
+39.3,مؤشرات تشغيلية,3,INHERITED,SCL-047,MUST
+39.4,الاستجابة للحوادث,3,INHERITED,SCL-047,MUST
+40.1,طبيعة هذه الوثيقة,3,INHERITED,SCL-047,MUST
+40.2,مسؤولية الصيانة,3,INHERITED,SCL-047,MUST
+40.3,سياسات التكييف المحلي,3,INHERITED,SCL-047,MUST
+40.4,حالة المرجع ودورة إصداره,3,INHERITED,SCL-047,MUST
+40.5,تقييم المهارة والمطابقة,3,DIRECT,SCL-007;SCL-026,MUST

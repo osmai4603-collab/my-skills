@@ -1,0 +1,1258 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-frontend-construction-engineer-001",
+  "skill_id": "software-construction.frontend-construction-engineer",
+  "skill_name": "frontend-construction-engineer",
+  "skill_version": "0.1.0",
+  "inventory_class": "LEGACY_COMPATIBILITY",
+  "primary_archetype": "Construction / Implementation",
+  "standard_archetype_candidate": "Construction / Implementation",
+  "archetype_alignment": "MATCH",
+  "identity_source": "legacy package identifier normalized from SKILL.md / runtime registry / directory",
+  "index_path": "skills/DEPRECATION_INDEX.md",
+  "identity_consistency": "PRESENT",
+  "skill_file": "skills/frontend-construction-engineer/SKILL.md",
+  "skill_sha256": "33e02f1975ec898c87d51531c2e8a4bd4a58082ad4684b82f1053affdb240c4f",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/references/execution-workflow.md",
+        "skills/frontend-construction-engineer/references/reference-loading-lifecycle.md",
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/frontend-construction-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/frontend-construction-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/frontend-construction-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/frontend-construction-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md",
+        "skills/frontend-construction-engineer/references/context-profiles.md",
+        "skills/frontend-construction-engineer/references/execution-workflow.md",
+        "skills/frontend-construction-engineer/references/operational-signals.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md",
+        "skills/frontend-construction-engineer/references/reference-loading-lifecycle.md",
+        "skills/frontend-construction-engineer/references/rules-catalog.md",
+        "skills/frontend-construction-engineer/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/references/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md",
+        "skills/frontend-construction-engineer/references/context-profiles.md",
+        "skills/frontend-construction-engineer/references/execution-workflow.md",
+        "skills/frontend-construction-engineer/references/operational-signals.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md",
+        "skills/frontend-construction-engineer/references/reference-loading-lifecycle.md",
+        "skills/frontend-construction-engineer/references/rules-catalog.md",
+        "skills/frontend-construction-engineer/references/source-register.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md",
+        "skills/frontend-construction-engineer/references/context-profiles.md",
+        "skills/frontend-construction-engineer/references/execution-workflow.md",
+        "skills/frontend-construction-engineer/references/operational-signals.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md",
+        "skills/frontend-construction-engineer/references/reference-loading-lifecycle.md",
+        "skills/frontend-construction-engineer/references/rules-catalog.md",
+        "skills/frontend-construction-engineer/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/security/threat-and-permission-model.md",
+        "skills/frontend-construction-engineer/security/threat-appendix.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/frontend-construction-engineer/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md",
+        "skills/frontend-construction-engineer/references/context-profiles.md",
+        "skills/frontend-construction-engineer/references/execution-workflow.md",
+        "skills/frontend-construction-engineer/references/operational-signals.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md",
+        "skills/frontend-construction-engineer/references/reference-loading-lifecycle.md",
+        "skills/frontend-construction-engineer/references/rules-catalog.md",
+        "skills/frontend-construction-engineer/references/source-register.md",
+        "skills/frontend-construction-engineer/templates/output-template.md",
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/README.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md",
+        "skills/frontend-construction-engineer/security/threat-and-permission-model.md",
+        "skills/frontend-construction-engineer/security/threat-appendix.md",
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/frontend-construction-engineer/SKILL.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+        "skills/frontend-construction-engineer/references/ownership-boundaries.md",
+        "skills/frontend-construction-engineer/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/references/change-and-recovery-policy.md",
+        "skills/frontend-construction-engineer/security/threat-and-permission-model.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+        "skills/frontend-construction-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/frontend-construction-engineer/CHANGELOG.md",
+        "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+        "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+        "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+        "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/frontend-construction-engineer/profiles/technology-react-typescript.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/CHANGELOG.md",
+      "sha256": "2aba372915cfc8d85598c7443788391651e1247d3d4af5ff6586a086f48193ea",
+      "size_bytes": 231,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/README.md",
+      "sha256": "82b160e7a5b68b29993b146ccbd8f52104f457bcf295e93802ae1127693c8ef7",
+      "size_bytes": 854,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/SKILL.md",
+      "sha256": "33e02f1975ec898c87d51531c2e8a4bd4a58082ad4684b82f1053affdb240c4f",
+      "size_bytes": 12668,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/docs/ownership-and-overlap.md",
+      "sha256": "9ab5e293352bff0341ebd2d58173bf087224c3d155993bda83394f9776dddb95",
+      "size_bytes": 544,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/docs/skill-proposal.md",
+      "sha256": "df2f92ef7fa4360e3e1217d8f4faa9e5f73f2b037325dff3f3695370d087f289",
+      "size_bytes": 686,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/evaluations/evaluation-plan.md",
+      "sha256": "6d10cb83030aa9804095df36fef61391cd8f6d54e5972ba2da2b18d3f94cf4eb",
+      "size_bytes": 2453,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/assurance-accessibility-targeted.profile.json",
+      "sha256": "c53b74d2b56936f0d78081b98641623bbdb12fa10b5a7678f2daae94f2700df4",
+      "size_bytes": 1111,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/assurance-privacy-sensitive.profile.json",
+      "sha256": "35c39f55f64512119cf29f2b1cb31455ccd2fcc4c7fd77e1170abd5482faee5d",
+      "size_bytes": 1106,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/environment-local-dev.profile.json",
+      "sha256": "70f72a205db9fc97ba750a783cdd780519956576cff58dbcf24f244528f77629",
+      "size_bytes": 1091,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/environment-production-readonly.profile.json",
+      "sha256": "499f0c2955289fa3113fec13085c95c33849f4941b9d3aac305dee5fcc80e0c3",
+      "size_bytes": 1101,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/product-workload-dashboard-admin.profile.json",
+      "sha256": "10b4d26d47d6ad6b35c5d4ebc9bab6b2acc0e6e656cbf2a622b0de5435dc1150",
+      "size_bytes": 1107,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/product-workload-mobile-application.profile.json",
+      "sha256": "6e2808c667ec89fdd093be8d259bd28386c487d8fad0d9357f0c4947f3a8bff6",
+      "size_bytes": 1110,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/product-workload-web-application.profile.json",
+      "sha256": "609ec2365fed0cd46b3e8ea19b84dd1f4ea8d7a999ee9f8a1197a4120cd4510b",
+      "size_bytes": 1107,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/technology-flutter-dart.profile.json",
+      "sha256": "bfde82678d5531e76d5f19e95fabae7771239ee86dcc6a8773acf94debbf50b4",
+      "size_bytes": 1092,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/profiles/technology-react-typescript.profile.json",
+      "sha256": "fd709a362c91dc0f1aebffbf033087a54ac7e706f69f479dff0fc5570c948ef6",
+      "size_bytes": 1096,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/references/change-and-recovery-policy.md",
+      "sha256": "a55aa5997d72786e14eccf49bb8c1ea1763cd0aa06e65a9ddbde194e7a297da7",
+      "size_bytes": 662,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/references/context-profiles.md",
+      "sha256": "9d5ec9a3d5ff5f01566177be18e67b3612526b7055741c7165a61cae00144935",
+      "size_bytes": 5590,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/references/execution-workflow.md",
+      "sha256": "38e87ed86e50961fd39f1eeb728e4c969f8664ce487aa7e8158858248826fe4b",
+      "size_bytes": 2595,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/references/operational-signals.md",
+      "sha256": "839d420d2c94d836f32e92d6f3ffc22013893ad01c0bfa26582eb731ea4889a6",
+      "size_bytes": 284,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/references/ownership-boundaries.md",
+      "sha256": "5e386c77702aa926e605f5ad4f24be7db2dcbc6c190f0d9d935b1d53baa5bba6",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/references/reference-loading-lifecycle.md",
+      "sha256": "599a4bbd4f640da93e3814a37ad993df2fb16f63a8e39ccaf6279409ec417f22",
+      "size_bytes": 2224,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/references/rules-catalog.md",
+      "sha256": "a686c81d403c2e59805144425d939b01ab8552940cfb5c035147f82c4c6d692f",
+      "size_bytes": 23425,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/references/source-register.md",
+      "sha256": "93311a577edf504d992b91b5bcd76c0e98aa3408813ec3f46ecc1093242ed718",
+      "size_bytes": 3400,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/security/threat-and-permission-model.md",
+      "sha256": "75c21c26698dfd9d18ff2ce1972676b0a8ccb013a15807929f6313c68005761f",
+      "size_bytes": 2964,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/security/threat-appendix.md",
+      "sha256": "c5b4e2e2c0f7c7c8a810a5b51e06fa83f1915dc0fbd5ca18ed7dd6b46a4a933a",
+      "size_bytes": 955,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/templates/output-template.md",
+      "sha256": "d53fea095b300b39ee4c22b65bfd82218ba470e4e74dc0aeda3719222b59f5f6",
+      "size_bytes": 2273,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/tests/acceptance-tests.md",
+      "sha256": "0f2b1720ce8311a15a8be6e6b53e4d6e25853c217b25e8ac6f386f007fff335b",
+      "size_bytes": 6965,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/frontend-construction-engineer/tests/security-acceptance-tests.md",
+      "sha256": "e2628177612d686259f17906abda8d4f3ed1260664983fbff3ea53e0a5db11bd",
+      "size_bytes": 1109,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.398308+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

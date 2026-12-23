@@ -1,0 +1,1231 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-ux-ui-design-engineer-001",
+  "skill_id": "software-construction.ux-ui-design-engineer",
+  "skill_name": "ux-ui-design-engineer",
+  "skill_version": "0.1.0",
+  "inventory_class": "LEGACY_COMPATIBILITY",
+  "primary_archetype": "Design / Specification",
+  "skill_file": "skills/ux-ui-design-engineer/SKILL.md",
+  "skill_sha256": "7c487fc3fb7ac1cc05e3105d0859afee0f4aaa89eef9c722f783aa52df9dc47a",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-002",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-003",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-004",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-005",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-006",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-007",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-008",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-009",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/references/execution-workflow.md",
+        "skills/ux-ui-design-engineer/references/reference-loading-lifecycle.md",
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-010",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-011",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/ux-ui-design-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-012",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/ux-ui-design-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-013",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/ux-ui-design-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-014",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/ux-ui-design-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-015",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md",
+        "skills/ux-ui-design-engineer/references/context-profiles.md",
+        "skills/ux-ui-design-engineer/references/execution-workflow.md",
+        "skills/ux-ui-design-engineer/references/operational-signals.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md",
+        "skills/ux-ui-design-engineer/references/reference-loading-lifecycle.md",
+        "skills/ux-ui-design-engineer/references/rules-catalog.md",
+        "skills/ux-ui-design-engineer/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-016",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-017",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/references/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-018",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-019",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md",
+        "skills/ux-ui-design-engineer/references/context-profiles.md",
+        "skills/ux-ui-design-engineer/references/execution-workflow.md",
+        "skills/ux-ui-design-engineer/references/operational-signals.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md",
+        "skills/ux-ui-design-engineer/references/reference-loading-lifecycle.md",
+        "skills/ux-ui-design-engineer/references/rules-catalog.md",
+        "skills/ux-ui-design-engineer/references/source-register.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-020",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-021",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md",
+        "skills/ux-ui-design-engineer/references/context-profiles.md",
+        "skills/ux-ui-design-engineer/references/execution-workflow.md",
+        "skills/ux-ui-design-engineer/references/operational-signals.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md",
+        "skills/ux-ui-design-engineer/references/reference-loading-lifecycle.md",
+        "skills/ux-ui-design-engineer/references/rules-catalog.md",
+        "skills/ux-ui-design-engineer/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-022",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-023",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/security/threat-and-permission-model.md",
+        "skills/ux-ui-design-engineer/security/threat-appendix.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-024",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-025",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/ux-ui-design-engineer/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-026",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-027",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md",
+        "skills/ux-ui-design-engineer/references/context-profiles.md",
+        "skills/ux-ui-design-engineer/references/execution-workflow.md",
+        "skills/ux-ui-design-engineer/references/operational-signals.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md",
+        "skills/ux-ui-design-engineer/references/reference-loading-lifecycle.md",
+        "skills/ux-ui-design-engineer/references/rules-catalog.md",
+        "skills/ux-ui-design-engineer/references/source-register.md",
+        "skills/ux-ui-design-engineer/templates/output-template.md",
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-028",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-029",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-030",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-031",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-032",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-033",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-034",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-035",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-036",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/README.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-037",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-038",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-039",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-040",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md",
+        "skills/ux-ui-design-engineer/security/threat-and-permission-model.md",
+        "skills/ux-ui-design-engineer/security/threat-appendix.md",
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-041",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-042",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/ux-ui-design-engineer/SKILL.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-043",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+        "skills/ux-ui-design-engineer/references/ownership-boundaries.md",
+        "skills/ux-ui-design-engineer/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-044",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-045",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md",
+        "skills/ux-ui-design-engineer/security/threat-and-permission-model.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-046",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+        "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-047",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/ux-ui-design-engineer/CHANGELOG.md",
+        "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+        "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+        "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-flutter-dart.profile.json",
+        "skills/ux-ui-design-engineer/profiles/technology-react-typescript.profile.json",
+        "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md",
+        "skills/ux-ui-design-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/CHANGELOG.md",
+      "sha256": "7b4303c7c1ee96362f87d1fab79e9d6ace584b95947ffe49d4437d32fe15fe7d",
+      "size_bytes": 323,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/README.md",
+      "sha256": "83759086acdd8c1329ee2dc212039949adade6a10301186437fb026b8e3691b4",
+      "size_bytes": 1577,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/SKILL.md",
+      "sha256": "7c487fc3fb7ac1cc05e3105d0859afee0f4aaa89eef9c722f783aa52df9dc47a",
+      "size_bytes": 12362,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/docs/ownership-and-overlap.md",
+      "sha256": "7272ce13173bbbb552ba9438f38d6dd253e8b94f64270819fe0fdb9c51981cf7",
+      "size_bytes": 535,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/docs/skill-proposal.md",
+      "sha256": "46c1f4f88495cc20ad5b1c95069989c8911e9cb03496c94214ec0483ebc6e232",
+      "size_bytes": 668,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/evaluations/evaluation-plan.md",
+      "sha256": "394bbe791d2fbe0716c8513037422871926b1c446baf797ce68489cb5ee5466b",
+      "size_bytes": 3006,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/profiles/assurance-accessibility-wcag22.profile.json",
+      "sha256": "6d74c853293f59de7ade961a93e8bde06fa299f335b831c01f9a74178bb8ce38",
+      "size_bytes": 1113,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/profiles/environment-rtl-localized.profile.json",
+      "sha256": "1f444b1d25f57000ea1fb0f4f29ebadbe307a55cfc74b418e3fc562c6e9969d5",
+      "size_bytes": 1099,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/profiles/product-workload-erp.profile.json",
+      "sha256": "c4a7d00e8f84ef2b3c18d881267b3ef79f62f1fc7f22c5d0a485cb925d533989",
+      "size_bytes": 1099,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/profiles/product-workload-mobile-application.profile.json",
+      "sha256": "aba330aa4b825828c4b0f2802481429cdc64da8f97660bca9a66f7f9ca4486fe",
+      "size_bytes": 1114,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/profiles/product-workload-web-application.profile.json",
+      "sha256": "7c1863d5c622169760173c2e85cb592a36637f8c3dd53710c7a30a5b25d3b5e4",
+      "size_bytes": 1111,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/profiles/technology-flutter-dart.profile.json",
+      "sha256": "5bf7a34e88dd554aec4335c5a09dfe34ab34f1c5c1820270df2c468cf3ef64d8",
+      "size_bytes": 1096,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/profiles/technology-react-typescript.profile.json",
+      "sha256": "d62c576f9f7e76b4129d3ac0b585e378d8d11efb28d659449c73d51e3b0994c0",
+      "size_bytes": 1100,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/references/change-and-recovery-policy.md",
+      "sha256": "a55aa5997d72786e14eccf49bb8c1ea1763cd0aa06e65a9ddbde194e7a297da7",
+      "size_bytes": 662,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/references/context-profiles.md",
+      "sha256": "84f3639db9df33a3360ab360e54c70aa59df39e7f9ac59d01998ef62bd5dc427",
+      "size_bytes": 4608,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/references/execution-workflow.md",
+      "sha256": "af1df7cb1a74557cb5b1be69895a848d3d43288040fdda664e7b720a699ef29b",
+      "size_bytes": 2131,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/references/operational-signals.md",
+      "sha256": "839d420d2c94d836f32e92d6f3ffc22013893ad01c0bfa26582eb731ea4889a6",
+      "size_bytes": 284,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/references/ownership-boundaries.md",
+      "sha256": "7a6d0628f125c76535697032e5a47f79083c9d48d6597de8172a305afb2ef243",
+      "size_bytes": 2166,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/references/reference-loading-lifecycle.md",
+      "sha256": "d704af8118fb147d71ebb1c4f6e7d6b5c54263bb8495f32589674ac49be8f71e",
+      "size_bytes": 991,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/references/rules-catalog.md",
+      "sha256": "54a476fb02f852121933026968436be4bbb6cde143b21d7863f190500f03caba",
+      "size_bytes": 12259,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/references/source-register.md",
+      "sha256": "35868f6da425c064225322707261803713144763bbaf0e90b381d9d034b1bc13",
+      "size_bytes": 2632,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/security/threat-and-permission-model.md",
+      "sha256": "929ce4c3ee082788122f149ef9fe1b49cf60d333e846e03871b0517e45c90b4a",
+      "size_bytes": 2433,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/security/threat-appendix.md",
+      "sha256": "d8247d57ca2c5efb85670de7ca993613ee23a4ad82460fbc83088a756fb61a78",
+      "size_bytes": 946,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/templates/output-template.md",
+      "sha256": "916c9f008dfdbd27d9615d4a994bb2c95bb257dc10cd4cc94a46a90e2a30a534",
+      "size_bytes": 2000,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/tests/acceptance-tests.md",
+      "sha256": "f9eca6c703e3b811dca737fc56aaa4c671cf6c2ea334e6b3ac74d0600b58a9e5",
+      "size_bytes": 3463,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/ux-ui-design-engineer/tests/security-acceptance-tests.md",
+      "sha256": "1398690b801c7021bde57cf21a84a81e2860c54365d58187386720a90e9cec08",
+      "size_bytes": 1100,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "independent": null,
+      "reviewed_at": null,
+      "reviewer_role": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:27:35.892734+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

@@ -1,0 +1,1365 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-workers-and-async-processing-001",
+  "skill_id": "software-construction.skill.workers-and-async-processing",
+  "skill_name": "workers-and-async-processing",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Construction / Implementation",
+  "skill_file": "roles/backend-engineer/skills/workers-and-async-processing/SKILL.md",
+  "skill_sha256": "2f9c43255114378acd6eb5331914ab0047b8f84247da1a9e1b966aea2524008e",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-002",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/ROLE.yaml",
+        "roles/backend-engineer/policies/ownership-boundaries.md",
+        "roles/backend-engineer/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-003",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/ROLE.yaml",
+        "roles/backend-engineer/policies/ownership-boundaries.md",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-004",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/service-and-handler-implementation/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-005",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/backend-engineer/ROLE.yaml",
+        "roles/backend-engineer/contracts/consumes.yaml",
+        "roles/backend-engineer/contracts/handoffs.md",
+        "roles/backend-engineer/contracts/produces.yaml",
+        "roles/backend-engineer/contracts/schemas/backendAsyncImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendPersistenceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendServiceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/policies/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-006",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/backend-engineer/contracts/consumes.yaml",
+        "roles/backend-engineer/contracts/handoffs.md",
+        "roles/backend-engineer/contracts/produces.yaml",
+        "roles/backend-engineer/contracts/schemas/backendAsyncImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendPersistenceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendServiceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-007",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-008",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-009",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/CHANGELOG.md",
+        "roles/backend-engineer/methods/sop-blocker-escalation.md",
+        "roles/backend-engineer/methods/sop-brownfield.md",
+        "roles/backend-engineer/methods/sop-feature-evolution.md",
+        "roles/backend-engineer/methods/sop-greenfield.md",
+        "roles/backend-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-010",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/ROLE.yaml",
+        "roles/backend-engineer/contracts/handoffs.md",
+        "roles/backend-engineer/policies/ownership-boundaries.md",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-011",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-012",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-013",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-014",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-015",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/backend-engineer/policies/rules-catalog.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/service-and-handler-implementation/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/workers-and-async-processing/references/implementation-guidance.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-016",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-017",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/backend-engineer/policies/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-018",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-019",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/service-and-handler-implementation/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/workers-and-async-processing/references/implementation-guidance.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-020",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-021",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/backend-engineer/CHANGELOG.md",
+        "roles/backend-engineer/methods/sop-blocker-escalation.md",
+        "roles/backend-engineer/methods/sop-brownfield.md",
+        "roles/backend-engineer/methods/sop-feature-evolution.md",
+        "roles/backend-engineer/methods/sop-greenfield.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/service-and-handler-implementation/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/workers-and-async-processing/references/implementation-guidance.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-022",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/methods/sop-blocker-escalation.md",
+        "roles/backend-engineer/methods/sop-brownfield.md",
+        "roles/backend-engineer/methods/sop-feature-evolution.md",
+        "roles/backend-engineer/methods/sop-greenfield.md",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-023",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/policies/permissions-and-tools.md",
+        "roles/backend-engineer/policies/threat-appendix.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-024",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/tests/acceptance-tests.md",
+        "roles/backend-engineer/tests/evaluation-rubric.md",
+        "roles/backend-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-025",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/backend-engineer/contracts/consumes.yaml",
+        "roles/backend-engineer/contracts/handoffs.md",
+        "roles/backend-engineer/contracts/produces.yaml",
+        "roles/backend-engineer/contracts/schemas/backendAsyncImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendPersistenceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendServiceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-026",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/tests/acceptance-tests.md",
+        "roles/backend-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-027",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/service-and-handler-implementation/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/service-and-handler-implementation/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-028",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/README.md",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-029",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/backend-engineer/contracts/consumes.yaml",
+        "roles/backend-engineer/contracts/handoffs.md",
+        "roles/backend-engineer/contracts/produces.yaml",
+        "roles/backend-engineer/contracts/schemas/backendAsyncImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendPersistenceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendServiceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-030",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/backend-engineer/contracts/consumes.yaml",
+        "roles/backend-engineer/contracts/handoffs.md",
+        "roles/backend-engineer/contracts/produces.yaml",
+        "roles/backend-engineer/contracts/schemas/backendAsyncImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendPersistenceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendServiceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-031",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/backend-engineer/CHANGELOG.md",
+        "roles/backend-engineer/contracts/consumes.yaml",
+        "roles/backend-engineer/contracts/handoffs.md",
+        "roles/backend-engineer/contracts/produces.yaml",
+        "roles/backend-engineer/contracts/schemas/backendAsyncImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendPersistenceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendServiceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-032",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/tests/acceptance-tests.md",
+        "roles/backend-engineer/tests/evaluation-rubric.md",
+        "roles/backend-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-033",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/tests/acceptance-tests.md",
+        "roles/backend-engineer/tests/evaluation-rubric.md",
+        "roles/backend-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-034",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/CHANGELOG.md",
+        "roles/backend-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-035",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/tests/acceptance-tests.md",
+        "roles/backend-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-036",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/CHANGELOG.md",
+        "roles/backend-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-037",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-038",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-039",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/tests/acceptance-tests.md",
+        "roles/backend-engineer/tests/evaluation-rubric.md",
+        "roles/backend-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-040",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/backend-engineer/ROLE.yaml",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/policies/ownership-boundaries.md",
+        "roles/backend-engineer/policies/threat-appendix.md",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/tests/acceptance-tests.md",
+        "roles/backend-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-041",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-042",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/backend-engineer/ROLE.yaml",
+        "roles/backend-engineer/policies/ownership-boundaries.md",
+        "roles/backend-engineer/skills/_index.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
+        "roles/backend-engineer/skills/service-and-handler-implementation/SKILL.md",
+        "roles/backend-engineer/skills/workers-and-async-processing/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-043",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/backend-engineer/ROLE.yaml",
+        "roles/backend-engineer/contracts/consumes.yaml",
+        "roles/backend-engineer/contracts/handoffs.md",
+        "roles/backend-engineer/contracts/produces.yaml",
+        "roles/backend-engineer/contracts/schemas/backendAsyncImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendPersistenceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendServiceImplementation-schema.json",
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/policies/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-044",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-045",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/CHANGELOG.md",
+        "roles/backend-engineer/policies/permissions-and-tools.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-046",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+        "roles/backend-engineer/tests/acceptance-tests.md",
+        "roles/backend-engineer/tests/evaluation-rubric.md",
+        "roles/backend-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-047",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/backend-engineer/CHANGELOG.md",
+        "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+        "roles/backend-engineer/policies/rules-catalog.md",
+        "roles/backend-engineer/policies/threat-appendix.md",
+        "roles/backend-engineer/profiles/supported-profiles.yaml",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+        "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+        "roles/backend-engineer/skills/service-and-handler-implementation/references/implementation-guidance.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/CHANGELOG.md",
+      "sha256": "3c2e9cd3d0f1a2d49584fb73fde81935f5210aa8646f3cfeef68c871b6be05cc",
+      "size_bytes": 321,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/README.md",
+      "sha256": "406d234c0072f445fea4f2122cc0b4cc20d964f63201b355dd9a710aa1bd889a",
+      "size_bytes": 1184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/ROLE.yaml",
+      "sha256": "a13d9b4ace2b4f3fdcbda185a9149a84bb52601ad4e351ffaf16c3f4334ac4e9",
+      "size_bytes": 2016,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/contracts/consumes.yaml",
+      "sha256": "fbbb22dd7e938a475bae554ad3636002e085ba63a32c7541ff8b1c02c7444b15",
+      "size_bytes": 23005,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/contracts/handoffs.md",
+      "sha256": "20e4eaf590577812dac66ac135b80d347b9eefbdfdacbc66401575c228211db0",
+      "size_bytes": 1124,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/contracts/produces.yaml",
+      "sha256": "710faf54a020aadb46d094d503e3401b6e5120375933e0d2fbc4ee045d96dd64",
+      "size_bytes": 2578,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/contracts/schemas/backendAsyncImplementation-schema.json",
+      "sha256": "8822a8297e3ab7ada7e7d2847a76719718400c18d4f84c73bfafaacfd6a46639",
+      "size_bytes": 1155,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/contracts/schemas/backendPersistenceImplementation-schema.json",
+      "sha256": "5fa81b96a733595e11e6d858c76241ade2d67a1d7ead56c4ba0541fec6fcb032",
+      "size_bytes": 1173,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/contracts/schemas/backendSecurityImplementation-schema.json",
+      "sha256": "589cddd3f59962a1eb019b59f9a469d9604f1ea8e1dce2ac069473bd90928bae",
+      "size_bytes": 1164,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/contracts/schemas/backendServiceImplementation-schema.json",
+      "sha256": "07f5094e8cfb662ad4c6f8288dccb46dc8192af36700dc2767c69f9daddbd27f",
+      "size_bytes": 1161,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/contracts/schemas/backendTestEvidence-schema.json",
+      "sha256": "8209b5c7b6f2fb34bf6bdfb06fd4c3636bc22a24970dde36880e3c7329fc5ac6",
+      "size_bytes": 1134,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/methods/sop-blocker-escalation.md",
+      "sha256": "7dc78ebe6f106c72d4c05198e91c24cf07492c7bde88393735745694a246d1b4",
+      "size_bytes": 1513,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/methods/sop-brownfield.md",
+      "sha256": "f4b55412afafbfe3309696ab95876f45d23e44f89665fbb7fff17ff34ec3144d",
+      "size_bytes": 1631,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/methods/sop-feature-evolution.md",
+      "sha256": "9a9a0d22d8a5fbf73a4f6f054615189f2d601670f9b9261322e05f784300a92a",
+      "size_bytes": 1548,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/methods/sop-greenfield.md",
+      "sha256": "08475b4c5a20a909fd638c57aa454f0fb85b619b841ea470a71c5b652e740387",
+      "size_bytes": 1583,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/policies/ownership-boundaries.md",
+      "sha256": "130b73f31b9d42e361c2171a758c5d81e0baa41c8dd16cb64569249a74746b05",
+      "size_bytes": 1869,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/policies/permissions-and-tools.md",
+      "sha256": "63cc8b2804d9744305be1a268a1e69cf9149952535db17fb671b1120eb80cb15",
+      "size_bytes": 1032,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/policies/rules-catalog.md",
+      "sha256": "f604abd40a8c687d9a8af62e315fc61e0ae07c59fe88ed5e54956cf119196d29",
+      "size_bytes": 1814,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/policies/threat-appendix.md",
+      "sha256": "9b84fd9c3105bd598cefc0405963a6b216ff713df7d2d7f6ed9bdcfae812d809",
+      "size_bytes": 1202,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/profiles/supported-profiles.yaml",
+      "sha256": "04fbb0a654e67a6950366f22b37e6734403088dbd58a8b978a02bc18d04da995",
+      "size_bytes": 1029,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/_index.yaml",
+      "sha256": "090cfafa30c07ff27c1152039deef9bb5caa7e4f009825745f6ff6161d0395e3",
+      "size_bytes": 2147,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/backend-security-and-error-handling/SKILL.md",
+      "sha256": "12bb6c285b95aa67e43cd96d51db08df7487c0eadfd284dd8917507e3a121a75",
+      "size_bytes": 4321,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/backend-security-and-error-handling/references/implementation-guidance.md",
+      "sha256": "a45aae45afa8bb302862938182f12f18f6ebd7e6be5d20878a6bcdb687782695",
+      "size_bytes": 1237,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/backend-security-and-error-handling/templates/work-product-template.yaml",
+      "sha256": "8444e88b0b0b26f8ae08f7c9c4f544660c1f700a00fc316dd97297eace842ec7",
+      "size_bytes": 749,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/backend-unit-and-integration-tests/SKILL.md",
+      "sha256": "84fb5eaafeb6fed3e1a800f87a4ca45743c6dabfa1365bf9ca990467af0317de",
+      "size_bytes": 4521,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/backend-unit-and-integration-tests/references/implementation-guidance.md",
+      "sha256": "86bf3654c3d413c22797808dcb6b36d5547fa2f3b5bef27dd93f9e6dd15efba4",
+      "size_bytes": 1327,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/backend-unit-and-integration-tests/templates/work-product-template.yaml",
+      "sha256": "c8e2c4100ec849b1b1fe09c71db6222bc18f2f86c287e240ba17c61bc267df37",
+      "size_bytes": 868,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/persistence-and-migration-coding/SKILL.md",
+      "sha256": "b3c1afc2fd5bff48ab839a42d9bc7852577510d7eaaa3ceaafbc849679efa69d",
+      "size_bytes": 4420,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/persistence-and-migration-coding/references/implementation-guidance.md",
+      "sha256": "df57c33102f56172004d1f197ee334caa25427f50def77470e91100fa03af4d6",
+      "size_bytes": 1323,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/persistence-and-migration-coding/templates/work-product-template.yaml",
+      "sha256": "3c7f272514fd29e9833dabeaad7d7abee467a7e7e0c913193596741f26b6e461",
+      "size_bytes": 756,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/service-and-handler-implementation/SKILL.md",
+      "sha256": "9b691b745ad26e6bfff81fe267eeb713d0832031d47c23c7d8ccc6ace896086d",
+      "size_bytes": 4197,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/service-and-handler-implementation/references/implementation-guidance.md",
+      "sha256": "b2c9892cb671d062916e3085739260f0f3ac3012a43c29479b4f2e1d0877182c",
+      "size_bytes": 1220,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/service-and-handler-implementation/templates/work-product-template.yaml",
+      "sha256": "57dfc0501ef143ad3f6bcae148611bd9f465aae9be11fbe80d7d594a409ed63e",
+      "size_bytes": 749,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/workers-and-async-processing/SKILL.md",
+      "sha256": "2f9c43255114378acd6eb5331914ab0047b8f84247da1a9e1b966aea2524008e",
+      "size_bytes": 4262,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/workers-and-async-processing/references/implementation-guidance.md",
+      "sha256": "09adc487601c9327d29f013b804a9c2e6a142bc9532ca009e37609cdc995b0cf",
+      "size_bytes": 1216,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/skills/workers-and-async-processing/templates/work-product-template.yaml",
+      "sha256": "bcda42e29cd298a18baac289dac08147948cc0a8d32babad9b974f1c91717413",
+      "size_bytes": 745,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/tests/acceptance-tests.md",
+      "sha256": "e76f9ca8f069874c57aad9164165b541bced8c87418c31a06aeb72cb66686718",
+      "size_bytes": 1559,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/tests/evaluation-rubric.md",
+      "sha256": "5b1d0229755e0f198698e567892b97737366b13f412d193c6e89647e80b4e023",
+      "size_bytes": 1220,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/backend-engineer/tests/handoff-contract-tests.md",
+      "sha256": "e0ef6a5a2932e6126790b32ed98181fb9f1e6bc365458fbe6c558e8b22b60dce",
+      "size_bytes": 1042,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "independent": null,
+      "reviewed_at": null,
+      "reviewer_role": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:27:36.463351+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

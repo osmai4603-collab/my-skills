@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://software-construction-ecosystem.local/conformance/evidence-record.schema.json",
+  "title": "Verified Evidence Record",
+  "type": "object",
+  "required": ["evidence_id", "path", "sha256", "evidence_type", "control_refs", "verification_status"],
+  "properties": {
+    "evidence_id": {"type": "string", "minLength": 1},
+    "path": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "evidence_type": {"type": "string", "minLength": 1},
+    "control_refs": {"type": "array", "items": {"type": "string", "pattern": "^SCL-[0-9]{3}$"}, "uniqueItems": true},
+    "verification_status": {"enum": ["UNVERIFIED", "VERIFIED", "REJECTED"]},
+    "verified_by": {"type": ["string", "null"]},
+    "verified_at": {"type": ["string", "null"]},
+    "limitations": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

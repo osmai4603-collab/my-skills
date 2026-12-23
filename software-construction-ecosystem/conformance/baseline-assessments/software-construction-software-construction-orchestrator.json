@@ -1,0 +1,1357 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-software-construction-orchestrator-001",
+  "skill_id": "software-construction.software-construction-orchestrator",
+  "skill_name": "software-construction-orchestrator",
+  "skill_version": "0.1.0",
+  "inventory_class": "LEGACY_COMPATIBILITY",
+  "primary_archetype": "Orchestration / Coordination",
+  "standard_archetype_candidate": "Orchestration / Workflow",
+  "archetype_alignment": "NEEDS_OWNER_REVIEW",
+  "identity_source": "legacy package identifier normalized from SKILL.md / runtime registry / directory",
+  "index_path": "skills/DEPRECATION_INDEX.md",
+  "identity_consistency": "PRESENT",
+  "skill_file": "skills/software-construction-orchestrator/SKILL.md",
+  "skill_sha256": "e2344470c1ba140325623423cab450647c2cee401d1dd2e079f74d0ffdeef52f",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/docs/ownership-and-overlap.md",
+        "skills/software-construction-orchestrator/docs/skill-proposal.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json",
+        "skills/software-construction-orchestrator/docs/ownership-and-overlap.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json",
+        "skills/software-construction-orchestrator/references/execution-workflow.md",
+        "skills/software-construction-orchestrator/references/reference-loading-lifecycle.md",
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/docs/ownership-and-overlap.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/profiles/assurance-sensitive-data.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-ci.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-local.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-production-readonly.profile.json",
+        "skills/software-construction-orchestrator/profiles/product-workload-brownfield.profile.json",
+        "skills/software-construction-orchestrator/profiles/product-workload-greenfield.profile.json",
+        "skills/software-construction-orchestrator/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/profiles/assurance-sensitive-data.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-ci.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-local.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-production-readonly.profile.json",
+        "skills/software-construction-orchestrator/profiles/product-workload-brownfield.profile.json",
+        "skills/software-construction-orchestrator/profiles/product-workload-greenfield.profile.json",
+        "skills/software-construction-orchestrator/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/profiles/assurance-sensitive-data.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-ci.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-local.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-production-readonly.profile.json",
+        "skills/software-construction-orchestrator/profiles/product-workload-brownfield.profile.json",
+        "skills/software-construction-orchestrator/profiles/product-workload-greenfield.profile.json",
+        "skills/software-construction-orchestrator/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/profiles/assurance-sensitive-data.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-ci.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-local.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-production-readonly.profile.json",
+        "skills/software-construction-orchestrator/profiles/product-workload-brownfield.profile.json",
+        "skills/software-construction-orchestrator/profiles/product-workload-greenfield.profile.json",
+        "skills/software-construction-orchestrator/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md",
+        "skills/software-construction-orchestrator/references/context-profiles.md",
+        "skills/software-construction-orchestrator/references/execution-workflow.md",
+        "skills/software-construction-orchestrator/references/failure-recovery.md",
+        "skills/software-construction-orchestrator/references/operational-signals.md",
+        "skills/software-construction-orchestrator/references/orchestration-model.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md",
+        "skills/software-construction-orchestrator/references/reference-loading-lifecycle.md",
+        "skills/software-construction-orchestrator/references/rules-catalog.md",
+        "skills/software-construction-orchestrator/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/references/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md",
+        "skills/software-construction-orchestrator/references/context-profiles.md",
+        "skills/software-construction-orchestrator/references/execution-workflow.md",
+        "skills/software-construction-orchestrator/references/failure-recovery.md",
+        "skills/software-construction-orchestrator/references/operational-signals.md",
+        "skills/software-construction-orchestrator/references/orchestration-model.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md",
+        "skills/software-construction-orchestrator/references/reference-loading-lifecycle.md",
+        "skills/software-construction-orchestrator/references/rules-catalog.md",
+        "skills/software-construction-orchestrator/references/source-register.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md",
+        "skills/software-construction-orchestrator/references/context-profiles.md",
+        "skills/software-construction-orchestrator/references/execution-workflow.md",
+        "skills/software-construction-orchestrator/references/failure-recovery.md",
+        "skills/software-construction-orchestrator/references/operational-signals.md",
+        "skills/software-construction-orchestrator/references/orchestration-model.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md",
+        "skills/software-construction-orchestrator/references/reference-loading-lifecycle.md",
+        "skills/software-construction-orchestrator/references/rules-catalog.md",
+        "skills/software-construction-orchestrator/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/security/threat-and-permission-model.md",
+        "skills/software-construction-orchestrator/security/threat-appendix.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json",
+        "skills/software-construction-orchestrator/templates/completion-report.md",
+        "skills/software-construction-orchestrator/templates/orchestration-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/evaluations/evaluation-plan.md",
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md",
+        "skills/software-construction-orchestrator/references/context-profiles.md",
+        "skills/software-construction-orchestrator/references/execution-workflow.md",
+        "skills/software-construction-orchestrator/references/failure-recovery.md",
+        "skills/software-construction-orchestrator/references/operational-signals.md",
+        "skills/software-construction-orchestrator/references/orchestration-model.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md",
+        "skills/software-construction-orchestrator/references/reference-loading-lifecycle.md",
+        "skills/software-construction-orchestrator/references/rules-catalog.md",
+        "skills/software-construction-orchestrator/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/evaluations/evaluation-plan.md",
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/README.md",
+        "skills/software-construction-orchestrator/docs/ownership-and-overlap.md",
+        "skills/software-construction-orchestrator/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/docs/ownership-and-overlap.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md",
+        "skills/software-construction-orchestrator/security/threat-and-permission-model.md",
+        "skills/software-construction-orchestrator/security/threat-appendix.md",
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/evaluations/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/software-construction-orchestrator/SKILL.md",
+        "skills/software-construction-orchestrator/docs/ownership-and-overlap.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json",
+        "skills/software-construction-orchestrator/docs/ownership-and-overlap.md",
+        "skills/software-construction-orchestrator/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/references/change-and-recovery-policy.md",
+        "skills/software-construction-orchestrator/references/failure-recovery.md",
+        "skills/software-construction-orchestrator/security/threat-and-permission-model.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/software-construction-orchestrator/templates/completion-report.md",
+        "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+        "skills/software-construction-orchestrator/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/software-construction-orchestrator/CHANGELOG.md",
+        "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+        "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+        "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+        "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json",
+        "skills/software-construction-orchestrator/evaluations/evaluation-plan.md",
+        "skills/software-construction-orchestrator/profiles/assurance-sensitive-data.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-ci.profile.json",
+        "skills/software-construction-orchestrator/profiles/environment-local.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/CHANGELOG.md",
+      "sha256": "0d6980ee6833274b81cdf5af9a402aaaa5c7af95efecb48616f3051168b4daf2",
+      "size_bytes": 516,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/README.md",
+      "sha256": "aa57b2bf7f148d395f26170018c136e1c33df2c297ff041d600e73e783780f4a",
+      "size_bytes": 1973,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/SKILL.md",
+      "sha256": "e2344470c1ba140325623423cab450647c2cee401d1dd2e079f74d0ffdeef52f",
+      "size_bytes": 12461,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/contracts/examples/orchestration-plan.example.json",
+      "sha256": "08208e7020f122df3dba5875a98e7d1bd662f6207736688882002d8d97843f2f",
+      "size_bytes": 2267,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/contracts/examples/skill-registry-entry.example.json",
+      "sha256": "f9a32e56047b031a206d0288759f3e8fabae36c91f444262093fc588cff612ff",
+      "size_bytes": 814,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/contracts/examples/workflow-run-v2.0.0.example.json",
+      "sha256": "f7aa3107972ef78b0b756796f77477b48bd1b3fd0e8535ab57d5ace810ad6e3a",
+      "size_bytes": 1111,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/contracts/examples/workflow-run.example.json",
+      "sha256": "81fe248cf60e4f7b67c89cd83651f74c2b938bd66b1db99b2736e20f4bf73d3c",
+      "size_bytes": 1012,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/contracts/schemas/orchestration-plan.schema.json",
+      "sha256": "9a8e2f135442a9c882a0ea4de28e0c73d35c8c4a5f0b5db047bc6105db1789f0",
+      "size_bytes": 4558,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/contracts/schemas/skill-registry-entry.schema.json",
+      "sha256": "720593c041fd58c4998b4654b95c60b4e949b3857079616243d857fa2ed762a6",
+      "size_bytes": 2032,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/contracts/schemas/workflow-run-v2.0.0.schema.json",
+      "sha256": "7ad7d994e3823d219ae454480c7d558b0435710cb6112bec1982aa5870d6d294",
+      "size_bytes": 5317,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json",
+      "sha256": "67eff34d0d241e9db9d2289d61d5ec5072228457f77836d0d3b619e9ae5d4749",
+      "size_bytes": 4102,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/docs/ownership-and-overlap.md",
+      "sha256": "0f3c903f7933d7a0a2ace135d6b8fd66bfbdc99db3c5a46d1a7a0683b4205ebf",
+      "size_bytes": 548,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/docs/skill-proposal.md",
+      "sha256": "cb47a048083b6231c8b594c6136c1885e6181e3f61826689642d204ef5442f2d",
+      "size_bytes": 694,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/evaluations/evaluation-plan.md",
+      "sha256": "f50235df2a5245937c2c29fe3257accd1540c30c56633633743b4928e34dfd4f",
+      "size_bytes": 2969,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/profiles/assurance-sensitive-data.profile.json",
+      "sha256": "df7aa4734d79c87efa0458b73025e317aa87a9628b62c4a5bd4d3976c4f3c1fa",
+      "size_bytes": 1111,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/profiles/environment-ci.profile.json",
+      "sha256": "44c18fc956e04e1f7d59f4e44950fce1292fe597ace0321f1a6d38bf8f418350",
+      "size_bytes": 1092,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/profiles/environment-local.profile.json",
+      "sha256": "6158c0e9fd9c78761f257a9b0bfa3a4da83c1a5440733da9331ff64adf6d885a",
+      "size_bytes": 1095,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/profiles/environment-production-readonly.profile.json",
+      "sha256": "85f16b37e89dca57b5aa815fb39f4ea4b5a94e3f76c1ed52caa4a40fb78e97dc",
+      "size_bytes": 1109,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/profiles/product-workload-brownfield.profile.json",
+      "sha256": "c1bba1be33655e4220a584f98f0c55749359b9ea6149b2b0c00925c74743f248",
+      "size_bytes": 1110,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/profiles/product-workload-greenfield.profile.json",
+      "sha256": "cd9b959107d83057dd8c8a777bea7620e9f63ba17b9d5d15e4fa40c6f4a51d71",
+      "size_bytes": 1110,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/change-and-recovery-policy.md",
+      "sha256": "a55aa5997d72786e14eccf49bb8c1ea1763cd0aa06e65a9ddbde194e7a297da7",
+      "size_bytes": 662,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/context-profiles.md",
+      "sha256": "9646f52cb3f9f40bc62b9e69984178109f4f7f20426791b8e265d7cd9883b72b",
+      "size_bytes": 2528,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/execution-workflow.md",
+      "sha256": "30befe2e9eb2e9e237a01771fef68ee7e72c96c7c0014ed4e6517bcde518d640",
+      "size_bytes": 5137,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/failure-recovery.md",
+      "sha256": "c50fc51b66d723766939e58c86ed5735b710213588b7b51997cca1606c71254a",
+      "size_bytes": 1938,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/operational-signals.md",
+      "sha256": "839d420d2c94d836f32e92d6f3ffc22013893ad01c0bfa26582eb731ea4889a6",
+      "size_bytes": 284,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/orchestration-model.md",
+      "sha256": "bbd15fbe5a40cebff3a8a5b3ee6b75d040e768c68653ca0dd565eeca80dd9bb3",
+      "size_bytes": 4162,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/ownership-boundaries.md",
+      "sha256": "0b6b3cc330ebea88cf4c451ea1c2c2d916f7b536d1ea99b0744494b478cd64fb",
+      "size_bytes": 2511,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/reference-loading-lifecycle.md",
+      "sha256": "e91b96f4ab1d7e36f377ee9ff4a81bd9e34b6ce559703531f3e4a46104fd4d28",
+      "size_bytes": 1440,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/rules-catalog.md",
+      "sha256": "fe2be8f1dba9c5c1ba418af12bed65385f987efa6724548030b379a1908d50cc",
+      "size_bytes": 14480,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/references/source-register.md",
+      "sha256": "3a7d99bc24a4d09601f5eb29c07c5b894e4d2b17ba019fef6274cd0ddcbe5d18",
+      "size_bytes": 1418,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/security/threat-and-permission-model.md",
+      "sha256": "c4f08b72a72f1a09f1360821bd1649a9d9f2901fa29456b7d7c6e3dc5b2f6c10",
+      "size_bytes": 2759,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/security/threat-appendix.md",
+      "sha256": "e8141d8f844749a005eaf49309459a0d26fa4c815ec56b3868b75600d040729a",
+      "size_bytes": 981,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/templates/completion-report.md",
+      "sha256": "8c47a45559df177204483e76fc4defd9c9780742e374c63dd1e08070acab9de5",
+      "size_bytes": 1361,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/templates/orchestration-plan.md",
+      "sha256": "337931818c06791e16864080e5b9afe4537c120815c6e88d3917b2f8455fbcab",
+      "size_bytes": 763,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/tests/acceptance-tests.md",
+      "sha256": "03c25e0113e21029eb82d032a18c47333148e019c0b9ea4bacf6f802463f01dc",
+      "size_bytes": 2929,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/software-construction-orchestrator/tests/security-acceptance-tests.md",
+      "sha256": "bcb27f8f0a25e6df39e28b86229325d82243ab2d94bdf7a7aaa287de6b7e0627",
+      "size_bytes": 1113,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.433242+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

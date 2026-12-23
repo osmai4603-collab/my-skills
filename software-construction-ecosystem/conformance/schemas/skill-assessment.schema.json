@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://software-construction-ecosystem.local/conformance/skill-assessment.schema.json",
+  "title": "Per-skill SKL-STD-001 Conformance Assessment",
+  "type": "object",
+  "required": [
+    "record_schema_version",
+    "assessment_id",
+    "skill_id",
+    "skill_name",
+    "skill_version",
+    "inventory_class",
+    "primary_archetype",
+    "skill_file",
+    "skill_sha256",
+    "standard",
+    "assessment_scope",
+    "assessment_status",
+    "controls",
+    "evidence_register",
+    "candidate_evidence",
+    "gates",
+    "reviews"
+  ],
+  "properties": {
+    "record_schema_version": {
+      "const": "1.0.0"
+    },
+    "assessment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "inventory_class": {
+      "enum": [
+        "ROLE_ATOMIC",
+        "LEGACY_COMPATIBILITY",
+        "QUALITY_GATE"
+      ]
+    },
+    "primary_archetype": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "standard": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "status",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "const": "SKL-STD-001"
+        },
+        "version": {
+          "const": "1.2.0"
+        },
+        "status": {
+          "const": "Published — Engineering Reference"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "assessment_scope": {
+      "type": "object"
+    },
+    "assessment_status": {
+      "enum": [
+        "COMPLIANT",
+        "PARTIALLY_COMPLIANT",
+        "NON_COMPLIANT",
+        "NOT_ASSESSED",
+        "CONDITIONALLY_COMPLIANT"
+      ]
+    },
+    "decision": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 47,
+      "maxItems": 47,
+      "items": {
+        "type": "object",
+        "required": [
+          "control_id",
+          "applicability",
+          "status",
+          "evidence_refs",
+          "candidate_evidence_paths",
+          "rationale",
+          "gap",
+          "reviewer_id",
+          "reviewed_at"
+        ],
+        "properties": {
+          "control_id": {
+            "type": "string",
+            "pattern": "^SCL-[0-9]{3}$"
+          },
+          "applicability": {
+            "enum": [
+              "APPLICABLE",
+              "NOT_APPLICABLE",
+              "CONDITIONAL",
+              "UNDETERMINED"
+            ]
+          },
+          "status": {
+            "enum": [
+              "COMPLIANT",
+              "PARTIALLY_COMPLIANT",
+              "NON_COMPLIANT",
+              "NOT_ASSESSED",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_evidence_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gap": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewer_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "evidence_register": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "candidate_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "evidence_state"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "evidence_state": {
+            "const": "CANDIDATE_ONLY_NOT_VERIFIED"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "gate_id",
+          "applicability",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "gate_id": {
+            "enum": [
+              "G1",
+              "G2",
+              "G3",
+              "G4",
+              "G5",
+              "G6"
+            ]
+          },
+          "applicability": {
+            "enum": [
+              "APPLICABLE",
+              "NOT_APPLICABLE",
+              "CONDITIONAL",
+              "UNDETERMINED"
+            ]
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_ASSESSED",
+              "NOT_APPLICABLE",
+              "CONDITIONALLY_APPROVED"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "reviews": {
+      "type": "object",
+      "required": [
+        "domain_review",
+        "qa_review",
+        "security_review"
+      ],
+      "properties": {
+        "domain_review": {
+          "$ref": "#/$defs/review"
+        },
+        "qa_review": {
+          "$ref": "#/$defs/review"
+        },
+        "security_review": {
+          "$ref": "#/$defs/review"
+        }
+      },
+      "additionalProperties": true
+    },
+    "implemented_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conditions": {
+      "type": "array"
+    },
+    "exception_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "path",
+        "sha256",
+        "evidence_type",
+        "control_refs",
+        "verification_status"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "evidence_type": {
+          "type": "string"
+        },
+        "control_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^SCL-[0-9]{3}$"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "UNVERIFIED",
+            "VERIFIED",
+            "REJECTED"
+          ]
+        },
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "reviewer_id",
+        "independent",
+        "status",
+        "evidence_refs",
+        "reviewed_at"
+      ],
+      "properties": {
+        "reviewer_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "independent": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_ASSESSED"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

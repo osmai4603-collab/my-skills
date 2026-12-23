@@ -1,0 +1,1345 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-ci-quality-gates-integration-001",
+  "skill_id": "software-construction.skill.ci-quality-gates-integration",
+  "skill_name": "ci-quality-gates-integration",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Construction / Implementation",
+  "standard_archetype_candidate": "Construction / Implementation",
+  "archetype_alignment": "MATCH",
+  "identity_source": "roles/*/skills/_index.yaml",
+  "index_path": "roles/quality-engineer/skills/_index.yaml",
+  "identity_consistency": "MATCH",
+  "skill_file": "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+  "skill_sha256": "612eab1a7e704e9c5de8bf1b61a6670f8fca6f86e7ef9d4493687dce5422cac5",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/ROLE.yaml",
+        "roles/quality-engineer/policies/ownership-boundaries.md",
+        "roles/quality-engineer/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/ROLE.yaml",
+        "roles/quality-engineer/policies/ownership-boundaries.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/quality-engineer/ROLE.yaml",
+        "roles/quality-engineer/contracts/consumes.yaml",
+        "roles/quality-engineer/contracts/handoffs.md",
+        "roles/quality-engineer/contracts/produces.yaml",
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/policies/ownership-boundaries.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/quality-engineer/contracts/consumes.yaml",
+        "roles/quality-engineer/contracts/handoffs.md",
+        "roles/quality-engineer/contracts/produces.yaml",
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/CHANGELOG.md",
+        "roles/quality-engineer/methods/sop-blocker-escalation.md",
+        "roles/quality-engineer/methods/sop-brownfield.md",
+        "roles/quality-engineer/methods/sop-feature-evolution.md",
+        "roles/quality-engineer/methods/sop-greenfield.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/ROLE.yaml",
+        "roles/quality-engineer/contracts/handoffs.md",
+        "roles/quality-engineer/policies/ownership-boundaries.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/quality-engineer/policies/rules-catalog.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/quality-engineer/policies/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/quality-engineer/CHANGELOG.md",
+        "roles/quality-engineer/methods/sop-blocker-escalation.md",
+        "roles/quality-engineer/methods/sop-brownfield.md",
+        "roles/quality-engineer/methods/sop-feature-evolution.md",
+        "roles/quality-engineer/methods/sop-greenfield.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/methods/sop-blocker-escalation.md",
+        "roles/quality-engineer/methods/sop-brownfield.md",
+        "roles/quality-engineer/methods/sop-feature-evolution.md",
+        "roles/quality-engineer/methods/sop-greenfield.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/policies/permissions-and-tools.md",
+        "roles/quality-engineer/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/templates/work-record.md",
+        "roles/quality-engineer/tests/acceptance-tests.md",
+        "roles/quality-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/quality-engineer/contracts/consumes.yaml",
+        "roles/quality-engineer/contracts/handoffs.md",
+        "roles/quality-engineer/contracts/produces.yaml",
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/templates/work-record.md",
+        "roles/quality-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/tests/acceptance-tests.md",
+        "roles/quality-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/README.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/quality-engineer/contracts/consumes.yaml",
+        "roles/quality-engineer/contracts/handoffs.md",
+        "roles/quality-engineer/contracts/produces.yaml",
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/quality-engineer/contracts/consumes.yaml",
+        "roles/quality-engineer/contracts/handoffs.md",
+        "roles/quality-engineer/contracts/produces.yaml",
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/quality-engineer/CHANGELOG.md",
+        "roles/quality-engineer/contracts/consumes.yaml",
+        "roles/quality-engineer/contracts/handoffs.md",
+        "roles/quality-engineer/contracts/produces.yaml",
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/templates/work-record.md",
+        "roles/quality-engineer/tests/acceptance-tests.md",
+        "roles/quality-engineer/tests/evaluation-rubric.md",
+        "roles/quality-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/templates/work-record.md",
+        "roles/quality-engineer/tests/acceptance-tests.md",
+        "roles/quality-engineer/tests/evaluation-rubric.md",
+        "roles/quality-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/CHANGELOG.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/tests/acceptance-tests.md",
+        "roles/quality-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/CHANGELOG.md",
+        "roles/quality-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/quality-engineer/ROLE.yaml",
+        "roles/quality-engineer/policies/ownership-boundaries.md",
+        "roles/quality-engineer/policies/threat-appendix.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/tests/acceptance-tests.md",
+        "roles/quality-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/quality-engineer/ROLE.yaml",
+        "roles/quality-engineer/policies/ownership-boundaries.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/quality-engineer/ROLE.yaml",
+        "roles/quality-engineer/contracts/consumes.yaml",
+        "roles/quality-engineer/contracts/handoffs.md",
+        "roles/quality-engineer/contracts/produces.yaml",
+        "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/quality-engineer/policies/ownership-boundaries.md",
+        "roles/quality-engineer/skills/_index.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/CHANGELOG.md",
+        "roles/quality-engineer/policies/permissions-and-tools.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/templates/work-record.md",
+        "roles/quality-engineer/tests/acceptance-tests.md",
+        "roles/quality-engineer/tests/evaluation-rubric.md",
+        "roles/quality-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/quality-engineer/CHANGELOG.md",
+        "roles/quality-engineer/policies/rules-catalog.md",
+        "roles/quality-engineer/policies/threat-appendix.md",
+        "roles/quality-engineer/profiles/supported-profiles.yaml",
+        "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+        "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md",
+        "roles/quality-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/CHANGELOG.md",
+      "sha256": "e8a1051a1250c1fa996edf60da2aaf1f5f064724a54c4b35548a672b87228e85",
+      "size_bytes": 369,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/README.md",
+      "sha256": "0d1d1ad98912bc6aa4abd00f1bcab2102a83c45a794e2e585e0ddb57ec681112",
+      "size_bytes": 1397,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/ROLE.yaml",
+      "sha256": "5e9a5a101b24d34816b127342609159223040104286b57bdd4526f0fb63fa66c",
+      "size_bytes": 1391,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/contracts/consumes.yaml",
+      "sha256": "684c8ab2568b83cd0e8747725e27169f096ac44601dcdf4641ae74a7e19d7620",
+      "size_bytes": 13287,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/contracts/handoffs.md",
+      "sha256": "0f9388c714fe09178b24c6cfb9b800e088705d0189df26d783e5ea9920c0c0fb",
+      "size_bytes": 1036,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/contracts/produces.yaml",
+      "sha256": "d9ee5df372ec7c29c2c025ce7d5bb51211e0ab1205ab6fbd427f58a95d3651f2",
+      "size_bytes": 2200,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/contracts/schemas/role-evidence.schema.json",
+      "sha256": "ee3d0c197fec1651b84e371f51de5e5d1527f6909fdf67ddeac224503428c2ae",
+      "size_bytes": 1636,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/methods/sop-blocker-escalation.md",
+      "sha256": "1d250d53513dba2eb936986973953881379e6a210011016a8a071ff5fd33084f",
+      "size_bytes": 2034,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/methods/sop-brownfield.md",
+      "sha256": "cedf108f9f25e3566d3eb721c8674da062415659017a63c8f230f6c4e9f63b83",
+      "size_bytes": 1891,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/methods/sop-feature-evolution.md",
+      "sha256": "e1a4c9c48d362ab4a5f058435b12a914c4ef8881010875cd3b24469ebe1ec12b",
+      "size_bytes": 1923,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/methods/sop-greenfield.md",
+      "sha256": "cd91e635f2ffa313030729b81d40462cd5804dce85c44b20786eb5ef98127058",
+      "size_bytes": 1908,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/policies/ownership-boundaries.md",
+      "sha256": "a3f570d6100f1db713779976f5438008237b3565125c0f86305df5ee55d4bcdf",
+      "size_bytes": 910,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/policies/permissions-and-tools.md",
+      "sha256": "8db447527a580c1f627333367696c0a4bce48afefc37e5978d4a8c9fbe0bdd39",
+      "size_bytes": 997,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/policies/rules-catalog.md",
+      "sha256": "6abd7f087e04dc7ddaa39d87768d661c6edc5c1c46faf8c53cb8566bb4b6a4cc",
+      "size_bytes": 1595,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/policies/threat-appendix.md",
+      "sha256": "2cf6a9887eb2640189b2800a5d77b65ec978e1103babf455429259a7ae2c9a0d",
+      "size_bytes": 1258,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/profiles/supported-profiles.yaml",
+      "sha256": "81251797dadda7b3720108377c1824d5b97d0c3bbb1053f328cdb69e264bc61a",
+      "size_bytes": 2124,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/_index.yaml",
+      "sha256": "c0d2c8890fe9e3c78782092737c26571293114caf0d9d6c7e82ad1b512aafa99",
+      "size_bytes": 1706,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/automated-test-suites-and-fixtures/SKILL.md",
+      "sha256": "8712c64c06ac4b27afcf0da11b71603ec11bb0d401d5569027231e99dda312bc",
+      "size_bytes": 5333,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/automated-test-suites-and-fixtures/references/authoritative-sources.md",
+      "sha256": "14b7228c606d83eba6a2cf21521c94f2f9a8750f1b60c8d49f52ace5c7d62fc0",
+      "size_bytes": 1200,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/automated-test-suites-and-fixtures/templates/work-record.md",
+      "sha256": "aa4f264817b5981b097fc8189e647aba4d462816578813d80b9ee94f2ed336fc",
+      "size_bytes": 990,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/ci-quality-gates-integration/SKILL.md",
+      "sha256": "612eab1a7e704e9c5de8bf1b61a6670f8fca6f86e7ef9d4493687dce5422cac5",
+      "size_bytes": 5045,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/ci-quality-gates-integration/references/authoritative-sources.md",
+      "sha256": "f3775242d0b1be84db511597d1330b2ca219e0109d2210d55908be129254fcb3",
+      "size_bytes": 1194,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/ci-quality-gates-integration/templates/work-record.md",
+      "sha256": "34062bd6f6033f78d2c4a560900178b4aaf28747b33e865fa9e9245aa1fab330",
+      "size_bytes": 991,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/performance-regression-and-contract-testing/SKILL.md",
+      "sha256": "800de50548580b19914e54c24c12c9c299eb09b1c0db61eafa285640370a6def",
+      "size_bytes": 5081,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/performance-regression-and-contract-testing/references/authoritative-sources.md",
+      "sha256": "1fed2d9789947eecb6de704c7590d1298c3ee933ab1a144f264e08708dea55fb",
+      "size_bytes": 1209,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/performance-regression-and-contract-testing/templates/work-record.md",
+      "sha256": "3a1a9123483553eea7955ad8f194e3a17b2a5b3a1c5a651dc8942b8436033cb1",
+      "size_bytes": 999,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/test-strategy-and-planning/SKILL.md",
+      "sha256": "adfa6e554dbf152bcf2f8495f2c3d57b4915c8a5f1f8e1e26e41d899342d44f7",
+      "size_bytes": 5156,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/test-strategy-and-planning/references/authoritative-sources.md",
+      "sha256": "9275d88a995f9895b04b735864d1781b22c78e059df0ba0436f9078253af9152",
+      "size_bytes": 1192,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/skills/test-strategy-and-planning/templates/work-record.md",
+      "sha256": "2f5e9eab71ff3a23e514e675b7a716de0247c899d6601ebccf60e19b777075b0",
+      "size_bytes": 984,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/tests/acceptance-tests.md",
+      "sha256": "c6e8d70ca5935289ed3e2275e0857cb94c8b76955e4c8c7655736acf36e92d20",
+      "size_bytes": 1963,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/tests/evaluation-rubric.md",
+      "sha256": "d879110ac63f62002d1debb06ad1db0104eddd7520646b88728c788f875aeda1",
+      "size_bytes": 1653,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/quality-engineer/tests/handoff-contract-tests.md",
+      "sha256": "b344e990589910025711c8484931c82173b141e1afa27306695788588c4ac0af",
+      "size_bytes": 1242,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.613962+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

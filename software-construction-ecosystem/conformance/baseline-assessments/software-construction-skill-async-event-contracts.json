@@ -1,0 +1,1296 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-async-event-contracts-001",
+  "skill_id": "software-construction.skill.async-event-contracts",
+  "skill_name": "async-event-contracts",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Design / Specification",
+  "standard_archetype_candidate": "Design / Specification",
+  "archetype_alignment": "MATCH",
+  "identity_source": "roles/*/skills/_index.yaml",
+  "index_path": "roles/api-contract-architect/skills/_index.yaml",
+  "identity_consistency": "MATCH",
+  "skill_file": "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+  "skill_sha256": "a97954de926b39b1c0b0af7495cc17cb7dc0337f58ef3deddc38f6e99d2d38e0",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/policies/ownership-boundaries.md",
+        "roles/api-contract-architect/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/policies/ownership-boundaries.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/templates/design-record.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/README.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/contracts/consumes.yaml",
+        "roles/api-contract-architect/contracts/handoffs.md",
+        "roles/api-contract-architect/contracts/produces.yaml",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/README.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/contracts/consumes.yaml",
+        "roles/api-contract-architect/contracts/handoffs.md",
+        "roles/api-contract-architect/contracts/produces.yaml",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/templates/design-record.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/templates/design-record.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md",
+        "roles/api-contract-architect/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/contracts/handoffs.md",
+        "roles/api-contract-architect/policies/ownership-boundaries.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/api-contract-architect/policies/rules-catalog.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/api-contract-architect/policies/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/references/decision-guide.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/policies/permissions-and-tools.md",
+        "roles/api-contract-architect/policies/threat-appendix.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md",
+        "roles/api-contract-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/README.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/contracts/consumes.yaml",
+        "roles/api-contract-architect/contracts/handoffs.md",
+        "roles/api-contract-architect/contracts/produces.yaml",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md",
+        "roles/api-contract-architect/policies/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/templates/design-record.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/templates/design-record.md",
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/README.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/README.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/contracts/consumes.yaml",
+        "roles/api-contract-architect/contracts/handoffs.md",
+        "roles/api-contract-architect/contracts/produces.yaml",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md",
+        "roles/api-contract-architect/policies/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/api-contract-architect/contracts/consumes.yaml",
+        "roles/api-contract-architect/contracts/handoffs.md",
+        "roles/api-contract-architect/contracts/produces.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/README.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/contracts/consumes.yaml",
+        "roles/api-contract-architect/contracts/handoffs.md",
+        "roles/api-contract-architect/contracts/produces.yaml",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md",
+        "roles/api-contract-architect/policies/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md",
+        "roles/api-contract-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md",
+        "roles/api-contract-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md",
+        "roles/api-contract-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/policies/ownership-boundaries.md",
+        "roles/api-contract-architect/policies/threat-appendix.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/policies/ownership-boundaries.md",
+        "roles/api-contract-architect/skills/_index.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/README.md",
+        "roles/api-contract-architect/ROLE.yaml",
+        "roles/api-contract-architect/contracts/consumes.yaml",
+        "roles/api-contract-architect/contracts/handoffs.md",
+        "roles/api-contract-architect/contracts/produces.yaml",
+        "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+        "roles/api-contract-architect/methods/sop-brownfield.md",
+        "roles/api-contract-architect/methods/sop-feature-evolution.md",
+        "roles/api-contract-architect/methods/sop-greenfield.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/policies/permissions-and-tools.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/api-contract-architect/tests/acceptance-tests.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md",
+        "roles/api-contract-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/api-contract-architect/CHANGELOG.md",
+        "roles/api-contract-architect/policies/rules-catalog.md",
+        "roles/api-contract-architect/policies/threat-appendix.md",
+        "roles/api-contract-architect/profiles/supported-profiles.yaml",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+        "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+        "roles/api-contract-architect/skills/sync-api-contracts/references/decision-guide.md",
+        "roles/api-contract-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/CHANGELOG.md",
+      "sha256": "2ff7818b3fe623bd66fcc2e5a8d3ae0e97f1a0c61c243ee547fcf6b57a8f6f38",
+      "size_bytes": 579,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/README.md",
+      "sha256": "377ef3ee16004673f476b09a35566928a607734cf9c3fbe3095a3a2c4d8de20c",
+      "size_bytes": 2131,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/ROLE.yaml",
+      "sha256": "aa308df7c451a22bbf1c9466fc7003160d3ee920115fc2ea915a3b5d0e674129",
+      "size_bytes": 2059,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/contracts/consumes.yaml",
+      "sha256": "4245a15b2f0e8f4440cf3c9bef3a47ae19874c11757c605a75efd197ac58f031",
+      "size_bytes": 18564,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/contracts/handoffs.md",
+      "sha256": "2691085638cd651387361ae28823d29c05979702c1f9aa37914d1d91f269b0ee",
+      "size_bytes": 1735,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/contracts/produces.yaml",
+      "sha256": "28ed94e76d3f7065819d0d35761c821e6c4db6883db9c8cb4360766c86023b49",
+      "size_bytes": 3217,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/methods/sop-blocker-escalation.md",
+      "sha256": "cb86beb860f5757779b415351d08c7600435c494704c5b3db6a259357de6c8ad",
+      "size_bytes": 1324,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/methods/sop-brownfield.md",
+      "sha256": "c87b1f57410d99f121818e4da9a53f90750e58686765449b4553550bf7004ff0",
+      "size_bytes": 1382,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/methods/sop-feature-evolution.md",
+      "sha256": "76cd800c7281cb9b55677ed8661bf8dfebd4da32201c255b0efd2fbf6ca38f88",
+      "size_bytes": 1302,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/methods/sop-greenfield.md",
+      "sha256": "9607af62e093a4444b906fcba90c86639d055ff66becee316f8aa09fe3abb28a",
+      "size_bytes": 1440,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/policies/ownership-boundaries.md",
+      "sha256": "5595738a07e59ce95937e69d2764d4e6fa6b9276fa4db6535e3cd8369166c1aa",
+      "size_bytes": 2077,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/policies/permissions-and-tools.md",
+      "sha256": "9ecab53575aec7bcfd8340a9280a793946a13ef852ed79f9fd53a6d954e6cebe",
+      "size_bytes": 1524,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/policies/rules-catalog.md",
+      "sha256": "b296343f3b972a00252f6fa3849c8ee04bb6f7be723ea790a2ba07ee64220533",
+      "size_bytes": 2100,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/policies/threat-appendix.md",
+      "sha256": "4bf33d46e1d45eed1c8017cc1665d19b8aebeeea9f32f2f9e912ff31166e698e",
+      "size_bytes": 2267,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/profiles/supported-profiles.yaml",
+      "sha256": "2351ba450144748f2e970f1f678cf0e81a34f82728a8cde78d3f6285d5759b81",
+      "size_bytes": 2206,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/_index.yaml",
+      "sha256": "2e4f2013bbbfb6781efe48cb3f80a481b55f8849b494b74dacd2c205dc1be387",
+      "size_bytes": 2150,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/SKILL.md",
+      "sha256": "676ac76e81221dd189ea5942ea1b58a0ff6b826341c20753b2856f02c59971d2",
+      "size_bytes": 6825,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/references/decision-guide.md",
+      "sha256": "bd178eae5df4fd314378824a9da8f34a2d1538179d300de47274af1c55598e6d",
+      "size_bytes": 2275,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/api-security-and-rate-limit-contracts/templates/design-record.md",
+      "sha256": "199e5de671bba195e4b43e91a78ea62e6ec49ad449c4b9dfb96677f9a275a748",
+      "size_bytes": 2014,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/async-event-contracts/SKILL.md",
+      "sha256": "a97954de926b39b1c0b0af7495cc17cb7dc0337f58ef3deddc38f6e99d2d38e0",
+      "size_bytes": 6441,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/async-event-contracts/references/decision-guide.md",
+      "sha256": "1a4f428729e37123bc79163cd7df2df5d1afd4a55b35e31043dbf29c109fe131",
+      "size_bytes": 2222,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/async-event-contracts/templates/design-record.md",
+      "sha256": "2b84bc74ed99fb8c056e8f29e5e3c35cb29e7e35693cb9314949c341abee352a",
+      "size_bytes": 1957,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/error-models-and-compatibility/SKILL.md",
+      "sha256": "d9c97e19997a90e0c6a63620f48d10525a0a852f3408cffa253f7f52b064d7b7",
+      "size_bytes": 6501,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/error-models-and-compatibility/references/decision-guide.md",
+      "sha256": "1b1842c66419938046a0aaad54c79eb2dc0460d5223ea3f78f48f9c48f1836ca",
+      "size_bytes": 2204,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/error-models-and-compatibility/templates/design-record.md",
+      "sha256": "9e1b13c995dbe628abb2271ad30294d3031e85cdbadcb767850850521209d1a3",
+      "size_bytes": 1969,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/sync-api-contracts/SKILL.md",
+      "sha256": "d3465e8ccf344d61dd7b2511c954eeadebced718cfa57a97f7fff5e81eb80354",
+      "size_bytes": 6587,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/sync-api-contracts/references/decision-guide.md",
+      "sha256": "11005f0ae9bd61eed16d208b4026b1b3cd58aff29e5246bc534abbb6bff56415",
+      "size_bytes": 2259,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/skills/sync-api-contracts/templates/design-record.md",
+      "sha256": "0f89f270ce423cf4f0eb7dffb6ef44276581f32db5cb6252999829dbf292e4f8",
+      "size_bytes": 1963,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/tests/acceptance-tests.md",
+      "sha256": "be637c59695dc1fb367689bfa249fc5ccb8bf3523099879bced93c4479f1ffc5",
+      "size_bytes": 2660,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/tests/evaluation-rubric.md",
+      "sha256": "d0c0f4fdcfe6f0efa092838c57b0a4d5f078688c2bf64ba856b76cfcf2f1ecfa",
+      "size_bytes": 2335,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/api-contract-architect/tests/handoff-contract-tests.md",
+      "sha256": "7e0060d24fa011add0f01de08fe7e96078427c89ae6743e033072834c594baab",
+      "size_bytes": 2173,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.528814+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

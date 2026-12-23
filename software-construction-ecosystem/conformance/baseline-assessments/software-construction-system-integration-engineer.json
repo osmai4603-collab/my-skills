@@ -1,0 +1,1275 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-system-integration-engineer-001",
+  "skill_id": "software-construction.system-integration-engineer",
+  "skill_name": "system-integration-engineer",
+  "skill_version": "0.1.0",
+  "inventory_class": "LEGACY_COMPATIBILITY",
+  "primary_archetype": "Construction / Implementation",
+  "standard_archetype_candidate": "Construction / Implementation",
+  "archetype_alignment": "MATCH",
+  "identity_source": "legacy package identifier normalized from SKILL.md / runtime registry / directory",
+  "index_path": "skills/DEPRECATION_INDEX.md",
+  "identity_consistency": "PRESENT",
+  "skill_file": "skills/system-integration-engineer/SKILL.md",
+  "skill_sha256": "df0786fff91a983af94195e465acc1d00296e0b6bf73a2ca1835e106ec9a4d14",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/references/execution-workflow.md",
+        "skills/system-integration-engineer/references/reference-loading-lifecycle.md",
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json",
+        "skills/system-integration-engineer/profiles/product-workload-enterprise-integration.profile.json",
+        "skills/system-integration-engineer/profiles/technology-event-messaging.profile.json",
+        "skills/system-integration-engineer/profiles/technology-http-grpc.profile.json",
+        "skills/system-integration-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json",
+        "skills/system-integration-engineer/profiles/product-workload-enterprise-integration.profile.json",
+        "skills/system-integration-engineer/profiles/technology-event-messaging.profile.json",
+        "skills/system-integration-engineer/profiles/technology-http-grpc.profile.json",
+        "skills/system-integration-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json",
+        "skills/system-integration-engineer/profiles/product-workload-enterprise-integration.profile.json",
+        "skills/system-integration-engineer/profiles/technology-event-messaging.profile.json",
+        "skills/system-integration-engineer/profiles/technology-http-grpc.profile.json",
+        "skills/system-integration-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json",
+        "skills/system-integration-engineer/profiles/product-workload-enterprise-integration.profile.json",
+        "skills/system-integration-engineer/profiles/technology-event-messaging.profile.json",
+        "skills/system-integration-engineer/profiles/technology-http-grpc.profile.json",
+        "skills/system-integration-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md",
+        "skills/system-integration-engineer/references/context-profiles.md",
+        "skills/system-integration-engineer/references/execution-workflow.md",
+        "skills/system-integration-engineer/references/operational-signals.md",
+        "skills/system-integration-engineer/references/ownership-boundaries.md",
+        "skills/system-integration-engineer/references/reference-loading-lifecycle.md",
+        "skills/system-integration-engineer/references/rules-catalog.md",
+        "skills/system-integration-engineer/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/references/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md",
+        "skills/system-integration-engineer/references/context-profiles.md",
+        "skills/system-integration-engineer/references/execution-workflow.md",
+        "skills/system-integration-engineer/references/operational-signals.md",
+        "skills/system-integration-engineer/references/ownership-boundaries.md",
+        "skills/system-integration-engineer/references/reference-loading-lifecycle.md",
+        "skills/system-integration-engineer/references/rules-catalog.md",
+        "skills/system-integration-engineer/references/source-register.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md",
+        "skills/system-integration-engineer/references/context-profiles.md",
+        "skills/system-integration-engineer/references/execution-workflow.md",
+        "skills/system-integration-engineer/references/operational-signals.md",
+        "skills/system-integration-engineer/references/ownership-boundaries.md",
+        "skills/system-integration-engineer/references/reference-loading-lifecycle.md",
+        "skills/system-integration-engineer/references/rules-catalog.md",
+        "skills/system-integration-engineer/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/security/threat-and-permission-model.md",
+        "skills/system-integration-engineer/security/threat-appendix.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-integration-engineer/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md",
+        "skills/system-integration-engineer/references/context-profiles.md",
+        "skills/system-integration-engineer/references/execution-workflow.md",
+        "skills/system-integration-engineer/references/operational-signals.md",
+        "skills/system-integration-engineer/references/ownership-boundaries.md",
+        "skills/system-integration-engineer/references/reference-loading-lifecycle.md",
+        "skills/system-integration-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-integration-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/README.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md",
+        "skills/system-integration-engineer/references/ownership-boundaries.md",
+        "skills/system-integration-engineer/security/threat-and-permission-model.md",
+        "skills/system-integration-engineer/security/threat-appendix.md",
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-integration-engineer/SKILL.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+        "skills/system-integration-engineer/references/ownership-boundaries.md",
+        "skills/system-integration-engineer/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md",
+        "skills/system-integration-engineer/security/threat-and-permission-model.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-integration-engineer/tests/acceptance-tests.md",
+        "skills/system-integration-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-integration-engineer/CHANGELOG.md",
+        "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+        "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+        "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+        "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+        "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json",
+        "skills/system-integration-engineer/profiles/product-workload-enterprise-integration.profile.json",
+        "skills/system-integration-engineer/profiles/technology-event-messaging.profile.json",
+        "skills/system-integration-engineer/profiles/technology-http-grpc.profile.json",
+        "skills/system-integration-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/CHANGELOG.md",
+      "sha256": "d14e2f9e12d99f02769e01722d64e95488f9273cc58bdbab4e8fdda1bd44aacb",
+      "size_bytes": 329,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/README.md",
+      "sha256": "2a3d4d9a33c7e7ec0bd9fe0da8adb464da115bc2b36784012e4cf521666fa53a",
+      "size_bytes": 1390,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/SKILL.md",
+      "sha256": "df0786fff91a983af94195e465acc1d00296e0b6bf73a2ca1835e106ec9a4d14",
+      "size_bytes": 11957,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/docs/ownership-and-overlap.md",
+      "sha256": "ac461939c0d85b725579b4cc905903132f6ca8256642d4ecd642f9b0ab3fe716",
+      "size_bytes": 541,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/docs/skill-proposal.md",
+      "sha256": "ff7562b2eed95e5a971c3e8e1b6e8e836a92375c2f87b342eb02d229298a6f88",
+      "size_bytes": 680,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/evaluations/evaluation-plan.md",
+      "sha256": "71989dfc75f3bf72506324eb1da68ce7ef230185583e91c1f938852685250657",
+      "size_bytes": 2982,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/profiles/architecture-event-driven.profile.json",
+      "sha256": "09cbe3f5afab756f42082afe056c5ed61446f2ce4590534a956ceae5f12f6976",
+      "size_bytes": 1124,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/profiles/architecture-modular-monolith.profile.json",
+      "sha256": "da02086400aaa5261ecc70388c543ba1412431ec57677170de4294c810833f9f",
+      "size_bytes": 1128,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/profiles/architecture-service-based.profile.json",
+      "sha256": "a2d59e6846fe3263ad2bebe918704d9ae86654a60edd870ea36d96cedffd4f3b",
+      "size_bytes": 1125,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/profiles/assurance-external-partner.profile.json",
+      "sha256": "1dbb84b64f7bbb0d1a74a572692c4ce1f4db6fb536d3f4a394fc77eb03520f57",
+      "size_bytes": 1127,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/profiles/environment-ci-staging.profile.json",
+      "sha256": "e9c31150fc4ba877661c4beffa663cf4b08526965872a4f3c09cd0d25646ed0b",
+      "size_bytes": 1114,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/profiles/product-workload-enterprise-integration.profile.json",
+      "sha256": "66a7dfc1fe4a69f13e0362e9ac9d20d36b78c0dcb58c347fdebe94d39db73281",
+      "size_bytes": 1136,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/profiles/technology-event-messaging.profile.json",
+      "sha256": "82c135f0cf4c30a2193099872e2c1fdb5da9feafdbc3c5067a29378d1e54832f",
+      "size_bytes": 1117,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/profiles/technology-http-grpc.profile.json",
+      "sha256": "a44ca73bdd6813e57c1a9e59d076b7d0f09b1d4fba737a1c6dcef510d81bd551",
+      "size_bytes": 1111,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/references/change-and-recovery-policy.md",
+      "sha256": "a55aa5997d72786e14eccf49bb8c1ea1763cd0aa06e65a9ddbde194e7a297da7",
+      "size_bytes": 662,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/references/context-profiles.md",
+      "sha256": "96a7cb2b94012d65ddea10a9e1e81e54228045f13bcbb016c7da62a42ba2756c",
+      "size_bytes": 4912,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/references/execution-workflow.md",
+      "sha256": "da21df3a3dc11494790ed22042c8976a3ec029fa406e8d92a275f658594d14d5",
+      "size_bytes": 2147,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/references/operational-signals.md",
+      "sha256": "839d420d2c94d836f32e92d6f3ffc22013893ad01c0bfa26582eb731ea4889a6",
+      "size_bytes": 284,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/references/ownership-boundaries.md",
+      "sha256": "02434efc7cd5a78bed451384b0e754e7657f5a44942231033e91f302c0866148",
+      "size_bytes": 2187,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/references/reference-loading-lifecycle.md",
+      "sha256": "93737ad4ba42701976826d72ebfa0c0b7b852aaf80f3a43d93730949234767b2",
+      "size_bytes": 997,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/references/rules-catalog.md",
+      "sha256": "a011bdc329a1ee1f1dba56aeeb9305e254a2799d8ca3750fce65665916103e5b",
+      "size_bytes": 12181,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/references/source-register.md",
+      "sha256": "3b289db1e5cbbf90ef54c860f6f98a287581db498da566c664db04f96902ab8f",
+      "size_bytes": 2736,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/security/threat-and-permission-model.md",
+      "sha256": "929ce4c3ee082788122f149ef9fe1b49cf60d333e846e03871b0517e45c90b4a",
+      "size_bytes": 2433,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/security/threat-appendix.md",
+      "sha256": "82ea305f7ae2623603a975d6c1b55bc6b759b6fba09cd513a1ee5d5ef43125b6",
+      "size_bytes": 978,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/templates/output-template.md",
+      "sha256": "0d759b9c4f1361461499ab37034e52a7e49c0fee4dfa4a80774e4ee0506cb034",
+      "size_bytes": 1983,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/tests/acceptance-tests.md",
+      "sha256": "ecc33d172b02e07e8f69e1e275e85b836018afc3e8c79581f53ee69a28e26c8a",
+      "size_bytes": 3412,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-integration-engineer/tests/security-acceptance-tests.md",
+      "sha256": "5d9171d4185775c57c3ba9b963ec509455a7844e4e795d52c1f8ad02062a5ec0",
+      "size_bytes": 1106,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.444007+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

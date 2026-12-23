@@ -1,0 +1,1296 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-containers-and-iac-001",
+  "skill_id": "software-construction.skill.containers-and-iac",
+  "skill_name": "containers-and-iac",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Construction / Implementation",
+  "standard_archetype_candidate": "Construction / Implementation",
+  "archetype_alignment": "MATCH",
+  "identity_source": "roles/*/skills/_index.yaml",
+  "index_path": "roles/platform-engineer/skills/_index.yaml",
+  "identity_consistency": "MATCH",
+  "skill_file": "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+  "skill_sha256": "8804a16e47005b676d40fc22c8ab1a814550e98958cb1f6df6f88ecc1121c5d5",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/ROLE.yaml",
+        "roles/platform-engineer/policies/ownership-boundaries.md",
+        "roles/platform-engineer/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/ROLE.yaml",
+        "roles/platform-engineer/policies/ownership-boundaries.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/templates/work-record.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/platform-engineer/ROLE.yaml",
+        "roles/platform-engineer/contracts/consumes.yaml",
+        "roles/platform-engineer/contracts/handoffs.md",
+        "roles/platform-engineer/contracts/produces.yaml",
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/policies/ownership-boundaries.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/platform-engineer/contracts/consumes.yaml",
+        "roles/platform-engineer/contracts/handoffs.md",
+        "roles/platform-engineer/contracts/produces.yaml",
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/templates/work-record.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/CHANGELOG.md",
+        "roles/platform-engineer/methods/sop-blocker-escalation.md",
+        "roles/platform-engineer/methods/sop-brownfield.md",
+        "roles/platform-engineer/methods/sop-feature-evolution.md",
+        "roles/platform-engineer/methods/sop-greenfield.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/ROLE.yaml",
+        "roles/platform-engineer/contracts/handoffs.md",
+        "roles/platform-engineer/policies/ownership-boundaries.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/platform-engineer/policies/rules-catalog.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/platform-engineer/policies/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/references/authoritative-sources.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/platform-engineer/CHANGELOG.md",
+        "roles/platform-engineer/methods/sop-blocker-escalation.md",
+        "roles/platform-engineer/methods/sop-brownfield.md",
+        "roles/platform-engineer/methods/sop-feature-evolution.md",
+        "roles/platform-engineer/methods/sop-greenfield.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/methods/sop-blocker-escalation.md",
+        "roles/platform-engineer/methods/sop-brownfield.md",
+        "roles/platform-engineer/methods/sop-feature-evolution.md",
+        "roles/platform-engineer/methods/sop-greenfield.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/policies/permissions-and-tools.md",
+        "roles/platform-engineer/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/platform-engineer/contracts/consumes.yaml",
+        "roles/platform-engineer/contracts/handoffs.md",
+        "roles/platform-engineer/contracts/produces.yaml",
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/templates/work-record.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/templates/work-record.md",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/templates/work-record.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/templates/work-record.md",
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/README.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/containers-and-iac/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/platform-engineer/contracts/consumes.yaml",
+        "roles/platform-engineer/contracts/handoffs.md",
+        "roles/platform-engineer/contracts/produces.yaml",
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/platform-engineer/contracts/consumes.yaml",
+        "roles/platform-engineer/contracts/handoffs.md",
+        "roles/platform-engineer/contracts/produces.yaml",
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/platform-engineer/CHANGELOG.md",
+        "roles/platform-engineer/contracts/consumes.yaml",
+        "roles/platform-engineer/contracts/handoffs.md",
+        "roles/platform-engineer/contracts/produces.yaml",
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/CHANGELOG.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/CHANGELOG.md",
+        "roles/platform-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/platform-engineer/ROLE.yaml",
+        "roles/platform-engineer/policies/ownership-boundaries.md",
+        "roles/platform-engineer/policies/threat-appendix.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/platform-engineer/ROLE.yaml",
+        "roles/platform-engineer/policies/ownership-boundaries.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+        "roles/platform-engineer/skills/environment-and-secret-hygiene/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/platform-engineer/ROLE.yaml",
+        "roles/platform-engineer/contracts/consumes.yaml",
+        "roles/platform-engineer/contracts/handoffs.md",
+        "roles/platform-engineer/contracts/produces.yaml",
+        "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/platform-engineer/policies/ownership-boundaries.md",
+        "roles/platform-engineer/skills/_index.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/CHANGELOG.md",
+        "roles/platform-engineer/policies/permissions-and-tools.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/platform-engineer/tests/acceptance-tests.md",
+        "roles/platform-engineer/tests/evaluation-rubric.md",
+        "roles/platform-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/platform-engineer/CHANGELOG.md",
+        "roles/platform-engineer/policies/rules-catalog.md",
+        "roles/platform-engineer/policies/threat-appendix.md",
+        "roles/platform-engineer/profiles/supported-profiles.yaml",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+        "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+        "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/CHANGELOG.md",
+      "sha256": "261da6aec4f9b463b011e6fe92e2bab09745a2882a82d2ac8609d0edfaf0d68c",
+      "size_bytes": 370,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/README.md",
+      "sha256": "d86baa54e657f715bfc760640d5e9cfe951b12f616b1b59a49efe8e4c65456f8",
+      "size_bytes": 1417,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/ROLE.yaml",
+      "sha256": "a038f867533456a6e6a55648c528435216283745a07718f93253c444ec5be6cc",
+      "size_bytes": 1419,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/contracts/consumes.yaml",
+      "sha256": "ea6d992cafd9051fe368ae0142a32da6e6c1cb41f9ec8ffedbf70660e7028448",
+      "size_bytes": 11732,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/contracts/handoffs.md",
+      "sha256": "5df410ce2c6e408504cc1f3f82d768a2154e41f0140d2b104f8fb4839b5222df",
+      "size_bytes": 1037,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/contracts/produces.yaml",
+      "sha256": "df1f8932d21790960b430024f1ea3309619b0be4254ee51f175547f898e06115",
+      "size_bytes": 2182,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/contracts/schemas/role-evidence.schema.json",
+      "sha256": "c15fb1eb5d97bd342fc0cda6f3030976a6043c7b9c9a068f036712692e67efb2",
+      "size_bytes": 1639,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/methods/sop-blocker-escalation.md",
+      "sha256": "e1e6a9296738976f16dd90c1a6e11073db4a93ab845cbfa2f6d9d72f7446ac72",
+      "size_bytes": 2035,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/methods/sop-brownfield.md",
+      "sha256": "44bd2105dbed83b53e4040b49448e17d8e9dbd09c32b7468c0df0ae5bdd98eea",
+      "size_bytes": 1892,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/methods/sop-feature-evolution.md",
+      "sha256": "3bb1df1198041d8f03ef98497207307305df22398bc8c7dd08377b71427d9479",
+      "size_bytes": 1924,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/methods/sop-greenfield.md",
+      "sha256": "a29bb35d4741c400744ec164889227c76bbb4163c147f1477d5b62fac3c8f9ee",
+      "size_bytes": 1909,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/policies/ownership-boundaries.md",
+      "sha256": "ee58a0ccbbd13ec566246434defd47a465b46b1e0f6403faf92b99da8ec321d4",
+      "size_bytes": 912,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/policies/permissions-and-tools.md",
+      "sha256": "3b1e02710938dbd71b80943d6ba5c457ebec321669a2347805ad8736ddc22de6",
+      "size_bytes": 1013,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/policies/rules-catalog.md",
+      "sha256": "f0c4af3b591084cced9b38bbfceb91f6f8c4418bf14659568ae547d30a6f6ebc",
+      "size_bytes": 1608,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/policies/threat-appendix.md",
+      "sha256": "06798e89da903e8d2fc4d01998244f2d8455cf82530335c4522761c3d2692e32",
+      "size_bytes": 1259,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/profiles/supported-profiles.yaml",
+      "sha256": "81fa450078e883e6c6cf39ca9537e9223eb9237909c011f3c5e7d7e255c3dbf1",
+      "size_bytes": 2125,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/_index.yaml",
+      "sha256": "ac55c835b0a1dae3d3839b21d0324f626e5f11ce298624ab135a8658532f6b62",
+      "size_bytes": 1613,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/artifact-provenance-and-release/SKILL.md",
+      "sha256": "1a26260a3a5c2920a7adcdf5c03187813d9233cbf0e223b12808daf764f133b0",
+      "size_bytes": 4790,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/artifact-provenance-and-release/references/authoritative-sources.md",
+      "sha256": "7c4684cb761197f4b5406eff2b2444bc04d2ab4f1d9cbe805565bfffd2385683",
+      "size_bytes": 1211,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/artifact-provenance-and-release/templates/work-record.md",
+      "sha256": "03d24f184b34a77c6fe6c2f29c2d9aad0c80c211878bfa928d6984ab1ed49f86",
+      "size_bytes": 996,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/ci-cd-and-golden-paths/SKILL.md",
+      "sha256": "cbdd4b1327ce20cc4e42a6cdcc34f5fd5fac79cc0f6bbd7ac9227653404287a3",
+      "size_bytes": 4925,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/ci-cd-and-golden-paths/references/authoritative-sources.md",
+      "sha256": "b8a604778197fa2c77b66081d74cfbca5ea97ce554c6eb967bd2f4de2fc14c3c",
+      "size_bytes": 1202,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/ci-cd-and-golden-paths/templates/work-record.md",
+      "sha256": "5afe52530a4629d318fa6c7490395f6907e734a5c0e88a4851bbe120aa8f0b6b",
+      "size_bytes": 985,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/containers-and-iac/SKILL.md",
+      "sha256": "8804a16e47005b676d40fc22c8ab1a814550e98958cb1f6df6f88ecc1121c5d5",
+      "size_bytes": 4829,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/containers-and-iac/references/authoritative-sources.md",
+      "sha256": "3e684151f251d32a1db57880475c137e7a8c8a308f798283a9d3739826f03f28",
+      "size_bytes": 1198,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/containers-and-iac/templates/work-record.md",
+      "sha256": "c6165cbbfa743be60935e73cc21e7cfdedd9a549a380558a0c701ca41e954284",
+      "size_bytes": 997,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/environment-and-secret-hygiene/SKILL.md",
+      "sha256": "c882130e06d9144ccada568938c612ba51eb646c05afaad2f43ed1ced908c490",
+      "size_bytes": 4885,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/environment-and-secret-hygiene/references/authoritative-sources.md",
+      "sha256": "350431b1eb944dfcf292bc0f7d5f76e5803408867eb040a48af75f904d9ff607",
+      "size_bytes": 1210,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/skills/environment-and-secret-hygiene/templates/work-record.md",
+      "sha256": "de2097e11c1554ac6951f74776e53372fd61e14180169e757a8f4d0e49357278",
+      "size_bytes": 997,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/tests/acceptance-tests.md",
+      "sha256": "b115e47c1c7244e3b9662425c6beda6564334f782aeb8b5a3a76c09b89ac0edf",
+      "size_bytes": 1964,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/tests/evaluation-rubric.md",
+      "sha256": "0063111420e590ca6c0d1dec0abd6effa2c3fbc063532bdef23d068979d45c65",
+      "size_bytes": 1654,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/platform-engineer/tests/handoff-contract-tests.md",
+      "sha256": "d0ca62ccd1cc3272935693ff18770612f69c55221c78c527b4a7a5e9358021d1",
+      "size_bytes": 1243,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.627918+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

@@ -55,6 +55,25 @@
         "contracts/context-profile-registry.json",
         "contracts/context-profile.schema.json"
       ]
+    },
+    {
+      "suite_id": "per-skill-skl-std-001-conformance",
+      "purpose": "Inventory all role-atomic, legacy compatibility and quality-gate skill definitions; maintain per-skill assessments across grouped standard controls; verify provenance, evidence paths/hashes, clause traceability, human gate reviews and decision safeguards.",
+      "entrypoints": [
+        "validation/skill_conformance.py",
+        "validation/test_skill_conformance.py"
+      ],
+      "required_files": [
+        "standards/SKL-STD-001-v1.2.0.md",
+        "conformance/catalog/controls.json",
+        "conformance/skill-inventory.json",
+        "conformance/standard-clause-control-matrix.csv",
+        "conformance/skill-control-matrix.csv",
+        "conformance/schemas/skill-assessment.schema.json",
+        "conformance/schemas/evidence-record.schema.json",
+        "conformance/schemas/skill-inventory.schema.json",
+        "conformance/assessments"
+      ]
     }
   ]
 }

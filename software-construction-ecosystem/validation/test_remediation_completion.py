@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,9 @@ def test_package_and_contract_evidence_is_green():
 
 
 def test_runtime_race_suite_is_green():
+    if os.environ.get("SCE_RUN_RUNTIME_RACE") != "1":
+        import pytest
+        pytest.skip("Run separately with SCE_RUN_RUNTIME_RACE=1; avoids nested Go race builds during Python suite.")
     result = subprocess.run(
         ["go", "test", "-race", "./..."],
         cwd=ROOT / "orchestrator-runtime",

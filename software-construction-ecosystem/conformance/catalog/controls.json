@@ -1,0 +1,841 @@
+{
+  "standard_id": "SKL-STD-001",
+  "standard_version": "1.2.0",
+  "standard_status": "Published — Engineering Reference",
+  "standard_source": "standards/SKL-STD-001-v1.2.0.md",
+  "standard_sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+  "catalog_version": "1.0.0",
+  "control_count": 47,
+  "interpretation": "Controls are grouped assessment units mapped to exact sections. Catalog coverage does not replace clause-by-clause reviewer judgment.",
+  "controls": [
+    {
+      "id": "SCL-001",
+      "title": "إثبات الحاجة والقيمة",
+      "requirement": "توثيق المشكلة أو فجوة التغطية والمستفيدين والقيمة المتوقعة ومبرر إنشاء المهارة أو تغييرها.",
+      "refs": [
+        "§1",
+        "§6.1",
+        "§6.3",
+        "Appendix A"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "proposal",
+        "readme",
+        "scope"
+      ]
+    },
+    {
+      "id": "SCL-002",
+      "title": "مبرر الاستقلال",
+      "requirement": "إثبات أن المسؤولية لا تكرر مهارة قائمة، وأن فصلها يحقق استقلالاً أوضح أو يقلل التداخل.",
+      "refs": [
+        "§6.2",
+        "§7.2",
+        "§7.3"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "proposal",
+        "ownership",
+        "architecture"
+      ]
+    },
+    {
+      "id": "SCL-003",
+      "title": "المسؤولية والنطاق والحدود",
+      "requirement": "تعريف المسؤولية الأساسية والمدخلات والمخرجات وما يقع داخل النطاق وخارجه ومتى تتوقف المهارة أو تحيل المهمة.",
+      "refs": [
+        "§2.1",
+        "§4.1",
+        "§4.5",
+        "§7.1",
+        "§7.2",
+        "§25.3"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "ownership",
+        "scope",
+        "skill",
+        "role"
+      ]
+    },
+    {
+      "id": "SCL-004",
+      "title": "اختيار الأنماط التشغيلية",
+      "requirement": "إعلان نمط أساسي واحد، وتبرير الأنماط المساعدة وربط كل نمط بمسؤولية ومخرج وحدود واضحة.",
+      "refs": [
+        "§2.3",
+        "§2.4",
+        "§25.1"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "archetype",
+        "skill",
+        "index"
+      ]
+    },
+    {
+      "id": "SCL-005",
+      "title": "مالك أساسي واحد للمخرج أو الحكم",
+      "requirement": "تحديد مالك أساسي واحد لكل مخرج أو حكم حاسم ومنع ازدواج الملكية أو احتساب النتيجة مرتين.",
+      "refs": [
+        "§4.2",
+        "§7.3",
+        "§25.3",
+        "§26.1"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "ownership",
+        "contracts",
+        "role",
+        "handoff"
+      ]
+    },
+    {
+      "id": "SCL-006",
+      "title": "الاستقلال وقابلية التكامل",
+      "requirement": "إثبات قابلية استخدام المهارة مستقلة ضمن نطاقها، مع تعريف نقاط التكامل دون فرض تشغيل بقية المهارات بلا مبرر.",
+      "refs": [
+        "§4.3",
+        "§16.1",
+        "§38.1"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "integration",
+        "contracts",
+        "handoff",
+        "skill"
+      ]
+    },
+    {
+      "id": "SCL-007",
+      "title": "الاستناد إلى الأدلة وعدم اختلاق النتائج",
+      "requirement": "ربط الأحكام والإجراءات بالأدلة أو التحقق الفعلي، وتوثيق عدم اليقين، وعدم تحويل غياب الدليل إلى نجاح أو مخالفة مثبتة.",
+      "refs": [
+        "§4.4",
+        "§12.1",
+        "§12.4",
+        "§40.5"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "evidence",
+        "validation",
+        "tests",
+        "skill"
+      ]
+    },
+    {
+      "id": "SCL-008",
+      "title": "إثبات القدرة الفعلية",
+      "requirement": "عدم اعتبار التعليمات أو القوالب أو البرامج دليلاً كافياً على عمل القدرة؛ يجب اختيار سيناريو تحقق مناسب لطبيعتها.",
+      "refs": [
+        "§4.7",
+        "§17",
+        "§30.1",
+        "§30.3"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "tests",
+        "evaluation",
+        "validation",
+        "skill"
+      ]
+    },
+    {
+      "id": "SCL-009",
+      "title": "دورة حياة تطوير مناسبة",
+      "requirement": "توثيق مراحل التطوير والبوابات المنطبقة وعدم تجاوز الاعتمادات أو التفويض قبل التنفيذ عالي الأثر.",
+      "refs": [
+        "§5",
+        "§18",
+        "§22"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "lifecycle",
+        "gates",
+        "release",
+        "workflow"
+      ]
+    },
+    {
+      "id": "SCL-010",
+      "title": "تحليل التداخل والملكية",
+      "requirement": "تحليل المهارات ذات الصلة، وتوثيق قواعد فض التداخل والإحالة وسبب اختيار المالك الأساسي.",
+      "refs": [
+        "§7.2",
+        "§7.3",
+        "§25.3",
+        "§32"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "ownership",
+        "overlap",
+        "handoff",
+        "architecture"
+      ]
+    },
+    {
+      "id": "SCL-011",
+      "title": "إعلان ملفات السياق المدعومة",
+      "requirement": "تحديد Context Profiles التي تدعمها المهارة ومصدر تعريفها ونسخها.",
+      "refs": [
+        "§8.1",
+        "§8.2",
+        "§34.1"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "profiles",
+        "context"
+      ]
+    },
+    {
+      "id": "SCL-012",
+      "title": "اكتمال Profile",
+      "requirement": "تحديد أبعاد Profile ذات الصلة وقيوده ومالكه ومصدره وإصداره وآثار التركيب عند انطباقها.",
+      "refs": [
+        "§8.2",
+        "§34.1",
+        "§34.2"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "profiles",
+        "registry",
+        "context"
+      ]
+    },
+    {
+      "id": "SCL-013",
+      "title": "انطباق Profile والقيود",
+      "requirement": "تعريف شروط التطبيق والاستبعاد والقيود والمعلومات أو الأدوات المطلوبة، وعدم ادعاء دعم غير مثبت.",
+      "refs": [
+        "§2.2",
+        "§8.3",
+        "§4.6"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "profiles",
+        "scope",
+        "context"
+      ]
+    },
+    {
+      "id": "SCL-014",
+      "title": "تركيب Profiles وحل التعارض",
+      "requirement": "عند دعم التركيب، تعريف ترتيب التحميل والسلطة وفض التعارضات وعدم تخفيف القيود، وإصدار سجل للحل.",
+      "refs": [
+        "§8.4",
+        "§34.2",
+        "§34.3",
+        "§34.4"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "profiles",
+        "registry",
+        "resolution"
+      ]
+    },
+    {
+      "id": "SCL-015",
+      "title": "مصدر حقيقة منظم للقواعد",
+      "requirement": "تحديد مصدر حقيقة منظم للقواعد أو المعايير التي توجه قرارات المهارة.",
+      "refs": [
+        "§9.1",
+        "§9.4"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "rules",
+        "criteria",
+        "references"
+      ]
+    },
+    {
+      "id": "SCL-016",
+      "title": "بيانات القاعدة أو المعيار",
+      "requirement": "توفير هوية القاعدة ومالكها وإصدارها ونوعها وانطباقها وطريقة التحقق والأدلة والمصدر بالحد المناسب.",
+      "refs": [
+        "§9.2",
+        "§9.4"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "rules",
+        "criteria",
+        "catalog"
+      ]
+    },
+    {
+      "id": "SCL-017",
+      "title": "تمييز مستويات الإلزام",
+      "requirement": "الفصل بين المتطلبات الإلزامية والتوصيات والممارسات وقواعد المشروع، وعدم رفع التوصية إلى إلزام دون سند.",
+      "refs": [
+        "§3",
+        "§9.3"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "rules",
+        "criteria",
+        "standards"
+      ]
+    },
+    {
+      "id": "SCL-018",
+      "title": "قابلية تتبع القواعد",
+      "requirement": "ربط القاعدة بمصدرها ونسختها وطريقة التحقق والنتيجة المتوقعة والأدلة والقيود.",
+      "refs": [
+        "§9.4",
+        "§31.1"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "rules",
+        "traceability",
+        "evidence"
+      ]
+    },
+    {
+      "id": "SCL-019",
+      "title": "سجل المراجع ومصدرها",
+      "requirement": "تسجيل المراجع المهمة ومصدرها وناشرها وإصدارها أو تاريخ الوصول وسلطتها وانطباقها والمهارات المرتبطة بها.",
+      "refs": [
+        "§10.1",
+        "§10.4",
+        "§37.1"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "references",
+        "source-register",
+        "standards"
+      ]
+    },
+    {
+      "id": "SCL-020",
+      "title": "سياسة تحميل المراجع",
+      "requirement": "تحديد المراجع التي يجب تحميلها ومتى وكيف، مع تبرير التحميل وتفضيل الحد الأدنى الكافي وعدم متابعة عمل يتطلب مرجعاً إلزامياً غير متاح.",
+      "refs": [
+        "§10.2",
+        "§10.3",
+        "§15"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "references",
+        "loading",
+        "skill"
+      ]
+    },
+    {
+      "id": "SCL-021",
+      "title": "دورة حياة المراجع والتاريخ",
+      "requirement": "تحديد محفزات مراجعة المراجع والتقاعد والتوافق التاريخي وأثر تغيير المرجع على القواعد والنتائج السابقة.",
+      "refs": [
+        "§10.5",
+        "§19.3",
+        "§19.4",
+        "§37"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "references",
+        "lifecycle",
+        "changelog"
+      ]
+    },
+    {
+      "id": "SCL-022",
+      "title": "منهجية التنفيذ وسير العمل",
+      "requirement": "تعريف خطوات التنفيذ والمدخلات والمخرجات وترتيبها ونقاط القرار بما يناسب النمط التشغيلي.",
+      "refs": [
+        "§11.1",
+        "§11.2",
+        "§15"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "workflow",
+        "methods",
+        "skill"
+      ]
+    },
+    {
+      "id": "SCL-023",
+      "title": "الأدوات والصلاحيات والأمن والخصوصية",
+      "requirement": "تحديد الأدوات المسموحة وحدود الصلاحيات ونموذج التهديد وحماية البيانات والثقة والتفويض والموافقات.",
+      "refs": [
+        "§11.4",
+        "§28.4",
+        "§28.5",
+        "§33"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "permissions",
+        "security",
+        "privacy",
+        "threat"
+      ]
+    },
+    {
+      "id": "SCL-024",
+      "title": "نموذج الأدلة والتحقق",
+      "requirement": "تحديد الحد الأدنى للأدلة ومصدرها وسياقها وتاريخها وطريقة جمعها وحدود الثقة والتنقيح، وحالات التحقق المناسبة.",
+      "refs": [
+        "§12.1",
+        "§12.2",
+        "§30.2"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "evidence",
+        "validation",
+        "verification"
+      ]
+    },
+    {
+      "id": "SCL-025",
+      "title": "عقد المخرجات المنظمة",
+      "requirement": "تعريف بيانات المخرجات أو النتائج بما يشمل الهوية والمالك والقاعدة والأدلة والحالة والأثر والتتبع.",
+      "refs": [
+        "§6.3",
+        "§12.3",
+        "§14",
+        "§26.2"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "contracts",
+        "outputs",
+        "schemas",
+        "templates"
+      ]
+    },
+    {
+      "id": "SCL-026",
+      "title": "قواعد إصدار النتائج والتقييم",
+      "requirement": "تحديد متى تصدر نتيجة أو حكم، وحدود التفسير، والفصل بين الشدة والأولوية والثقة والأثر والجاهزية والدرجة.",
+      "refs": [
+        "§12.4",
+        "§13",
+        "§40.5"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "verdict",
+        "scoring",
+        "evaluation",
+        "rubric"
+      ]
+    },
+    {
+      "id": "SCL-027",
+      "title": "معمارية الحزمة وتنظيم الأصول",
+      "requirement": "تنظيم الحزمة بحيث تفصل نقطة الدخول عن المراجع والقواعد والقوالب والعقود والاختبارات والتوثيق بحسب الحاجة.",
+      "refs": [
+        "§14.1",
+        "§14.2"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "architecture",
+        "references",
+        "templates",
+        "tests"
+      ]
+    },
+    {
+      "id": "SCL-028",
+      "title": "استيفاء نقطة دخول SKILL.md",
+      "requirement": "استيفاء أقسام نقطة الدخول اللازمة: الهوية والغرض والنطاق والمدخلات والمنهجية والمراجع والمخرجات والقيود والتحقق والأدوات والملفات التعريفية والتغيير والتقييم والتشغيل حسب الانطباق.",
+      "refs": [
+        "§15"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "skill",
+        "entrypoint",
+        "readme"
+      ]
+    },
+    {
+      "id": "SCL-029",
+      "title": "عقود التكامل",
+      "requirement": "تعريف واستخدام عقود متوافقة للسياق والنطاق والملف التعريفي والقاعدة والدليل والأصل والنتيجة والتغيير والإحالة والتقييم وسير العمل والتقرير حسب الانطباق.",
+      "refs": [
+        "§16.1",
+        "§16.2"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "contracts",
+        "integration",
+        "schemas"
+      ]
+    },
+    {
+      "id": "SCL-030",
+      "title": "دورة الإحالة والتسليم",
+      "requirement": "عند وجود إحالات، تعريف الطرفين والسبب والسياق والأدلة والحالة والوقت والحل، مع حفظ مسؤولية الإحالة ومعالجة التعطل.",
+      "refs": [
+        "§16.3",
+        "§7.3",
+        "§38.5"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "handoff",
+        "referral",
+        "integration"
+      ]
+    },
+    {
+      "id": "SCL-031",
+      "title": "التوافق والإصدارات والإهمال",
+      "requirement": "اعتماد SemVer أو سياسة معلنة، وفصل إصدارات الحزمة عن العقود والقواعد والملفات التعريفية، وإدارة التوافق والإهمال والترحيل.",
+      "refs": [
+        "§16.4",
+        "§19.2",
+        "§19.4"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "version",
+        "changelog",
+        "deprecation",
+        "contracts"
+      ]
+    },
+    {
+      "id": "SCL-032",
+      "title": "مستويات ضمان الجودة والتحقق",
+      "requirement": "اختيار مستويات تحقق مناسبة من الهيكل والمراجع والتعليمات والقواعد وسير العمل والأدلة والمخرجات والملفات التعريفية والأدوات والأمن والتغيير والتكامل والانحدار.",
+      "refs": [
+        "§17.1",
+        "§30.1"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "tests",
+        "validation",
+        "qa"
+      ]
+    },
+    {
+      "id": "SCL-033",
+      "title": "سيناريوهات القبول والاختبار السلبي",
+      "requirement": "توثيق حالات سليمة وحدية وخارج النطاق ونقص الأدلة والتعارضات والإحالات والمدخلات غير الموثوقة والصلاحيات والفشل الجزئي والانحدار والمعايرة المناسبة.",
+      "refs": [
+        "§17.2",
+        "§17.3",
+        "§36.4"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "tests",
+        "negative",
+        "fixtures",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "SCL-034",
+      "title": "تطبيق بوابات القبول G1–G6",
+      "requirement": "تحديد انطباق بوابات G1–G6 وتكييف أدلتها حسب النمط، مع بقاء G1 وG2 وG3 وG4 وG6 واجبة وG5 مشروطة بالتكامل.",
+      "refs": [
+        "§18",
+        "§18.4"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "gates",
+        "release",
+        "approval"
+      ]
+    },
+    {
+      "id": "SCL-035",
+      "title": "أدلة البوابات وحالاتها",
+      "requirement": "عدم تسجيل PASS دون تحقق فعلي وأدلة ومراجع وتاريخ ومراجع مستقل؛ وتبرير NOT APPLICABLE وعدم اعتبارها وسيلة لتجاوز متطلب إلزامي.",
+      "refs": [
+        "§18.1",
+        "§18.2",
+        "§18.3"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "gates",
+        "evidence",
+        "review",
+        "approval"
+      ]
+    },
+    {
+      "id": "SCL-036",
+      "title": "توثيق الإصدار والنشر",
+      "requirement": "توفير README وCHANGELOG وVERSION والوثائق والقيود وسجل المصدر الخارجي وسياسة الإهمال وفق حجم الحزمة.",
+      "refs": [
+        "§19.1",
+        "§19.3",
+        "§19.4"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "readme",
+        "changelog",
+        "version",
+        "docs"
+      ]
+    },
+    {
+      "id": "SCL-037",
+      "title": "تحليل أثر التغيير ونطاقه",
+      "requirement": "قبل التغيير الجوهري تحديد الأصول والمهارات والمستهلكين والنتائج والاختبارات والإصدار والترحيل المتأثرين.",
+      "refs": [
+        "§20",
+        "§28.1",
+        "§28.2",
+        "§28.3"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "change",
+        "impact",
+        "scope",
+        "changelog"
+      ]
+    },
+    {
+      "id": "SCL-038",
+      "title": "إدارة الاستثناءات",
+      "requirement": "تسجيل الاستثناءات المحدودة مع المتطلب والسبب والنطاق والمخاطر والضوابط التعويضية والمالك والموافقة وتاريخ المراجعة أو الانتهاء.",
+      "refs": [
+        "§21",
+        "§18.2"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "exceptions",
+        "governance",
+        "approval"
+      ]
+    },
+    {
+      "id": "SCL-039",
+      "title": "استيفاء Definition of Done",
+      "requirement": "تحويل عناصر DoD المنطبقة إلى قائمة قابلة للفحص وربطها بالأدلة والبوابات، دون إعلان الجاهزية لمجرد وجود الوثائق.",
+      "refs": [
+        "§22"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "done",
+        "gates",
+        "tests",
+        "evidence"
+      ]
+    },
+    {
+      "id": "SCL-040",
+      "title": "الأدوار والمسؤوليات والاستقلال",
+      "requirement": "تحديد مسؤوليات المقترح والمعمارية والتنفيذ ومراجعة المجال والجودة والأمن والتقييم والتكامل والتشغيل والحوكمة واعتماد الإصدار، مع فصل المراجعة عن التنفيذ بحسب المخاطر.",
+      "refs": [
+        "§23",
+        "§18.3",
+        "§33.5"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "review",
+        "governance",
+        "ownership",
+        "security"
+      ]
+    },
+    {
+      "id": "SCL-041",
+      "title": "مؤشرات الجودة وحدود استخدامها",
+      "requirement": "تحديد مؤشرات ملائمة عند استخدامها مع طريقة القياس والعينة والسياق، وعدم استخدامها منفردة كحكم مطابقة.",
+      "refs": [
+        "§24",
+        "§36.5"
+      ],
+      "strength": "SHOULD",
+      "class": "CONDITIONAL",
+      "tags": [
+        "metrics",
+        "evaluation",
+        "operations"
+      ]
+    },
+    {
+      "id": "SCL-042",
+      "title": "حدود مراحل التصميم والبناء والتدقيق",
+      "requirement": "تثبيت حدود الملكية بين المتطلبات والتصميم والبناء والتدقيق والتحويل والتنسيق، ومنع الأنماط المساعدة من توسيع الصلاحيات ضمنياً.",
+      "refs": [
+        "§25.1",
+        "§25.2",
+        "§32"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "archetype",
+        "ownership",
+        "boundaries"
+      ]
+    },
+    {
+      "id": "SCL-043",
+      "title": "ملكية الأصل وبياناته ودورة تعديله",
+      "requirement": "تمييز الأصول المنتجة عن المستهلكة أو المراجعة، وتسجيل هويتها ومالكها وإصدارها ومراجعها وحالة التحقق وعمليات supersedes.",
+      "refs": [
+        "§26.1",
+        "§26.2",
+        "§26.3",
+        "§26.4"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "artifact",
+        "ownership",
+        "contracts",
+        "traceability"
+      ]
+    },
+    {
+      "id": "SCL-044",
+      "title": "اكتشاف مساحة العمل وخط الأساس",
+      "requirement": "للمهارات التي تفحص أو تعدل مساحة عمل، اكتشاف الحالة الفعلية وتثبيت خط أساس موثق قبل التغيير.",
+      "refs": [
+        "§27",
+        "§28.3"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "workspace",
+        "baseline",
+        "change"
+      ]
+    },
+    {
+      "id": "SCL-045",
+      "title": "التفويض والتغيير الآمن والتعافي",
+      "requirement": "للمهارات المعدلة للأصول، تحديد الخطة والنطاق المسموح والمستبعد والموافقات وحدود التغيير وإعادة المحاولة والاسترداد والتعامل مع الفشل الجزئي.",
+      "refs": [
+        "§28.4",
+        "§28.5",
+        "§29",
+        "§35"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "change",
+        "recovery",
+        "permissions",
+        "baseline"
+      ]
+    },
+    {
+      "id": "SCL-046",
+      "title": "التحقق وسلسلة التتبع والإكمال",
+      "requirement": "الفصل بين التنفيذ والتحقق؛ توثيق طبقات التحقق ونطاقه وأدلته؛ وتتبع الحاجة والمتطلب والقرار والتغيير والاختبار والنتيجة؛ وعدم إعلان Verified دون الشروط المنطبقة.",
+      "refs": [
+        "§30",
+        "§31",
+        "§11.3"
+      ],
+      "strength": "MUST",
+      "class": "UNIVERSAL",
+      "tags": [
+        "validation",
+        "traceability",
+        "completion",
+        "tests"
+      ]
+    },
+    {
+      "id": "SCL-047",
+      "title": "الأمن والتركيب والتنسيق والرصد والتقييم",
+      "requirement": "عند انطباقها، ضبط الثقة والخصوصية وتركيب Profiles والتغيير والتقييم والمعايرة ودورة المرجع والتنسيق بين المهارات والرصد وسجلات التدقيق والاستجابة للحوادث، دون ادعاء قدرة غير منفذة.",
+      "refs": [
+        "§33",
+        "§34",
+        "§35",
+        "§36",
+        "§37",
+        "§38",
+        "§39",
+        "§40"
+      ],
+      "strength": "MUST",
+      "class": "CONDITIONAL",
+      "tags": [
+        "security",
+        "profiles",
+        "change",
+        "evaluation",
+        "references",
+        "orchestration",
+        "operations",
+        "audit"
+      ]
+    }
+  ]
+}

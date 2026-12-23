@@ -1,25 +1,35 @@
-# Validation and Reproducible Test Execution
+# التحقق والاختبارات القابلة لإعادة الإنتاج
 
-All commands below are run from the extracted ecosystem root. The test harness uses the active Python interpreter (`sys.executable`) and has no dependency on a particular virtual-environment path or files outside this package.
+تُشغّل الأوامر من جذر المنظومة المستخرجة. تستخدم أدوات الاختبار مفسر Python النشط ولا تعتمد على مسار بيئة افتراضية ثابت.
 
-## 1. Install development dependencies
+## 1. تثبيت المتطلبات
 
 ```bash
 python3 -m pip install -r validation/requirements-dev.txt
 ```
 
-## 2. Run the unified package gate
+## 2. إنشاء/تحديث سجلات المطابقة
+
+```bash
+python3 validation/skill_conformance.py generate
+python3 validation/skill_conformance.py validate
+python3 validation/skill_conformance.py report
+```
+
+- `generate`: يفهرس 87 ملف مهارة، ويولد 47 ضابطاً، ومصفوفة 4,089 صفاً، ومصفوفة تتبع 116 بنداً مرقماً من المعيار. لا يستبدل سجلات العمل الموجودة؛ ويضيف الحقول الجديدة بقيم غير محسومة عند الحاجة.
+- `validate`: يتحقق من مخططات السجلات، والهوية والإصدارات وبصمات مصادر المهارات، وخطوط الأساس، ومراجع الأدلة، ومساراتها، وبوابات القبول والمراجعات.
+- `report`: يعرض القرارات الحالية؛ تبدأ جميع المهارات `NOT_ASSESSED`.
+- `adjudicate --skill-id '<id>'`: يحسب القرار من سجل المراجعة المحدد، ولا يخترع أدلة ولا يوقّع موافقة.
+
+## 3. بوابة التحقق الموحدة
 
 ```bash
 python3 validation/test_runner.py
 ```
 
-The runner executes, in order:
+تنفذ: توليد المصفوفات، والتحقق من السجلات، والمدقق العام للمنظومة، ثم اختبارات Python. اختبار Go Race لا يُشغل كعملية فرعية داخل Pytest لتجنب التعليق الناتج عن بناء Race متداخل.
 
-1. `validation/validate_ecosystem.py` — required-file inventory, Markdown links, JSON parsing, JSON Schema meta-validation, example validation, negative rejection checks, Rule ID references, Profile schema/registry validation and Gold Dataset schema validation.
-2. `pytest -q validation` — positive and negative contract examples, non-vacuous example-count assertions, Profile v2 shape/uniqueness/compatibility checks, fail-closed Profile resolution, package self-containment and Gold Dataset coverage/status checks.
-
-## 3. Run Runtime checks
+## 4. اختبارات Runtime المستقلة
 
 ```bash
 (cd orchestrator-runtime && go test ./...)
@@ -27,8 +37,12 @@ The runner executes, in order:
 (cd orchestrator-runtime && go vet ./...)
 ```
 
-## 4. Coverage and interpretation
+يجب أن تُسجل نتائج Race بصورة مستقلة عن مجموعة Python. إذا تجاوزت المهلة، تسجل `NOT VERIFIED / TIMED OUT` ولا يُدعى نجاحها.
 
-`validation/coverage-manifest.json` lists required suites and package-relative paths. An empty `external_inputs` list is intentional: the package validation suite must be reproducible from the archive alone.
+## 5. تفسير النتائج وحدودها
 
-The current Gold Dataset contains 126 synthetic scenario specifications; execution remains `NOT_RUN`, and independent skill behavior evaluation remains `NOT_ASSESSED`. A schema-valid scenario is not a successful skill evaluation. The tests here establish only structural, contract and selected resolver/runtime behavior; they do not prove expert output quality, production security, real multi-skill integration or support for every declared Profile.
+العدد 87 يجمع 65 مهارة ذرية للأدوار، و15 حزمة مهارة عليا محفوظة للتوافق، و7 مهارات بوابات جودة لها معرفات محلية في عملية المطابقة وليست معرفات Runtime. لا يجوز جمعها أو استبدالها بهويات أخرى دون توثيق.
+
+الضوابط الـ47 وحدات مراجعة مجمعة ومربوطة بأقسام المعيار؛ ومصفوفة العناوين الـ116 تظهر الربط المباشر أو الموروث من القسم الأب. هذا لا يلغي قراءة كل البند الفرعي أو تحديد قابليته للتطبيق.
+
+وجود مسار أو ملف أو عنوان يولد `candidate evidence` فقط. لا يثبت الاستيفاء. إثبات المطابقة يحتاج أدلة محتوى متحققة، ومراجعات بشرية مستقلة، واجتياز بوابات القبول. كما أن التأهيل السلوكي الفعلي يتطلب Adapter موثوقاً وتشغيل سيناريوهات مرجعية في بيئة معزولة؛ لا يحل هذا الإطار الساكن محل ذلك.

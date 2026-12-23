@@ -1,0 +1,1007 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-quality-gate-level-4-technical-gate-001",
+  "skill_id": "software-construction.quality-gate.level-4-technical-gate",
+  "skill_name": "level-4-technical-gate",
+  "skill_version": "1.0.1",
+  "inventory_class": "QUALITY_GATE",
+  "primary_archetype": "Audit / Evaluation Skill",
+  "skill_file": "integration/software-levels/level-4-technical-gate/SKILL.md",
+  "skill_sha256": "5e432bc89da1f188094d1300ae59e27110cf67d6bda4c5f3f79233d3324b585e",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-002",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-003",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-004",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-005",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-006",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/README.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-007",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-008",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-009",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/README.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-010",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-011",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-012",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-013",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-014",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-015",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-016",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-017",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-018",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-019",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-020",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-021",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-022",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-023",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-024",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-025",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-026",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-027",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-028",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "integration/software-levels/level-4-technical-gate/README.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-029",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/README.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-030",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/README.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-031",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-032",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-033",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-034",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/README.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-035",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/README.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-036",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-037",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-038",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-039",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/README.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-040",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-041",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-042",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "integration/software-levels/level-4-technical-gate/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-043",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+        "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-044",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-045",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-046",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-047",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+        "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+        "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+        "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+        "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/CHANGELOG.md",
+      "sha256": "8e5cbb052ced3c606978b2e04d559f9feff0c8aaf6b1441dbf6da5a86c0f756f",
+      "size_bytes": 747,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/README.md",
+      "sha256": "74eeacaae2399688e4ea27d90d926c4fc3126a4898bf0af6c53858f379b3d403",
+      "size_bytes": 1914,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/SKILL.md",
+      "sha256": "5e432bc89da1f188094d1300ae59e27110cf67d6bda4c5f3f79233d3324b585e",
+      "size_bytes": 9085,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/references/criteria-catalog.md",
+      "sha256": "f7ca92979c5ca58e5f3338208cd3f5bfc9ecf92ac88160ac9a803bc9e58f7f9c",
+      "size_bytes": 4954,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/references/maturity-rubric.md",
+      "sha256": "19acef517179d82dcbbeccb46a14154bbd2a58476acd9e923bde9f0b2121abc9",
+      "size_bytes": 2839,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/references/official-sources.md",
+      "sha256": "eac007d7060d15dd8f08362348a3bdd2bc55ed28c29a6753a8001fb0a15f28db",
+      "size_bytes": 1081,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/references/reference-loading-policy.md",
+      "sha256": "66dad14252a05eaff9805ea52dc83ec5bc3f5eaac614a1e426ace7e124c33cef",
+      "size_bytes": 1967,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/templates/gate-report-template.md",
+      "sha256": "5a8e7e8b7f53b91443ea8ee29f9ba114adc01f027184358a49dbd40198d6290d",
+      "size_bytes": 3017,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "integration/software-levels/level-4-technical-gate/templates/scorecard-snippet.md",
+      "sha256": "e59717fc098bdf5474ac5b9e4a3c1714a885e14a74dacfa3936612513bdc4ab1",
+      "size_bytes": 647,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "independent": null,
+      "reviewed_at": null,
+      "reviewer_role": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:27:35.910320+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

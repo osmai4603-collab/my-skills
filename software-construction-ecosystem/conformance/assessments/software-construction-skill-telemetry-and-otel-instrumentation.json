@@ -1,0 +1,1262 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-telemetry-and-otel-instrumentation-001",
+  "skill_id": "software-construction.skill.telemetry-and-otel-instrumentation",
+  "skill_name": "telemetry-and-otel-instrumentation",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Construction / Implementation",
+  "skill_file": "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
+  "skill_sha256": "4e0531e36c5fa89afd98ad088aa75b7d04d218c49bfac7d8a0ddf724de6469fe",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-002",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/policies/ownership-boundaries.md",
+        "roles/sre-observability-engineer/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-003",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/policies/ownership-boundaries.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-004",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-005",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/policies/ownership-boundaries.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-006",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-007",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-008",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md",
+        "roles/sre-observability-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-009",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/CHANGELOG.md",
+        "roles/sre-observability-engineer/methods/sop-blocker-escalation.md",
+        "roles/sre-observability-engineer/methods/sop-brownfield.md",
+        "roles/sre-observability-engineer/methods/sop-feature-evolution.md",
+        "roles/sre-observability-engineer/methods/sop-greenfield.md",
+        "roles/sre-observability-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-010",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/policies/ownership-boundaries.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-011",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-012",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-013",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-014",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-015",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/sre-observability-engineer/policies/rules-catalog.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-016",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-017",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/sre-observability-engineer/policies/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-018",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-019",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-020",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-021",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/sre-observability-engineer/CHANGELOG.md",
+        "roles/sre-observability-engineer/methods/sop-blocker-escalation.md",
+        "roles/sre-observability-engineer/methods/sop-brownfield.md",
+        "roles/sre-observability-engineer/methods/sop-feature-evolution.md",
+        "roles/sre-observability-engineer/methods/sop-greenfield.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-022",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/methods/sop-blocker-escalation.md",
+        "roles/sre-observability-engineer/methods/sop-brownfield.md",
+        "roles/sre-observability-engineer/methods/sop-feature-evolution.md",
+        "roles/sre-observability-engineer/methods/sop-greenfield.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-023",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/policies/permissions-and-tools.md",
+        "roles/sre-observability-engineer/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-024",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-025",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-026",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-027",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md",
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-028",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/README.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-029",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-030",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-031",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/sre-observability-engineer/CHANGELOG.md",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-032",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-033",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-034",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/CHANGELOG.md",
+        "roles/sre-observability-engineer/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-035",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-036",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/CHANGELOG.md",
+        "roles/sre-observability-engineer/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-037",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-038",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-039",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-040",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/policies/ownership-boundaries.md",
+        "roles/sre-observability-engineer/policies/threat-appendix.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-041",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/CHANGELOG.md",
+        "roles/sre-observability-engineer/README.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/methods/sop-blocker-escalation.md",
+        "roles/sre-observability-engineer/methods/sop-brownfield.md",
+        "roles/sre-observability-engineer/methods/sop-feature-evolution.md",
+        "roles/sre-observability-engineer/methods/sop-greenfield.md",
+        "roles/sre-observability-engineer/policies/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-042",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/policies/ownership-boundaries.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-043",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/policies/ownership-boundaries.md",
+        "roles/sre-observability-engineer/skills/_index.yaml",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+        "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-044",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-045",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/CHANGELOG.md",
+        "roles/sre-observability-engineer/policies/permissions-and-tools.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+        "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-046",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/sre-observability-engineer/tests/acceptance-tests.md",
+        "roles/sre-observability-engineer/tests/evaluation-rubric.md",
+        "roles/sre-observability-engineer/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-047",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/sre-observability-engineer/CHANGELOG.md",
+        "roles/sre-observability-engineer/README.md",
+        "roles/sre-observability-engineer/ROLE.yaml",
+        "roles/sre-observability-engineer/contracts/consumes.yaml",
+        "roles/sre-observability-engineer/contracts/handoffs.md",
+        "roles/sre-observability-engineer/contracts/produces.yaml",
+        "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+        "roles/sre-observability-engineer/methods/sop-blocker-escalation.md",
+        "roles/sre-observability-engineer/methods/sop-brownfield.md",
+        "roles/sre-observability-engineer/methods/sop-feature-evolution.md",
+        "roles/sre-observability-engineer/methods/sop-greenfield.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/CHANGELOG.md",
+      "sha256": "feaeef8afa7f0034b0f249e354cbaa757e4c0b74e8732c7e7a2d4d4571c018a8",
+      "size_bytes": 379,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/README.md",
+      "sha256": "2e8ceacda796a87fefd787852c0677d4929b0df28ecc5c36d3c09f09226735fd",
+      "size_bytes": 1420,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/ROLE.yaml",
+      "sha256": "a8ed128a9913840f5902bc6240157288bbc0de54ff329bcf3b30f93d8b390f35",
+      "size_bytes": 1407,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/contracts/consumes.yaml",
+      "sha256": "dfa2990ad4e6992d3265b2a6df59d8195e97acb926ffb4b718783e1701e5b4a3",
+      "size_bytes": 8467,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/contracts/handoffs.md",
+      "sha256": "b386c913aac109646456cedcc5e3c0fc1524c8b12c048e024b77f1b73c3fe710",
+      "size_bytes": 1046,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/contracts/produces.yaml",
+      "sha256": "996dde4ab5781bc12eb67a58ffad99b90d6e573f68bc2cc3033e21e76e16e352",
+      "size_bytes": 1702,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/contracts/schemas/role-evidence.schema.json",
+      "sha256": "e7ace9035d99c5c293cf6f0fcdd47f9263448f8b0fe5a553854a7eabf676c76f",
+      "size_bytes": 1666,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/methods/sop-blocker-escalation.md",
+      "sha256": "dbb597609959be542f3611a60fc390ff793136af19cc56b17d70685fae23cedb",
+      "size_bytes": 2044,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/methods/sop-brownfield.md",
+      "sha256": "bbc6992ec3a57cf063113602367ef8c82a8c7346b154b545dcc49b21199c023d",
+      "size_bytes": 1901,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/methods/sop-feature-evolution.md",
+      "sha256": "d551ebf6426a69b9184ccdd9abb7f04561e051ec4267869fea189ee9878bc8c8",
+      "size_bytes": 1933,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/methods/sop-greenfield.md",
+      "sha256": "aa0fed72af05524f4f6fa3fd89dbb803d58d75db86d661d372b6d61319847a46",
+      "size_bytes": 1918,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/policies/ownership-boundaries.md",
+      "sha256": "4d3943eabbf79994dea982388749420e2c3a4f5f8de7d19fed5240378e0f4d1b",
+      "size_bytes": 930,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/policies/permissions-and-tools.md",
+      "sha256": "5b289e8102dab3fbd28dd13db8ca2819bdecbfc5728d9297ce6bc2886f0141d2",
+      "size_bytes": 999,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/policies/rules-catalog.md",
+      "sha256": "76a7492021ab4fd6a8655166a5fb89fff69bd32fdb8a3cfdc71c6050892c9a36",
+      "size_bytes": 1645,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/policies/threat-appendix.md",
+      "sha256": "444fc0f9e9683f996e32bff582b0830f49289e7c09b640dd3e41672403df2c41",
+      "size_bytes": 1268,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/profiles/supported-profiles.yaml",
+      "sha256": "aef728b0a35b82e46261e8392996165e33fa143b318da857a5c44cbaf0b4983c",
+      "size_bytes": 2134,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/_index.yaml",
+      "sha256": "87fb822bee562777b261976d1f3abeadf5057f71d18130fe2b1efe1ea80d28f0",
+      "size_bytes": 1286,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/SKILL.md",
+      "sha256": "c45307e58e3dea4db41a70ad06298b2a9d1d2234f207c52032df97b08ec3a6de",
+      "size_bytes": 4993,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/references/authoritative-sources.md",
+      "sha256": "857b499ba5cec3bb0fae432029528ddb8acf086599603147af087969da4e8690",
+      "size_bytes": 1240,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/alerting-runbooks-and-recovery/templates/work-record.md",
+      "sha256": "f404eabfef9d2796dd4182d54f24ec6e79c4168bf8ca5b2245a3c4f6a57c966a",
+      "size_bytes": 1005,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/SKILL.md",
+      "sha256": "9c007334ed441eb4e4a96adcbf43e15fb4d54bc9ce445c108dcdc944953aa8d3",
+      "size_bytes": 5074,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/references/authoritative-sources.md",
+      "sha256": "3faeaf7633739546cd549cefb2dfbcfd8fac4b81785ff66f57717c10b7538a34",
+      "size_bytes": 1237,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/slis-slos-and-error-budgets/templates/work-record.md",
+      "sha256": "a0363930100749aaee9397cab25160d9b1f7aa85fb81f2a13cfdccbd5d01e336",
+      "size_bytes": 995,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/SKILL.md",
+      "sha256": "4e0531e36c5fa89afd98ad088aa75b7d04d218c49bfac7d8a0ddf724de6469fe",
+      "size_bytes": 4940,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/references/authoritative-sources.md",
+      "sha256": "0df07d0f27422a8ea5c6e99e0453b2946f0be36f9809b7c8fb378bdfa9f83dc3",
+      "size_bytes": 1244,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/skills/telemetry-and-otel-instrumentation/templates/work-record.md",
+      "sha256": "5075da6df64b3be672bdf2df88cf2e72cfb6b664783326a260ae0fbad4201cd4",
+      "size_bytes": 1006,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/tests/acceptance-tests.md",
+      "sha256": "782fad50afcd86b95706db2c327ab9260a3a26998b3049d775e8070396287916",
+      "size_bytes": 1973,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/tests/evaluation-rubric.md",
+      "sha256": "09a6c80a8f5536e3b3353b81932eb7397353a9a51563597bb21fd845759891ab",
+      "size_bytes": 1663,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/sre-observability-engineer/tests/handoff-contract-tests.md",
+      "sha256": "bbd8717b63f368389a6311a7b2dbda0b32701b88945161ad33f282a5f0cebf94",
+      "size_bytes": 1252,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "independent": null,
+      "reviewed_at": null,
+      "reviewer_role": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:27:36.403536+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

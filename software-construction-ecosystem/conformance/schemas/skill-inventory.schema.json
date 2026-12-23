@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://software-construction-ecosystem.local/conformance/skill-inventory.schema.json",
+  "title": "Skill Conformance Inventory",
+  "type": "object",
+  "required": ["inventory_version", "standard_id", "standard_version", "skill_count", "control_count", "skills"],
+  "properties": {
+    "inventory_version": {"type": "string"}, "standard_id": {"const": "SKL-STD-001"},
+    "standard_version": {"const": "1.2.0"}, "skill_count": {"type": "integer", "minimum": 1},
+    "control_count": {"const": 47}, "skills": {"type": "array", "minItems": 87, "items": {"type": "object", "required": ["skill_id", "name", "version", "primary_archetype", "inventory_class", "skill_file", "skill_sha256", "record_key"]}}
+  }, "additionalProperties": true
+}

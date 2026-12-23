@@ -1,0 +1,1256 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-domain-invariants-and-rules-001",
+  "skill_id": "software-construction.skill.domain-invariants-and-rules",
+  "skill_name": "domain-invariants-and-rules",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Design / Specification",
+  "standard_archetype_candidate": "Design / Specification",
+  "archetype_alignment": "MATCH",
+  "identity_source": "roles/*/skills/_index.yaml",
+  "index_path": "roles/domain-architect/skills/_index.yaml",
+  "identity_consistency": "MATCH",
+  "skill_file": "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+  "skill_sha256": "69412634a73f055cac2dfdc2f9ab50c6de51b1b7d20eb2a20f6a6050167790d8",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/ROLE.yaml",
+        "roles/domain-architect/policies/ownership-boundaries.md",
+        "roles/domain-architect/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/ROLE.yaml",
+        "roles/domain-architect/policies/ownership-boundaries.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/domain-architect/ROLE.yaml",
+        "roles/domain-architect/contracts/consumes.yaml",
+        "roles/domain-architect/contracts/handoffs.md",
+        "roles/domain-architect/contracts/produces.yaml",
+        "roles/domain-architect/policies/ownership-boundaries.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/domain-architect/contracts/consumes.yaml",
+        "roles/domain-architect/contracts/handoffs.md",
+        "roles/domain-architect/contracts/produces.yaml",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md",
+        "roles/domain-architect/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md",
+        "roles/domain-architect/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/CHANGELOG.md",
+        "roles/domain-architect/methods/sop-blocker-escalation.md",
+        "roles/domain-architect/methods/sop-brownfield.md",
+        "roles/domain-architect/methods/sop-feature-evolution.md",
+        "roles/domain-architect/methods/sop-greenfield.md",
+        "roles/domain-architect/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/ROLE.yaml",
+        "roles/domain-architect/contracts/handoffs.md",
+        "roles/domain-architect/policies/ownership-boundaries.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/profiles/supported-profiles.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/profiles/supported-profiles.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/profiles/supported-profiles.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/domain-architect/policies/rules-catalog.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/policies/rules-catalog.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/domain-architect/policies/rules-catalog.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/policies/rules-catalog.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/domain-architect/CHANGELOG.md",
+        "roles/domain-architect/methods/sop-blocker-escalation.md",
+        "roles/domain-architect/methods/sop-brownfield.md",
+        "roles/domain-architect/methods/sop-feature-evolution.md",
+        "roles/domain-architect/methods/sop-greenfield.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/methods/sop-blocker-escalation.md",
+        "roles/domain-architect/methods/sop-brownfield.md",
+        "roles/domain-architect/methods/sop-feature-evolution.md",
+        "roles/domain-architect/methods/sop-greenfield.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/policies/permissions-and-tools.md",
+        "roles/domain-architect/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/domain-architect/contracts/consumes.yaml",
+        "roles/domain-architect/contracts/handoffs.md",
+        "roles/domain-architect/contracts/produces.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md",
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/README.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/domain-architect/contracts/consumes.yaml",
+        "roles/domain-architect/contracts/handoffs.md",
+        "roles/domain-architect/contracts/produces.yaml",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/domain-architect/contracts/consumes.yaml",
+        "roles/domain-architect/contracts/handoffs.md",
+        "roles/domain-architect/contracts/produces.yaml",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/domain-architect/CHANGELOG.md",
+        "roles/domain-architect/contracts/consumes.yaml",
+        "roles/domain-architect/contracts/handoffs.md",
+        "roles/domain-architect/contracts/produces.yaml",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/CHANGELOG.md",
+        "roles/domain-architect/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/CHANGELOG.md",
+        "roles/domain-architect/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/domain-architect/ROLE.yaml",
+        "roles/domain-architect/policies/ownership-boundaries.md",
+        "roles/domain-architect/policies/threat-appendix.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/domain-architect/ROLE.yaml",
+        "roles/domain-architect/policies/ownership-boundaries.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/domain-architect/ROLE.yaml",
+        "roles/domain-architect/contracts/consumes.yaml",
+        "roles/domain-architect/contracts/handoffs.md",
+        "roles/domain-architect/contracts/produces.yaml",
+        "roles/domain-architect/policies/ownership-boundaries.md",
+        "roles/domain-architect/skills/_index.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/CHANGELOG.md",
+        "roles/domain-architect/policies/permissions-and-tools.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/domain-architect/tests/acceptance-tests.md",
+        "roles/domain-architect/tests/evaluation-rubric.md",
+        "roles/domain-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/domain-architect/CHANGELOG.md",
+        "roles/domain-architect/policies/rules-catalog.md",
+        "roles/domain-architect/policies/threat-appendix.md",
+        "roles/domain-architect/profiles/supported-profiles.yaml",
+        "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+        "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+        "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+        "roles/domain-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/CHANGELOG.md",
+      "sha256": "2ff7818b3fe623bd66fcc2e5a8d3ae0e97f1a0c61c243ee547fcf6b57a8f6f38",
+      "size_bytes": 579,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/README.md",
+      "sha256": "bdd8026cd6c790988d423c362b80953974182846e4da0dfdacaf1f33e7bed58d",
+      "size_bytes": 2074,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/ROLE.yaml",
+      "sha256": "0d3549d59895655c4b7c54aca47cab640ddfc60acd2bdb23bbf51605b5cfadec",
+      "size_bytes": 1783,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/contracts/consumes.yaml",
+      "sha256": "44020e83fd5802b98af0434be1bde90b0af8c2559108505e4a206ddbb79e58cc",
+      "size_bytes": 18733,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/contracts/handoffs.md",
+      "sha256": "38ba9b299c1f2d206453142857f9cf28fbefaed7bc072603b1dddd6c35c8ae7c",
+      "size_bytes": 1672,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/contracts/produces.yaml",
+      "sha256": "e20521b36d906883479c3c5f3074b0bcfbe7e926957da3ae2f4999fd961a3029",
+      "size_bytes": 2127,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/methods/sop-blocker-escalation.md",
+      "sha256": "a22858081b3b133016bebf43116a1ea9a2edee8570deb99dc3dc0d63fdf1d6f0",
+      "size_bytes": 1318,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/methods/sop-brownfield.md",
+      "sha256": "7866edbc12b7a02edd22820e42c069c819230c0680b597d1c830eca4e9593a50",
+      "size_bytes": 1376,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/methods/sop-feature-evolution.md",
+      "sha256": "13ad8cc7e0a6e0c0fd46e635e381e04c6ea42657a8d812a025a27ec71de9b7f1",
+      "size_bytes": 1296,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/methods/sop-greenfield.md",
+      "sha256": "5c4a5e08342563a23fc4a9f0d42ad2bd36bd91230a74059f4debe1cc794251d7",
+      "size_bytes": 1434,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/policies/ownership-boundaries.md",
+      "sha256": "450ce398334bc0ac6c8509d2b50aec5de546bf12fcd9c8e4cdd28cb6a0e1187a",
+      "size_bytes": 2026,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/policies/permissions-and-tools.md",
+      "sha256": "ae01c7e669caa99b8a4353028f7bb3ca91ee25710eae9802f3498f5659d8ae58",
+      "size_bytes": 1462,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/policies/rules-catalog.md",
+      "sha256": "ae1bbc121f5469ce8d8a0b0d58fd1ab0e367b7fa5c1c50b668f22af697a6619f",
+      "size_bytes": 2107,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/policies/threat-appendix.md",
+      "sha256": "ba0565055deb0608ab8a17fb52e32cc693ad56afd6b50ecdb621e0175d73796e",
+      "size_bytes": 2278,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/profiles/supported-profiles.yaml",
+      "sha256": "bf8b33f11a844d3bc7014b8a4cb688ce814b3e48272d03511f466c6bb5f16226",
+      "size_bytes": 2192,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/_index.yaml",
+      "sha256": "340d86c96d1770220b4c396d37785fcac6654750774ff55f1245cbed36e27f4d",
+      "size_bytes": 1467,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/bounded-contexts-and-context-map/SKILL.md",
+      "sha256": "0d45cb82a963b601ef163b7eadcf21e320de1e88fa0b7a18046ec915edafb855",
+      "size_bytes": 6236,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/bounded-contexts-and-context-map/references/decision-guide.md",
+      "sha256": "b15fb12a7467d323d048fb384a8e94460aba799544995d1e8f2ec0cb578c9292",
+      "size_bytes": 2230,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/bounded-contexts-and-context-map/templates/design-record.md",
+      "sha256": "fa0dfb6b96d0eddc26171025e380835e49dd357c11e4ceb574b161bb8f8e1a5b",
+      "size_bytes": 1979,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/domain-invariants-and-rules/SKILL.md",
+      "sha256": "69412634a73f055cac2dfdc2f9ab50c6de51b1b7d20eb2a20f6a6050167790d8",
+      "size_bytes": 6413,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/domain-invariants-and-rules/references/decision-guide.md",
+      "sha256": "90ebdab4ee349e59abf8524a0d69525ea3f0aac48274c6608a0c9c938e9ee623",
+      "size_bytes": 2248,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/domain-invariants-and-rules/templates/design-record.md",
+      "sha256": "d86ab724cb574bfac894ad82eb6d057dd87bfaacf4e0a146ec72ba96e118bc64",
+      "size_bytes": 1948,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/ubiquitous-language-and-glossary/SKILL.md",
+      "sha256": "0a7f46f630ede79e86ed208c965781f08bc83ba7103712f4a93b118dee1de046",
+      "size_bytes": 6225,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/ubiquitous-language-and-glossary/references/decision-guide.md",
+      "sha256": "2fc11b4ae4662d86f716b453b4398173798aaf6dde6fe53f9020cef664925324",
+      "size_bytes": 2186,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/skills/ubiquitous-language-and-glossary/templates/design-record.md",
+      "sha256": "e430bb3be113e7fac86c61f68a8a6f3bbb593c0c8988ea4454fb72e8bff97a85",
+      "size_bytes": 1895,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/tests/acceptance-tests.md",
+      "sha256": "4ccbb07bf78396cce42a732147a5ce4f8f08f129654bbbd3d75f9f3d762d4c01",
+      "size_bytes": 2654,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/tests/evaluation-rubric.md",
+      "sha256": "36fa5f6827752fb040a8579c25cd3b68099ab4f2736d452e53d918ebf8dd7ceb",
+      "size_bytes": 2323,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/domain-architect/tests/handoff-contract-tests.md",
+      "sha256": "4eb35a1753e317060d300550d0ef56a13511aaabba17da7671c2acd81cd9d6df",
+      "size_bytes": 2167,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.685295+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

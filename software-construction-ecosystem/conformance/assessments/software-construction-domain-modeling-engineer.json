@@ -1,0 +1,1313 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-domain-modeling-engineer-001",
+  "skill_id": "software-construction.domain-modeling-engineer",
+  "skill_name": "domain-modeling-engineer",
+  "skill_version": "0.2.0",
+  "inventory_class": "LEGACY_COMPATIBILITY",
+  "primary_archetype": "Design / Specification",
+  "skill_file": "skills/domain-modeling-engineer/SKILL.md",
+  "skill_sha256": "b7c5882526cef40e907a80861a55b8f630574396044a9850a8411e77745af5b0",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-002",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-003",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-004",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-005",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/templates/handoff-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-006",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-007",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-008",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-009",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/references/event-storming-method.md",
+        "skills/domain-modeling-engineer/references/workflow-details.md",
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-010",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/templates/handoff-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-011",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json",
+        "skills/domain-modeling-engineer/profiles/distributed.profile.json",
+        "skills/domain-modeling-engineer/profiles/greenfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/modular-monolith.profile.json",
+        "skills/domain-modeling-engineer/profiles/regulated.profile.json",
+        "skills/domain-modeling-engineer/references/context-map-patterns.md",
+        "skills/domain-modeling-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-012",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json",
+        "skills/domain-modeling-engineer/profiles/distributed.profile.json",
+        "skills/domain-modeling-engineer/profiles/greenfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/modular-monolith.profile.json",
+        "skills/domain-modeling-engineer/profiles/regulated.profile.json",
+        "skills/domain-modeling-engineer/references/context-map-patterns.md",
+        "skills/domain-modeling-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-013",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json",
+        "skills/domain-modeling-engineer/profiles/distributed.profile.json",
+        "skills/domain-modeling-engineer/profiles/greenfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/modular-monolith.profile.json",
+        "skills/domain-modeling-engineer/profiles/regulated.profile.json",
+        "skills/domain-modeling-engineer/references/context-map-patterns.md",
+        "skills/domain-modeling-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-014",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json",
+        "skills/domain-modeling-engineer/profiles/distributed.profile.json",
+        "skills/domain-modeling-engineer/profiles/greenfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/modular-monolith.profile.json",
+        "skills/domain-modeling-engineer/profiles/regulated.profile.json",
+        "skills/domain-modeling-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-015",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md",
+        "skills/domain-modeling-engineer/references/context-map-patterns.md",
+        "skills/domain-modeling-engineer/references/context-profiles.md",
+        "skills/domain-modeling-engineer/references/event-storming-method.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/references/modeling-patterns.md",
+        "skills/domain-modeling-engineer/references/operational-signals.md",
+        "skills/domain-modeling-engineer/references/rules-catalog.md",
+        "skills/domain-modeling-engineer/references/source-register.md",
+        "skills/domain-modeling-engineer/references/workflow-details.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-016",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-017",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/references/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-018",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-019",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md",
+        "skills/domain-modeling-engineer/references/context-map-patterns.md",
+        "skills/domain-modeling-engineer/references/context-profiles.md",
+        "skills/domain-modeling-engineer/references/event-storming-method.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/references/modeling-patterns.md",
+        "skills/domain-modeling-engineer/references/operational-signals.md",
+        "skills/domain-modeling-engineer/references/rules-catalog.md",
+        "skills/domain-modeling-engineer/references/source-register.md",
+        "skills/domain-modeling-engineer/references/workflow-details.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-020",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-021",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md",
+        "skills/domain-modeling-engineer/references/context-map-patterns.md",
+        "skills/domain-modeling-engineer/references/context-profiles.md",
+        "skills/domain-modeling-engineer/references/event-storming-method.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/references/modeling-patterns.md",
+        "skills/domain-modeling-engineer/references/operational-signals.md",
+        "skills/domain-modeling-engineer/references/rules-catalog.md",
+        "skills/domain-modeling-engineer/references/source-register.md",
+        "skills/domain-modeling-engineer/references/workflow-details.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-022",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-023",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/security/threat-and-permission-model.md",
+        "skills/domain-modeling-engineer/security/threat-appendix.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-024",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/edge-and-negative-cases.md",
+        "skills/domain-modeling-engineer/tests/expected-outputs.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-025",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/domain-modeling-engineer/templates/handoff-template.md",
+        "skills/domain-modeling-engineer/templates/output-template.md",
+        "skills/domain-modeling-engineer/tests/expected-outputs.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-026",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-027",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md",
+        "skills/domain-modeling-engineer/references/context-map-patterns.md",
+        "skills/domain-modeling-engineer/references/context-profiles.md",
+        "skills/domain-modeling-engineer/references/event-storming-method.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/references/modeling-patterns.md",
+        "skills/domain-modeling-engineer/references/operational-signals.md",
+        "skills/domain-modeling-engineer/references/rules-catalog.md",
+        "skills/domain-modeling-engineer/references/source-register.md",
+        "skills/domain-modeling-engineer/references/workflow-details.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-028",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-029",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/domain-modeling-engineer/templates/handoff-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-030",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/domain-modeling-engineer/templates/handoff-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-031",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-032",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/edge-and-negative-cases.md",
+        "skills/domain-modeling-engineer/tests/expected-outputs.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-033",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/edge-and-negative-cases.md",
+        "skills/domain-modeling-engineer/tests/expected-outputs.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-034",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-035",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-036",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/README.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-037",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-038",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-039",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/references/evidence-standard.md",
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/edge-and-negative-cases.md",
+        "skills/domain-modeling-engineer/tests/expected-outputs.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-040",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md",
+        "skills/domain-modeling-engineer/security/threat-and-permission-model.md",
+        "skills/domain-modeling-engineer/security/threat-appendix.md",
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-041",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-042",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/domain-modeling-engineer/SKILL.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-043",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+        "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+        "skills/domain-modeling-engineer/templates/handoff-template.md",
+        "skills/domain-modeling-engineer/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-044",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-045",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md",
+        "skills/domain-modeling-engineer/security/threat-and-permission-model.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    },
+    {
+      "control_id": "SCL-046",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+        "skills/domain-modeling-engineer/tests/edge-and-negative-cases.md",
+        "skills/domain-modeling-engineer/tests/expected-outputs.md",
+        "skills/domain-modeling-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL"
+    },
+    {
+      "control_id": "SCL-047",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/domain-modeling-engineer/CHANGELOG.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+        "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+        "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+        "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/discovery-only.profile.json",
+        "skills/domain-modeling-engineer/profiles/distributed.profile.json",
+        "skills/domain-modeling-engineer/profiles/greenfield.profile.json",
+        "skills/domain-modeling-engineer/profiles/modular-monolith.profile.json",
+        "skills/domain-modeling-engineer/profiles/regulated.profile.json",
+        "skills/domain-modeling-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null,
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL"
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/CHANGELOG.md",
+      "sha256": "83b51aeb6d53a7d6348a1823935f861ac0d410d6a460c4ae13926355638acf62",
+      "size_bytes": 661,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/README.md",
+      "sha256": "0f618f26394b86fbb382d0ebeda7d5dd8acfd53ae3b33bb5375f766367468a7b",
+      "size_bytes": 1310,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/SKILL.md",
+      "sha256": "b7c5882526cef40e907a80861a55b8f630574396044a9850a8411e77745af5b0",
+      "size_bytes": 13403,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/docs/ownership-and-overlap-analysis.md",
+      "sha256": "3eb69a5d8f14b606d6767d1d932cf83328995ec8c0162a7ad5bf3379059809f5",
+      "size_bytes": 2800,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/docs/ownership-and-overlap.md",
+      "sha256": "2fce0949783383890adb2985e102384e4575db5a45bb73353ea3df4cf4a701f3",
+      "size_bytes": 538,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/docs/skill-proposal.md",
+      "sha256": "6d3ed641a3218e96f43922897c1b997af2fd911c7287f5f10e416333da33a76a",
+      "size_bytes": 2994,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/evaluations/evaluation-plan.md",
+      "sha256": "3a1b876e1ee5532e0bf22605f0abdb796de32150949a3923de82d1bf2fd74090",
+      "size_bytes": 1731,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/evaluations/evaluation-results.md",
+      "sha256": "07ba543e1e9e6e37558312aaed8f4ad35b005ecb8020da14e62c408cdd96e6d7",
+      "size_bytes": 445,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/evaluations/scoring-rubric.md",
+      "sha256": "3d4760a8991fcb19c7c130c38adf365536cd4c2c4e2a9550cbf5b38d6b9c832d",
+      "size_bytes": 1617,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/profiles/brownfield.profile.json",
+      "sha256": "fa250f235be8c4917bef2612a0ff85884ba0913b8f1cc054a6e289be090583fb",
+      "size_bytes": 1238,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/profiles/discovery-only.profile.json",
+      "sha256": "bafad6216b775b8c843183ffc396b629ab046f266d29411e2c5b969efe1b0999",
+      "size_bytes": 1178,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/profiles/distributed.profile.json",
+      "sha256": "852e9d4de2199be8a9e0a4859b6f3f9d96c2d876af45a19c04f653a9ffd3bef4",
+      "size_bytes": 1190,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/profiles/greenfield.profile.json",
+      "sha256": "48ac2f5f0a718ecbf21accc906c861be8cdb0c2436fb7e54a914dd808e1e9135",
+      "size_bytes": 1382,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/profiles/modular-monolith.profile.json",
+      "sha256": "7035b40d8a26e7e199452429f262b288c1e4eb6c7443fcaaaf7dfcc9c57ae292",
+      "size_bytes": 1201,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/profiles/regulated.profile.json",
+      "sha256": "a756a02cb97c1284cab59f8b6652fe99ba517665bbbb284f2eb4e8ecf30c9a7b",
+      "size_bytes": 1178,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/change-and-recovery-policy.md",
+      "sha256": "a55aa5997d72786e14eccf49bb8c1ea1763cd0aa06e65a9ddbde194e7a297da7",
+      "size_bytes": 662,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/context-map-patterns.md",
+      "sha256": "023fd43f736bf81018fef4ff1fd53d40b39bf4821ce68d1ea50c481f9ebad216",
+      "size_bytes": 1469,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/context-profiles.md",
+      "sha256": "9ec8b1f25a97fea5d7706ffb5ea6747f1a60d00567134b394d2aacefaf9830a1",
+      "size_bytes": 4959,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/event-storming-method.md",
+      "sha256": "7d5cbc2f6c081b7d6f4db713c56a8c7e8f6390d9259d2c0b4ea41247ac5f48b2",
+      "size_bytes": 2731,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/evidence-standard.md",
+      "sha256": "681af45b530b7231b9b15c11c508c5f35bc2635557ee7b990145fcb6b55303a2",
+      "size_bytes": 1306,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/modeling-patterns.md",
+      "sha256": "8c04ce61cc7b4e555aec7366eb7cdfbfc30ce4ccf1c98e87a3233ddbe7fa829f",
+      "size_bytes": 2047,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/operational-signals.md",
+      "sha256": "839d420d2c94d836f32e92d6f3ffc22013893ad01c0bfa26582eb731ea4889a6",
+      "size_bytes": 284,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/rules-catalog.md",
+      "sha256": "74ca3e2dbc4b836ef13076a4483c026ef7c93c8408e0813204fbba24b83955c5",
+      "size_bytes": 6729,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/source-register.md",
+      "sha256": "5dd10166a5678c1ff4dbfa50d836ff67ba61ab4645651c3c5558e802dce4809a",
+      "size_bytes": 1687,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/references/workflow-details.md",
+      "sha256": "0a4e341dc55d578b7727cd93f806321682036d3f435fb79e09c77aee8fdfcc28",
+      "size_bytes": 1516,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/security/threat-and-permission-model.md",
+      "sha256": "899f0bacdf9e2c05e54ac26ff2d6081fefdf307be477eeb7dd9ee4588f589efa",
+      "size_bytes": 2072,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/security/threat-appendix.md",
+      "sha256": "e2357d2b2b6b3e3b14174abf10547b9fb04a5ed8fa25b6a27a150d947d1ade6f",
+      "size_bytes": 1008,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/templates/handoff-template.md",
+      "sha256": "61b9904e16bb658ceb0e43377c5dbf91a1edb9b4291aeefa4240f78934f612fc",
+      "size_bytes": 1344,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/templates/output-template.md",
+      "sha256": "4248b3a059734ecb459cb857c1bf39bb677c522a5ec14ed269ccf7563c67fe3b",
+      "size_bytes": 3019,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/tests/acceptance-scenarios.md",
+      "sha256": "04a110c8d6085d95bd8591d82e45378d9a83ac7ec81645ab4466150ec0131671",
+      "size_bytes": 2596,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/tests/edge-and-negative-cases.md",
+      "sha256": "75d0b56c290860ec3421600677e7ee734e2ce6d3f2b6ef91b3c99b0b4d8970af",
+      "size_bytes": 826,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/tests/expected-outputs.md",
+      "sha256": "c4b2e6d0490ff82b5fae42625197432117f8bc5c963038e85f3fada46fdd2b96",
+      "size_bytes": 965,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/domain-modeling-engineer/tests/security-acceptance-tests.md",
+      "sha256": "ea8a11911205b880d278571c871c94158e4e7b39b1e0c097a799e87fa83d8dd9",
+      "size_bytes": 1103,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "reviewer_role": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "independent": null,
+      "reviewed_at": null,
+      "reviewer_role": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:27:35.830513+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

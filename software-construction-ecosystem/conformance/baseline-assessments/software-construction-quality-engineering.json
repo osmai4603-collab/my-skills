@@ -1,0 +1,1269 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-quality-engineering-001",
+  "skill_id": "software-construction.quality-engineering",
+  "skill_name": "quality-engineering",
+  "skill_version": "0.1.0",
+  "inventory_class": "LEGACY_COMPATIBILITY",
+  "primary_archetype": "Verification / Evaluation",
+  "standard_archetype_candidate": "Audit / Evaluation",
+  "archetype_alignment": "NEEDS_OWNER_REVIEW",
+  "identity_source": "legacy package identifier normalized from SKILL.md / runtime registry / directory",
+  "index_path": "skills/DEPRECATION_INDEX.md",
+  "identity_consistency": "PRESENT",
+  "skill_file": "skills/quality-engineering/SKILL.md",
+  "skill_sha256": "bbdd74e0fb3c6749dd01478571f3316bb7173ee3cf3aec6db4383ee2388cf1f3",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/references/execution-workflow.md",
+        "skills/quality-engineering/references/reference-loading-lifecycle.md",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/quality-engineering/profiles/product-workload-mobile-application.profile.json",
+        "skills/quality-engineering/profiles/product-workload-web-application.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/profiles/technology-playwright.profile.json",
+        "skills/quality-engineering/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/quality-engineering/profiles/product-workload-mobile-application.profile.json",
+        "skills/quality-engineering/profiles/product-workload-web-application.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/profiles/technology-playwright.profile.json",
+        "skills/quality-engineering/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/quality-engineering/profiles/product-workload-mobile-application.profile.json",
+        "skills/quality-engineering/profiles/product-workload-web-application.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/profiles/technology-playwright.profile.json",
+        "skills/quality-engineering/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/quality-engineering/profiles/product-workload-mobile-application.profile.json",
+        "skills/quality-engineering/profiles/product-workload-web-application.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/profiles/technology-playwright.profile.json",
+        "skills/quality-engineering/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/references/change-and-recovery-policy.md",
+        "skills/quality-engineering/references/context-profiles.md",
+        "skills/quality-engineering/references/execution-workflow.md",
+        "skills/quality-engineering/references/operational-signals.md",
+        "skills/quality-engineering/references/ownership-boundaries.md",
+        "skills/quality-engineering/references/reference-loading-lifecycle.md",
+        "skills/quality-engineering/references/rules-catalog.md",
+        "skills/quality-engineering/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/references/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/references/change-and-recovery-policy.md",
+        "skills/quality-engineering/references/context-profiles.md",
+        "skills/quality-engineering/references/execution-workflow.md",
+        "skills/quality-engineering/references/operational-signals.md",
+        "skills/quality-engineering/references/ownership-boundaries.md",
+        "skills/quality-engineering/references/reference-loading-lifecycle.md",
+        "skills/quality-engineering/references/rules-catalog.md",
+        "skills/quality-engineering/references/source-register.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/references/change-and-recovery-policy.md",
+        "skills/quality-engineering/references/context-profiles.md",
+        "skills/quality-engineering/references/execution-workflow.md",
+        "skills/quality-engineering/references/operational-signals.md",
+        "skills/quality-engineering/references/ownership-boundaries.md",
+        "skills/quality-engineering/references/reference-loading-lifecycle.md",
+        "skills/quality-engineering/references/rules-catalog.md",
+        "skills/quality-engineering/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/security/threat-and-permission-model.md",
+        "skills/quality-engineering/security/threat-appendix.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/quality-engineering/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/references/change-and-recovery-policy.md",
+        "skills/quality-engineering/references/context-profiles.md",
+        "skills/quality-engineering/references/execution-workflow.md",
+        "skills/quality-engineering/references/operational-signals.md",
+        "skills/quality-engineering/references/ownership-boundaries.md",
+        "skills/quality-engineering/references/reference-loading-lifecycle.md",
+        "skills/quality-engineering/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/quality-engineering/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/README.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/references/change-and-recovery-policy.md",
+        "skills/quality-engineering/references/ownership-boundaries.md",
+        "skills/quality-engineering/security/threat-and-permission-model.md",
+        "skills/quality-engineering/security/threat-appendix.md",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/evaluations/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/quality-engineering/SKILL.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/quality-engineering/docs/ownership-and-overlap.md",
+        "skills/quality-engineering/references/ownership-boundaries.md",
+        "skills/quality-engineering/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/references/change-and-recovery-policy.md",
+        "skills/quality-engineering/security/threat-and-permission-model.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/tests/acceptance-tests.md",
+        "skills/quality-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/quality-engineering/CHANGELOG.md",
+        "skills/quality-engineering/evaluations/evaluation-plan.md",
+        "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+        "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+        "skills/quality-engineering/profiles/environment-ci.profile.json",
+        "skills/quality-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/quality-engineering/profiles/product-workload-mobile-application.profile.json",
+        "skills/quality-engineering/profiles/product-workload-web-application.profile.json",
+        "skills/quality-engineering/profiles/technology-go-test.profile.json",
+        "skills/quality-engineering/profiles/technology-playwright.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "aeb0908d0c5adfd4cb9115f028d9aadfc03c6e7fac6cd1d4473dadda109059a5",
+      "size_bytes": 10752,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "ed9005f3708239a76f5db54d514507d55320a5eac3e7d0fb2c19f1b6d17d0c72",
+      "size_bytes": 9897,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/CHANGELOG.md",
+      "sha256": "bfa48ce9bd36997978847b3fd3a85e3387a8dc6e26bcaf31aaad84d361d163e0",
+      "size_bytes": 321,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/README.md",
+      "sha256": "b9d8d3464ce9ff613a3b8d7661f5a0bfd29e9372e2003dc052e7c7fac74d8a6b",
+      "size_bytes": 1445,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/SKILL.md",
+      "sha256": "bbdd74e0fb3c6749dd01478571f3316bb7173ee3cf3aec6db4383ee2388cf1f3",
+      "size_bytes": 11967,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/docs/ownership-and-overlap.md",
+      "sha256": "f073fe231e14314bb9f13b5272defc3c63725a1d86d456defc6c72aa936298f0",
+      "size_bytes": 533,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/docs/skill-proposal.md",
+      "sha256": "0ab9ea1b9d641e9b51c8ff932b95296d729f2203d508ea9f132d24a40a697170",
+      "size_bytes": 664,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/evaluations/evaluation-plan.md",
+      "sha256": "4ca64950bc72609c2f47a025b8002b529246c237028f3bd7e8bf0345e9325700",
+      "size_bytes": 2910,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/architecture-event-driven.profile.json",
+      "sha256": "ca4ccddaf94fc455051ece4a967c96397f3a2a9bb7df8ffd00887e5fc2094f71",
+      "size_bytes": 1100,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/architecture-modular-monolith.profile.json",
+      "sha256": "5ce8f62f39ce7a6c146a4ec9f0a080039e0a6340cab490c51c88fa9ad9f70cbb",
+      "size_bytes": 1104,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/assurance-regulated-validation.profile.json",
+      "sha256": "768bf9fdb3b8b86451349ce5c866afe40179d846cd09a0734ca91ebbb315d1a6",
+      "size_bytes": 1107,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/environment-ci.profile.json",
+      "sha256": "9dd8556a29f818a982db474a75adc670b86d074f6dbdad0738f3bde34edbba55",
+      "size_bytes": 1082,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/product-workload-api-service.profile.json",
+      "sha256": "6059556ed8d57d7744a082cf45609e659c5665e28319939d89a43ede6992aa28",
+      "size_bytes": 1101,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/product-workload-mobile-application.profile.json",
+      "sha256": "99bda3132092c1dc9c6ef2f6aecf8417f7c09f2f9d66bb7375cff6e3e8bf1fdd",
+      "size_bytes": 1108,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/product-workload-web-application.profile.json",
+      "sha256": "975279c22a2dc1287d2a09c0b668f059bd40caae17e6b99716c67aae07b44a9a",
+      "size_bytes": 1105,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/technology-go-test.profile.json",
+      "sha256": "f7bd20fcc3e4f85fdf78f47f6de2bf3ccd06c0150e8eb60c8c0c24002cfcd41f",
+      "size_bytes": 1085,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/profiles/technology-playwright.profile.json",
+      "sha256": "a4f903c681511b0bd4ac1b3d7c91f8cc0283a39eeeac5ca37ef38c0f24fd8576",
+      "size_bytes": 1088,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/references/change-and-recovery-policy.md",
+      "sha256": "a55aa5997d72786e14eccf49bb8c1ea1763cd0aa06e65a9ddbde194e7a297da7",
+      "size_bytes": 662,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/references/context-profiles.md",
+      "sha256": "d0825b73b98c4c00b31da4c2812550ce06ff979f6db3f09002c99c65a33a8e02",
+      "size_bytes": 5168,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/references/execution-workflow.md",
+      "sha256": "e69ecc0ffe66157d93b132357201bbbc848187db18b3d0c10fbb9a558958379f",
+      "size_bytes": 1903,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/references/operational-signals.md",
+      "sha256": "839d420d2c94d836f32e92d6f3ffc22013893ad01c0bfa26582eb731ea4889a6",
+      "size_bytes": 284,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/references/ownership-boundaries.md",
+      "sha256": "7a4d59e1a026d62f065e5a2e1c498b97a1b4c83c857857183796131aa43711df",
+      "size_bytes": 2222,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/references/reference-loading-lifecycle.md",
+      "sha256": "7cb2b43cb20522e322aed1c2901bf34f69bec3556e7f47d24799a57e732e939e",
+      "size_bytes": 989,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/references/rules-catalog.md",
+      "sha256": "ef7e4cfa38e9576452f7dfeb13a6fb8d50e8a5852c27b4c952db1cb6e524ab0b",
+      "size_bytes": 11645,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/references/source-register.md",
+      "sha256": "f639d472135b8d8c87c6fb6df9f9216a24a71f1259f59f06ae255e3ec241697a",
+      "size_bytes": 2540,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/security/threat-and-permission-model.md",
+      "sha256": "929ce4c3ee082788122f149ef9fe1b49cf60d333e846e03871b0517e45c90b4a",
+      "size_bytes": 2433,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/security/threat-appendix.md",
+      "sha256": "5526ee40b114f5642210350f8e71a9d25820f15ef0a60480bb1a4e21402b3465",
+      "size_bytes": 929,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/templates/output-template.md",
+      "sha256": "d9dd8f247ef772868fbf80b060ddd14b215dc9a47d9c38c0317daa71089ae9f9",
+      "size_bytes": 1965,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/tests/acceptance-tests.md",
+      "sha256": "f70d599c03faa71d4d47162ed0daa5f278bc91812790bf314cbb24bf5be54095",
+      "size_bytes": 3326,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/quality-engineering/tests/security-acceptance-tests.md",
+      "sha256": "683d74f09cfcc9131945045f1d012ae6963dc13e4bc0199b4cd8fd462c1b8321",
+      "size_bytes": 1098,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-23T19:39:25.415481+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}
