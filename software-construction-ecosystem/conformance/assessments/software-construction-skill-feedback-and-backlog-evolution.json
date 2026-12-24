@@ -18,7 +18,8 @@
     "profiles": [],
     "environment": null,
     "limitations": [
-      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً.",
+      "Pilot assessment remains incomplete; candidate paths are not verified evidence and SCL-008 is blocked pending P3-04."
     ]
   },
   "assessment_status": "NOT_ASSESSED",
@@ -196,8 +197,8 @@
     },
     {
       "control_id": "SCL-008",
-      "applicability": "UNDETERMINED",
-      "status": "NOT_ASSESSED",
+      "applicability": "APPLICABLE",
+      "status": "BLOCKED",
       "evidence_refs": [],
       "candidate_evidence_paths": [
         "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
@@ -213,8 +214,8 @@
         "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
         "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md"
       ],
-      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
-      "gap": null,
+      "rationale": "SCL-008 applies to this skill. Behavioral qualification is intentionally blocked until P3-04 produces actual execution evidence; the Adapter has no trusted backend yet.",
+      "gap": "P3-04 behavioral execution and review evidence are pending.",
       "reviewer_id": null,
       "reviewed_at": null,
       "normative_strength": "MUST",

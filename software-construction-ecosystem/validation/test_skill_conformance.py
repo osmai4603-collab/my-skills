@@ -63,6 +63,29 @@ def test_all_baseline_decisions_remain_not_assessed():
         assert sc.derive_decision(record)["status"] == "NOT_ASSESSED", skill["skill_id"]
 
 
+def test_product_manager_pilot_batch_is_fail_closed():
+    skills = [s for s in INV["skills"] if s.get("owner_role") == "product-manager"]
+    assert len(skills) == 4
+    total_not_assessed = 0
+    total_blocked = 0
+    for skill in skills:
+        path = ROOT / "conformance/assessments" / f"{skill['record_key']}.json"
+        record = json.loads(path.read_text(encoding="utf-8"))
+        assert record["assessment_status"] == "NOT_ASSESSED"
+        assert record["decision"] is None
+        assert len(record["controls"]) == 47
+        assert all(control["status"] != "COMPLIANT" for control in record["controls"])
+        assert all(not control["evidence_refs"] for control in record["controls"])
+        blocked = [control for control in record["controls"] if control["control_id"] == "SCL-008"]
+        assert len(blocked) == 1
+        assert blocked[0]["applicability"] == "APPLICABLE"
+        assert blocked[0]["status"] == "BLOCKED"
+        total_blocked += 1
+        total_not_assessed += sum(control["status"] == "NOT_ASSESSED" for control in record["controls"])
+    assert total_not_assessed == 184
+    assert total_blocked == 4
+
+
 def test_candidate_paths_are_never_promoted_to_verified_evidence():
     for skill, record in load_work_records():
         assert record["evidence_register"] == [], skill["skill_id"]

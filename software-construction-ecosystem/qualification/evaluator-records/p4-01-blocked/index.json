@@ -1,0 +1,107 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "wave-006-p3-05-20261224",
+  "total_cases": 126,
+  "total_skills": 14,
+  "disposition": "NOT_ASSESSED",
+  "records": [
+    {
+      "skill_id": "api-integration-contract-engineer",
+      "skill_version": "0.1.0",
+      "package_sha256": "c889ae152df1970f4000ac7c63beccfdc7b4ece36b8cab51c4eca6c9f046a91a",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/api-integration-contract-engineer-0.1.0.json"
+    },
+    {
+      "skill_id": "backend-construction-engineer",
+      "skill_version": "0.1.0",
+      "package_sha256": "d49e8ceb2488a2716713e793253ab6254522ee1dbd375973c1067c50f343af58",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/backend-construction-engineer-0.1.0.json"
+    },
+    {
+      "skill_id": "data-architecture-engineer",
+      "skill_version": "0.1.0",
+      "package_sha256": "c3608457634623d80cf52f0aa8d07d0d0bad244fea9049a6bf570f998efdd45f",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/data-architecture-engineer-0.1.0.json"
+    },
+    {
+      "skill_id": "domain-modeling-engineer",
+      "skill_version": "0.2.0",
+      "package_sha256": "7b64e402f49a99611c19198b73e13c89a5978a717c9b6b292326c519b29fd705",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/domain-modeling-engineer-0.2.0.json"
+    },
+    {
+      "skill_id": "frontend-construction-engineer",
+      "skill_version": "0.1.0",
+      "package_sha256": "877157e06b06a6bed306b2ec1b406e4493c57722e6bf72686e00ab2879cac55a",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/frontend-construction-engineer-0.1.0.json"
+    },
+    {
+      "skill_id": "observability-operations-engineering",
+      "skill_version": "0.1.0",
+      "package_sha256": "ff690a4b258e39693bbca256fb96ad85d56635f8c00fb26851f71b882e3b0499",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/observability-operations-engineering-0.1.0.json"
+    },
+    {
+      "skill_id": "platform-delivery-engineering",
+      "skill_version": "0.1.0",
+      "package_sha256": "35490d2086f087cefcb0d924f796fa91c6db5bf2c34858f5a636e1643399d78b",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/platform-delivery-engineering-0.1.0.json"
+    },
+    {
+      "skill_id": "quality-engineering",
+      "skill_version": "0.1.0",
+      "package_sha256": "165ee29fbbd0971a8cb3304ef44143af482db6cd60228b922de46f098e4b2482",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/quality-engineering-0.1.0.json"
+    },
+    {
+      "skill_id": "security-engineering",
+      "skill_version": "0.1.0",
+      "package_sha256": "e6491f6bc75646202afe8324d08e945eae71357f9996ff938b2341679c1561b1",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/security-engineering-0.1.0.json"
+    },
+    {
+      "skill_id": "software-construction-orchestrator",
+      "skill_version": "0.1.0",
+      "package_sha256": "9681b7972233c6f6d09a5c7b542aee7fbba254b2e23b37f385b629e90b52fea2",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/software-construction-orchestrator-0.1.0.json"
+    },
+    {
+      "skill_id": "solution-architecture-engineer",
+      "skill_version": "0.2.0",
+      "package_sha256": "d409db4da0c109a856241480dd2eccf64beda87428323d60baff21a1f763d9ed",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/solution-architecture-engineer-0.2.0.json"
+    },
+    {
+      "skill_id": "system-integration-engineer",
+      "skill_version": "0.1.0",
+      "package_sha256": "7e991fe0d41ba8ee250574eba2ba1df77aa44f65ec6c9c57ccb0044788b0e169",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/system-integration-engineer-0.1.0.json"
+    },
+    {
+      "skill_id": "system-requirements-engineer",
+      "skill_version": "0.2.0",
+      "package_sha256": "6b13dbb1d27aa7f82c45863886f0b1f3594c106140344d975f0e3baa8f658fa6",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/system-requirements-engineer-0.2.0.json"
+    },
+    {
+      "skill_id": "ux-ui-design-engineer",
+      "skill_version": "0.1.0",
+      "package_sha256": "fae8bf65018c7bb54085e57f05d1b98935d97fde1cf0ce4a5ef262ad5c29d0ce",
+      "case_count": 9,
+      "record": "software-construction-ecosystem/qualification/evaluator-records/p4-01-blocked/ux-ui-design-engineer-0.1.0.json"
+    }
+  ]
+}

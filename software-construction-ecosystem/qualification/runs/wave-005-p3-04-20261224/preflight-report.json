@@ -1,0 +1,11 @@
+{
+  "qualification_check": "GOLD_DATASET_PREFLIGHT",
+  "dataset_version": "1.0.0",
+  "case_count": 36,
+  "skill_count": 4,
+  "required_class_count": 9,
+  "dataset_sha256": "6b4f01b58066bdd01e95cb45dc648d0f79d85ad8cc1b251fba393c5790aad1f0",
+  "coverage_complete": true,
+  "errors": [],
+  "interpretation": "Preflight validates case specifications and package-version binding; it does not execute skill behavior."
+}

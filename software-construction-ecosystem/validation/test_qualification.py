@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from qualification_runner import (
-    build_queue, execute_queue, ensure_fresh_run_directory, ensure_unexecuted_run,
+    build_adapter_request, build_queue, execute_queue, ensure_fresh_run_directory, ensure_unexecuted_run,
     load_dataset, validate_frozen_queue, validate_preflight, validate_run_id,
     validate_run_records,
 )
@@ -76,6 +76,28 @@ def test_gold_preflight_validates_126_cases_and_role_level_parent_ids():
     assert report["errors"] == []
 
 
+def test_product_manager_pilot_preflight_covers_four_skills_and_nine_classes():
+    dataset_path = ROOT / "evaluations/gold-datasets/product-manager-pilot.json"
+    data = load_dataset(dataset_path)
+    report = validate_preflight(data, dataset_path)
+    assert report["coverage_complete"] is True
+    assert report["case_count"] == 36
+    assert report["skill_count"] == 4
+    assert report["required_class_count"] == 9
+    assert report["errors"] == []
+
+    queue = build_queue(data, "pm-pilot-test", report)
+    assert len(queue) == 36
+    assert {
+        item["skill_package_path"] for item in queue
+    } == {
+        "roles/product-manager/skills/product-vision-and-prd",
+        "roles/product-manager/skills/feature-slicing-and-batching",
+        "roles/product-manager/skills/feedback-and-backlog-evolution",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff",
+    }
+
+
 def test_gold_queue_freezes_case_and_skill_package_hashes():
     data = load_dataset()
     preflight = validate_preflight(data)
@@ -84,6 +106,17 @@ def test_gold_queue_freezes_case_and_skill_package_hashes():
     assert len({item["input_fixture_sha256"] for item in queue}) == 126
     assert all(len(item["skill_package_sha256"]) == 64 for item in queue)
     assert all(item["execution_contract"]["production_credentials"] == "DENY" for item in queue)
+
+
+def test_gold_queue_maps_to_adapter_contract():
+    data = load_dataset()
+    queue = build_queue(data, "test-run", validate_preflight(data))
+    request = build_adapter_request(queue[0], 900)
+    assert request["contract_version"] == "1.0.0"
+    assert request["workflow_run_id"] == "test-run"
+    assert request["work_package_id"] == queue[0]["case_id"]
+    assert request["skill_id"] == queue[0]["skill_id"]
+    assert request["write_scope"] == ["qualification/runs/test-run"]
 
 
 def test_no_adapter_records_blocked_without_mutating_gold_dataset(tmp_path):

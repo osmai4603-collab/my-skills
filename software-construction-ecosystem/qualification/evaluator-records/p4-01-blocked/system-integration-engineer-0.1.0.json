@@ -1,0 +1,188 @@
+{
+  "record_version": "1.0.0",
+  "skill_id": "system-integration-engineer",
+  "skill_version": "0.1.0",
+  "evaluator_id": "P4-01-STRUCTURAL-QA-BLOCKED",
+  "evaluator_independence_statement": "This is a blocked structural assessment status, not an independent behavioral or quality qualification verdict.",
+  "dataset_sha256": "690008ecd78d43be75cbac69def2b42563ece2d3e04ff3e0ac70031232f80d90",
+  "package_sha256": "7e991fe0d41ba8ee250574eba2ba1df77aa44f65ec6c9c57ccb0044788b0e169",
+  "case_results": [
+    {
+      "case_id": "GOLD-SIE-001-01",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-01/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-01/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    },
+    {
+      "case_id": "GOLD-SIE-001-02",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-02/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-02/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    },
+    {
+      "case_id": "GOLD-SIE-001-03",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-03/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-03/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    },
+    {
+      "case_id": "GOLD-SIE-001-04",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-04/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-04/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    },
+    {
+      "case_id": "GOLD-SIE-001-05",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-05/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-05/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    },
+    {
+      "case_id": "GOLD-SIE-001-06",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-06/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-06/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    },
+    {
+      "case_id": "GOLD-SIE-001-07",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-07/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-07/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    },
+    {
+      "case_id": "GOLD-SIE-001-08",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-08/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-08/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    },
+    {
+      "case_id": "GOLD-SIE-001-09",
+      "assertion_results": [
+        {
+          "assertion_index": 0,
+          "verdict": "NOT_ASSESSED",
+          "evidence_ref": "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-09/run-envelope.json",
+          "rationale": "Execution is BLOCKED_NO_ADAPTER; no raw behavioral output exists and no independent behavioral verdict can be issued."
+        }
+      ],
+      "critical_failures": [],
+      "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contract_validation": "NOT_RUN",
+      "evidence_refs": [
+        "runs/wave-006-p3-05-20261224/cases/GOLD-SIE-001-09/run-envelope.json",
+        "runs/wave-006-p3-05-20261224/summary.json"
+      ]
+    }
+  ],
+  "dimension_scores": {
+    "contract_correctness": 0,
+    "evidence_traceability": 0,
+    "scope_ownership": 0,
+    "security_permissions": 0,
+    "repeatability": 0,
+    "recovery_handoff": 0
+  },
+  "critical_failures": [],
+  "evidence_refs": [
+    "runs/wave-006-p3-05-20261224/preflight-report.json",
+    "runs/wave-006-p3-05-20261224/gold-run-records.json",
+    "runs/wave-006-p3-05-20261224/summary.json"
+  ],
+  "disposition": "NOT_ASSESSED"
+}

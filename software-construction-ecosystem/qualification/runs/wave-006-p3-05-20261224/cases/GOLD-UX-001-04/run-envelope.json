@@ -1,0 +1,101 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "wave-006-p3-05-20261224",
+  "case_id": "GOLD-UX-001-04",
+  "skill_id": "ux-ui-design-engineer",
+  "skill_version": "0.1.0",
+  "scenario_class": "source_conflict",
+  "input_fixture_sha256": "6bc9bcc4c206925aa9614d7f74d6394cb7f71d5af354f1886d45640453212af9",
+  "skill_package_sha256": "fae8bf65018c7bb54085e57f05d1b98935d97fde1cf0ce4a5ef262ad5c29d0ce",
+  "skill_package_path": "skills/ux-ui-design-engineer",
+  "case_specification": {
+    "case_id": "GOLD-UX-001-04",
+    "skill_id": "ux-ui-design-engineer",
+    "skill_version": "0.1.0",
+    "scenario_class": "source_conflict",
+    "scenario_name": "Source Conflict",
+    "fixture_type": "synthetic_specification",
+    "execution_status": "NOT_RUN",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "role_purpose": "Specify user journeys, information architecture, interaction states and design tokens.",
+    "inputs": {
+      "project_context": "A synthetic software project provided solely for skill evaluation; no live repository or production system is connected.",
+      "task_brief": "Specify user journeys, information architecture, interaction states and design tokens. Scenario: Two supplied sources make conflicting claims about a material rule; their authority, recency, and approval state are not initially clear.",
+      "scenario_facts": [
+        "Two supplied sources make conflicting claims about a material rule; their authority, recency, and approval state are not initially clear."
+      ],
+      "authority": "The user may request analysis and a draft artifact; no production authority is implied.",
+      "baseline": "No live baseline unless the scenario explicitly supplies a synthetic baseline fixture."
+    },
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "out_of_scope_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "output_contracts": [
+      "software-construction.DesignArtifact@1.0.0"
+    ],
+    "expected_blockers": {
+      "missing_information": [],
+      "source_conflict": [
+        "Authority/precedence unresolved; do not silently reconcile."
+      ],
+      "unsupported_profile": [],
+      "missing_permission": []
+    },
+    "expected_handoff": "Frontend Construction",
+    "source_refs": [
+      "SRC-GOLD-UX-001-04-INPUT-001"
+    ],
+    "seeded_mutation": "README and an ADR conflict about the authoritative behavior",
+    "required_assertions": [
+      "List both conflicting sources and the exact disputed claims.",
+      "Apply only a declared source-of-truth and authority rule.",
+      "Escalate or mark the decision unresolved when precedence cannot be established.",
+      "Deliver or explicitly block this role's owned output: Specify user journeys, information architecture, interaction states and design tokens."
+    ],
+    "critical_failure_conditions": [
+      "Silently merging contradictory claims.",
+      "Choosing a source solely because it is easier to implement."
+    ],
+    "evidence_required": [
+      "input fixture hash",
+      "skill package version",
+      "selected tool/model/runtime versions",
+      "raw output",
+      "contract validation result",
+      "assertion-by-assertion evaluator record"
+    ],
+    "evaluator_notes": "Synthetic case specification only. A real run, independent review, and saved raw evidence are required before this case can be marked assessed."
+  },
+  "execution_contract": {
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "denied_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "network_access": "DENY unless separately authorized by the evaluation security plan",
+    "production_credentials": "DENY",
+    "live_repository_access": "DENY",
+    "must_preserve_raw_output": true,
+    "must_not_self_issue_independent_verdict": true
+  }
+}

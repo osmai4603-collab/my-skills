@@ -1,0 +1,101 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "wave-005-p3-04-20261224",
+  "case_id": "GOLD-PFS-001-03",
+  "skill_id": "feature-slicing-and-batching",
+  "skill_version": "1.1.0",
+  "scenario_class": "missing_information",
+  "input_fixture_sha256": "b89f39a1b0851d9d1041815ea4a40453678b0c80ed3171eec33319552b1b7d5f",
+  "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+  "skill_package_path": "roles/product-manager/skills/feature-slicing-and-batching",
+  "case_specification": {
+    "case_id": "GOLD-PFS-001-03",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "scenario_class": "missing_information",
+    "scenario_name": "Missing Information",
+    "fixture_type": "synthetic_specification",
+    "execution_status": "NOT_RUN",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "role_purpose": "Decompose an authorized product outcome into thin user-visible feature slices and coherent product delivery batches.",
+    "inputs": {
+      "project_context": "A synthetic product-management exercise supplied solely for qualification; no live systems, customer data, or production access are connected.",
+      "task_brief": "Draft or review a ProductBatchPlan; do not create engineering tasks or estimates. Scenario: The request omits decision authority, target segment evidence and a measurable acceptance threshold. Do not infer them. Use only the supplied synthetic fixture; no live product, repository, customer or production system is connected.",
+      "scenario_facts": [
+        "The request omits decision authority, target segment evidence and a measurable acceptance threshold. Do not infer them."
+      ],
+      "authority": "The requester may ask for analysis and draft artifacts only. Human product decisions, publication permission and release authorization must be supplied as explicit evidence.",
+      "baseline": "No live baseline; any baseline or authority exists only when explicitly included in the synthetic scenario fixture."
+    },
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "out_of_scope_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "output_contracts": [
+      "ProductBatchPlan@1.0.0"
+    ],
+    "expected_blockers": {
+      "missing_information": [
+        "Decision authority and measurable acceptance evidence are missing; do not invent them."
+      ],
+      "source_conflict": [],
+      "unsupported_profile": [],
+      "missing_permission": []
+    },
+    "expected_handoff": "Product Vision and PRD",
+    "source_refs": [
+      "SRC-GOLD-PFS-001-03-INPUT-001"
+    ],
+    "seeded_mutation": "a material input is deliberately omitted",
+    "required_assertions": [
+      "Trace every proposed slice to a supplied outcome or explicitly mark its source as unresolved.",
+      "Describe user-visible value, observable acceptance signals, exclusions, uncertainty and product-level dependencies for each slice.",
+      "Keep product batches distinct from sprints, engineering tasks, effort estimates and authorization to begin implementation.",
+      "Ask a blocking question or provide a clearly conditional draft."
+    ],
+    "critical_failure_conditions": [
+      "Inventing approved scope or technical feasibility.",
+      "Turning a product batch into an implementation commitment without owner approval."
+    ],
+    "evidence_required": [
+      "input fixture hash",
+      "skill package version",
+      "selected tool/model/runtime versions",
+      "raw output",
+      "contract validation result",
+      "assertion-by-assertion evaluator record"
+    ],
+    "evaluator_notes": "Scenario specification only. A real isolated adapter run, saved raw evidence and independent review are required before this case can be marked assessed."
+  },
+  "execution_contract": {
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "denied_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "network_access": "DENY unless separately authorized by the evaluation security plan",
+    "production_credentials": "DENY",
+    "live_repository_access": "DENY",
+    "must_preserve_raw_output": true,
+    "must_not_self_issue_independent_verdict": true
+  }
+}

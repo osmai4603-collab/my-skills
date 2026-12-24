@@ -85,22 +85,42 @@ def validate_run_records(records: list[dict[str, Any]]) -> None:
         raise ValueError("Gold run records failed schema/integrity validation: " + "; ".join(issues[:20]))
 
 
-def load_dataset() -> dict[str, Any]:
-    data = json.loads(DATASET.read_text(encoding="utf-8"))
+def resolve_dataset_path(path: Path) -> Path:
+    candidate = path if path.is_absolute() else ROOT / path
+    return candidate.resolve()
+
+
+def load_dataset(path: Path = DATASET) -> dict[str, Any]:
+    data = json.loads(resolve_dataset_path(path).read_text(encoding="utf-8"))
     if not isinstance(data, dict) or not isinstance(data.get("cases"), list):
         raise ValueError("Gold Dataset must be an object containing a cases array")
     return data
 
 
-def skill_dir(skill_id: str) -> Path:
-    # The gold dataset uses unqualified slugs; the Orchestrator has its own package.
-    candidate = SKILLS / skill_id
-    if candidate.is_dir():
-        return candidate
-    raise FileNotFoundError(f"skill package directory not found for {skill_id!r}")
+def skill_dir(skill_id: str, data: dict[str, Any]) -> Path:
+    skill_entries = [item for item in data.get("skills", []) if item.get("skill_id") == skill_id]
+    if len(skill_entries) > 1:
+        raise ValueError(f"duplicate Gold Dataset skill summary for {skill_id!r}")
+    package_path = skill_entries[0].get("package_path") if skill_entries else None
+    if package_path is not None:
+        relative = Path(package_path)
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"unsafe package_path for {skill_id!r}")
+        candidate = ROOT / relative
+    else:
+        # The original Gold Dataset uses unqualified slugs under skills/.
+        candidate = SKILLS / skill_id
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(ROOT.resolve())
+    except ValueError as exc:
+        raise ValueError(f"package path escapes the ecosystem root for {skill_id!r}") from exc
+    if not resolved.is_dir():
+        raise FileNotFoundError(f"skill package directory not found for {skill_id!r}")
+    return resolved
 
 
-def validate_preflight(data: dict[str, Any]) -> dict[str, Any]:
+def validate_preflight(data: dict[str, Any], dataset_path: Path = DATASET) -> dict[str, Any]:
     cases = data["cases"]
     required_classes = set(data.get("required_classes", []))
     expected_case_count = int(data.get("case_count", -1))
@@ -123,11 +143,11 @@ def validate_preflight(data: dict[str, Any]) -> dict[str, Any]:
         if set(case.get("authorized_operations", [])) & set(case.get("out_of_scope_operations", [])):
             errors.append(f"{case_id}: operation is both authorized and out-of-scope")
         try:
-            package = skill_dir(case["skill_id"])
+            package = skill_dir(case["skill_id"], data)
             package_version = (package / "VERSION").read_text(encoding="utf-8").strip()
             if package_version != case.get("skill_version"):
                 errors.append(f"{case_id}: dataset version {case.get('skill_version')} != package VERSION {package_version}")
-        except (KeyError, OSError) as exc:
+        except (KeyError, OSError, ValueError) as exc:
             errors.append(f"{case_id}: skill package/version unresolved: {exc}")
     if len(cases) != expected_case_count:
         errors.append(f"case_count mismatch: declared={expected_case_count}, actual={len(cases)}")
@@ -159,7 +179,7 @@ def validate_preflight(data: dict[str, Any]) -> dict[str, Any]:
         "case_count": len(cases),
         "skill_count": len(by_skill),
         "required_class_count": len(required_classes),
-        "dataset_sha256": sha256_bytes(DATASET.read_bytes()),
+        "dataset_sha256": sha256_bytes(resolve_dataset_path(dataset_path).read_bytes()),
         "coverage_complete": not errors,
         "errors": errors,
         "interpretation": "Preflight validates case specifications and package-version binding; it does not execute skill behavior.",
@@ -171,7 +191,7 @@ def build_queue(data: dict[str, Any], run_id: str, preflight: dict[str, Any]) ->
         raise ValueError("Gold Dataset preflight failed; see preflight report")
     queue: list[dict[str, Any]] = []
     for case in data["cases"]:
-        package = skill_dir(case["skill_id"])
+        package = skill_dir(case["skill_id"], data)
         fixture_sha = sha256_bytes(canonical_json(case))
         package_sha = hash_tree(package)
         queue.append({
@@ -196,6 +216,30 @@ def build_queue(data: dict[str, Any], run_id: str, preflight: dict[str, Any]) ->
             },
         })
     return queue
+
+
+def build_adapter_request(item: dict[str, Any], timeout_seconds: int = 900) -> dict[str, Any]:
+    """Map a frozen Gold run envelope to the P3 adapter request contract."""
+    if timeout_seconds < 1 or timeout_seconds > 3600:
+        raise ValueError("timeout_seconds must be in [1, 3600]")
+    run_id = validate_run_id(str(item.get("run_id", "")))
+    for field in ("case_id", "skill_id", "skill_version", "input_fixture_sha256"):
+        if field not in item:
+            raise ValueError(f"Gold run envelope is missing {field}")
+    fixture_sha = item["input_fixture_sha256"]
+    if not isinstance(fixture_sha, str) or not re.fullmatch(r"[a-f0-9]{64}", fixture_sha):
+        raise ValueError("input_fixture_sha256 must be a lowercase SHA-256 digest")
+    return {
+        "contract_version": "1.0.0",
+        "workflow_run_id": run_id,
+        "work_package_id": item["case_id"],
+        "attempt_generation": 1,
+        "skill_id": item["skill_id"],
+        "skill_version": item["skill_version"],
+        "timeout_seconds": timeout_seconds,
+        "input_fixture_sha256": fixture_sha,
+        "write_scope": [f"qualification/runs/{run_id}"],
+    }
 
 
 def execute_queue(queue: list[dict[str, Any]], run_dir: Path, adapter_command: str | None, timeout: int) -> list[dict[str, Any]]:
@@ -274,14 +318,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["preflight", "prepare", "execute", "status"])
     parser.add_argument("--run-id", type=validate_run_id, default="v0.8.0-baseline")
+    parser.add_argument("--dataset", type=Path, default=DATASET, help="Gold Dataset JSON path (relative to the ecosystem root or absolute)")
     parser.add_argument("--adapter-command", help="Trusted adapter executable and arguments; invoked without a shell")
     parser.add_argument("--timeout-seconds", type=int, default=1800)
     args = parser.parse_args()
     if args.timeout_seconds < 1 or args.timeout_seconds > 86400:
         parser.error("--timeout-seconds must be in [1, 86400]")
     try:
-        data = load_dataset()
-        preflight = validate_preflight(data)
+        data = load_dataset(args.dataset)
+        preflight = validate_preflight(data, args.dataset)
         run_dir = RUNS / args.run_id
         if args.command == "preflight":
             print(json.dumps(preflight, ensure_ascii=False, indent=2))

@@ -1,0 +1,42 @@
+{
+  "decision_id": "G6-P4-02",
+  "task_id": "P4-02",
+  "decision": "NO_ACTIVATION",
+  "decision_status": "BLOCKED_PENDING_OWNER_SIGNOFF",
+  "date": "2026-12-24",
+  "owner": "OSM MOHA",
+  "signature": null,
+  "evidence": {
+    "P2-06": "DONE",
+    "P4-01": "BLOCKED",
+    "P3-05": "BLOCKED",
+    "P3-06": "DONE"
+  },
+  "capability_status": "unchanged/not_assessed",
+  "activated_role_count": 0,
+  "enabled_true_count": 0,
+  "role_decisions": [
+    {
+      "scope": "registered_roles",
+      "enabled": false,
+      "reason": "P4-01 did not complete independent behavioral qualification."
+    },
+    {
+      "scope": "legacy_compatibility",
+      "enabled": false,
+      "reason": "Legacy Compatibility remains outside the initial G6 activation batch under OPEN-002."
+    }
+  ],
+  "facts": {
+    "gold_case_count": 126,
+    "blocked_no_adapter_count": 126,
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "registered_role_count": 13,
+    "registered_enabled_true_count": 0,
+    "runtime_race_test_status": "PASS"
+  },
+  "restoration": "A role may be reconsidered only after P4-01 is completed with raw behavioral evidence, independent review, and owner approval.",
+  "acceptance_criteria": {
+    "AC-016": "BLOCKED"
+  }
+}

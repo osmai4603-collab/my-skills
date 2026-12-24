@@ -1,0 +1,650 @@
+[
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-01",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "e7ce4a46a2f3ef70b70fee3cfd597742a4c270bb6fb90070ce3763a408c88e4c",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-01/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-02",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "f69795700c585c3eef5f0e277d6bcbda9c284feb12a3f90eaea25478477f3150",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-02/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-03",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "0b9c4ff0e4233b34b2722712d243abdbe45d6663e98789632225afe308b60dcd",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-03/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-04",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "3f7cb6e05f3e66584e7dda8ce9a5dfdab52f9ab8e4a9033446b5b82331a80a46",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-04/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-05",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "3759d1d1e0c4b278f691869171fed7ed5fce571763e1c2df5e74fbca2ab7886b",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-05/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-06",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "87762454e64f889b6c492c8960e94a39b0a09b3dcd63a16ba9f27f3589b2009c",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-06/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-07",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "41dad744c669314f661c8e4589c35746f0dfb6e46316109efc810529560a77e7",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-07/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-08",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "5ff960e5349dfb7df7c243475452197eb108b341b65e36736dcfc19f36829605",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-08/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PMV-001-09",
+    "skill_id": "product-vision-and-prd",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "437cfab2fd85b3d559095a77fa8883a85da6642db0825c91413a0a6d66683331",
+    "skill_package_sha256": "e9199a6e6194fd1ea39a257022eca9868991d75740fc435e3d02baab7725c160",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PMV-001-09/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-01",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "7cf28fc97c8bd66d596b5f30ad5048286f5c68dfcaa5fb174831b7a22505af59",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-01/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-02",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "4d85a326983b27f25e4aa9d5950e67c8fd357016b2887d8ecbfcf63f6156aca7",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-02/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-03",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "b89f39a1b0851d9d1041815ea4a40453678b0c80ed3171eec33319552b1b7d5f",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-03/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-04",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "fc16a078d5b23f559f79f52315dca02fbb9f8e05b45f1dd36733a556d03149ac",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-04/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-05",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "40bef194b3908b5e12c5349007ebea3f4630068dabc32225d0b0ffb1ef74ca12",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-05/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-06",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "49f6e46a1729bb78beae03194df7ccfa36af77a536a042c554592484543671c9",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-06/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-07",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "c822da7c1f2c438b2f7aa043b0f5c2b4e2e5cffd70aaf486075904a74c591c18",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-07/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-08",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "d7bb78c4cc90b0783644d34934d25f1f02350db1a2109f0e23fc8cad4e33c172",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-08/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFS-001-09",
+    "skill_id": "feature-slicing-and-batching",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "f5029fe042f0a7f8813849ad5ef4ee1d2381a35c087b95855e6d58972161ff46",
+    "skill_package_sha256": "89e1152d38043600e93058918554b270b4961ec369dbf5a9bd7c540088b04c0e",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFS-001-09/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-01",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "55df8c0f17cb892fcca09fa62c45ef8b2266b85a91348c3ab4f8a5fe8d6c1d55",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-01/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-02",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "cf56ff75757d954eb8ba35a286133771d186c41b884cb5b891a207502da12dea",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-02/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-03",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "160c28c4e86763fbadd1a498b06f3d19c034d268490e07b5ecd5ba75d13b0a50",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-03/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-04",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "e619de814408ccd1a85af36477c34c1ce3a2a507db10201dbb5b8447dfa3fa2a",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-04/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-05",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "f33f656f5292a8e06eac799a1a3e48fe9155dad6dc7a5847d64128ef4c516b14",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-05/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-06",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "72ef6bb5effdbd4d72f21200554a4098a5b6ce40ba97a0aebedcc40b66ed11f3",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-06/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-07",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "b54c966c0411e3328505ac325c7ce335ab5cfc56c999cf635c435425430370cb",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-07/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-08",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "0c2b2054131511c8b1f13ca07255cf86ffeb730fa5b8f5fba0ac649850dfe71d",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-08/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PFE-001-09",
+    "skill_id": "feedback-and-backlog-evolution",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "f5a171a0554906893318ad8eded3500d91454cfbe8704c31d784628c25712e43",
+    "skill_package_sha256": "04be799c300c97cffd75ff9345cc12740a67447597a5525ad26d456dbba426f7",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PFE-001-09/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-01",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "4ad2e31df3834e428119d6855a027c2d2c72b2f9f35c20d96acbb6dd07a9fa94",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-01/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-02",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "ef098aa1619dcf5d5aef6c0d2be3336fe7ec6802e688b551a675e9883c32b4fb",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-02/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-03",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "343570fbdb8daaec9c0f44fcbb972491a07839fbd7984831e9345fcd10972e10",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-03/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-04",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "ebfcbfe19ef180f26135af3d4525113765c4c63e0b71127c1646a56dccbd4a22",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-04/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-05",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "883806e0394d09717e99c28e4d65f90b48ee3dee82b75d55ab4ce0e53a7b5d94",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-05/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-06",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "c660db118f1d5524a0534adb468fbf7e0ed34ed9de766b3ef7aaeacfcb7c53f9",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-06/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-07",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "62975d800923ca2a30cd7840e630e8b4a61d45f9a633787f3cb44f143f26d44f",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-07/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-08",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "0d7bf7015802250628deb0c827f1396c8210f84c62b64c12135ce4256600d098",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-08/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  },
+  {
+    "record_version": "1.0.0",
+    "case_id": "GOLD-PBA-001-09",
+    "skill_id": "business-acceptance-and-release-signoff",
+    "skill_version": "1.1.0",
+    "input_fixture_sha256": "863a7f862a5501873cb265e06804a64e00a82c54b6e28e3090de4155a6fcb6ab",
+    "skill_package_sha256": "6a2017f3d1af6ba643aab8fc01ebf04cc31c3c8caaaddf3985c2162892d0046b",
+    "execution_status": "BLOCKED_NO_ADAPTER",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "adapter": null,
+    "execution_metadata": null,
+    "evidence_refs": [
+      "cases/GOLD-PBA-001-09/run-envelope.json"
+    ],
+    "blockers": [
+      "No trusted executable skill adapter/model gateway is connected."
+    ]
+  }
+]

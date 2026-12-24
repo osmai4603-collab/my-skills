@@ -34,6 +34,23 @@ python3 validation/qualification_runner.py execute --adapter-command /absolute/p
 
 Do not supply an adapter that can access production credentials, external networks, or a live repository. The harness does not itself provide OS-level sandboxing; this is an adapter/deployment prerequisite.
 
+The Product Manager pilot has a separate 36-case dataset covering the nine required scenario classes for each of its four skills. Validate and prepare it without changing the original 126-case dataset:
+
+```bash
+python3 validation/qualification_runner.py preflight --dataset evaluations/gold-datasets/product-manager-pilot.json
+python3 validation/qualification_runner.py prepare --dataset evaluations/gold-datasets/product-manager-pilot.json --run-id product-manager-pilot
+```
+
+## Local adapter CLI implementation
+
+`python3 qualification/adapter_cli.py health` reports the local protocol. `readiness` fails closed when there is no trusted backend, when secret-like environment variable names are present, or when the qualification run directory is unavailable. `run` validates one JSON request from standard input, enforces a run-scoped write path and durable idempotency, and currently returns `ADAPTER_FAILED` because no trusted execution backend is configured. It does not execute skill packages, start child processes, or open network connections. Run its focused tests with:
+
+```bash
+python3 -m unittest discover -s qualification/tests -v
+```
+
+The qualification runner maps frozen Gold envelopes into the local Adapter contract through `build_adapter_request()`. The local CLI exposes `run-envelope` for the same mapping and remains fail-closed without a trusted backend. Application-level path checks are not an OS sandbox; no backend may be connected until host-level network, credential, repository, and filesystem isolation is enforced.
+
 ## Independent evaluation and scoring
 
 Each specialist requires two evaluator records with distinct evaluator IDs, a self-attested independence statement, the same frozen package/dataset hashes and all nine cases. The scorer checks distinct IDs and declarations; it does not authenticate reviewer identities or independently verify conflicts of interest, which must be checked by the appointing authority outside this package. Evaluators must provide raw output hashes, assertion-by-assertion evidence, contract validation, critical-failure review and six dimension scores. An empty/missing record is not a zero and is not a pass; it is `NOT_ASSESSED`. Evaluator score disagreements are never averaged: they must be reconciled against evidence, and both records must be updated to the agreed scores before a result can be calculated.
