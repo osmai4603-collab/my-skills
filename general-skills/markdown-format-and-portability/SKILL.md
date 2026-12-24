@@ -1,20 +1,39 @@
 ---
-name: markdown-format-checker
+name: markdown-format-and-portability
 description: >-
-  يدقق تنسيق ملفات Markdown ويصلحها، ويحدد التحذيرات والأخطاء الشائعة وفق قواعد
-  markdownlint (MD001-MD060)، ويقدّم أسلوباً عملياً لبناء ملفات .md منسقة ومتسقة.
-  استخدمه عند كتابة أو مراجعة README وملفات التوثيق أو أي ملف Markdown، وعند ضبط
-  إعدادات markdownlint/markdownlint-cli2 أو معالجة مخرجات lint.
+  مهارة موحدة تجمع هويتي ومحتوى markdown-format-checker وmarkdown-portability
+  دون فقد أي قاعدة أو تفصيل: تدقّق تنسيق ملفات Markdown وتصلحها وفق قواعد
+  markdownlint (MD001-MD060)، وتراجع قابلية نقل الروابط والمسارات المحلية عبر
+  Windows وmacOS وLinux (مسارات نسبية، أسماء ملفات كعناوين، منع المسارات المطلقة
+  وfile://). استخدمها عند إنشاء أو مراجعة README أو ملفات التوثيق والخطط أو أي
+  ملف .md، وعند ضبط إعدادات markdownlint/markdownlint-cli2 أو تدقيق الروابط.
+version: "1.0.0"
+merged_from:
+  - markdown-format-checker
+  - markdown-portability
 ---
 
-# Markdown Format Checker
+# Markdown Format Checker & Portability (المهارة الموحدة لتنسيق وقابلية نقل Markdown)
+
+## الهوية المزدوجة الموحّدة
+
+تدمج هذه المهارة بشكل كامل مهارتين مستقلتين سابقتين مع الحفاظ على هويتهما وكامل محتواهما وقواعدهما دون فقد:
+
+1. **الوحدة الأولى — `markdown-format-checker`:** تدقيق تنسيق ملفات Markdown وإصلاح تحذيرات وأخطاء `markdownlint` (`MD001`–`MD060`) وتوفير قالب عملي لبناء ملفات `.md` نظيفة ومتسقة.
+2. **الوحدة الثانية — `markdown-portability`:** مراجعة وصيانة ملفات Markdown لضمان قابليتها للنقل والعمل عبر أنظمة التشغيل (Windows وmacOS وLinux) باستخدام روابط نسبية صحيحة وعناوين عرض مقروءة وخالية من المسارات المطلقة.
+
+> **قاعدة التشغيل الموحد:** عند إنشاء أو مراجعة أي ملف `.md`، طبّق **الوحدتين معاً**: تحقق من قواعد التنسيق (`MD001`–`MD060`) **و**من قابلية نقل الروابط والمسارات (`portability`). شخّص أولاً، ثم أصلح بأقل تغيير يحافظ على المعنى التقني.
+
+---
+
+# الوحدة الأولى: Markdown Format Checker (`markdown-format-checker`)
 
 ## الهدف
 
 مراجعة ملفات Markdown واكتشاف مشاكل التنسيق (أخطاء/تحذيرات lint) ثم إصلاحها بأسلوب
 متسق، مع توفير دليل عملي لكتابة ملفات `.md` سليمة من البداية.
 
-هذه المهارة مبنية على قواعد مشروع `markdownlint` (المصدر: `حزمة markdownlint المحلية/`
+هذه الوحدة مبنية على قواعد مشروع `markdownlint` (المصدر: `حزمة markdownlint المحلية/`
 وبالأخص `doc/Rules.md` و`README.md` و`.markdownlint.json`). القاعدة العامة: شخّص أولاً،
 ثم أصلح بأقل تغيير يحافظ على المعنى.
 
@@ -34,7 +53,7 @@ description: >-
 3. لا تخترع قاعدة غير موجودة؛ اربط كل ملاحظة بمعرّف rule (مثل `MD022`) أو بدليل واضح.
 4. لا تغيّر معنى المحتوى أو صياغته التقنية أثناء الإصلاح التنسيقي.
 
-## سير العمل
+## سير العمل (Format Check)
 
 1. **حدّد النطاق**: ملفات مستهدفة (`*.md`) أو مجلد توثيق. لا تفترض مسار `docs/`.
 2. **اجمع الإعدادات**: اقرأ config المشروع؛ إن تعارضت الإعدادات مع إصلاح مقترح، اتبع config.
@@ -124,7 +143,7 @@ description: >-
 
 ## كيفية بناء ملف Markdown منسق (قالب عملي)
 
-```markdown
+````markdown
 # عنوان المستند
 
 فقرة افتتاحية قصيرة توضّح الغرض.
@@ -151,9 +170,8 @@ echo "hello"
 
 ## روابط
 
-استخدم [README](./README.md) لروابط الملفات، و<https://example.com> للروابط الخارجية.
-
-```text
+استخدم [README.md](./README.md) لروابط الملفات، و<https://example.com> للروابط الخارجية.
+````
 
 ### قواعد كتابة سريعة
 
@@ -192,7 +210,7 @@ echo "hello"
 - لا تعطل كل القواعد عالمياً إلا كحل مؤقت موثق.
 - أي استثناء يجب أن يكون له سبب (مثال: جدول عريض، HTML مطلوب، snippet غير مكتمل).
 
-## قائمة تحقق نهائية
+## قائمة تحقق Format Checker
 
 - [ ] لا توجد أخطاء MDxxx مفتوحة (أو تم توثيق الاستثناء).
 - [ ] العناوين متدرجة ومنسقة بسطر فارغ حولها.
@@ -202,8 +220,88 @@ echo "hello"
 - [ ] لا مسافات زائدة، ولا Tabs، ونهاية الملف newline واحد.
 - [ ] تم الحفاظ على معنى المحتوى دون تغيير تقني غير مقصود.
 
-## حدود هذه المهارة
+## حدود وحدة التنسيق
 
-- لا تصلح مشاكل قابلية نقل المسارات/الروابط المحلية (استخدم `markdown-portability`).
-- لا تراجع جودة المحتوى أو اكتماله (استخدم `documentation-auditor`).
+- تعالج مشاكل قابلية نقل المسارات/الروابط المحلية في **الوحدة الثانية (`markdown-portability`)** أدناه ضمن هذه المهارة الموحدة.
+- لا تراجع جودة المحتوى أو اكتماله (استخدم `documentation-auditor-2.0`).
 - لا تفرض أسلوباً يخالف config المشروع أو قراراته المعتمدة.
+
+---
+
+# الوحدة الثانية: Markdown Portability and Maintenance (`markdown-portability`)
+
+## Purpose
+
+Keep Markdown documents consistent and usable across Windows, macOS, and Linux.
+Internal links must resolve from the document's location, and file links should
+show the filename in the rendered preview rather than a filesystem path.
+
+## Rules
+
+1. Never put machine-specific absolute paths in Markdown, including `file://`
+   links, Unix home paths, Windows drive paths, or UNC paths.
+2. Link to local files with paths relative to the Markdown file. Use forward
+   slashes in Markdown link targets on every operating system.
+3. Use a concise, human-readable link label. For a file, prefer its filename.
+   Do not use the target path as the visible label.
+4. Include a heading fragment when it helps navigation, while keeping the
+   filename as the visible label.
+5. Use descriptive labels for directory links; do not expose the directory
+   path as visible text.
+6. Preserve valid external `https://` links. Do not rewrite URLs as local paths.
+7. Avoid embedding local filesystem paths in prose, tables, HTML, or examples.
+   When a file must be identified, link its filename. When documenting a
+   command or a required project-relative location, use a project-relative
+   path and make clear that it is relative to the repository root.
+8. Do not change technical meaning, headings, or unrelated prose while fixing
+   link portability.
+
+## Workflow (Portability Audit)
+
+1. Confirm the requested scope. If the user asks for all documentation, include
+   every Markdown file recursively in the named directories, including hidden
+   directories such as `.agent/`.
+2. Inventory the Markdown files and search for:
+   - `file://` links and machine-specific absolute paths.
+   - Local links whose visible label is a path.
+   - Markdown links, reference links, and raw file references that may be
+     operating-system dependent.
+3. For each local link, calculate its target relative to the containing
+   Markdown file. Do not assume the repository root is the link base.
+4. Make only necessary edits. Keep filenames in link labels and use `/` in
+   targets, even when working on Windows.
+5. Verify every changed target exists. When auditing a directory, verify all
+   local file links in the full requested scope; directory links may resolve
+   to directories rather than files.
+6. Repeat the absolute-path and path-label searches after editing. Report the
+   scope, number of Markdown files and links checked, any remaining exceptions,
+   and the exact validation results.
+
+## Validation (Portability)
+
+Use the repository's available search and scripting tools. A portable audit
+should:
+
+- Search Markdown content for `file://`, Unix home paths, Windows drive paths,
+  and UNC paths. Exclude ordinary `https://` URLs from absolute-path findings.
+- Parse inline Markdown links and reference-style links where practical.
+- Resolve each local target against the containing Markdown file's directory,
+  accounting for optional heading fragments and URL-encoded characters.
+- Check that file targets exist and that directory targets are directories.
+- Flag file links whose displayed label is a path instead of a filename or
+  descriptive text.
+
+Do not treat every slash as an absolute path: external URLs, heading anchors,
+code samples, and repository-relative paths can be valid. Inspect matches in
+context before changing them.
+
+---
+
+# قائمة التحقق الموحدة النهائية (Format + Portability)
+
+- [ ] اجتياز فحص `markdownlint` وفق إعدادات المشروع (أو توثيق أي استثناء مع السبب).
+- [ ] خلو الملفات من المسارات المطلقة الخاصة بالجهاز (`file://`، مسارات home، أحرف الأقراص، UNC).
+- [ ] استخدام مسارات نسبية بشرطات أمامية (`/`) في جميع الروابط المحلية.
+- [ ] استخدام أسماء الملفات أو أوصاف مقروءة كنص ظاهر للروابط (دون كشف المسار كنص مرئي).
+- [ ] وجود جميع أهداف الروابط المحلية (ملفات أو مجلدات) والتحقق منها فعلياً.
+- [ ] الحفاظ الكامل على المعنى التقني والمحتوى الأصلي.
