@@ -1,9 +1,0 @@
-{
-  "run_id": "v0.8.0-baseline",
-  "records": 126,
-  "execution_status_counts": {
-    "BLOCKED_NO_ADAPTER": 126
-  },
-  "independent_evaluation_status": "NOT_ASSESSED",
-  "source_dataset_mutated": false
-}
