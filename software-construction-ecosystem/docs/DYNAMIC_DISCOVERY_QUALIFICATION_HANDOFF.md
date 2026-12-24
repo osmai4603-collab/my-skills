@@ -6,6 +6,7 @@
 | target_spec | `SCE-ARCH-PROPOSAL-002 v1.0.0` |
 | baseline | `software-construction-ecosystem v2.4.0` |
 | handoff_status | `PENDING_INDEPENDENT_REVIEW` |
+| archived_plan | `docs/archive/plans/dynamic-project-discovery-and-role-selection/execution-plan.md` |
 
 ## ما تم
 

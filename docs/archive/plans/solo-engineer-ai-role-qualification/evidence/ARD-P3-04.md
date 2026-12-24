@@ -20,10 +20,10 @@
 
 ## التقدم والتحقق المنجزان
 
-- أُنشئت مجموعة مستقلة [product-manager-pilot.json](../../../software-construction-ecosystem/evaluations/gold-datasets/product-manager-pilot.json) تضم `36` حالة (`9` فئات لكل مهارة PM من الأربع)، مع ربط كل مهارة بحزمة إصدار `1.1.0`.
+- أُنشئت مجموعة مستقلة [product-manager-pilot.json](../../../../../software-construction-ecosystem/evaluations/gold-datasets/product-manager-pilot.json) تضم `36` حالة (`9` فئات لكل مهارة PM من الأربع)، مع ربط كل مهارة بحزمة إصدار `1.1.0`.
 - نجح `qualification_runner.py preflight --dataset evaluations/gold-datasets/product-manager-pilot.json`: `coverage_complete=true`، دون تعديل مجموعة الـ`126` الأصلية.
-- جُمّدت قائمة الحالات في [run-queue.json](../../../software-construction-ecosystem/qualification/runs/wave-005-p3-04-20261224/run-queue.json) بعد مطابقة بصمات الحالات والحزم.
-- سجّل التنفيذ المحمي `36` حالة `BLOCKED_NO_ADAPTER` في [gold-run-records.json](../../../software-construction-ecosystem/qualification/runs/wave-005-p3-04-20261224/gold-run-records.json)؛ لم تُنفّذ أي مهارة ولم تُنتج أي مخرجات خام.
+- جُمّدت قائمة الحالات في [run-queue.json](../../../../../software-construction-ecosystem/qualification/runs/wave-005-p3-04-20261224/run-queue.json) بعد مطابقة بصمات الحالات والحزم.
+- سجّل التنفيذ المحمي `36` حالة `BLOCKED_NO_ADAPTER` في [gold-run-records.json](../../../../../software-construction-ecosystem/qualification/runs/wave-005-p3-04-20261224/gold-run-records.json)؛ لم تُنفّذ أي مهارة ولم تُنتج أي مخرجات خام.
 - أظهر `adapter_cli.py readiness` الحالة `BLOCKED` بسبب غياب backend.
 - اجتازت اختبارات التأهيل والـAdapter المركزة: `30 passed` و`2 subtests passed`.
 

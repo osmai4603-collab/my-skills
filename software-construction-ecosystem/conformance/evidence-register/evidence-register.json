@@ -3,11 +3,11 @@
   "task_id": "P1-02",
   "status": "VERIFIED",
   "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-  "verified_at": "2026-12-24T02:04:47+00:00",
+  "verified_at": "2026-12-24T02:37:04+00:00",
   "records": [
     {
       "evidence_id": "EV-P1-01-ARD",
-      "path": "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-01.md",
+      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-01.md",
       "sha256": "8439ba906ff3871dcf1eece85460ffa740c3eb79929be4aab351e949a3b15767",
       "evidence_type": "task_completion",
       "control_refs": [
@@ -16,12 +16,12 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P1-02-ARD",
-      "path": "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-02.md",
-      "sha256": "b3ca8dd59b607040438a2eb5ce18d1e2f9c1cdbba8595d5ad0f8ae1ffa5f6bf5",
+      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-02.md",
+      "sha256": "e281970b380f4dca3ff3589da05fa5e00c1fed70ce62137f1c7da65e17cbe50e",
       "evidence_type": "task_completion",
       "control_refs": [
         "SCL-001",
@@ -29,11 +29,11 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P2-01-PROGRESS",
-      "path": "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-01.md",
+      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-01.md",
       "sha256": "170091c6e3b77747f5b5ddb8f52310bbf6bc9f5616d4d7a1e62f3066c58c7ddf",
       "evidence_type": "progress_record",
       "control_refs": [
@@ -42,12 +42,12 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P3-02-ARD",
-      "path": "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-02.md",
-      "sha256": "59a5e5d8a216275c076dcf5acb2cd09e670df6fb74bf8f1b49676147d18abc7a",
+      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-02.md",
+      "sha256": "aa9c5201437488e502b1e3957392ca8f4313dea9ca8f11cc73a3834299ce3d0a",
       "evidence_type": "task_completion",
       "control_refs": [
         "SCL-003",
@@ -55,11 +55,11 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P1-01-OPERATING-MODEL",
-      "path": "docs/plans/solo-engineer-ai-role-qualification/operating-model.md",
+      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/operating-model.md",
       "sha256": "d7693db05b96c823432c50308b2b59e19b58f633032080a40d197f07ce505456",
       "evidence_type": "governance",
       "control_refs": [
@@ -68,12 +68,12 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P1-01-EXECUTION-PLAN",
-      "path": "docs/plans/solo-engineer-ai-role-qualification/execution-plan.json",
-      "sha256": "c954338c5d8d04e5b9bfb0567b5ce78dc9da24d47265ee834cca9be5876e21f4",
+      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/execution-plan.json",
+      "sha256": "0109db1d936d468ae30cb6b544d80f483196118ddc905012803232eb432953e5",
       "evidence_type": "plan_baseline",
       "control_refs": [
         "SCL-001",
@@ -81,7 +81,7 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P3-01-DESIGN",
@@ -94,12 +94,12 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P3-01-ARD",
-      "path": "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md",
-      "sha256": "c6f9cdc9a1f6122355ac626471edbca5e5df7ef600ce7c7ae203e5ac8591c65c",
+      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md",
+      "sha256": "e519c73e2cbd16188ed04fbe4a3a79cd3fb7149833c402b341a905e51147e3dd",
       "evidence_type": "task_completion",
       "control_refs": [
         "SCL-003",
@@ -107,7 +107,7 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P3-01-CONTRACT",
@@ -120,7 +120,7 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P3-GOLD-SCHEMA",
@@ -132,7 +132,7 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     },
     {
       "evidence_id": "EV-P3-RACE-LOG",
@@ -144,7 +144,7 @@
       ],
       "status": "VERIFIED",
       "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:04:47+00:00"
+      "verified_at": "2026-12-24T02:37:04+00:00"
     }
   ]
 }

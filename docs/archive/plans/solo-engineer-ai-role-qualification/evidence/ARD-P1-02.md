@@ -13,9 +13,9 @@
 
 ## المخرجات
 
-- سجل الأدلة: [evidence-register.json](../../../software-construction-ecosystem/conformance/evidence-register/evidence-register.json)
-- تقرير التحقق: [verification-report.md](../../../software-construction-ecosystem/conformance/evidence-register/verification-report.md)
-- مدقق البصمات: [verify_evidence_register.py](../../../software-construction-ecosystem/conformance/evidence-register/verify_evidence_register.py)
+- سجل الأدلة: [evidence-register.json](../../../../../software-construction-ecosystem/conformance/evidence-register/evidence-register.json)
+- تقرير التحقق: [verification-report.md](../../../../../software-construction-ecosystem/conformance/evidence-register/verification-report.md)
+- مدقق البصمات: [verify_evidence_register.py](../../../../../software-construction-ecosystem/conformance/evidence-register/verify_evidence_register.py)
 
 ## التحقق
 

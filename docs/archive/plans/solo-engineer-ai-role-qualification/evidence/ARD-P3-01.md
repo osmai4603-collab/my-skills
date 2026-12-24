@@ -15,9 +15,9 @@
 
 ## المخرجات
 
-- مواصفة التصميم: [adapter-design.md](../../../software-construction-ecosystem/qualification/adapter-design/adapter-design.md)
-- العقد الأساسي: [adapter-contract.json](../../../software-construction-ecosystem/orchestrator-runtime/contracts/adapter-contract.json)
-- مخطط Gold: [gold-run.schema.json](../../../software-construction-ecosystem/qualification/gold-run.schema.json)
+- مواصفة التصميم: [adapter-design.md](../../../../../software-construction-ecosystem/qualification/adapter-design/adapter-design.md)
+- العقد الأساسي: [adapter-contract.json](../../../../../software-construction-ecosystem/contracts/legacy/adapter-contract.json)
+- مخطط Gold: [gold-run.schema.json](../../../../../software-construction-ecosystem/qualification/gold-run.schema.json)
 
 ## قرار الإغلاق
 

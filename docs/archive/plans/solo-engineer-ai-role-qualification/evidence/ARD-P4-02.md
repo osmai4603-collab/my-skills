@@ -33,7 +33,7 @@
 
 ## حالة ملفات الأدوار
 
-- سجل الأدوار: [skill-registry.json](../../../software-construction-ecosystem/orchestrator-runtime/config/skill-registry.json)
+- سجل الأدوار: [skill-registry.json](../../../../../software-construction-ecosystem/registry/skill-registry.json)
 - عدد الأدوار المسجلة: `13`
 - عدد الأدوار المفعلة: `0`
 - `capability_status` لكل دور مسجل: `not_assessed`
@@ -42,7 +42,7 @@
 
 - قرار G6: [G6-P4-02.json](./G6-P4-02.json)
 - تقييم P4-01: [ARD-P4-01.md](./ARD-P4-01.md)
-- تشغيل P3-05: [summary.json](../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/summary.json)
+- تشغيل P3-05: [summary.json](../../../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/summary.json)
 - سجل P3-06: [ARD-P3-06.md](./ARD-P3-06.md)
 - بيئة Runtime: [go-test-race-wave-006.log](./go-test-race-wave-006.log)
 

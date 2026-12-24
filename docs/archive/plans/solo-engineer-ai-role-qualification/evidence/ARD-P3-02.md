@@ -13,9 +13,9 @@
 
 ## المخرجات
 
-- تنفيذ CLI: [adapter_cli.py](../../../software-construction-ecosystem/qualification/adapter_cli.py)
-- الاختبارات: [test_adapter_cli.py](../../../software-construction-ecosystem/qualification/tests/test_adapter_cli.py)
-- التصميم المحدّث: [adapter-design.md](../../../software-construction-ecosystem/qualification/adapter-design/adapter-design.md)
+- تنفيذ CLI: [adapter_cli.py](../../../../../software-construction-ecosystem/qualification/adapter_cli.py)
+- الاختبارات: [test_adapter_cli.py](../../../../../software-construction-ecosystem/qualification/tests/test_adapter_cli.py)
+- التصميم المحدّث: [adapter-design.md](../../../../../software-construction-ecosystem/qualification/adapter-design/adapter-design.md)
 - جسر Gold envelope: دالتا mapping في مشغّل Gold وCLI
 
 ## التحقق الفعلي

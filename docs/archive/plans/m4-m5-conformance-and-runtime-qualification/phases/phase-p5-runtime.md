@@ -197,7 +197,7 @@ P5-07 مستقل تقنيًا ويمكن جدولته بمعزل عن تطوير
 - **المتطلبات:** `REQ-010`.
 - **النطاق المشمول:** حزم `orchestrator-runtime` وتشغيل `go test -race ./...` وحفظ السجل.
 - **النطاق المستبعد:** تعديل الكود إلا إذا كشف الاختبار عيبًا؛ لا يعتمد هذا الاختبار وحده إطلاق Runtime.
-- **المخرج:** `docs/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log` مع الوقت والبيئة
+- **المخرج:** `docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log` مع الوقت والبيئة
   وexit code والبصمة.
 - **خطوات التنفيذ:**
   1. ثبّت نسخة الشيفرة وبيئة Go وموضع التشغيل، وسجل التاريخ والوقت.

@@ -108,7 +108,7 @@
 
 | المسار | الحالة الحالية | الإجراء |
 | --- | --- | --- |
-| `docs/plans/m4-m5-conformance-and-runtime-qualification/` | `CANCELLED` (`ARCHIVED_SUPERSEDED`) | نقل إلى `docs/archive/plans/` (مع إبقاء وصلة في `README.md` إذا لزم) |
+| `docs/archive/plans/m4-m5-conformance-and-runtime-qualification/` | `CANCELLED` (`ARCHIVED_SUPERSEDED`) | نقل إلى `docs/archive/plans/` (مع إبقاء وصلة في `README.md` إذا لزم) |
 | `docs/plans/role-based-ecosystem-rebuild/` | `COMPLETED` | نقل إلى `docs/archive/plans/` |
 | `docs/plans/software-construction-ecosystem-remediation/` | `IN_PROGRESS` | مراجعة أي بنود متبقية ثم النقل إلى `docs/archive/plans/` بعد التأكد من تغطيتها في الخطة الجديدة |
 

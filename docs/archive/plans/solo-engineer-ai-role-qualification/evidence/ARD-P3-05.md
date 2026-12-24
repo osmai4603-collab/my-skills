@@ -11,7 +11,7 @@
 
 - Preflight كامل: `126` حالة، `14` مهارة، `9` فئات، مع `coverage_complete=true`.
 - نُفذت الموجة إلى 126 ظرف تشغيل في:
-  [qualification/runs/wave-006-p3-05-20261224](../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/)
+  [qualification/runs/wave-006-p3-05-20261224](../../../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/)
 - الحالة النهائية لجميع السجلات: `BLOCKED_NO_ADAPTER`.
 - حالة التقييم المستقل لجميع السجلات: `NOT_ASSESSED`.
 - لم يتغير مجموعة Gold Dataset المصدرية.

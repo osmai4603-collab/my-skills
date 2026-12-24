@@ -22,7 +22,7 @@
     {
       "source_id": "SRC-002",
       "type": "OTHER",
-      "reference": "docs/plans/m4-m5-conformance-and-runtime-qualification/execution-plan.md",
+      "reference": "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/execution-plan.md",
       "version_or_date": "2026-12-24",
       "authority": "الخطة السابقة المؤرشفة",
       "review_status": "REVIEWED",
@@ -38,7 +38,7 @@
     {
       "source_id": "SRC-003",
       "type": "TEST",
-      "reference": "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence/m4-m5-execution-summary.md",
+      "reference": "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/m4-m5-execution-summary.md",
       "version_or_date": "2026-12-24",
       "authority": "سجل تحقق آلي سابق",
       "review_status": "REVIEWED",
@@ -52,7 +52,7 @@
     {
       "source_id": "SRC-004",
       "type": "TEST",
-      "reference": "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log",
+      "reference": "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log",
       "version_or_date": "2026-12-24",
       "authority": "سجل اختبار race فعلي",
       "review_status": "REVIEWED",
@@ -560,7 +560,7 @@
         "PLAN"
       ],
       "owned_paths": [
-        "docs/plans/solo-engineer-ai-role-qualification/"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/"
       ],
       "owner_role": "OWNER_OPERATOR",
       "effort": {
@@ -573,7 +573,7 @@
       ],
       "status": "DONE",
       "completion_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-01.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-01.md"
       ],
       "verified_acceptance_criterion_ids": [
         "AC-001"
@@ -640,7 +640,7 @@
         "AC-002"
       ],
       "completion_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-02.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-02.md"
       ]
     },
     {
@@ -703,7 +703,7 @@
       ],
       "status": "DONE",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-01.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-01.md"
       ]
     },
     {
@@ -770,7 +770,7 @@
       ],
       "status": "DONE",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-02.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-02.md"
       ]
     },
     {
@@ -837,7 +837,7 @@
       ],
       "status": "DONE",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-03.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-03.md"
       ]
     },
     {
@@ -904,7 +904,7 @@
       ],
       "status": "DONE",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-04.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-04.md"
       ]
     },
     {
@@ -971,7 +971,7 @@
       ],
       "status": "DONE",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-05.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-05.md"
       ]
     },
     {
@@ -1054,7 +1054,7 @@
       ],
       "status": "DONE",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-06.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-06.md"
       ]
     },
     {
@@ -1120,7 +1120,7 @@
         "AC-009"
       ],
       "completion_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md"
       ]
     },
     {
@@ -1183,7 +1183,7 @@
       ],
       "status": "BLOCKED",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-02.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-02.md"
       ]
     },
     {
@@ -1244,8 +1244,8 @@
       ],
       "status": "BLOCKED",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-03.md",
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/P3-03-smoke.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-03.md",
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/P3-03-smoke.md"
       ]
     },
     {
@@ -1313,7 +1313,7 @@
       ],
       "status": "BLOCKED",
       "progress_evidence_refs": [
-        "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-04.md"
+        "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-04.md"
       ]
     },
     {
@@ -1403,7 +1403,7 @@
             "REQ-010"
           ],
           "verification_method": "اختبار تزامن Go",
-          "expected_evidence": "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log"
+          "expected_evidence": "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log"
         }
       ],
       "depends_on": [],
@@ -1423,7 +1423,7 @@
       "risk_ids": [],
       "status": "DONE",
       "completion_evidence_refs": [
-        "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log"
+        "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log"
       ],
       "verified_acceptance_criterion_ids": [
         "AC-014"

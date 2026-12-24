@@ -15,14 +15,14 @@ REPORT_PATH = REPO_ROOT / "software-construction-ecosystem/conformance/evidence-
 NOW = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 EVIDENCE = [
-    ("EV-P1-01-ARD", "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-01.md", "task_completion", ["SCL-001", "SCL-002"]),
-    ("EV-P1-02-ARD", "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-02.md", "task_completion", ["SCL-001", "SCL-002"]),
-    ("EV-P2-01-PROGRESS", "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-01.md", "progress_record", ["SCL-007", "SCL-008"]),
-    ("EV-P3-02-ARD", "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-02.md", "task_completion", ["SCL-003", "SCL-007"]),
-    ("EV-P1-01-OPERATING-MODEL", "docs/plans/solo-engineer-ai-role-qualification/operating-model.md", "governance", ["SCL-001", "SCL-002"]),
-    ("EV-P1-01-EXECUTION-PLAN", "docs/plans/solo-engineer-ai-role-qualification/execution-plan.json", "plan_baseline", ["SCL-001", "SCL-002"]),
+    ("EV-P1-01-ARD", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-01.md", "task_completion", ["SCL-001", "SCL-002"]),
+    ("EV-P1-02-ARD", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-02.md", "task_completion", ["SCL-001", "SCL-002"]),
+    ("EV-P2-01-PROGRESS", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-01.md", "progress_record", ["SCL-007", "SCL-008"]),
+    ("EV-P3-02-ARD", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-02.md", "task_completion", ["SCL-003", "SCL-007"]),
+    ("EV-P1-01-OPERATING-MODEL", "docs/archive/plans/solo-engineer-ai-role-qualification/operating-model.md", "governance", ["SCL-001", "SCL-002"]),
+    ("EV-P1-01-EXECUTION-PLAN", "docs/archive/plans/solo-engineer-ai-role-qualification/execution-plan.json", "plan_baseline", ["SCL-001", "SCL-002"]),
     ("EV-P3-01-DESIGN", "software-construction-ecosystem/qualification/adapter-design/adapter-design.md", "security_design", ["SCL-003", "SCL-006"]),
-    ("EV-P3-01-ARD", "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md", "task_completion", ["SCL-003", "SCL-006"]),
+    ("EV-P3-01-ARD", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md", "task_completion", ["SCL-003", "SCL-006"]),
     ("EV-P3-01-CONTRACT", "software-construction-ecosystem/contracts/legacy/adapter-contract.json", "api_contract", ["SCL-003", "SCL-006"]),
     ("EV-P3-GOLD-SCHEMA", "software-construction-ecosystem/qualification/gold-run.schema.json", "data_schema", ["SCL-004"]),
     ("EV-P3-RACE-LOG", "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log", "test_evidence", ["SCL-007"]),

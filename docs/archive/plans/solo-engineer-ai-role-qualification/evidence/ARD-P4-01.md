@@ -27,12 +27,12 @@
 
 ## الأدلة المرجعية
 
-- ملخص الموجة: [summary.json](../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/summary.json)
-- سجل التشغيل المجمّع: [gold-run-records.json](../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/gold-run-records.json)
-- تقرير preflight: [preflight-report.json](../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/preflight-report.json)
+- ملخص الموجة: [summary.json](../../../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/summary.json)
+- سجل التشغيل المجمّع: [gold-run-records.json](../../../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/gold-run-records.json)
+- تقرير preflight: [preflight-report.json](../../../../../software-construction-ecosystem/qualification/runs/wave-006-p3-05-20261224/preflight-report.json)
 - دليل P3-05: [ARD-P3-05.md](./ARD-P3-05.md)
-- سجل حالات القدرات: [skill-registry.json](../../../software-construction-ecosystem/orchestrator-runtime/config/skill-registry.json)
-- مخطط سجلات التقييم المستقل: [evaluator-record.schema.json](../../../software-construction-ecosystem/qualification/evaluator-record.schema.json)
+- سجل حالات القدرات: [skill-registry.json](../../../../../software-construction-ecosystem/registry/skill-registry.json)
+- مخطط سجلات التقييم المستقل: [evaluator-record.schema.json](../../../../../software-construction-ecosystem/qualification/evaluator-record.schema.json)
 
 ## أوامر التحقق
 
