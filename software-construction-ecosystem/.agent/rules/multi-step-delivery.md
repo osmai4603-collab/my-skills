@@ -13,6 +13,14 @@ For a software-delivery request that requires multiple dependent tasks, coordina
 3. Define bounded WorkPackages with acceptance criteria, an explicit `write_scope` and `write_set` for each executor, and dependency edges. Keep every write path inside its approved scope; reject traversal (`..`), absolute paths outside the workspace, and other scope escapes. Check the dependency graph for cycles before dispatch.
 4. Start dependent work only after its required predecessor handoffs are accepted. Parallelize only independent work with non-overlapping write sets and no unresolved shared decision or resource.
 
+5. Apply the dynamic discovery and role-selection flow:
+   - classify the request with `orchestration/PROJECT_INTAKE_AND_CLASSIFICATION.md`;
+   - classify evidence and unknowns with `governance/EVIDENCE_AND_ASSUMPTION_CLASSIFICATION.md`;
+   - select roles with `governance/DYNAMIC_ROLE_SELECTION_POLICY.md`;
+   - check skill eligibility with `governance/SKILL_ELIGIBILITY_GATE.md`;
+   - route architecture and technology decisions through `solution-architect`;
+   - require an approved `templates/PROJECT_EXECUTION_BLUEPRINT.template.md` before implementation.
+
 ## Dispatch and changes
 
 - Use Antigravity's native subagent and workflow capabilities where available. Use `run_workflow` for multi-stage or fan-out/fan-in work; use `invoke_subagent` only for bounded packages with explicit ownership and output expectations.

@@ -546,7 +546,7 @@
       "owner_role": "software-construction-orchestrator",
       "effort": { "size": "S", "confidence": "HIGH", "range_note": "نطاق صغير لأن الفحص الأولي للمستودع منجز" },
       "risk_ids": ["RISK-001"],
-      "status": "READY"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P0-02",
@@ -591,7 +591,7 @@
       "owner_role": "solution-architect",
       "effort": { "size": "M", "confidence": "MEDIUM", "range_note": "يعتمد على عدد المخططات داخل contracts/json-schema/" },
       "risk_ids": ["RISK-002"],
-      "status": "READY"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P1-01",
@@ -654,7 +654,7 @@
       "owner_role": "software-construction-orchestrator",
       "effort": { "size": "M", "confidence": "HIGH", "range_note": "مبنية مباشرة على الأقسام 7.1 و11" },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P1-02",
@@ -706,7 +706,7 @@
       "owner_role": "requirements-analyst",
       "effort": { "size": "S", "confidence": "HIGH", "range_note": "نطاق واضح ومحدد" },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P1-03",
@@ -758,7 +758,7 @@
       "owner_role": "solution-architect",
       "effort": { "size": "S", "confidence": "HIGH", "range_note": "المهارة موجودة أصلاً في v2.4.0" },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P2-01",
@@ -808,7 +808,7 @@
       "owner_role": "software-construction-orchestrator",
       "effort": { "size": "M", "confidence": "MEDIUM", "range_note": "يتأثر بحسم OPEN-003 (داخل المواصفة أم سياسة منفصلة)" },
       "risk_ids": ["RISK-003"],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P2-02",
@@ -866,7 +866,7 @@
       "owner_role": "software-construction-orchestrator",
       "effort": { "size": "S", "confidence": "HIGH", "range_note": "إطار conformance/ موجود وجاهز للربط" },
       "risk_ids": ["RISK-004"],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P3-01",
@@ -922,7 +922,7 @@
       "owner_role": "solution-architect",
       "effort": { "size": "M", "confidence": "HIGH", "range_note": "مبنية على ROLE.yaml والقسم 8" },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P3-02",
@@ -980,7 +980,7 @@
       "owner_role": "solution-architect",
       "effort": { "size": "M", "confidence": "HIGH", "range_note": "قالب design-record.md موجود فعلاً" },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P4-01",
@@ -1045,7 +1045,7 @@
       "owner_role": "software-construction-orchestrator",
       "effort": { "size": "M", "confidence": "MEDIUM", "range_note": "يتأثر بحسم OPEN-001 حول المسار المختصر" },
       "risk_ids": ["RISK-005"],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P4-02",
@@ -1097,7 +1097,7 @@
       "owner_role": "delivery-orchestrator",
       "effort": { "size": "S", "confidence": "HIGH", "range_note": "قواعدها منصوص عليها بوضوح في §12" },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P5-01",
@@ -1156,7 +1156,7 @@
       "owner_role": "software-construction-orchestrator",
       "effort": { "size": "M", "confidence": "MEDIUM", "range_note": "تحديث توجيهي محصور في ملفين" },
       "risk_ids": ["RISK-006"],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P5-02",
@@ -1208,7 +1208,7 @@
       "owner_role": "software-construction-orchestrator",
       "effort": { "size": "S", "confidence": "HIGH", "range_note": "محتوى §16 و§19 واضح ومحدد" },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_REVIEW"
     },
     {
       "task_id": "P6-01",
@@ -1263,7 +1263,7 @@
       "owner_role": "quality-engineer",
       "effort": { "size": "L", "confidence": "MEDIUM", "range_note": "8 سيناريوهات متباينة تتطلب مراجعة دقيقة" },
       "risk_ids": ["RISK-007"],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_INDEPENDENT_REVIEW"
     },
     {
       "task_id": "P6-02",
@@ -1313,7 +1313,7 @@
       "owner_role": "quality-engineer",
       "effort": { "size": "S", "confidence": "HIGH", "range_note": "أداة test_runner.py جاهزة في المستودع" },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "COMPLETED_PENDING_INDEPENDENT_REVIEW"
     }
   ],
   "schedule_waves": [
