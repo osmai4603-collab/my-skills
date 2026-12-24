@@ -3,7 +3,7 @@
 - **التنقل:** [P1-baseline-freeze.md](P1-baseline-freeze.md) | [README.md](../README.md) | المرحلة التالية: [P3-fixtures-and-environments.md](P3-fixtures-and-environments.md)
 - **البوابة المرتبطة:** قبول `QL` لسجل خط الأساس الثابت
 - **المتطلبات المغطاة:** `REQ-004`
-- **الحالة:** `PLANNED`
+- **الحالة:** `DONE`
 
 ## الهدف
 
@@ -40,4 +40,12 @@
 - **المالك/الدور:** `EO` + `QL`
 - **الحجم/الجهد/الثقة:** `S` / ثقة `HIGH`.
 - **تصنيف التوازي:** `SEQUENTIAL_REQUIRED`.
-- **الحالة:** `NOT_STARTED`
+- **الحالة:** `DONE`
+
+## نتيجة التنفيذ
+
+- **المهمة:** `P2-01` — `DONE`؛ تحققت `AC-005` وأُصدر [QD-03](../campaign-control/manifests/QD-03-baseline-static-verification.json).
+- **الأدلة:** [تقرير الإتمام](../evidence/ARD-P2-01.md) والمخرجات الخام في [evidence/P2/](../evidence/P2/).
+- **التوازي:** `WAVE-004` موجة أحادية (`SINGLE`, حد أقصى للتزامن `1`)؛ لا مهام P2 مستقلة للتوازي، كما أن `P2-01` مصنفة `SEQUENTIAL_REQUIRED`.
+- **سلامة المصدر:** بصمة الشجرة لم تتغير، واجتاز بيان ملفات خط الأساس التحقق.
+- **حالة البوابة:** `APPROVED` من `QL`؛ انظر [محضر القبول](../campaign-control/approvals/P2-QL-acceptance-minutes.md).

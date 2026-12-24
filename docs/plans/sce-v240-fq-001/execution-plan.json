@@ -5,7 +5,7 @@
   "title": "الخطة التنفيذية لحملة التأهيل الوظيفي SCE-V240-FQ-001 لـ Software Construction Ecosystem v2.4.0",
   "status": "BASELINED",
   "created_at": "2026-12-25T00:45:00+03:00",
-  "updated_at": "2026-12-25T00:59:30+03:00",
+  "updated_at": "2026-12-25T01:43:08+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -557,7 +557,8 @@
       "exit_criteria": [
         "تقرير QD-03 ومخرجات خام وبصمة سليمة"
       ],
-      "approval_gate": "QL قبول سجل خط الأساس"
+      "approval_gate": "QL قبول سجل خط الأساس",
+      "status": "DONE"
     },
     {
       "phase_id": "P3",
@@ -1021,7 +1022,8 @@
         "TEST"
       ],
       "owned_paths": [
-        "evidence-vault/reports/QD-03"
+        "campaign-control/manifests/QD-03-baseline-static-verification.json",
+        "evidence/P2/"
       ],
       "owner_role": "EO + QL",
       "effort": {
@@ -1032,7 +1034,18 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "NOT_STARTED"
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-005"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P2-01.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-03-baseline-static-verification.json",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-03-baseline-static-verification.json.sha256",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P2-QL-acceptance-minutes.md",
+        "docs/plans/sce-v240-fq-001/evidence/P2/"
+      ]
     },
     {
       "task_id": "P3-01",
@@ -2228,7 +2241,17 @@
       ],
       "execution_mode": "SINGLE",
       "max_concurrency": 1,
-      "parallel_assessment": null,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "rationale": "الموجة تضم مهمة واحدة فقط، وP2-01 مصنفة SEQUENTIAL_REQUIRED.",
+        "requires_execution_safety_check": false,
+        "reviewed_domains": [
+          "paths",
+          "shared_resources",
+          "test"
+        ],
+        "conflict_resolution": "لا مهام متوازية؛ جميع خطوات التحقق نُفذت بالتتابع على نسخة مؤقتة واحدة مع ملكية مسار أدلة واحدة."
+      },
       "integration_owner": "EO"
     },
     {

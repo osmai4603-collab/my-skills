@@ -1,0 +1,12 @@
+{
+  "skills": 87,
+  "assessment_records": 87,
+  "controls_per_skill": 47,
+  "matrix_rows": 4089,
+  "standard_clause_rows": 116,
+  "unique_skill_ids": 87,
+  "errors": [],
+  "status": "PASS"
+}
+
+exit_code=0
