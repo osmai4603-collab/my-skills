@@ -490,3 +490,18 @@ consumes:
     - Producer provenance, scope, or acceptance evidence cannot be resolved.
     rejected_when:
     - The artifact is outside the declared producer ownership or authorized scope.
+
+- contract_id: "ProjectDiscoveryRecord"
+  version: "1.0.0"
+  source: "delivery-orchestrator intake"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields: ["record_id", "project_ref", "classification", "business_context", "workload_profile", "component_needs", "open_questions", "source_refs"]
+    conditions:
+      - "Business context and domain evidence are distinguished from technical assumptions."
+      - "Material unknowns remain explicit for domain discovery."
+  invalid_input:
+    blocked_when:
+      - "Required source evidence, ownership, or version is unresolved."
+    rejected_when:
+      - "The artifact is malformed or outside the declared project scope."

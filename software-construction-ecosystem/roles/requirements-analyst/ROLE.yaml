@@ -1,5 +1,5 @@
 role_id: "software-construction.role.requirements-analyst"
-version: "1.0.0"
+version: 1.1.0
 status: "Draft"
 plane: "Product"
 team_topology: "Stream-aligned"

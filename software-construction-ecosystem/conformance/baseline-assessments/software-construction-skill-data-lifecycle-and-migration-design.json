@@ -1,0 +1,1272 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-data-lifecycle-and-migration-design-001",
+  "skill_id": "software-construction.skill.data-lifecycle-and-migration-design",
+  "skill_name": "data-lifecycle-and-migration-design",
+  "skill_version": "1.0.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Design / Specification",
+  "standard_archetype_candidate": "Design / Specification",
+  "archetype_alignment": "MATCH",
+  "identity_source": "roles/*/skills/_index.yaml",
+  "index_path": "roles/data-architect/skills/_index.yaml",
+  "identity_consistency": "MATCH",
+  "skill_file": "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+  "skill_sha256": "1c6c4a025d4cf51520dd3f6a3d47e7a2f3c1d7fcc56f89145dba66a3859336ee",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/ROLE.yaml",
+        "roles/data-architect/policies/ownership-boundaries.md",
+        "roles/data-architect/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/ROLE.yaml",
+        "roles/data-architect/policies/ownership-boundaries.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/data-architect/ROLE.yaml",
+        "roles/data-architect/contracts/consumes.yaml",
+        "roles/data-architect/contracts/handoffs.md",
+        "roles/data-architect/contracts/produces.yaml",
+        "roles/data-architect/policies/ownership-boundaries.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/data-architect/contracts/consumes.yaml",
+        "roles/data-architect/contracts/handoffs.md",
+        "roles/data-architect/contracts/produces.yaml",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/CHANGELOG.md",
+        "roles/data-architect/methods/sop-blocker-escalation.md",
+        "roles/data-architect/methods/sop-brownfield.md",
+        "roles/data-architect/methods/sop-feature-evolution.md",
+        "roles/data-architect/methods/sop-greenfield.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+        "roles/data-architect/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/ROLE.yaml",
+        "roles/data-architect/contracts/handoffs.md",
+        "roles/data-architect/policies/ownership-boundaries.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/data-architect/policies/rules-catalog.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/data-architect/policies/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/policies/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/references/decision-guide.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/data-architect/CHANGELOG.md",
+        "roles/data-architect/methods/sop-blocker-escalation.md",
+        "roles/data-architect/methods/sop-brownfield.md",
+        "roles/data-architect/methods/sop-feature-evolution.md",
+        "roles/data-architect/methods/sop-greenfield.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/references/decision-guide.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/methods/sop-blocker-escalation.md",
+        "roles/data-architect/methods/sop-brownfield.md",
+        "roles/data-architect/methods/sop-feature-evolution.md",
+        "roles/data-architect/methods/sop-greenfield.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/policies/permissions-and-tools.md",
+        "roles/data-architect/policies/threat-appendix.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/data-architect/contracts/consumes.yaml",
+        "roles/data-architect/contracts/handoffs.md",
+        "roles/data-architect/contracts/produces.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/templates/design-record.md",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/references/decision-guide.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/templates/design-record.md",
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/README.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/data-architect/contracts/consumes.yaml",
+        "roles/data-architect/contracts/handoffs.md",
+        "roles/data-architect/contracts/produces.yaml",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/data-architect/contracts/consumes.yaml",
+        "roles/data-architect/contracts/handoffs.md",
+        "roles/data-architect/contracts/produces.yaml",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/data-architect/CHANGELOG.md",
+        "roles/data-architect/contracts/consumes.yaml",
+        "roles/data-architect/contracts/handoffs.md",
+        "roles/data-architect/contracts/produces.yaml",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/CHANGELOG.md",
+        "roles/data-architect/tests/acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/CHANGELOG.md",
+        "roles/data-architect/README.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/data-architect/ROLE.yaml",
+        "roles/data-architect/policies/ownership-boundaries.md",
+        "roles/data-architect/policies/threat-appendix.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/data-architect/ROLE.yaml",
+        "roles/data-architect/policies/ownership-boundaries.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/data-architect/ROLE.yaml",
+        "roles/data-architect/contracts/consumes.yaml",
+        "roles/data-architect/contracts/handoffs.md",
+        "roles/data-architect/contracts/produces.yaml",
+        "roles/data-architect/policies/ownership-boundaries.md",
+        "roles/data-architect/skills/_index.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/templates/design-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/CHANGELOG.md",
+        "roles/data-architect/policies/permissions-and-tools.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/data-architect/tests/acceptance-tests.md",
+        "roles/data-architect/tests/evaluation-rubric.md",
+        "roles/data-architect/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/data-architect/CHANGELOG.md",
+        "roles/data-architect/policies/rules-catalog.md",
+        "roles/data-architect/policies/threat-appendix.md",
+        "roles/data-architect/profiles/supported-profiles.yaml",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+        "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+        "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+        "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+        "roles/data-architect/skills/transactions-consistency-indexing/references/decision-guide.md",
+        "roles/data-architect/tests/evaluation-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "dcf50e3ea45168bca15e96a7685647e327e797109773633b3b770b2a4a76b1e8",
+      "size_bytes": 11245,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "d61635d0f4ce55db3bb2a8cee932b2b2fd263710333ed99b05c2ddc758460790",
+      "size_bytes": 10318,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/CHANGELOG.md",
+      "sha256": "35f47c8aae3de91786c7ac5a5d3836d03f09fd7fe0afd379ae58f8eb04efcc23",
+      "size_bytes": 814,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/README.md",
+      "sha256": "d0069fe25c81e580aacb265271b0a7e95f8990094dd981694e905db047dd91bb",
+      "size_bytes": 2664,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/ROLE.yaml",
+      "sha256": "69f1b4780321c56466bfdd0c451e3829f1aef9995ecd7efcabca50fe57bcf51f",
+      "size_bytes": 1962,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/contracts/consumes.yaml",
+      "sha256": "79567e4efe97e9ba0c305a2d0bfea2f68679a2ac42578acbb537fefee4a938d5",
+      "size_bytes": 20056,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/contracts/handoffs.md",
+      "sha256": "a827a041f24ae15fc617ab9127c294eac18ef35fe422424ba76130f7eeb2aa70",
+      "size_bytes": 1719,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/contracts/produces.yaml",
+      "sha256": "af2730c896c409adf7eb1ceb4d7e68f44fa0e3d5129ff13d69f1f0fcdad0e9d6",
+      "size_bytes": 3183,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/methods/sop-blocker-escalation.md",
+      "sha256": "480be4f6e83dadf986c7e9d22b75e200942540b5988bc98d818fe9c2c6ab11c4",
+      "size_bytes": 1316,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/methods/sop-brownfield.md",
+      "sha256": "90ddb1eb9d894a147741a6fcd629105811c14a111d3db4508ddf30c52e7e6f55",
+      "size_bytes": 1374,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/methods/sop-feature-evolution.md",
+      "sha256": "a254c1cf2cb5fcc003d9f06c36ee7abec9c9b7fd9f2869f6386d6e23aeac7523",
+      "size_bytes": 1294,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/methods/sop-greenfield.md",
+      "sha256": "d427ce1afa1b94a807d06ea7c72b88ad0af26003e3ead43b47eb510a077fb483",
+      "size_bytes": 1432,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/policies/ownership-boundaries.md",
+      "sha256": "60637b54fce9ed0012575898b5938b13d3aadc0b20cdccde0e59080126c22612",
+      "size_bytes": 2121,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/policies/permissions-and-tools.md",
+      "sha256": "521b9ce1804a85e648ee93d7b153e9ac7af268047a9b5dc20cd7c03973c57b78",
+      "size_bytes": 1534,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/policies/rules-catalog.md",
+      "sha256": "159a6467dbf154f8a013a524a8cb014b6793e377205f7736f7852c69c3bbfc2a",
+      "size_bytes": 2082,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/policies/threat-appendix.md",
+      "sha256": "0aa10c13ee1db74265e8fd2ed434abd17afb1a1e4386c198db0a5ab27078ba43",
+      "size_bytes": 2276,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/profiles/supported-profiles.yaml",
+      "sha256": "8003376ce17c1ffeb8bfa37dcd18b41fcb0b848b036e6d2be2e32f127fe8b246",
+      "size_bytes": 2182,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/_index.yaml",
+      "sha256": "93705ae017dc1d2f6bbd76d583028784fab0d6ac96dce89e4c316c309cabba4f",
+      "size_bytes": 2090,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/conceptual-logical-physical-modeling/SKILL.md",
+      "sha256": "87ac57d12a1294055c9b4bcf7bbe02e7b2a2472c7f53fae41651402aa0c5aa3d",
+      "size_bytes": 13292,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/conceptual-logical-physical-modeling/references/decision-guide.md",
+      "sha256": "1384e4e25453e3485f708a593f346273293181dc744629a8f082aa445d09a6f6",
+      "size_bytes": 2275,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/conceptual-logical-physical-modeling/templates/design-record.md",
+      "sha256": "76ebe3051a30f4f879894a85fb8d2480dfeeb5459b0a0c028a70ac6b63a7d514",
+      "size_bytes": 1982,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/data-classification-and-privacy-design/SKILL.md",
+      "sha256": "752bfd187b00e18f84003435e31cb537f4867740b977e7cb3f6bf0992afcbc35",
+      "size_bytes": 12427,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/data-classification-and-privacy-design/references/decision-guide.md",
+      "sha256": "a9f78cf9041d44dc760681afe546caf1ea40796b36a7f063b38a2d710cdc4ef0",
+      "size_bytes": 2278,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/data-classification-and-privacy-design/templates/design-record.md",
+      "sha256": "cb36085f7069f81dd757e6fda67d14aa33ac70c68da5af01f2fd6496662ec333",
+      "size_bytes": 1998,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/data-lifecycle-and-migration-design/SKILL.md",
+      "sha256": "1c6c4a025d4cf51520dd3f6a3d47e7a2f3c1d7fcc56f89145dba66a3859336ee",
+      "size_bytes": 12415,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/data-lifecycle-and-migration-design/references/decision-guide.md",
+      "sha256": "e364791d214e8b40dd57ba901568d93e467204e804fa2ebe737b4dba6cf83b53",
+      "size_bytes": 2267,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/data-lifecycle-and-migration-design/templates/design-record.md",
+      "sha256": "921ac2b42b3fad2c3ec2d457ec55e3907372431e359d6bfe3a909b8c3928b1dc",
+      "size_bytes": 2002,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/transactions-consistency-indexing/SKILL.md",
+      "sha256": "121ef84cdecdfb5718facab69b929751beeb726008e14fe29a0b6c2449b03bca",
+      "size_bytes": 12138,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/transactions-consistency-indexing/references/decision-guide.md",
+      "sha256": "c138b7d51e268d9431c4aa60784fde457833b5c18dee4058c056e0c7bcd735f7",
+      "size_bytes": 2282,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/skills/transactions-consistency-indexing/templates/design-record.md",
+      "sha256": "2f82190223ddcb9a459300b1c1d70c7fefe703d3904d46abf336ff3b35a3a203",
+      "size_bytes": 1952,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/tests/acceptance-tests.md",
+      "sha256": "b37a3b96ca0c0a97116caaa358963165955d965fbb95f02b662dcbea926fd49a",
+      "size_bytes": 2652,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/tests/evaluation-rubric.md",
+      "sha256": "40478be22187b7a2076e40819ffdfbf28b1cadddba6afad7f1ab2c40ce420463",
+      "size_bytes": 2326,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/data-architect/tests/handoff-contract-tests.md",
+      "sha256": "f45762aa0ad1f8a0d2664b35ccd5951b5f9559193cce55cfe306380ac6700d09",
+      "size_bytes": 2165,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-24T16:34:44.583052+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

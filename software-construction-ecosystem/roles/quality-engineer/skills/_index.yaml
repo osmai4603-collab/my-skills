@@ -1,5 +1,5 @@
 role_id: "software-construction.role.quality-engineer"
-role_version: "1.0.0"
+role_version: "1.1.0"
 skills:
   - skill_id: "software-construction.skill.test-strategy-and-planning"
     name: "test-strategy-and-planning"
@@ -7,8 +7,10 @@ skills:
     primary_archetype: "Design / Specification"
     owned_outputs:
       - "TestStrategy@1.0.0"
+      - "FunctionalTraceabilityMatrix@1.0.0"
     consumes:
       - "RequirementsBaseline@1.0.0"
+      - "SolutionCapabilityMap@1.0.0"
     depends_on: []
     status: "Draft"
   - skill_id: "software-construction.skill.automated-test-suites-and-fixtures"

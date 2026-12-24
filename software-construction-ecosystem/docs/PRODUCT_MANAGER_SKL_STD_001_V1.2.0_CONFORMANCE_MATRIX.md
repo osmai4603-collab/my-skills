@@ -1,7 +1,5 @@
 # Product Manager — SKL-STD-001 v1.2.0 Implementation Conformance Matrix
 
-> Historical assessment for ecosystem v2.1.0 (2026-12-23). Its Runtime test records describe the then-existing Go component and are not evidence that a Runtime is included in ecosystem v2.4.0.
-
 | Field | Value |
 |---|---|
 | Document ID | `SCE-PM-CONFORMANCE-002` |

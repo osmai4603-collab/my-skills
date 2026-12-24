@@ -1,19 +1,13 @@
 # Implementation Status — Software Construction Skills Ecosystem
 
-**Release:** `2.4.0`
-**Date:** `2026-12-24`
-**Status:** `16 role packages + 15 legacy compatibility skill packages + native Antigravity orchestration guidance; no separate Runtime`
-**Skill construction standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`; no operational approval implied)
-
-## Current release — Ecosystem v2.4.0 (2026-12-24)
-
-Removed the standalone Go `orchestrator-runtime`. Preserved the role and skill registries under `registry/` and the former adapter contract under `contracts/legacy/`; updated evidence references and removed nested Go runtime tests from the Python release suite. Google Antigravity coordination now uses `.agent/rules/multi-step-delivery.md` and `.agent/workflows/multi-step-delivery.md` alongside the existing Delivery Orchestrator role and shared validation/contracts. These instructions do not provide a scheduler, durable run state, or guaranteed workspace isolation.
-
-The unified validation runner passed all 89 Python tests; ecosystem validation reported zero errors and zero broken links. The evidence register verifies all 11 records, including the preserved archived race-test evidence. Skill and role statuses remain Draft / `NOT_ASSESSED`; this removal does not establish operational capability or production approval.
+**Release:** `2.1.0`
+**Date:** `2026-12-23`  
+**Status:** `16 role packages + 15 legacy compatibility skill packages + 1 separate Runtime Technical Preview`
+**Skill construction standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`; no operational or Runtime approval implied)
 
 > **Historical v0.8.0 summary (2026-12-22):** v0.8.0 added a frozen Gold Dataset qualification queue and two-evaluator scoring tool, full static Profile inventory/owner review queue, and Runtime API/security regression coverage plus a fixture-only three-stage integration test. At that release, all 126 Gold executions were recorded `BLOCKED_NO_ADAPTER`; all 14 evaluation roles and all 105 canonical Profile identities remained `NOT ASSESSED`. Real skill execution and independent behavioral review were not claimed.
 
-## Previous release — Ecosystem v2.1.0 (2026-12-23)
+## Current release — Ecosystem v2.1.0 (2026-12-23)
 
 This release upgrades the Product Manager package to 1.1.0 and all four owned skills to 1.1.0 (Draft). It adds eleven role-local JSON Schemas and positive examples, skill-local rule/reference/evaluation assets, semantic checks for ProductBrief approval/revision, batch dependency graph integrity, backlog lifecycle, outcome follow-up, business acceptance evidence sufficiency, and release-decision separation. The ProductBrief@1.0.0 shared schema is unchanged. Requirements Analyst, Delivery Orchestrator, Domain Architect and UX/UI consumer declarations now use the canonical ProductBrief contract shape.
 
@@ -52,7 +46,7 @@ The role-based reconstruction defined 16 Draft role packages and added role regi
 
 ### Package verification
 
-See `docs/archive/PACKAGE_QA_REPORT-v0.8.0.md` and `docs/archive/QUALIFICATION_STATUS-v0.8.0.md` for exact command results. The unified Python suite, structural/schema/link validator, Profile static qualification, Gold preflight, Go unit/race tests and `go vet` are release gates. All 126 behavioral Gold runs remain blocked because this package does not include a trusted skill execution adapter/model gateway.
+See `PACKAGE_QA_REPORT-v0.8.0.md` and `qualification/QUALIFICATION_STATUS-v0.8.0.md` for exact command results. The unified Python suite, structural/schema/link validator, Profile static qualification, Gold preflight, Go unit/race tests and `go vet` are release gates. All 126 behavioral Gold runs remain blocked because this package does not include a trusted skill execution adapter/model gateway.
 
 ### Remaining open evidence
 
@@ -60,7 +54,7 @@ Skill execution and independent review, semantic Profile owner approval, product
 
 ## Historical release — Ecosystem v0.7.0 (2026-12-22)
 
-v0.7.0 repaired contract-example testing and archive self-containment, added ContextProfile v2.0.0 fail-closed resolution, expanded the Gold Dataset to 126 scenario specifications, hardened Runtime configuration, and reconciled identity/version documentation. At that point Gold cases were specifications only and Profile behavioral support remained not assessed. Historical evidence remains in `docs/archive/PACKAGE_QA_REPORT-v0.7.0.md` and `docs/archive/REMEDIATION_REPORT-v0.7.0.md`.
+v0.7.0 repaired contract-example testing and archive self-containment, added ContextProfile v2.0.0 fail-closed resolution, expanded the Gold Dataset to 126 scenario specifications, hardened Runtime configuration, and reconciled identity/version documentation. At that point Gold cases were specifications only and Profile behavioral support remained not assessed. Historical evidence remains in `PACKAGE_QA_REPORT-v0.7.0.md` and `REMEDIATION_REPORT-v0.7.0.md`.
 
 ## Historical baseline — v0.2.0 scope delivered
 
@@ -181,7 +175,7 @@ Six additional draft packages have been created:
 
 ### Verification status
 
-- Package/structural validation: **PASS** (see [`PACKAGE_QA_REPORT-v0.3.0.md`](archive/PACKAGE_QA_REPORT-v0.3.0.md)).
+- Package/structural validation: **PASS** (see [`PACKAGE_QA_REPORT-v0.3.0.md`](PACKAGE_QA_REPORT-v0.3.0.md)).
 - Skill behavior and Profile compatibility: `NOT ASSESSED`.
 - Independent evaluation G4, cross-skill integration G5 and release/governance G6: pending.
 - No real application repository was modified; no live external write, production migration or deployment was performed.
@@ -204,7 +198,7 @@ Six additional draft packages have been created:
 
 ### Verification and limitations
 
-- Structural and contract validation: see `archive/PACKAGE_QA_REPORT-v0.4.0.md`.
+- Structural and contract validation: see `PACKAGE_QA_REPORT-v0.4.0.md`.
 - Orchestrator behavioral evaluation: `NOT ASSESSED`.
 - Real-project multi-skill execution, concurrency, failure-injection, security review, recovery drills and G4/G5/G6: pending.
 - No executable scheduler/runtime, queue, workflow database or autonomous dispatch engine is included.
@@ -249,7 +243,7 @@ These are implementation and test results for covered code paths, not independen
 
 ### SKL-STD-001 v1.2.0 adoption
 
-`SKL-STD-001 v1.2.0` (`standards/SKL-STD-001-v1.2.0.md`) is the single guiding reference for building, modifying, and developing skills. Adoption dossiers and human-approval governance records have been removed. Existing skills remain draft/not assessed; there is no blanket conformance claim.
+An adoption dossier is prepared in `governance/SKL-STD-001-v1.2.0-ADOPTION-RECORD.md`. The standard file itself remains `Proposed — For Adoption`; Governance Owner, Release Approver, formal approval reference and effective date are not assigned. Existing skills remain draft/not assessed; there is no blanket conformance claim.
 
 ### Ecosystem boundaries preserved
 
@@ -276,7 +270,7 @@ The foundational `system-requirements-engineer` pilot was upgraded in three prio
 
 ### Release and verification state
 
-- Package/contract validation: see `archive/PACKAGE_QA_REPORT-v0.6.0.md`.
+- Package/contract validation: see `PACKAGE_QA_REPORT-v0.6.0.md`.
 - Skill package version: `0.2.0`; lifecycle `Draft — Not Approved`; capability `NOT ASSESSED`; registry remains disabled.
 - Profiles are candidate definitions with `NOT ASSESSED` validation; no profile is declared operationally supported.
 - G1/G2/G3 require independent architectural/specification/implementation review; G4 behavioral evaluation, G5 live integration and G6 release approval remain open.

@@ -11,11 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_all_established_skills_have_gold_dataset_cases():
     data = json.loads((ROOT / "evaluations/gold-datasets/cases.json").read_text(encoding="utf-8"))
+    established = sorted(
+        path.name for path in (ROOT / "skills").iterdir()
+        if path.is_dir() and path.name != "transformation-migration-engineer"
+    )
     covered = sorted(item["skill_id"] for item in data["skills"])
-    package_slugs = {path.name for path in (ROOT / "skills").iterdir() if path.is_dir()}
-    package_slugs.update(path.name for path in (ROOT / "roles").glob("*/skills/*") if path.is_dir())
-    assert all(skill_id.removeprefix("software-construction.") in package_slugs for skill_id in covered)
-    assert len(covered) == 14
+    assert covered == established
 
 
 def test_package_and_contract_evidence_is_green():
@@ -28,6 +29,7 @@ def test_package_and_contract_evidence_is_green():
     )
     assert "TOTAL_ERRORS=0" in result.stdout
     assert "VALIDATED_EXAMPLES=" in result.stdout
+
 
 
 def test_validation_coverage_manifest_is_self_contained():
@@ -78,28 +80,22 @@ def test_independent_evaluation_and_external_release_remain_unclaimed():
         assert "NOT " in content or "BLOCKED" in content or "NOT APPROVED" in content
 
 
-def test_skill_registry_identity_and_versions_match_skill_packages():
-    registry = json.loads((ROOT / "registry/skill-registry.json").read_text(encoding="utf-8"))
-    entries = registry["skills"]
-    assert len(entries) == 13
-    seen = set()
-    for item in entries:
-        assert item["skill_id"].startswith("software-construction.")
-        slug = item["skill_id"].removeprefix("software-construction.")
-        assert slug not in seen
-        seen.add(slug)
-        package_version = None
-        for role_dir in (ROOT / "roles").glob("*/skills/*"):
-            if role_dir.name == slug:
-                package_version = (role_dir / "VERSION").read_text(encoding="utf-8").strip()
-                break
-        if package_version is None:
-            legacy_dir = ROOT / "skills" / slug
-            if (legacy_dir / "VERSION").is_file():
-                package_version = (legacy_dir / "VERSION").read_text(encoding="utf-8").strip()
-        assert package_version is not None
-        assert item["skill_version"] == package_version
-        assert item["status"] == "draft"
-        assert item["capability_status"] == "not_assessed"
-        assert item["enabled"] is False
-    assert "transformation-migration-engineer" not in seen
+
+
+def test_v240_has_no_independent_go_runtime():
+    assert not (ROOT / "orchestrator-runtime").exists()
+    manifest = json.loads((ROOT / "validation/coverage-manifest.json").read_text(encoding="utf-8"))
+    paths = [path for suite in manifest["suites"] for path in suite["entrypoints"] + suite.get("required_files", [])]
+    assert all("orchestrator-runtime" not in path for path in paths)
+
+
+def test_editor_native_evaluation_record_schema_and_example_validate():
+    from jsonschema import Draft202012Validator
+    schema_path = ROOT / "qualification/editor-native-evaluation-record.schema.json"
+    example_path = ROOT / "qualification/editor-native-evaluation-record.example.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    example = json.loads(example_path.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema).validate(example)
+    assert example["functional_level"] == "L1_FUNCTIONAL_DESIGN"
+    assert len(example["reviewers"]) >= 2

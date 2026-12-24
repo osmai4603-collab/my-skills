@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-24
+
+- Editor-native functional capability enhancements and project intelligence upgrades.
+- Clarified functional discovery, skill selection, implementation evidence, and end-to-end verification responsibilities.
+
+
 All notable changes to the role package are recorded here. Package, skill, contract, profile, and source-rule versions are independent.
 
 ## 1.0.0 — 2026-12-22

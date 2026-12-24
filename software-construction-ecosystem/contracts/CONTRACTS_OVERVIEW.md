@@ -25,7 +25,10 @@ Requirement contract compatibility: `Requirement@1.0.0` is retained unchanged. N
 
 | Contract | Schema | Main owner / producer |
 |---|---|---|
-| ProjectContext | `project-context.schema.json` | Project setup / orchestrator |
+| ProjectContext v1.0.0 (legacy) | `project-context.schema.json` | Existing project setup / legacy consumers |
+| ProjectDiscoveryRecord v1.0.0 | `project-discovery-record.schema.json` | delivery-orchestrator intake; project classification and evidence |
+| SolutionCapabilityMap v1.0.0 | `solution-capability-map.schema.json` | solution-architect; derived components, architecture options, technology options and specialist gaps |
+| FunctionalTraceabilityMatrix v1.0.0 | `functional-traceability-matrix.schema.json` | quality-engineer; end-to-end functional evidence mapping |
 | ProductBrief v1.0.0 | `product-brief.schema.json` | product-manager |
 | Requirement v1.0.0 (legacy) | `requirement.schema.json` | system-requirements-engineer (legacy consumers) |
 | Requirement v2.0.0 | `requirement-v2.schema.json` | system-requirements-engineer |
@@ -91,10 +94,12 @@ The six expansion skills reuse existing shared contract envelopes; no additional
 
 All workspace modifications use `ChangeSet v1.1.0`; validation claims use `ValidationResult`; cross-skill transfer uses `Handoff`; Profile decisions use `ContextProfile` and `ProfileResolutionRecord`. Artifact payloads must preserve source/requirement/decision/rule references as defined by the shared contract.
 
-## Orchestration-local contracts (v0.5.0)
+## Orchestration-local contracts (v0.2.0)
 
 The Orchestrator defines local, versioned contracts under `skills/software-construction-orchestrator/contracts/` for `OrchestrationPlan`, `WorkflowRun` and `SkillRegistryEntry`. These supplement rather than replace the shared WorkPackage, Handoff, ProjectContext, Profile Resolution, ChangeSet and ValidationResult contracts. Their ownership is limited to orchestration coordination records.
 
-### WorkflowRun response contract v2.0.0 (runtime)
+### EditorWorkflowLedger v1.0.0 (editor-native)
 
-`skills/software-construction-orchestrator/contracts/schemas/workflow-run.schema.json` remains the historical WorkflowRun v1.0.0 contract and is not modified. Orchestrator Runtime v0.1.0 emits the payload-redacted `workflow-run-v2.0.0.schema.json` response projection. This is a **MAJOR** contract version because the required response shape and lifecycle representation change: `execution_state` is distinct from the contract lifecycle `status`, while `implementation_status` and `verification_status` remain independent. Consumers must explicitly support v2.0.0; they must not assume compatibility with v1.0.0. WorkPackage payloads are redacted from the public API. The internal persisted run snapshot remains a separate implementation record.
+`skills/software-construction-orchestrator/contracts/schemas/editor-workflow-ledger.schema.json` defines the file-based progress record used by the editor-native orchestration model. It records the host editor/agent context, execution mode, baseline, per-WorkPackage statuses, artifact and validation references, blockers and limitations. It is not a scheduler, dispatch API, background service, or claim of autonomous execution.
+
+`WorkflowRun@1.0.0` and the former `WorkflowRun@2.0.0` projection are retained only as historical compatibility artifacts. New workflows use `EditorWorkflowLedger@1.0.0`; no v2.4.0 component consumes the runtime-specific WorkflowRun projection.

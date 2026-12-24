@@ -1,5 +1,5 @@
 role_id: "software-construction.role.data-architect"
-role_version: "1.0.0"
+role_version: "1.1.0"
 skills:
   - skill_id: "software-construction.skill.conceptual-logical-physical-modeling"
     name: "conceptual-logical-physical-modeling"

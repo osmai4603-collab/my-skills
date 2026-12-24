@@ -13,4 +13,4 @@ Prepare at least 12 de-identified cases: 3 normal, 3 incomplete/ambiguous, 2 con
 - Decision rationale, uncertainty calibration and handoff completeness: independently scored using the role evaluation rubric.
 
 ## Execution and disposition
-Run through a trusted adapter, freeze inputs and package hashes, preserve raw run evidence, and require independent reviewer adjudication. Unexecuted tests are `NOT_RUN`; adapter absence is `BLOCKED`; do not assign performance scores from static inspection alone.
+Run the scenario inside the supported host editor using the declared skill version and an authorized workspace. Freeze inputs and package hashes, preserve editor/tool traces and resulting artifact hashes, and require independent reviewer adjudication. Unexecuted tests are `NOT_RUN`; unavailable editor capabilities or permissions are `BLOCKED`; do not assign behavioral scores from static inspection alone.

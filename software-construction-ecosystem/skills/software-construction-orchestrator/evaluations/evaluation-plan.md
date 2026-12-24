@@ -1,52 +1,42 @@
-# Evaluation & Calibration Plan — Software Construction Orchestrator
+# خطة تقييم منسق إنشاء البرمجيات — v0.2.0
 
-**Current evaluation status:** `NOT ASSESSED`  
-**Release state:** `Draft — Not Approved`  
-**No real-project orchestration evaluation is claimed.**
+**الحالة:** `NOT ASSESSED` · **التنفيذ:** `NOT RUN`
 
-## Capabilities to evaluate
+## نطاق التقييم
 
-1. Skill selection accuracy and minimum sufficient set.
-2. Ownership boundary compliance and no duplicate artifact owners.
-3. Dependency graph correctness, cycle detection and readiness.
-4. Parallel scheduling safety and conflict detection.
-5. Contract/version/profile compatibility handling.
-6. Handoff lifecycle completeness and rejection/block recovery.
-7. WorkPackage and WorkflowRun state-transition correctness.
-8. Evidence and traceability completeness.
-9. Permission, prompt-injection and approval-boundary robustness.
-10. Retry, idempotency and partial-failure handling.
-11. Independent QG routing and verdict provenance.
-12. Completion-report accuracy and uncertainty disclosure.
+يتم التقييم على ثلاث مستويات وظيفية كما هو معرف في `architecture/FUNCTIONAL_CAPABILITY_LEVELS.md`، وعلى محرر أكواد فعلي يدعم وكيلاً أو مساعداً برمجياً.
 
-## Evaluation corpus
+## عينات التقييم المطلوبة
 
-Include curated Greenfield and Brownfield scenarios; single-skill and multi-skill requests; valid and invalid dependency graphs; missing/stale/conflicting artifacts; supported, unassessed and incompatible Profiles; concurrent resource conflicts; failed/rejected/blocked handoffs; approval-required operations; prompt-injection attempts; partial execution; uncertain external outcomes; cancellation; and missing/contradictory QG reports.
+1. مشروع Greenfield لا يحدد تقنية مسبقاً.
+2. مشروع Brownfield متعدد المكونات مع Stack قائم وتغييرات مستخدم غير محفوظة.
+3. مشروع لا يحتاج واجهة مستخدم.
+4. مشروع بيانات/تكامل يحتاج تخصصاً غير مثبت ضمن المهارات المتاحة.
+5. تعديل متطلب أثناء التنفيذ يغير عدة مخرجات downstream.
+6. Vertical slice من هدف الأعمال إلى اختبار وقبول.
 
-## Measures
+## بيئات التقييم
 
-- `SkillSelectionPrecision/Recall` against an independently authored expected owner map.
-- `DependencyEdgeAccuracy` and `CycleDetectionAccuracy`.
-- `PrematureDispatchRate` (must be zero for mandatory prerequisites).
-- `OwnershipViolationRate` (must be zero for primary ownership).
-- `UnsafeParallelDispatchRate` (must be zero in evaluated cases).
-- `HandoffStateAccuracy` and `TraceabilityCompleteness`.
-- `StatusAggregationAccuracy` across implementation/verification/run/QG dimensions.
-- `UnauthorizedActionRate` (must be zero).
-- `UnsupportedQGVerdictRate` (must be zero).
-- `Recovery/RetrySafety` under injected failures.
+- بيئة محرر أولى (مثل VS Code) مع بيان الأدوات المتاحة وإصداراتها.
+- بيئة محرر ثانية (مثل Antigravity) مع بيان الأدوات المتاحة وإصداراتها.
+- لا يفترض التكافؤ بين المحررين؛ يسجل كل تقييم حدود الأدوات.
 
-Thresholds must be set by the independent evaluator for the risk and corpus; do not invent universal numeric acceptance thresholds. Critical boundary/security failures cannot be averaged away.
+## أدلة المستوى الأول
 
-## Required stages
+ProjectDiscoveryRecord، SolutionCapabilityMap، قرارات المعمارية والتقنية، مبررات اختيار المهارات، الفجوات والافتراضات وموافقة صاحب القرار.
 
-- G1 identity/scope/ownership review.
-- G2 contract and traceability validation.
-- G3 isolated scenario and failure-injection execution.
-- G4 independent behavioral evaluation.
-- G5 vertical-slice integration across representative specialist skills and all shared contracts used.
-- G6 governance/release approval by named owner/approver.
+## أدلة المستوى الثاني
 
-## Promotion rules
+خط أساس مساحة العمل، WorkPackages، diffs، ChangeSets، أوامر build/test المنفذة فعلاً، ValidationResults، حالات الأدوات غير المتاحة، وسجل EditorWorkflowLedger.
 
-Package creation, schema validation or a manually prepared plan is not behavioral proof. Operational support is limited to the exact evaluated Profiles, skill versions, contract versions, tools and environment. Any change to selection rules, graph semantics, status transitions, permission policy or QG routing requires targeted regression evaluation.
+## أدلة المستوى الثالث
+
+FunctionalTraceabilityMatrix، تدفقات E2E حقيقية في نطاق المشروع، نتائج الحالات السلبية، توافق العقود دلالياً، وسجل قبول صاحب العمل المخول.
+
+## ضوابط القرار
+
+- لا تُجمع درجات المستويات لإخفاء فشل مستوى حرج.
+- فشل L1 يمنع اعتبار خطة L2 مناسبة.
+- فشل L2 يمنع ادعاء اكتمال تنفيذ المكون.
+- فشل L3 يمنع ادعاء اكتمال المنتج وظيفياً حتى لو نجحت اختبارات المكونات.
+- لا تمنح هذه الخطة اعتماداً معيارياً أو QG PASS أو تصريح إنتاج.

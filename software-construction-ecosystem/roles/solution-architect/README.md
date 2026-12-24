@@ -25,3 +25,10 @@ See [`skills/_index.yaml`](skills/_index.yaml) for the exact skill inventory, un
 ## Validation
 
 Use [`tests/acceptance-tests.md`](tests/acceptance-tests.md), [`tests/handoff-contract-tests.md`](tests/handoff-contract-tests.md), and [`tests/evaluation-rubric.md`](tests/evaluation-rubric.md). The `role-manifest.schema.json` in the ecosystem contracts validates `ROLE.yaml`; no package status or documentation claims imply operational approval.
+
+
+## نموذج التنفيذ في v2.4.0
+
+تعمل مهارات هذا الدور داخل محرر الأكواد عبر الوكيل المضيف وفق `standards/EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md`. لا تتطلب المنظومة Runtime مستقلاً. يجب أن تحفظ المخرجات والأدلة في مساحة العمل، وأن تفصل حالة التنفيذ عن التحقق، وأن تكشف الفجوات بدلاً من ادعاء تغطية غير مثبتة.
+
+يجب اشتقاق المكونات والمعماريات والتقنيات من طبيعة المشروع، ويُسجل ذلك في `SolutionCapabilityMap@1.0.0`.

@@ -2,7 +2,7 @@
 
 **Version:** 0.1.0-draft  
 **Status:** Draft — NOT APPROVED  
-**Applies to:** all 14+ ecosystem skills and any future agent or adapter integrations.
+**Applies to:** all 14+ ecosystem skills and orchestrator runtime adapters.
 
 ## Core threats (common)
 

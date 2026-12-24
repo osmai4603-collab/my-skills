@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:functional-traceability-matrix:1.0.0",
+  "title": "Functional Traceability Matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "matrix_id",
+    "project_ref",
+    "rows",
+    "coverage_summary",
+    "limitations"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.FunctionalTraceabilityMatrix"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "matrix_id": {
+      "type": "string",
+      "pattern": "^FTM-[A-Z0-9-]+$"
+    },
+    "project_ref": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trace_id",
+          "business_outcome_ref",
+          "requirement_refs",
+          "design_refs",
+          "implementation_refs",
+          "test_refs",
+          "acceptance_refs",
+          "status"
+        ],
+        "properties": {
+          "trace_id": {
+            "type": "string"
+          },
+          "business_outcome_ref": {
+            "type": "string"
+          },
+          "requirement_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "design_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "implementation_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "test_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "acceptance_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "not_started",
+              "designed",
+              "implemented",
+              "tested",
+              "accepted",
+              "blocked",
+              "not_applicable"
+            ]
+          },
+          "gap_reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "coverage_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_outcomes",
+        "fully_traced",
+        "implemented",
+        "tested",
+        "accepted",
+        "blocked"
+      ],
+      "properties": {
+        "total_outcomes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fully_traced": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "implemented": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tested": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "blocked": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

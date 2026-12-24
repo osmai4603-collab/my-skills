@@ -15,17 +15,24 @@ REPORT_PATH = REPO_ROOT / "software-construction-ecosystem/conformance/evidence-
 NOW = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 EVIDENCE = [
-    ("EV-P1-01-ARD", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-01.md", "task_completion", ["SCL-001", "SCL-002"]),
-    ("EV-P1-02-ARD", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-02.md", "task_completion", ["SCL-001", "SCL-002"]),
-    ("EV-P2-01-PROGRESS", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-01.md", "progress_record", ["SCL-007", "SCL-008"]),
-    ("EV-P3-02-ARD", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-02.md", "task_completion", ["SCL-003", "SCL-007"]),
-    ("EV-P1-01-OPERATING-MODEL", "docs/archive/plans/solo-engineer-ai-role-qualification/operating-model.md", "governance", ["SCL-001", "SCL-002"]),
-    ("EV-P1-01-EXECUTION-PLAN", "docs/archive/plans/solo-engineer-ai-role-qualification/execution-plan.json", "plan_baseline", ["SCL-001", "SCL-002"]),
-    ("EV-P3-01-DESIGN", "software-construction-ecosystem/qualification/adapter-design/adapter-design.md", "security_design", ["SCL-003", "SCL-006"]),
-    ("EV-P3-01-ARD", "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md", "task_completion", ["SCL-003", "SCL-006"]),
-    ("EV-P3-01-CONTRACT", "software-construction-ecosystem/contracts/legacy/adapter-contract.json", "api_contract", ["SCL-003", "SCL-006"]),
-    ("EV-P3-GOLD-SCHEMA", "software-construction-ecosystem/qualification/gold-run.schema.json", "data_schema", ["SCL-004"]),
-    ("EV-P3-RACE-LOG", "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log", "test_evidence", ["SCL-007"]),
+    (
+        "EV-V240-EDITOR-POLICY",
+        "software-construction-ecosystem/standards/EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md",
+        "operating_model",
+        ["SCL-003", "SCL-006"],
+    ),
+    (
+        "EV-V240-EDITOR-EVALUATION-SCHEMA",
+        "software-construction-ecosystem/qualification/editor-native-evaluation-record.schema.json",
+        "data_schema",
+        ["SCL-003", "SCL-006"],
+    ),
+    (
+        "EV-V240-GOLD-SCHEMA",
+        "software-construction-ecosystem/qualification/gold-run.schema.json",
+        "data_schema",
+        ["SCL-004"],
+    ),
 ]
 
 
@@ -53,7 +60,7 @@ def main() -> int:
             "evidence_type": evidence_type,
             "control_refs": control_refs,
             "status": "VERIFIED",
-            "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
+            "verified_by": "PACKAGE_INTEGRITY_VALIDATOR",
             "verified_at": NOW,
         })
 
@@ -69,21 +76,22 @@ def main() -> int:
     REGISTER_PATH.parent.mkdir(parents=True, exist_ok=True)
     register = {
         "register_version": "1.0.0",
-        "task_id": "P1-02",
+        "task_id": "V2.4.0-EDITOR-NATIVE-BASELINE",
         "status": "VERIFIED" if not errors else "UNVERIFIED",
-        "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
+        "verified_by": "PACKAGE_INTEGRITY_VALIDATOR",
         "verified_at": NOW,
         "records": records,
     }
     REGISTER_PATH.write_text(json.dumps(register, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
-        "# P1-02 evidence register verification",
+        "# v2.4.0 editor-native package evidence verification",
         "",
         f"- Status: {'PASS' if not errors else 'FAIL'}",
         f"- Verified at: `{NOW}`",
-        f"- Verification context: `SOLO_ENGINEER_AI_ROLE_SEPARATED`",
+        f"- Verification context: `PACKAGE_INTEGRITY_VALIDATOR`",
         f"- Records: {len(records)}",
+        "- Scope: bundled package files only; this does not claim live editor execution or behavioral qualification.",
         "",
         "| Evidence ID | Status | SHA-256 |",
         "| --- | --- | --- |",

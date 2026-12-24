@@ -1,5 +1,5 @@
 role_id: "software-construction.role.delivery-orchestrator"
-role_version: "1.0.0"
+role_version: "1.1.0"
 skills:
   - skill_id: "software-construction.skill.intake-and-scope-framing"
     name: "intake-and-scope-framing"
@@ -7,6 +7,7 @@ skills:
     primary_archetype: "Orchestration / Workflow"
     owned_outputs:
       - "CoordinationScopeRecord@1.0.0"
+      - "ProjectDiscoveryRecord@1.0.0"
     consumes:
       - "ProjectContext@1.0.0"
       - "ContextProfile@2.0.0"
@@ -22,6 +23,8 @@ skills:
       - "WorkPackageSet@1.0.0"
     consumes:
       - "CoordinationScopeRecord@1.0.0"
+      - "ProjectDiscoveryRecord@1.0.0"
+      - "SolutionCapabilityMap@1.0.0"
       - "software-construction.ProductBrief@1.0.0"
       - "WorkPackage@1.0.0"
     depends_on:
@@ -67,7 +70,8 @@ skills:
       - "HandoffRegister@1.0.0"
       - "WIPBaselineRegister@1.0.0"
       - "ValidationResult@1.0.0"
-      - "WorkflowRun@2.0.0"
+      - "FunctionalTraceabilityMatrix@1.0.0"
+      - "EditorWorkflowLedger@1.0.0"
     depends_on:
       - "handoff-and-dependency-control"
       - "wip-and-baseline-governance"

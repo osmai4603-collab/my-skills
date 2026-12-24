@@ -1,129 +1,38 @@
 {
   "register_version": "1.0.0",
-  "task_id": "P1-02",
+  "task_id": "V2.4.0-EDITOR-NATIVE-BASELINE",
   "status": "VERIFIED",
-  "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-  "verified_at": "2026-12-24T02:37:04+00:00",
+  "verified_by": "PACKAGE_INTEGRITY_VALIDATOR",
+  "verified_at": "2026-12-24T16:34:31+00:00",
   "records": [
     {
-      "evidence_id": "EV-P1-01-ARD",
-      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-01.md",
-      "sha256": "8439ba906ff3871dcf1eece85460ffa740c3eb79929be4aab351e949a3b15767",
-      "evidence_type": "task_completion",
-      "control_refs": [
-        "SCL-001",
-        "SCL-002"
-      ],
-      "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
-    },
-    {
-      "evidence_id": "EV-P1-02-ARD",
-      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P1-02.md",
-      "sha256": "e281970b380f4dca3ff3589da05fa5e00c1fed70ce62137f1c7da65e17cbe50e",
-      "evidence_type": "task_completion",
-      "control_refs": [
-        "SCL-001",
-        "SCL-002"
-      ],
-      "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
-    },
-    {
-      "evidence_id": "EV-P2-01-PROGRESS",
-      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P2-01.md",
-      "sha256": "170091c6e3b77747f5b5ddb8f52310bbf6bc9f5616d4d7a1e62f3066c58c7ddf",
-      "evidence_type": "progress_record",
-      "control_refs": [
-        "SCL-007",
-        "SCL-008"
-      ],
-      "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
-    },
-    {
-      "evidence_id": "EV-P3-02-ARD",
-      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-02.md",
-      "sha256": "aa9c5201437488e502b1e3957392ca8f4313dea9ca8f11cc73a3834299ce3d0a",
-      "evidence_type": "task_completion",
-      "control_refs": [
-        "SCL-003",
-        "SCL-007"
-      ],
-      "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
-    },
-    {
-      "evidence_id": "EV-P1-01-OPERATING-MODEL",
-      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/operating-model.md",
-      "sha256": "d7693db05b96c823432c50308b2b59e19b58f633032080a40d197f07ce505456",
-      "evidence_type": "governance",
-      "control_refs": [
-        "SCL-001",
-        "SCL-002"
-      ],
-      "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
-    },
-    {
-      "evidence_id": "EV-P1-01-EXECUTION-PLAN",
-      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/execution-plan.json",
-      "sha256": "0109db1d936d468ae30cb6b544d80f483196118ddc905012803232eb432953e5",
-      "evidence_type": "plan_baseline",
-      "control_refs": [
-        "SCL-001",
-        "SCL-002"
-      ],
-      "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
-    },
-    {
-      "evidence_id": "EV-P3-01-DESIGN",
-      "path": "software-construction-ecosystem/qualification/adapter-design/adapter-design.md",
-      "sha256": "cee058a71842806971ee1904baf6c35a3ef69a923ebe4b6b79a21b2a5c5eb6a0",
-      "evidence_type": "security_design",
+      "evidence_id": "EV-V240-EDITOR-POLICY",
+      "path": "software-construction-ecosystem/standards/EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md",
+      "sha256": "15c897852a0c165736b5acf336cbbafde4f8471128945d6ad974e616e612667a",
+      "evidence_type": "operating_model",
       "control_refs": [
         "SCL-003",
         "SCL-006"
       ],
       "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
+      "verified_by": "PACKAGE_INTEGRITY_VALIDATOR",
+      "verified_at": "2026-12-24T16:34:31+00:00"
     },
     {
-      "evidence_id": "EV-P3-01-ARD",
-      "path": "docs/archive/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md",
-      "sha256": "e519c73e2cbd16188ed04fbe4a3a79cd3fb7149833c402b341a905e51147e3dd",
-      "evidence_type": "task_completion",
+      "evidence_id": "EV-V240-EDITOR-EVALUATION-SCHEMA",
+      "path": "software-construction-ecosystem/qualification/editor-native-evaluation-record.schema.json",
+      "sha256": "8ab8db13c48e2ad7940d9e382899b7383a87b2b7cf2664b236df80116241d958",
+      "evidence_type": "data_schema",
       "control_refs": [
         "SCL-003",
         "SCL-006"
       ],
       "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
+      "verified_by": "PACKAGE_INTEGRITY_VALIDATOR",
+      "verified_at": "2026-12-24T16:34:31+00:00"
     },
     {
-      "evidence_id": "EV-P3-01-CONTRACT",
-      "path": "software-construction-ecosystem/contracts/legacy/adapter-contract.json",
-      "sha256": "2183f5fb72700feabe9c6d6b149930fa76a707fc5895624f4a28287b9ba3fd79",
-      "evidence_type": "api_contract",
-      "control_refs": [
-        "SCL-003",
-        "SCL-006"
-      ],
-      "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
-    },
-    {
-      "evidence_id": "EV-P3-GOLD-SCHEMA",
+      "evidence_id": "EV-V240-GOLD-SCHEMA",
       "path": "software-construction-ecosystem/qualification/gold-run.schema.json",
       "sha256": "62263d703e4e1f7738cdd4175809f521c40c6796f276ea7825d2d0183df43d2d",
       "evidence_type": "data_schema",
@@ -131,20 +40,8 @@
         "SCL-004"
       ],
       "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
-    },
-    {
-      "evidence_id": "EV-P3-RACE-LOG",
-      "path": "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log",
-      "sha256": "109b3586e5483059351950d299c6cd886397b30e9f763a1170390e8ea341a1c4",
-      "evidence_type": "test_evidence",
-      "control_refs": [
-        "SCL-007"
-      ],
-      "status": "VERIFIED",
-      "verified_by": "SOLO_ENGINEER_AI_ROLE_SEPARATED",
-      "verified_at": "2026-12-24T02:37:04+00:00"
+      "verified_by": "PACKAGE_INTEGRITY_VALIDATOR",
+      "verified_at": "2026-12-24T16:34:31+00:00"
     }
   ]
 }

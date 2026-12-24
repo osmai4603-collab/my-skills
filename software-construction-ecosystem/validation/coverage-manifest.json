@@ -28,13 +28,15 @@
       ]
     },
     {
-      "suite_id": "release-and-registry-regression",
-      "purpose": "Validate release evidence, self-contained test inputs and registry consistency.",
+      "suite_id": "release-and-editor-workflow-validation",
+      "purpose": "Validate release evidence, self-contained test inputs, editor-native workflow contracts, and functional-level acceptance assets.",
       "entrypoints": [
         "validation/test_remediation_completion.py"
       ],
       "required_files": [
-        "validation/coverage-manifest.json"
+        "validation/coverage-manifest.json",
+        "skills/software-construction-orchestrator/contracts/schemas/editor-workflow-ledger.schema.json",
+        "skills/software-construction-orchestrator/contracts/examples/editor-workflow-ledger.example.json"
       ]
     },
     {

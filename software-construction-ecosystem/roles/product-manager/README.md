@@ -41,3 +41,8 @@ The role consumes `ProjectContext@1.0.0` and traceable company-owner goals. It m
 5. Handoff the ProductBrief to `requirements-analyst`; preserve provenance and track accepted, rejected, or blocked disposition.
 
 The existing contract example is `software-construction-ecosystem/contracts/examples/product-brief.example.json`; it is a shape reference, not evidence or approval for a project.
+
+
+## نموذج التنفيذ في v2.4.0
+
+تعمل مهارات هذا الدور داخل محرر الأكواد عبر الوكيل المضيف وفق `standards/EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md`. لا تتطلب المنظومة Runtime مستقلاً. يجب أن تحفظ المخرجات والأدلة في مساحة العمل، وأن تفصل حالة التنفيذ عن التحقق، وأن تكشف الفجوات بدلاً من ادعاء تغطية غير مثبتة.

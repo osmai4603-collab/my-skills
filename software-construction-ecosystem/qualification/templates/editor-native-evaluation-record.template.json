@@ -1,0 +1,88 @@
+{
+  "record_id": "SCE-EVAL-EDITOR-001",
+  "record_version": "1.0.0",
+  "evaluated_at": "2026-12-24T15:00:00Z",
+  "target": {
+    "target_type": "workflow",
+    "name": "new-project-discovery-and-solution-derivation",
+    "version": "2.4.0"
+  },
+  "functional_level": "L1_FUNCTIONAL_DESIGN",
+  "scenario": {
+    "scenario_id": "L1-NEW-PROJECT-001",
+    "description": "Classify a greenfield business data product without a predetermined technology stack.",
+    "scenario_class": "greenfield_project_discovery",
+    "acceptance_criteria": [
+      "Project nature and unknowns are evidence-based.",
+      "Required capabilities and components are justified.",
+      "Architecture and technology alternatives are compared without premature commitment."
+    ],
+    "source_refs": [
+      "architecture/FUNCTIONAL_CAPABILITY_LEVELS.md"
+    ]
+  },
+  "host_context": {
+    "editor": "VS Code",
+    "agent_or_operator": "authorized editor agent",
+    "available_tools": [
+      "workspace read/write",
+      "terminal validation"
+    ]
+  },
+  "baseline": {
+    "workspace_ref": "sample-workspace",
+    "baseline_ref": "git:sample-baseline",
+    "pre_existing_changes_reviewed": true
+  },
+  "actions": [
+    {
+      "action": "Read project context, intake skill, and solution derivation references.",
+      "status": "performed",
+      "evidence_refs": [
+        "evidence/intake-trace.md"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".delivery-orchestrator/coordination-records/discovery/PROJECT-001.json",
+      "artifact_status": "created",
+      "owner": "delivery-orchestrator"
+    }
+  ],
+  "validations": [
+    {
+      "name": "ProjectDiscoveryRecord schema validation",
+      "method": "JSON Schema Draft 2020-12 validation",
+      "result": "PASS",
+      "evidence_refs": [
+        "evidence/schema-validation.txt"
+      ]
+    }
+  ],
+  "traceability_refs": [
+    "ProjectGoal:PG-001",
+    "ProjectDiscoveryRecord:PROJECT-001"
+  ],
+  "overall_status": "PARTIAL",
+  "blockers": [
+    "No independent assessment has yet verified behavioral repeatability across multiple projects."
+  ],
+  "limitations": [
+    "Example record illustrates evidence format; it is not a real qualification result."
+  ],
+  "reviewers": [
+    {
+      "reviewer_id": "reviewer-a",
+      "role": "functional reviewer",
+      "independent": true,
+      "decision": "accept_evidence"
+    },
+    {
+      "reviewer_id": "reviewer-b",
+      "role": "domain reviewer",
+      "independent": true,
+      "decision": "request_revision"
+    }
+  ]
+}

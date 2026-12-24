@@ -1,0 +1,1262 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-observability-operations-engineering-001",
+  "skill_id": "software-construction.observability-operations-engineering",
+  "skill_name": "observability-operations-engineering",
+  "skill_version": "0.1.0",
+  "inventory_class": "LEGACY_COMPATIBILITY",
+  "primary_archetype": "Construction / Implementation",
+  "standard_archetype_candidate": "Construction / Implementation",
+  "archetype_alignment": "MATCH",
+  "identity_source": "legacy package identifier normalized from SKILL.md / directory",
+  "index_path": "skills/DEPRECATION_INDEX.md",
+  "identity_consistency": "PRESENT",
+  "skill_file": "skills/observability-operations-engineering/SKILL.md",
+  "skill_sha256": "e018ea6209966af931b226e131f967af95a0e81cd9a0ab89494b3bfa101e8fb3",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/references/execution-workflow.md",
+        "skills/observability-operations-engineering/references/reference-loading-lifecycle.md",
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json",
+        "skills/observability-operations-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/observability-operations-engineering/profiles/technology-opentelemetry.profile.json",
+        "skills/observability-operations-engineering/profiles/technology-prometheus.profile.json",
+        "skills/observability-operations-engineering/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json",
+        "skills/observability-operations-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/observability-operations-engineering/profiles/technology-opentelemetry.profile.json",
+        "skills/observability-operations-engineering/profiles/technology-prometheus.profile.json",
+        "skills/observability-operations-engineering/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json",
+        "skills/observability-operations-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/observability-operations-engineering/profiles/technology-opentelemetry.profile.json",
+        "skills/observability-operations-engineering/profiles/technology-prometheus.profile.json",
+        "skills/observability-operations-engineering/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json",
+        "skills/observability-operations-engineering/profiles/product-workload-api-service.profile.json",
+        "skills/observability-operations-engineering/profiles/technology-opentelemetry.profile.json",
+        "skills/observability-operations-engineering/profiles/technology-prometheus.profile.json",
+        "skills/observability-operations-engineering/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md",
+        "skills/observability-operations-engineering/references/context-profiles.md",
+        "skills/observability-operations-engineering/references/execution-workflow.md",
+        "skills/observability-operations-engineering/references/operational-signals.md",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md",
+        "skills/observability-operations-engineering/references/reference-loading-lifecycle.md",
+        "skills/observability-operations-engineering/references/rules-catalog.md",
+        "skills/observability-operations-engineering/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/references/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md",
+        "skills/observability-operations-engineering/references/context-profiles.md",
+        "skills/observability-operations-engineering/references/execution-workflow.md",
+        "skills/observability-operations-engineering/references/operational-signals.md",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md",
+        "skills/observability-operations-engineering/references/reference-loading-lifecycle.md",
+        "skills/observability-operations-engineering/references/rules-catalog.md",
+        "skills/observability-operations-engineering/references/source-register.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md",
+        "skills/observability-operations-engineering/references/context-profiles.md",
+        "skills/observability-operations-engineering/references/execution-workflow.md",
+        "skills/observability-operations-engineering/references/operational-signals.md",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md",
+        "skills/observability-operations-engineering/references/reference-loading-lifecycle.md",
+        "skills/observability-operations-engineering/references/rules-catalog.md",
+        "skills/observability-operations-engineering/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/security/threat-and-permission-model.md",
+        "skills/observability-operations-engineering/security/threat-appendix.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/observability-operations-engineering/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md",
+        "skills/observability-operations-engineering/references/context-profiles.md",
+        "skills/observability-operations-engineering/references/execution-workflow.md",
+        "skills/observability-operations-engineering/references/operational-signals.md",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md",
+        "skills/observability-operations-engineering/references/reference-loading-lifecycle.md",
+        "skills/observability-operations-engineering/references/rules-catalog.md",
+        "skills/observability-operations-engineering/references/source-register.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/observability-operations-engineering/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md",
+        "skills/observability-operations-engineering/security/threat-and-permission-model.md",
+        "skills/observability-operations-engineering/security/threat-appendix.md",
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json",
+        "skills/observability-operations-engineering/profiles/product-workload-api-service.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/references/ownership-boundaries.md",
+        "skills/observability-operations-engineering/templates/output-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/references/change-and-recovery-policy.md",
+        "skills/observability-operations-engineering/security/threat-and-permission-model.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/observability-operations-engineering/tests/acceptance-tests.md",
+        "skills/observability-operations-engineering/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/observability-operations-engineering/CHANGELOG.md",
+        "skills/observability-operations-engineering/README.md",
+        "skills/observability-operations-engineering/SKILL.md",
+        "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+        "skills/observability-operations-engineering/docs/skill-proposal.md",
+        "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+        "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+        "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+        "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+        "skills/observability-operations-engineering/profiles/environment-staging.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "dcf50e3ea45168bca15e96a7685647e327e797109773633b3b770b2a4a76b1e8",
+      "size_bytes": 11245,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "d61635d0f4ce55db3bb2a8cee932b2b2fd263710333ed99b05c2ddc758460790",
+      "size_bytes": 10318,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/CHANGELOG.md",
+      "sha256": "116147f0f7f9449f45e7b8369437723140c02c609a6b579cfd4ae58b747e2c7e",
+      "size_bytes": 340,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/README.md",
+      "sha256": "144cab3e1cf0bfda52ae8941843be17c652b1ccb90f2f4e31ce80e6622e1cba0",
+      "size_bytes": 1445,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/SKILL.md",
+      "sha256": "e018ea6209966af931b226e131f967af95a0e81cd9a0ab89494b3bfa101e8fb3",
+      "size_bytes": 11901,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/docs/ownership-and-overlap.md",
+      "sha256": "b57959aac7340a3bdd9697ad707de3c51e9f0ec778a3d34a33c9f88b64dd009a",
+      "size_bytes": 550,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/docs/skill-proposal.md",
+      "sha256": "4453b7f78448df9d79f7bbb60165d46e1962c0d5fc04ffdbfd5150e194817762",
+      "size_bytes": 698,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/evaluations/evaluation-plan.md",
+      "sha256": "c1bde6788a19ef1304da51e015dedc5d6880c4a8a212bc60b4d671c5212ba468",
+      "size_bytes": 2971,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/profiles/architecture-event-driven.profile.json",
+      "sha256": "a32ecf50ca60663a5e8df32a23be0ccd744b7fe93e03186dc0baaeaa765d2adc",
+      "size_bytes": 1151,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/profiles/architecture-service-based.profile.json",
+      "sha256": "b3eb63ff734ad0809aef36c87edc81b306966445d13868fc787de9c2ca34a6c1",
+      "size_bytes": 1152,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/profiles/assurance-sensitive-data.profile.json",
+      "sha256": "6f379deea078d6d0e1d496619d3bf03277456b724a7de8107fc6270fc75b7405",
+      "size_bytes": 1152,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/profiles/environment-production-readonly.profile.json",
+      "sha256": "29bbfc6872c9f1bb3bd8e6daacc990661e080004d3e19c4e96467caad8cba1f7",
+      "size_bytes": 1150,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/profiles/environment-staging.profile.json",
+      "sha256": "76c53ad95bdbf3477bdad2b514adfbb46899c9930ea198b157d2ddb6ad793394",
+      "size_bytes": 1138,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/profiles/product-workload-api-service.profile.json",
+      "sha256": "6b47123c3cfc262c787d8afc45667f9a0df74e264b8b7c5415248ce1bc6aac38",
+      "size_bytes": 1152,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/profiles/technology-opentelemetry.profile.json",
+      "sha256": "294d58dbf6070cc932748189e146ecd69d4484fda606b4719274d7d211624fb3",
+      "size_bytes": 1142,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/profiles/technology-prometheus.profile.json",
+      "sha256": "e039b918b88f2af58b5ecdc29c78a9400404a9daefb7e428c332a24c04247db8",
+      "size_bytes": 1139,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/references/change-and-recovery-policy.md",
+      "sha256": "a55aa5997d72786e14eccf49bb8c1ea1763cd0aa06e65a9ddbde194e7a297da7",
+      "size_bytes": 662,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/references/context-profiles.md",
+      "sha256": "59cb5c1ba5536b9161704bf42fbb4345b1872e3814830d0da61363b52f6f9066",
+      "size_bytes": 4823,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/references/execution-workflow.md",
+      "sha256": "300c433e4fd4b9befef6911fe4badc3e98fc54cd0390a435d8a16669dd305772",
+      "size_bytes": 2063,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/references/operational-signals.md",
+      "sha256": "839d420d2c94d836f32e92d6f3ffc22013893ad01c0bfa26582eb731ea4889a6",
+      "size_bytes": 284,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/references/ownership-boundaries.md",
+      "sha256": "a4d5c841093f7d9a46f1a1af7a00392c2f28471b17061cd459e024b46a2ac49b",
+      "size_bytes": 2351,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/references/reference-loading-lifecycle.md",
+      "sha256": "3c4d8d211d8c0474070519c1fc97f0df66717326646b4a011f66bf53afcc42dc",
+      "size_bytes": 1008,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/references/rules-catalog.md",
+      "sha256": "5e5cc8163af8ba443bf8c3166a94b34453368fce5ea81622761eddfcf0d0e2b2",
+      "size_bytes": 14417,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/references/source-register.md",
+      "sha256": "9220305fbb165d84cae3358ac1c9b6f60bb0793544fa1b1d0e4dc46353034ee2",
+      "size_bytes": 2521,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/security/threat-and-permission-model.md",
+      "sha256": "929ce4c3ee082788122f149ef9fe1b49cf60d333e846e03871b0517e45c90b4a",
+      "size_bytes": 2433,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/security/threat-appendix.md",
+      "sha256": "a509a8784cddfc8110c8cec012c425189928d2ab8c714f54ed088ca6f3c1ad8a",
+      "size_bytes": 978,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/templates/output-template.md",
+      "sha256": "b1d2308eb96db8b18497b57aff7624c0dd52f2e5f1946c6481548a7d0255fc06",
+      "size_bytes": 2012,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/tests/acceptance-tests.md",
+      "sha256": "f0c83dbc74103a8c2942814edfa442c2ca0f2a472f6e56650d54bff9c66b63d1",
+      "size_bytes": 3426,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/observability-operations-engineering/tests/security-acceptance-tests.md",
+      "sha256": "a881f9d670df31ee50f137214f085c79ff69dc5caf361afb92f1776003af1e37",
+      "size_bytes": 1115,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-24T16:34:44.177183+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

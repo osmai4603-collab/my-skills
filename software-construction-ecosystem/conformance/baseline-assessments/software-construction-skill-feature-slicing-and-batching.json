@@ -1,0 +1,1758 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-skill-feature-slicing-and-batching-001",
+  "skill_id": "software-construction.skill.feature-slicing-and-batching",
+  "skill_name": "feature-slicing-and-batching",
+  "skill_version": "1.1.0",
+  "inventory_class": "ROLE_ATOMIC",
+  "primary_archetype": "Design / Specification",
+  "standard_archetype_candidate": "Design / Specification",
+  "archetype_alignment": "MATCH",
+  "identity_source": "roles/*/skills/_index.yaml",
+  "index_path": "roles/product-manager/skills/_index.yaml",
+  "identity_consistency": "MATCH",
+  "skill_file": "roles/product-manager/skills/feature-slicing-and-batching/SKILL.md",
+  "skill_sha256": "0039a69ce019bc804f45fd37812db5efcbc8d19e5baa75b1d9c7aa7a4156feea",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/README.md",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/schemas/product-brief-change-proposal.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/ROLE.yaml",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/schemas/product-brief-change-proposal.schema.json",
+        "roles/product-manager/docs/architecture-decisions.md",
+        "roles/product-manager/docs/architecture.md",
+        "roles/product-manager/docs/ownership-and-integration.md",
+        "roles/product-manager/policies/ownership-boundaries.md",
+        "roles/product-manager/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/ROLE.yaml",
+        "roles/product-manager/docs/ownership-and-integration.md",
+        "roles/product-manager/policies/ownership-boundaries.md",
+        "roles/product-manager/skills/_index.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/skills/_index.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/negative-cases.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/product-manager/ROLE.yaml",
+        "roles/product-manager/contracts/consumes.yaml",
+        "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+        "roles/product-manager/contracts/examples/product-batch-plan.example.json",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/examples/product-brief-control-record.example.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/product-manager/contracts/consumes.yaml",
+        "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+        "roles/product-manager/contracts/examples/product-batch-plan.example.json",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/examples/product-brief-control-record.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+        "roles/product-manager/contracts/examples/release-decision-evidence-package.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/contracts/schemas/product-feedback-evidence.schema.json",
+        "roles/product-manager/contracts/schemas/release-decision-evidence-package.schema.json",
+        "roles/product-manager/skills/_index.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/skills/_index.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/release-decision-evidence-package.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/contracts/schemas/release-decision-evidence-package.schema.json",
+        "roles/product-manager/methods/sop-blocker-escalation.md",
+        "roles/product-manager/methods/sop-brownfield.md",
+        "roles/product-manager/methods/sop-feature-evolution.md",
+        "roles/product-manager/methods/sop-greenfield.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/ROLE.yaml",
+        "roles/product-manager/contracts/handoffs.md",
+        "roles/product-manager/docs/architecture-decisions.md",
+        "roles/product-manager/docs/architecture.md",
+        "roles/product-manager/docs/ownership-and-integration.md",
+        "roles/product-manager/policies/ownership-boundaries.md",
+        "roles/product-manager/skills/_index.yaml",
+        "roles/product-manager/tests/handoff-contract-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/profiles/supported-profiles.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/policies/rules-catalog.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/feature-slicing-and-batching/references/reference-loading.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/references/small-batch-design-guide.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/rules-catalog.yaml",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/references/feedback-evidence-guide.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/references/reference-loading.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/policies/rules-catalog.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/feature-slicing-and-batching/rules-catalog.yaml",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/rules-catalog.yaml",
+        "roles/product-manager/skills/product-vision-and-prd/rules-catalog.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/policies/rules-catalog.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/feature-slicing-and-batching/rules-catalog.yaml",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/rules-catalog.yaml",
+        "roles/product-manager/skills/product-vision-and-prd/rules-catalog.yaml",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+        "roles/product-manager/contracts/examples/release-decision-evidence-package.example.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/contracts/schemas/product-feedback-evidence.schema.json",
+        "roles/product-manager/contracts/schemas/release-decision-evidence-package.schema.json",
+        "roles/product-manager/policies/rules-catalog.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/feature-slicing-and-batching/rules-catalog.yaml",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/references/feedback-evidence-guide.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/rules-catalog.yaml",
+        "roles/product-manager/skills/product-vision-and-prd/rules-catalog.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/references/reference-loading.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/references/small-batch-design-guide.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/references/feedback-evidence-guide.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/references/reference-loading.md",
+        "roles/product-manager/skills/product-vision-and-prd/references/product-brief-contract-guide.md",
+        "roles/product-manager/skills/product-vision-and-prd/references/reference-loading.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/skills/_index.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/methods/sop-blocker-escalation.md",
+        "roles/product-manager/methods/sop-brownfield.md",
+        "roles/product-manager/methods/sop-feature-evolution.md",
+        "roles/product-manager/methods/sop-greenfield.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/methods/sop-blocker-escalation.md",
+        "roles/product-manager/methods/sop-brownfield.md",
+        "roles/product-manager/methods/sop-feature-evolution.md",
+        "roles/product-manager/methods/sop-greenfield.md",
+        "roles/product-manager/skills/_index.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/policies/permissions-and-tools.md",
+        "roles/product-manager/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+        "roles/product-manager/contracts/examples/release-decision-evidence-package.example.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/contracts/schemas/product-feedback-evidence.schema.json",
+        "roles/product-manager/contracts/schemas/release-decision-evidence-package.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/negative-cases.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/tests/acceptance-cases.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/tests/evaluation-plan.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/tests/negative-cases.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/product-manager/contracts/consumes.yaml",
+        "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+        "roles/product-manager/contracts/examples/product-batch-plan.example.json",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/examples/product-brief-control-record.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+        "roles/product-manager/contracts/examples/product-outcome-review-record.example.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/docs/architecture-decisions.md",
+        "roles/product-manager/docs/architecture.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/README.md",
+        "roles/product-manager/skills/_index.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/negative-cases.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/product-manager/contracts/consumes.yaml",
+        "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+        "roles/product-manager/contracts/examples/product-batch-plan.example.json",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/examples/product-brief-control-record.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+        "roles/product-manager/contracts/examples/product-outcome-review-record.example.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/product-manager/contracts/consumes.yaml",
+        "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+        "roles/product-manager/contracts/examples/product-batch-plan.example.json",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/examples/product-brief-control-record.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+        "roles/product-manager/contracts/examples/product-outcome-review-record.example.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/contracts/consumes.yaml",
+        "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+        "roles/product-manager/contracts/examples/product-batch-plan.example.json",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/examples/product-brief-control-record.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/release-decision-evidence-package.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/contracts/schemas/release-decision-evidence-package.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+        "roles/product-manager/contracts/examples/product-outcome-review-record.example.json",
+        "roles/product-manager/contracts/examples/release-decision-evidence-package.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/contracts/schemas/product-feedback-evidence.schema.json",
+        "roles/product-manager/contracts/schemas/product-outcome-review-record.schema.json",
+        "roles/product-manager/contracts/schemas/release-decision-evidence-package.schema.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/README.md",
+        "roles/product-manager/docs/architecture-decisions.md",
+        "roles/product-manager/docs/architecture.md",
+        "roles/product-manager/docs/ownership-and-integration.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/CHANGELOG.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/CHANGELOG.md",
+        "roles/product-manager/skills/product-vision-and-prd/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/schemas/product-brief-change-proposal.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/CHANGELOG.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/CHANGELOG.md",
+        "roles/product-manager/skills/product-vision-and-prd/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/negative-cases.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+        "roles/product-manager/contracts/examples/release-decision-evidence-package.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/contracts/schemas/product-feedback-evidence.schema.json",
+        "roles/product-manager/contracts/schemas/release-decision-evidence-package.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/ROLE.yaml",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/product-outcome-review-record.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/contracts/schemas/product-outcome-review-record.schema.json",
+        "roles/product-manager/docs/ownership-and-integration.md",
+        "roles/product-manager/policies/ownership-boundaries.md",
+        "roles/product-manager/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/CHANGELOG.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/SKILL.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/references/reference-loading.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/references/small-batch-design-guide.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/rules-catalog.yaml",
+        "roles/product-manager/skills/feature-slicing-and-batching/templates/batch-plan.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/tests/acceptance-cases.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/tests/evaluation-plan.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/tests/negative-cases.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/tests/evaluation-plan.md",
+        "roles/product-manager/skills/product-vision-and-prd/tests/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "roles/product-manager/ROLE.yaml",
+        "roles/product-manager/docs/ownership-and-integration.md",
+        "roles/product-manager/policies/ownership-boundaries.md",
+        "roles/product-manager/skills/_index.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/SKILL.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/SKILL.md",
+        "roles/product-manager/skills/product-vision-and-prd/SKILL.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "roles/product-manager/ROLE.yaml",
+        "roles/product-manager/contracts/consumes.yaml",
+        "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+        "roles/product-manager/contracts/examples/product-batch-plan.example.json",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/examples/product-brief-control-record.example.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/schemas/product-brief-change-proposal.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/CHANGELOG.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/CHANGELOG.md",
+        "roles/product-manager/skills/product-vision-and-prd/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/schemas/product-brief-change-proposal.schema.json",
+        "roles/product-manager/policies/permissions-and-tools.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/feature-slicing-and-batching/CHANGELOG.md",
+        "roles/product-manager/skills/feedback-and-backlog-evolution/CHANGELOG.md",
+        "roles/product-manager/skills/product-vision-and-prd/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+        "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+        "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+        "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "roles/product-manager/CHANGELOG.md",
+        "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+        "roles/product-manager/contracts/examples/evidence-reference.example.json",
+        "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+        "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+        "roles/product-manager/contracts/schemas/backlog-evolution-record.schema.json",
+        "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+        "roles/product-manager/contracts/schemas/product-backlog-item.schema.json",
+        "roles/product-manager/contracts/schemas/product-brief-change-proposal.schema.json",
+        "roles/product-manager/policies/rules-catalog.md",
+        "roles/product-manager/policies/threat-appendix.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "dcf50e3ea45168bca15e96a7685647e327e797109773633b3b770b2a4a76b1e8",
+      "size_bytes": 11245,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "d61635d0f4ce55db3bb2a8cee932b2b2fd263710333ed99b05c2ddc758460790",
+      "size_bytes": 10318,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/CHANGELOG.md",
+      "sha256": "9af41640c890e7bcbe7fa731f8cd6fe651e343fd2898936226ea705d719a57c2",
+      "size_bytes": 1659,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/README.md",
+      "sha256": "a25f667b875337b80a47defa13c4422502c2c3e3a1819b8ed234c2cf7fdd6930",
+      "size_bytes": 4247,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/ROLE.yaml",
+      "sha256": "b0b2a9aef9b34fbb2d7988f962fc629e85c8decc210089ef6cf0cbf0b240af9f",
+      "size_bytes": 1528,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/consumes.yaml",
+      "sha256": "5b30d4e0d21471706b887dd59184c2fe0489d48a2e9a1f527081e6e7e7a642f4",
+      "size_bytes": 10412,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/backlog-evolution-record.example.json",
+      "sha256": "f59e6b2f27f69376605b75099e0fae9b160fff66795d7b9ea9a4818d394064b2",
+      "size_bytes": 956,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/business-acceptance-decision.example.json",
+      "sha256": "bf3b26eeb20ba3ca11fb99dec7da91f0b391f93a6b217b55e725456feaf0cabe",
+      "size_bytes": 559,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/business-acceptance-record.example.json",
+      "sha256": "90932454ff35845f939c689ca919dc18b6aae9e12ad9fd809de64d7cd9d3b8b6",
+      "size_bytes": 1099,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/evidence-reference.example.json",
+      "sha256": "38e900e715a6d895a1888899237de48db04470531adc731337ba6a644ee22b13",
+      "size_bytes": 567,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/product-backlog-item.example.json",
+      "sha256": "3bdd8e0bdd55225c167a6da287cd6f87710fbb3686480a8edcec552437b60a24",
+      "size_bytes": 535,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/product-batch-plan.example.json",
+      "sha256": "716945111159581f4506111abe7656c7e14af0b3ea82585bc85a82cc59b934db",
+      "size_bytes": 3775,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/product-brief-change-proposal.example.json",
+      "sha256": "1bf1deb7df9cda1827a6ed2a12c41488a6b1e9bf21349f124498028e57219838",
+      "size_bytes": 832,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/product-brief-control-record.example.json",
+      "sha256": "70ffba2739de556ad5eadf372675d2ef2ef92103b49c9ab73f33383d3c4726da",
+      "size_bytes": 1161,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/product-feedback-evidence.example.json",
+      "sha256": "d56ca6a861fb518fce81643d61c55270ef8146f92d6e05d50c978dcd7f98e168",
+      "size_bytes": 951,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/product-outcome-review-record.example.json",
+      "sha256": "5014c6356572eac985f7820562de67b404e045f4f816a2bea136fbefcb244245",
+      "size_bytes": 812,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/examples/release-decision-evidence-package.example.json",
+      "sha256": "a1a16037447e5f431e56f1f7aebe0ca4895120acde11eb121e9e87830f6dadb1",
+      "size_bytes": 690,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/handoffs.md",
+      "sha256": "260c806facad8fa33cd101f70d85bf0b4085475240ab90df0de3fc8a2306c652",
+      "size_bytes": 2993,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/produces.yaml",
+      "sha256": "67887fef9c2fe1a3e66243b202a2dbce4031461cfc471c75a9bc964a6c96b1a9",
+      "size_bytes": 5036,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/backlog-evolution-record.schema.json",
+      "sha256": "28f9d5e4ba29f0b1a143cf7b68649ee8c5c00bb484b917d52dd604368b42c8d1",
+      "size_bytes": 4742,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/business-acceptance-decision.schema.json",
+      "sha256": "442234980c5eae2a69604013ba9b76033823959072874d1736aed6446d844b11",
+      "size_bytes": 2795,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/business-acceptance-record.schema.json",
+      "sha256": "15eaf115a816614e266fad0ddf454f0c7c645be9a28517c7835a84a1f26c8673",
+      "size_bytes": 8714,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/evidence-reference.schema.json",
+      "sha256": "cd4ddc03ee4c7aed1506128a89ab75d4770d2154224b0299e7749a1fe207d4b9",
+      "size_bytes": 2520,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/product-backlog-item.schema.json",
+      "sha256": "81443ea2265ace86073a29d4754bd5eafcb7ac5a1ec0d315b724e3c8da38df9e",
+      "size_bytes": 4676,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/product-batch-plan.schema.json",
+      "sha256": "0f82ec2455ca65ceb8b9476bdfb9d4847d979deee26016aeb59b565adfb78f22",
+      "size_bytes": 12480,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/product-brief-change-proposal.schema.json",
+      "sha256": "d9f036ee041ac95e402714c24dde2462c5a9fd56389c394c27881d32f0e4fff9",
+      "size_bytes": 3843,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/product-brief-control-record.schema.json",
+      "sha256": "d405b7b622d8145d24779406389f94b3c562d5b2f12af72f1294b88fe44d7db0",
+      "size_bytes": 5734,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/product-feedback-evidence.schema.json",
+      "sha256": "14398cacdb80ee9c3abd6f5c30b029d4119cedf055bf3fa76ea8998b9744eb51",
+      "size_bytes": 5665,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/product-outcome-review-record.schema.json",
+      "sha256": "b927310391c57057c3012e54be73f0985871091d5dab286cf8b2f131e7f17481",
+      "size_bytes": 3390,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/contracts/schemas/release-decision-evidence-package.schema.json",
+      "sha256": "4471864ba80a70c91936696c1784a0a8410db0f3662beb7562af06a25543c8a6",
+      "size_bytes": 3056,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/docs/architecture-decisions.md",
+      "sha256": "d982a3e30cd144036ffd093dfa5b30e7c13f48b0146ba56901f97a982a4a643c",
+      "size_bytes": 2652,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/docs/architecture.md",
+      "sha256": "648f18a4aa45c8432c63042d9637e2ee91dd58fbf398482ae42cc376e7572f1f",
+      "size_bytes": 2561,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/docs/ownership-and-integration.md",
+      "sha256": "274f81e124c60cd85e3525e2682c7b1d3d54988b09c5a6f216d2d4a590cf134a",
+      "size_bytes": 1639,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/methods/sop-blocker-escalation.md",
+      "sha256": "e6593b4874da8b03f2305333794d61ac18abd4e919638508f5bd9537bdfee262",
+      "size_bytes": 1748,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/methods/sop-brownfield.md",
+      "sha256": "d7d86e72d1b6ba509adda496f1f854206397234d13e8582af5067cc256a307eb",
+      "size_bytes": 2166,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/methods/sop-feature-evolution.md",
+      "sha256": "dd8bb1c4756ef3c7a7e5f7d4282076d6521ff1f665fd6438e5ca376ee6334574",
+      "size_bytes": 2123,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/methods/sop-greenfield.md",
+      "sha256": "daa68c75841803af01e1b48b6bd97cd1778cbc0110e5194356d5109b1511ef7f",
+      "size_bytes": 2191,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/policies/ownership-boundaries.md",
+      "sha256": "fc6c76cba743f366d37e85d03e3cb42b619dfea37ec8dc42e1be80c98acb584d",
+      "size_bytes": 2989,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/policies/permissions-and-tools.md",
+      "sha256": "f4a4c697fccb23a89ce258d46e5711b9fc9b87f109a94ad8c6f6951695dabff9",
+      "size_bytes": 1259,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/policies/rules-catalog.md",
+      "sha256": "dfeb9dfc669cf22bb37646a40aaba54eed2fcaba6ac81bf5912acba94c1bba4e",
+      "size_bytes": 2841,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/policies/threat-appendix.md",
+      "sha256": "6639f5c74d30326e6cb94f7b730f7ca8dddf0b3e05350a9dbad3ce448b8fe18e",
+      "size_bytes": 1674,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/profiles/supported-profiles.yaml",
+      "sha256": "451077a2d5230e398ed56479c96062e8b96c657fcfe0146ed95380e49c8d1801",
+      "size_bytes": 5250,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/_index.yaml",
+      "sha256": "69d284b636fb2b9ac083fe4e96ac89fbb9b2f2e2ec42d4599cf9d8bc9abca5b3",
+      "size_bytes": 2473,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/CHANGELOG.md",
+      "sha256": "adb51fe0e87e9bf3cee6abbe63b037d71978951dc6998046ee16575f97ef8069",
+      "size_bytes": 505,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/SKILL.md",
+      "sha256": "80d85de997cde253da6134922a61de4c143f087105d324749932b6bf0b6d8d9d",
+      "size_bytes": 15252,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/references/business-acceptance-guide.md",
+      "sha256": "d8535f2b9163cbf383fd19897ad4b6925daf77ce9e263ea4dd79e50fe033b8d6",
+      "size_bytes": 1356,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/references/reference-loading.md",
+      "sha256": "dc6085060678d074a22c33ba5aa9af9a98869fe3728b778e99c888153ee4ee2f",
+      "size_bytes": 1117,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/rules-catalog.yaml",
+      "sha256": "b18429e5e50cc5b7037875eed78bd52f4c606fbb1b835c762bd793addc89551c",
+      "size_bytes": 2173,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/templates/business-acceptance-record.md",
+      "sha256": "4b377654863ad7d6fc79a9ef1c2c04b005c2c00af9da13623f8853479c9d8e75",
+      "size_bytes": 1088,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/acceptance-cases.md",
+      "sha256": "4d722fd85be559f0a25050f6ccab6bc0d4489d6e6a156b9a8026ef7e954b744d",
+      "size_bytes": 1154,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/evaluation-plan.md",
+      "sha256": "0c8f9b243ad771f1d1cd41a63eab1eb8f532ac655c5e404cfe7ff1b1f7250c77",
+      "size_bytes": 1299,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/business-acceptance-and-release-signoff/tests/negative-cases.md",
+      "sha256": "a4ca83e00c6b12b62ec564d8871280ca7441b09548e1e2d79bbe2327bdba8540",
+      "size_bytes": 696,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/CHANGELOG.md",
+      "sha256": "c10b8fad312527980563622877547328f02904e54ee75d929c439b2bcb27b579",
+      "size_bytes": 494,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/SKILL.md",
+      "sha256": "0039a69ce019bc804f45fd37812db5efcbc8d19e5baa75b1d9c7aa7a4156feea",
+      "size_bytes": 15776,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/references/reference-loading.md",
+      "sha256": "7891262632b3ea9edcb7b24824a8ad23b396d930b4fdee303c53451ae167ec83",
+      "size_bytes": 1106,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/references/small-batch-design-guide.md",
+      "sha256": "b4875416e4c8ff1715116b4f7caa2c6151d921743b31743ab0f0be9a83374014",
+      "size_bytes": 1641,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/rules-catalog.yaml",
+      "sha256": "5e86e5f1bdbc97702374cf8964d89e2228d82af91cc135c16ad82f06fdb85b2c",
+      "size_bytes": 2129,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/templates/batch-plan.md",
+      "sha256": "db98f3cc54cc3c86373cde2947b82d5156474b1698bfc7489d1ef8b44a8533aa",
+      "size_bytes": 957,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/tests/acceptance-cases.md",
+      "sha256": "810ba07a5a02f1c6e9a2f95f06702401107d68f2cc27274239ca920f5246ee03",
+      "size_bytes": 1077,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/tests/evaluation-plan.md",
+      "sha256": "7686a67d1501836f05a14b664a81dfe38fda6edd45342dffc03ac131db7dea7b",
+      "size_bytes": 1288,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feature-slicing-and-batching/tests/negative-cases.md",
+      "sha256": "43770bda4a115caabb8de171236f08934bc0a56477a5d235eccbea0d1736a2ec",
+      "size_bytes": 685,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/CHANGELOG.md",
+      "sha256": "a2327bf833c0b0782930f5c665ed3970ba429ebdd9e1fd96106a65a7f5569297",
+      "size_bytes": 496,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/SKILL.md",
+      "sha256": "c104c8f581c3710a455a22a47fea81347c8eec32af3a27d16e2e8f9494520c81",
+      "size_bytes": 14365,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/references/feedback-evidence-guide.md",
+      "sha256": "d510f52001fddb34cde872d49f77f0034b27f27dc90e78d2552e66284863c405",
+      "size_bytes": 1376,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/references/reference-loading.md",
+      "sha256": "e738b812dfb83d2477c30b628be388b3c7b330dfb423f055b0493b236235df1a",
+      "size_bytes": 1108,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/rules-catalog.yaml",
+      "sha256": "c22a1bdcb2b9ee6195cee3fcc1fbbeb862e47bfa2928a12bcca2310ae19f46f9",
+      "size_bytes": 2157,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/templates/feedback-triage.md",
+      "sha256": "2a85c7c933ce63af51e79e32163e67b2619c6b4bd7d7643a4e6d0c4716477162",
+      "size_bytes": 1092,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/tests/acceptance-cases.md",
+      "sha256": "05597bdfdb7aea7ea98827cdb76295118dd36718df5883aacc93023c0203dc4c",
+      "size_bytes": 1091,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/tests/evaluation-plan.md",
+      "sha256": "b1d1e0c5444954c8785051d450b2ada416b63dcaaa238b0018c899b91ed2159c",
+      "size_bytes": 1290,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/feedback-and-backlog-evolution/tests/negative-cases.md",
+      "sha256": "a33b55debec6354ef73bb50f2f01144cd50f1aa3abf2445b08a6b21e97c4b5ad",
+      "size_bytes": 687,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/CHANGELOG.md",
+      "sha256": "a314a5dccaff8b6607844902e0bd302ebcea7f1a55781a604f2129cb200517c2",
+      "size_bytes": 488,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/SKILL.md",
+      "sha256": "9a54d15c4d1db0307884b1567a50e5ac4a49b6dcb7f4470fb454df5f58ea5e14",
+      "size_bytes": 16687,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/references/product-brief-contract-guide.md",
+      "sha256": "9bcda9c524560cfdcfd1b0220489e101900350572f540c8556630e60c957d222",
+      "size_bytes": 1844,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/references/reference-loading.md",
+      "sha256": "c730931a3bc95e40a45cadd4bd7c966ead17052c67305b1c1c42b660b9f54e02",
+      "size_bytes": 1100,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/rules-catalog.yaml",
+      "sha256": "c4c83c9b2881c47a004ec7b37b21f72ac65e661b4c5ac101817cdc1d0d5b58c7",
+      "size_bytes": 2139,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/templates/vision-hypothesis-workpad.md",
+      "sha256": "2a3367586028fa59ae4ee889af77a1f4a83e8fc3cd671f390d5d2819c07d3c3c",
+      "size_bytes": 1365,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/tests/acceptance-cases.md",
+      "sha256": "d8cab7d6ca22909a47bc395a0752c7c6a13908ca209bffa9c0d09e4dfe88ff5c",
+      "size_bytes": 1035,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/tests/evaluation-plan.md",
+      "sha256": "296708f263bd8d94e17b44a69019a41cc4099dbbd9695ed56e3558442f6abfa8",
+      "size_bytes": 1282,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/skills/product-vision-and-prd/tests/negative-cases.md",
+      "sha256": "f209290641b7af9853fe726d00c3179320e7f0aef454745250453dfc8301bb3d",
+      "size_bytes": 679,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/tests/acceptance-tests.md",
+      "sha256": "a4c9134f74d18ed00754f6adfae5d8e460de549b4543e3873ce657796172066e",
+      "size_bytes": 2094,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/tests/evaluation-rubric.md",
+      "sha256": "8a66cad46f4deee6210a6848c2a2515bc9bfbb9aba97c27c98005a623233b7fe",
+      "size_bytes": 1312,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "roles/product-manager/tests/handoff-contract-tests.md",
+      "sha256": "426d902a200e41a92a170d3e1d9d5c0809f0057d05e4ed8cf0c0c31d152b7424",
+      "size_bytes": 1612,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-24T16:34:44.711899+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

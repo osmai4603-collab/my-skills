@@ -6,7 +6,7 @@
 - **الأنماط الثانوية:** `None`
 - **الحالة:** `Draft — Not Approved`
 - **حالة الجاهزية/التقييم:** `NOT ASSESSED`
-- **هدف التوافق المعياري:** `SKL-STD-001 v1.2.0`
+- **هدف التوافق المعياري:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`)
 
 يوسّع هذا الإصدار عمليات الاستنباط (Elicitation)، وتحليل المتطلبات، وتغطية جودة المتطلبات غير الوظيفية (NFR)، ودعم قرارات الأولويات، ودورة حياة الـ Baseline/Change، وملفات Context Profiles، وحوكمة الأدلة، والعقود، والتقييم. ويضيف `Requirement@2.0.0` و`RequirementsBaseline@1.0.0` مع الحفاظ على `Requirement@1.0.0` التاريخي دون تغيير.
 

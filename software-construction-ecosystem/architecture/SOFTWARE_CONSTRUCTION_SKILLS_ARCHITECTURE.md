@@ -99,7 +99,7 @@ Builds telemetry instrumentation, SLI/SLO definitions, dashboards, alerts, runbo
 | Reconciliation and verification assets | Quality Engineering with domain/data owners | Propose checks and trace evidence; independent owners review results |
 | Independent QG verdict | Relevant quality-gate owner | No verdict ownership |
 
-The candidate must remain outside the Runtime registry until its package, contracts, handoffs, scenario tests and independent evaluation are complete. This section does not authorize operational use.
+The candidate remains unregistered until its package, contracts, handoffs, scenario tests and independent evaluation are complete. This section does not authorize operational use.
 
 ## 5. Dependency graph
 
@@ -202,7 +202,7 @@ A profile name is not evidence of support. Every skill must document profile com
 
 ## 9. Orchestration layer
 
-`software-construction.software-construction-orchestrator` is a separate `Orchestration / Workflow` layer. It owns workflow plans/runs, dependency graphs, WorkPackage decomposition, scheduling metadata, handoff registers and completion reports only. It does not own specialist artifacts, perform specialist implementation, approve decisions, or issue QG verdicts. Its skill specification is in `skills/software-construction-orchestrator/`; workspace guidance is in `.agent/rules/multi-step-delivery.md` and `.agent/workflows/multi-step-delivery.md`. The guidance uses native Antigravity capabilities where available and is not an executable scheduler or guarantee of isolation.
+`software-construction.software-construction-orchestrator` is a separate `Orchestration / Workflow` layer. It owns workflow plans/runs, dependency graphs, WorkPackage decomposition, scheduling metadata, handoff registers and completion reports only. It does not own specialist artifacts, perform specialist implementation, approve decisions, or issue QG verdicts. Its skill specification is in `skills/software-construction-orchestrator/`. In v2.4.0 it uses the Editor-Native model: the host editor agent reads and applies skill instructions, while coordination state is persisted in workspace records. No standalone Runtime or HTTP adapter dispatch is part of the ecosystem.
 
 ## 10. Quality and audit boundary
 
@@ -210,4 +210,9 @@ Construction skills produce artifacts, Change Sets, ValidationResults and eviden
 
 ## 11. Release and governance status
 
-Ecosystem version `2.4.0` remains a draft and is not approved for production. The inventory is 13 baseline specialist packages, one separate Orchestrator skill, and one unregistered Transformation & Migration candidate skeleton. The Go Runtime has been removed; archived test and adapter evidence records historical implementation results only and does not describe a currently supplied service. All baseline skills remain `draft` / `not_assessed` and disabled; no skill capability or Profile support is approved by this architecture document. The 126 Gold cases are frozen but blocked pending a trusted adapter/model gateway; all 110 Profiles require owner review. Real-project behavior evaluations, trusted adapters, independent review and production controls remain open. `SKL-STD-001 v1.2.0` (`standards/SKL-STD-001-v1.2.0.md`) is the single guiding reference for building, modifying, and developing skills.
+Ecosystem version `2.4.0` remains a functional-upgrade draft and is not independently approved. The inventory is 13 baseline specialist packages, one separate Orchestrator skill, and one unregistered Transformation & Migration candidate skeleton. The former Go Runtime is removed from the v2.4.0 package; it is not replaced by another execution service. All baseline skills retain their declared lifecycle/evaluation states; no skill capability or Profile support is approved by this architecture document. The 126 Gold cases and prior Adapter-based records are historical qualification assets. Editor-native skill execution and real-project behavior evaluations remain unassessed until run in supported host editors with captured evidence and independent review. All 110 Profiles require owner review. `SKL-STD-001 v1.2.0` is a Published Engineering Reference only, as defined by `governance/STANDARD-REFERENCE-POLICY.md`; it is not an approval gate.
+
+
+## v2.4.0 functional model
+
+Project intake produces `ProjectDiscoveryRecord@1.0.0`; Solution Architecture derives `SolutionCapabilityMap@1.0.0`; Quality Engineering maintains `FunctionalTraceabilityMatrix@1.0.0`; the Orchestrator records progress in `EditorWorkflowLedger@1.0.0`. The project nature determines the solution, not a preselected technology stack.

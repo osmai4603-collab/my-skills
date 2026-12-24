@@ -1,4 +1,10 @@
-# Changelog — Product Manager Role Package
+# Changelog
+
+## 1.2.0 — 2026-12-24
+
+- Editor-native functional capability enhancements and project intelligence upgrades.
+- Clarified functional discovery, skill selection, implementation evidence, and end-to-end verification responsibilities.
+
 
 ## 1.1.0 — 2026-12-23
 

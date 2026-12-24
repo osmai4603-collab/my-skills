@@ -251,6 +251,7 @@ def test_all_numbered_standard_clauses_are_mapped_to_controls():
 def test_control_catalog_is_bound_to_exact_standard_file_hash():
     assert CAT["standard_id"] == "SKL-STD-001"
     assert CAT["standard_version"] == "1.2.0"
+    assert CAT["standard_status"] == "Published — Engineering Reference"
     assert CAT["standard_sha256"] == hashlib.sha256((ROOT / CAT["standard_source"]).read_bytes()).hexdigest()
 
 

@@ -9,12 +9,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _skill_files() -> list[Path]:
-    return sorted((ROOT / "roles").glob("*/skills/*/SKILL.md"))
+    return sorted(list((ROOT / "skills").glob("*/SKILL.md")) + list((ROOT / "roles").glob("*/skills/*/SKILL.md")))
 
 
 def test_all_skill_definition_files_have_arabic_content() -> None:
     files = _skill_files()
-    assert len(files) == 65
+    assert len(files) == 80
     for path in files:
         content = path.read_text(encoding="utf-8")
         assert re.search(r"[\u0600-\u06ff]", content), f"missing Arabic text: {path}"

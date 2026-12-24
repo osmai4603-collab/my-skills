@@ -15,3 +15,8 @@ Composes approved components across system boundaries using adapters, resilient 
 
 ## Operating sequence
 Resolve input versions and profiles → verify authority and baseline → execute only bounded skill/scope → run targeted checks → record evidence/limitations → hand off to named owner. Blocked/rejected work is not complete.
+
+
+## نموذج التنفيذ في v2.4.0
+
+تعمل مهارات هذا الدور داخل محرر الأكواد عبر الوكيل المضيف وفق `standards/EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md`. لا تتطلب المنظومة Runtime مستقلاً. يجب أن تحفظ المخرجات والأدلة في مساحة العمل، وأن تفصل حالة التنفيذ عن التحقق، وأن تكشف الفجوات بدلاً من ادعاء تغطية غير مثبتة.

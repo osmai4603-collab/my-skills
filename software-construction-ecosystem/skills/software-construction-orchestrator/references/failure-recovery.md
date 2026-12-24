@@ -1,32 +1,37 @@
-# Failure, Retry & Recovery Policy
+# سياسة الفشل والتعافي داخل المحرر
 
-## Failure classes
+## فئات الفشل
 
-- `input_missing`: required artifact/decision/approval absent.
-- `contract_invalid`: schema or required contract field invalid.
-- `version_conflict`: incompatible or stale artifact/contract version.
-- `handoff_rejected`: receiving skill rejects scope/input/ownership.
-- `handoff_blocked`: receiver cannot proceed.
-- `dependency_cycle`: graph cannot be safely ordered.
-- `permission_denied`: requested action exceeds authority.
-- `baseline_drift`: workspace changed since baseline.
-- `execution_failed`: specialist reports failure.
-- `partial_execution`: some steps/artifacts changed before failure.
-- `tool_unavailable`: required tool/skill unavailable.
-- `uncertain_outcome`: external or non-idempotent action may have occurred but result is unknown.
+- `input_missing`: مدخل أو قرار أو موافقة مطلوبة غير موجودة.
+- `contract_invalid`: المخطط أو الحقول أو دلالة العقد غير صالحة.
+- `version_conflict`: إصدار غير متوافق أو مدخل قديم.
+- `handoff_rejected` / `handoff_blocked`: رفض أو تعذر التسليم.
+- `dependency_cycle`: لا يمكن ترتيب الاعتماديات بأمان.
+- `permission_denied`: الإجراء يتجاوز الصلاحيات.
+- `baseline_drift`: تغيرت مساحة العمل بعد خط الأساس.
+- `implementation_failed`: فشل تنفيذ المهارة أو تعذر إكمال المخرج.
+- `validation_failed`: فشل فحص قبول محدد.
+- `tool_unavailable`: المحرر لا يوفر الأداة/القدرة المطلوبة.
+- `uncertain_outcome`: لا يمكن تأكيد نتيجة إجراء ذي أثر جانبي.
 
-## Recovery protocol
+## التعافي
 
-1. Stop only the affected branch unless the issue compromises shared state or workflow integrity.
-2. Preserve successful artifacts and all failure evidence.
-3. Re-read current artifact/workspace state; do not rely on cached assumptions.
-4. Identify the artifact owner and authorized decision owner.
-5. Classify retry safety and idempotency. If uncertain, do not retry.
-6. Request correction, approval, reconciliation, or a new plan version as appropriate.
-7. Retry only within declared attempt bounds and after readiness revalidation.
-8. For partial workspace changes, require executor-owned ChangeSet and recovery result. Orchestrator does not perform rollback itself.
-9. Record recovery result and residual uncertainty; a recovery plan alone is not evidence of successful recovery.
+1. أوقف الفرع المتأثر فقط ما لم يتأثر اتساق المساحة المشتركة.
+2. احتفظ بالتغييرات والأدلة الناجحة ولا تحذفها.
+3. أعد قراءة الملف وخط الأساس والـ diff قبل أي محاولة جديدة.
+4. حدد مالك الأثر وصاحب القرار.
+5. لا تكرر إجراءً خارجياً أو غير قابل للعكس إذا كانت نتيجته غير مؤكدة.
+6. اطلب تصحيح المدخل أو القرار أو الأداة أو الموافقة المطلوبة.
+7. أنشئ إصداراً جديداً من الخطة/WorkPackage عند تغير النطاق أو العقد.
+8. لا تنفذ rollback آلياً؛ نفذه فقط المالك المخول وفق خطة معتمدة.
+9. سجل ما تم التعافي منه وما لا يزال مجهولاً.
 
-## Escalation
+## التصعيد
 
-Escalate to the user/product owner for scope, business, priority or acceptance decisions; to the specialist owner for artifact semantics; to the architecture owner for boundary/dependency decisions; to security owner for control/risk decisions; and to governance/release approver for release authorization.
+- النطاق والأولوية وقبول الأعمال: Product Owner.
+- دلالة المتطلبات: Requirements Owner.
+- المجال: Domain Owner.
+- المعمارية والتقنية: Solution Architect ومالك القرار.
+- الأمن: Security Owner.
+- صحة الاختبارات: Quality Owner.
+- النشر/الإصدار: Release/Operations Owner.

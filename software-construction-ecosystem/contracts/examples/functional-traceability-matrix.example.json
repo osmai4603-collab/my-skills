@@ -1,0 +1,42 @@
+{
+  "contract_id": "software-construction.FunctionalTraceabilityMatrix",
+  "contract_version": "1.0.0",
+  "matrix_id": "FTM-CASHFLOW-SALES",
+  "project_ref": "CASHFLOW-ERP",
+  "rows": [
+    {
+      "trace_id": "TRACE-SALES-001",
+      "business_outcome_ref": "OUTCOME-SALES-01",
+      "requirement_refs": [
+        "REQ-SALES-001"
+      ],
+      "design_refs": [
+        "API-SALES-01",
+        "DATA-SALES-01",
+        "UX-SALES-01"
+      ],
+      "implementation_refs": [
+        "backend/sales-handler",
+        "frontend/sales-screen"
+      ],
+      "test_refs": [
+        "tests/sales-order-flow"
+      ],
+      "acceptance_refs": [
+        "UAT-SALES-01"
+      ],
+      "status": "implemented"
+    }
+  ],
+  "coverage_summary": {
+    "total_outcomes": 1,
+    "fully_traced": 1,
+    "implemented": 1,
+    "tested": 0,
+    "accepted": 0,
+    "blocked": 0
+  },
+  "limitations": [
+    "The example does not claim test execution or business acceptance"
+  ]
+}
