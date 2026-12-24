@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import sys
 from pathlib import Path
@@ -29,20 +28,6 @@ def test_package_and_contract_evidence_is_green():
     )
     assert "TOTAL_ERRORS=0" in result.stdout
     assert "VALIDATED_EXAMPLES=" in result.stdout
-
-
-def test_runtime_race_suite_is_green():
-    if os.environ.get("SCE_RUN_RUNTIME_RACE") != "1":
-        import pytest
-        pytest.skip("Run separately with SCE_RUN_RUNTIME_RACE=1; avoids nested Go race builds during Python suite.")
-    result = subprocess.run(
-        ["go", "test", "-race", "./..."],
-        cwd=ROOT / "orchestrator-runtime",
-        capture_output=True,
-        text=True,
-        timeout=180,
-    )
-    assert result.returncode == 0, result.stdout + result.stderr
 
 
 def test_validation_coverage_manifest_is_self_contained():
@@ -93,8 +78,8 @@ def test_independent_evaluation_and_external_release_remain_unclaimed():
         assert "NOT " in content or "BLOCKED" in content or "NOT APPROVED" in content
 
 
-def test_runtime_registry_identity_and_versions_match_skill_packages():
-    registry = json.loads((ROOT / "orchestrator-runtime/config/skill-registry.json").read_text(encoding="utf-8"))
+def test_skill_registry_identity_and_versions_match_skill_packages():
+    registry = json.loads((ROOT / "registry/skill-registry.json").read_text(encoding="utf-8"))
     entries = registry["skills"]
     assert len(entries) == 13
     seen = set()

@@ -23,9 +23,9 @@ EVIDENCE = [
     ("EV-P1-01-EXECUTION-PLAN", "docs/plans/solo-engineer-ai-role-qualification/execution-plan.json", "plan_baseline", ["SCL-001", "SCL-002"]),
     ("EV-P3-01-DESIGN", "software-construction-ecosystem/qualification/adapter-design/adapter-design.md", "security_design", ["SCL-003", "SCL-006"]),
     ("EV-P3-01-ARD", "docs/plans/solo-engineer-ai-role-qualification/evidence/ARD-P3-01.md", "task_completion", ["SCL-003", "SCL-006"]),
-    ("EV-P3-01-CONTRACT", "software-construction-ecosystem/orchestrator-runtime/contracts/adapter-contract.json", "api_contract", ["SCL-003", "SCL-006"]),
+    ("EV-P3-01-CONTRACT", "software-construction-ecosystem/contracts/legacy/adapter-contract.json", "api_contract", ["SCL-003", "SCL-006"]),
     ("EV-P3-GOLD-SCHEMA", "software-construction-ecosystem/qualification/gold-run.schema.json", "data_schema", ["SCL-004"]),
-    ("EV-P3-RACE-LOG", "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log", "test_evidence", ["SCL-007"]),
+    ("EV-P3-RACE-LOG", "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log", "test_evidence", ["SCL-007"]),
 ]
 
 

@@ -523,7 +523,7 @@ if orch_entry.is_file():
         errors.append('MISSING_ORCHESTRATOR_MARKER: QG independence boundary')
 
 # Verify upgraded SRE registry entry remains disabled until independent capability approval.
-registry_path = ROOT / 'orchestrator-runtime' / 'config' / 'skill-registry.json'
+registry_path = ROOT / 'registry' / 'skill-registry.json'
 if registry_path.is_file():
     try:
         registry_data = json.loads(registry_path.read_text(encoding='utf-8'))
@@ -534,25 +534,25 @@ if registry_path.is_file():
             skill_id = item.get('skill_id', '')
             prefix = 'software-construction.'
             if not skill_id.startswith(prefix):
-                errors.append(f'RUNTIME_SKILL_ID_NOT_CANONICAL: {skill_id}')
+                errors.append(f'REGISTRY_SKILL_ID_NOT_CANONICAL: {skill_id}')
                 continue
             slug = skill_id[len(prefix):]
             actual_registry_slugs.add(slug)
             version_file = ROOT / 'skills' / slug / 'VERSION'
             if not version_file.is_file():
-                errors.append(f'RUNTIME_SKILL_PACKAGE_MISSING: {skill_id}')
+                errors.append(f'REGISTRY_SKILL_PACKAGE_MISSING: {skill_id}')
                 continue
             package_version = version_file.read_text(encoding='utf-8').strip()
             if item.get('skill_version') != package_version:
                 errors.append(
-                    f'RUNTIME_SKILL_VERSION_MISMATCH: {skill_id}: '
+                    f'REGISTRY_SKILL_VERSION_MISMATCH: {skill_id}: '
                     f'registry={item.get("skill_version")} package={package_version}'
                 )
             if item.get('enabled') is not False or item.get('status') != 'draft' or item.get('capability_status') != 'not_assessed':
                 errors.append(f'UNASSESSED_SKILL_MUST_REMAIN_DISABLED: {skill_id}')
         if actual_registry_slugs != expected_registry_slugs:
             errors.append(
-                'RUNTIME_REGISTRY_BASELINE_MISMATCH: '
+                'REGISTRY_BASELINE_MISMATCH: '
                 f'missing={sorted(expected_registry_slugs - actual_registry_slugs)} '
                 f'unexpected={sorted(actual_registry_slugs - expected_registry_slugs)}'
             )

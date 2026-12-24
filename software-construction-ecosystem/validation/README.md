@@ -27,17 +27,11 @@ python3 validation/skill_conformance.py report
 python3 validation/test_runner.py
 ```
 
-تنفذ: توليد المصفوفات، والتحقق من السجلات، والمدقق العام للمنظومة، ثم اختبارات Python. اختبار Go Race لا يُشغل كعملية فرعية داخل Pytest لتجنب التعليق الناتج عن بناء Race متداخل.
+تنفذ: توليد المصفوفات، والتحقق من السجلات، والمدقق العام للمنظومة، ثم اختبارات Python.
 
-## 4. اختبارات Runtime المستقلة
+## 4. تنسيق Antigravity
 
-```bash
-(cd orchestrator-runtime && go test ./...)
-(cd orchestrator-runtime && go test -race ./...)
-(cd orchestrator-runtime && go vet ./...)
-```
-
-يجب أن تُسجل نتائج Race بصورة مستقلة عن مجموعة Python. إذا تجاوزت المهلة، تسجل `NOT VERIFIED / TIMED OUT` ولا يُدعى نجاحها.
+التنسيق متعدد الخطوات تعليمات مساحة عمل وسير عمل لـAntigravity، وليس Runtime قابلاً للتنفيذ. اختبارات هذه المنظومة تتحقق من العقود والسجلات والحزم؛ ولا تدّعي التحقق آلياً من عزل الوكلاء أو تشغيل DAG. راجع `.agent/rules/multi-step-delivery.md` و`.agent/workflows/multi-step-delivery.md` لتعليمات التخطيط والتسليم.
 
 ## 5. تفسير النتائج وحدودها
 

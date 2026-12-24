@@ -28,13 +28,12 @@
       ]
     },
     {
-      "suite_id": "release-and-runtime-regression",
-      "purpose": "Validate release evidence, self-contained test inputs and runtime race/configuration behavior.",
+      "suite_id": "release-and-registry-regression",
+      "purpose": "Validate release evidence, self-contained test inputs and registry consistency.",
       "entrypoints": [
         "validation/test_remediation_completion.py"
       ],
       "required_files": [
-        "orchestrator-runtime/go.mod",
         "validation/coverage-manifest.json"
       ]
     },

@@ -4,7 +4,7 @@ This package adds executable preparation, evidence-capture and scoring controls 
 
 ## Important boundary
 
-The specialist packages are instruction/reference bundles. They are not executable services. `orchestrator-runtime` deliberately requires a trusted adapter for each exact skill ID/version. No adapter/model gateway is supplied in this archive. Consequently, `qualification_runner.py prepare` can freeze inputs and create evidence manifests, but `execute` without `--adapter-command` records `BLOCKED_NO_ADAPTER`; it never changes a Gold case to `EXECUTED` or marks a skill assessed.
+The specialist packages are instruction/reference bundles. They are not executable services. No trusted model/agent adapter is supplied in this archive. Consequently, `qualification_runner.py prepare` can freeze inputs and create evidence manifests, but `execute` without `--adapter-command` records `BLOCKED_NO_ADAPTER`; it never changes a Gold case to `EXECUTED` or marks a skill assessed. Multi-skill coordination guidance for Google Antigravity is documented in `.agent/rules/multi-step-delivery.md` and `.agent/workflows/multi-step-delivery.md`; it does not provide an adapter or claim automated execution.
 
 ## Gold adapter protocol
 

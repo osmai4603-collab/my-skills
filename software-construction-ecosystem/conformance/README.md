@@ -46,10 +46,9 @@ python3 validation/skill_conformance.py report
 ```bash
 python3 -m pip install -r validation/requirements-dev.txt
 python3 validation/test_runner.py
-(cd orchestrator-runtime && go test ./...)
-(cd orchestrator-runtime && go test -race ./...)
-(cd orchestrator-runtime && go vet ./...)
 ```
+
+تُنسّق المهام متعددة الخطوات عبر تعليمات Antigravity في `.agent/rules/multi-step-delivery.md` وسير العمل `.agent/workflows/multi-step-delivery.md`. هذه ليست خدمة جدولة؛ لا تثبت اختبارات المطابقة وجود عزل تنفيذي للوكلاء أو نجاح تشغيل سير عمل Antigravity.
 
 ## قواعد لا يجوز تجاوزها
 

@@ -18,7 +18,7 @@ Coordinate multi-skill construction workflows: classify outcome, resolve context
 - No ownership of specialist artifacts or authoritative decisions.
 - No QG criteria, findings, verdicts, scores or release approval.
 - No autonomous approval of business, architecture, security-risk or production decisions.
-- The skill specification itself does not contain runtime code. A separate `orchestrator-runtime/` component now provides a v0.1.0 single-node technical preview; it does not provide distributed workers or direct execution of Markdown skills.
+- The skill specification contains no scheduler service or execution runtime. Multi-step coordination is provided as workspace guidance in `.agent/rules/multi-step-delivery.md` and `.agent/workflows/multi-step-delivery.md`, using native Antigravity agent/workflow capabilities where available.
 
 ## Inputs
 
@@ -61,4 +61,4 @@ See `skills/software-construction-orchestrator/tests/acceptance-tests.md`. Criti
 
 ## Delivery and verification state
 
-The skill package is created. Its separate Runtime v0.1.0 technical preview implements local scheduling, durable event-journal state, HTTP adapter dispatch and process-restart recovery. It has passed local unit/integration/race checks for covered paths, but no actual specialist adapters are connected and it has not undergone independent behavioral evaluation, security review, soak testing or production signoff. G4/G5/G6 remain pending. `SKL-STD-001 v1.2.0` remains `Proposed — For Adoption` pending formal governance approval.
+The skill package and workspace orchestration guidance are present. The guidance does not itself execute schedules, persist run state, dispatch adapters or guarantee workspace isolation. Use the platform's native branch/workspace isolation only when it is available and verify the resulting work and handoffs. No operational approval or production readiness is implied. G4/G5/G6 remain pending. `SKL-STD-001 v1.2.0` remains `Proposed — For Adoption` pending formal governance approval.

@@ -51,5 +51,5 @@ def test_all_role_skill_indexes_resolve_to_arabic_skill_files() -> None:
             assert re.search(r"[\u0600-\u06ff]", content), f"not localized: {skill_file}"
 
 
-def test_ecosystem_release_version_is_2_3_0() -> None:
-    assert (ROOT / "VERSION").read_text(encoding="utf-8").strip() == "2.3.0"
+def test_ecosystem_release_version_is_2_4_0() -> None:
+    assert (ROOT / "VERSION").read_text(encoding="utf-8").strip() == "2.4.0"

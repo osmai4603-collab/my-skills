@@ -256,7 +256,7 @@ def scan_inventory() -> list[dict[str, Any]]:
 
     # Legacy top-level packages retained for compatibility; assess as artifacts, not role-atomic duplicates.
     registry = {}
-    registry_path = ROOT / "orchestrator-runtime/config/skill-registry.json"
+    registry_path = ROOT / "registry/skill-registry.json"
     if registry_path.is_file():
         try:
             raw = json.loads(registry_path.read_text(encoding="utf-8"))

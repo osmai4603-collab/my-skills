@@ -1,13 +1,19 @@
 # Implementation Status — Software Construction Skills Ecosystem
 
-**Release:** `2.1.0`
-**Date:** `2026-12-23`  
-**Status:** `16 role packages + 15 legacy compatibility skill packages + 1 separate Runtime Technical Preview`
-**Skill construction standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`; no operational or Runtime approval implied)
+**Release:** `2.4.0`
+**Date:** `2026-12-24`
+**Status:** `16 role packages + 15 legacy compatibility skill packages + native Antigravity orchestration guidance; no separate Runtime`
+**Skill construction standard:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`; no operational approval implied)
+
+## Current release — Ecosystem v2.4.0 (2026-12-24)
+
+Removed the standalone Go `orchestrator-runtime`. Preserved the role and skill registries under `registry/` and the former adapter contract under `contracts/legacy/`; updated evidence references and removed nested Go runtime tests from the Python release suite. Google Antigravity coordination now uses `.agent/rules/multi-step-delivery.md` and `.agent/workflows/multi-step-delivery.md` alongside the existing Delivery Orchestrator role and shared validation/contracts. These instructions do not provide a scheduler, durable run state, or guaranteed workspace isolation.
+
+The unified validation runner passed all 89 Python tests; ecosystem validation reported zero errors and zero broken links. The evidence register verifies all 11 records, including the preserved archived race-test evidence. Skill and role statuses remain Draft / `NOT_ASSESSED`; this removal does not establish operational capability or production approval.
 
 > **Historical v0.8.0 summary (2026-12-22):** v0.8.0 added a frozen Gold Dataset qualification queue and two-evaluator scoring tool, full static Profile inventory/owner review queue, and Runtime API/security regression coverage plus a fixture-only three-stage integration test. At that release, all 126 Gold executions were recorded `BLOCKED_NO_ADAPTER`; all 14 evaluation roles and all 105 canonical Profile identities remained `NOT ASSESSED`. Real skill execution and independent behavioral review were not claimed.
 
-## Current release — Ecosystem v2.1.0 (2026-12-23)
+## Previous release — Ecosystem v2.1.0 (2026-12-23)
 
 This release upgrades the Product Manager package to 1.1.0 and all four owned skills to 1.1.0 (Draft). It adds eleven role-local JSON Schemas and positive examples, skill-local rule/reference/evaluation assets, semantic checks for ProductBrief approval/revision, batch dependency graph integrity, backlog lifecycle, outcome follow-up, business acceptance evidence sufficiency, and release-decision separation. The ProductBrief@1.0.0 shared schema is unchanged. Requirements Analyst, Delivery Orchestrator, Domain Architect and UX/UI consumer declarations now use the canonical ProductBrief contract shape.
 

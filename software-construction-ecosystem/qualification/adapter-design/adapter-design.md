@@ -3,7 +3,7 @@
 - Task: `P3-01`
 - Status: `APPROVED_FOR_IMPLEMENTATION`
 - Approved context: `OSM MOHA`, `SOLO_ENGINEER_AI_ROLE_SEPARATED`
-- Contract basis: [adapter-contract.json](../../orchestrator-runtime/contracts/adapter-contract.json)
+- Archived contract basis: [adapter-contract.json](../../contracts/legacy/adapter-contract.json)
 - Gold evidence schema: [gold-run.schema.json](../gold-run.schema.json)
 
 ## Purpose
