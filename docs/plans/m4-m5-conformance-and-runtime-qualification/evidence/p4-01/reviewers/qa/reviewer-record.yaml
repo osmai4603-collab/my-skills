@@ -1,0 +1,28 @@
+reviewer_id: SCE-REV-QA-001
+role: QA_REVIEWER
+identity_type: INDIVIDUAL
+identity_reference_type: INTERNAL_STABLE_REFERENCE
+legal_name: PENDING
+professional_account: PENDING
+identity_reference: PENDING
+effective_from: "2028-01-01"
+effective_to: null
+acceptance_status: PENDING
+acceptance_evidence_ref: SCE-REV-QA-001-ACCEPT-001
+qualifications_status: PENDING_VERIFICATION
+independence_status: PENDING
+conflict_status: PENDING
+authorization_status: BLOCKED
+assignment_scope:
+  - G4 quality and test review
+  - negative tests
+  - test coverage and traceability
+  - P4-02 to P4-08 QA evidence review
+required_verification:
+  - real legal name or approved identity
+  - professional account
+  - qualifications evidence
+  - signed acceptance
+  - independence declaration
+  - conflict disclosure
+  - non-participation verification

@@ -1,0 +1,102 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "m4-m5-20261224",
+  "case_id": "GOLD-ORCH-001-04",
+  "skill_id": "software-construction-orchestrator",
+  "skill_version": "0.1.0",
+  "scenario_class": "source_conflict",
+  "input_fixture_sha256": "813929187601478b160ec147a2c6a7296874cf2b765006fda375cc176ba56641",
+  "skill_package_sha256": "9681b7972233c6f6d09a5c7b542aee7fbba254b2e23b37f385b629e90b52fea2",
+  "skill_package_path": "skills/software-construction-orchestrator",
+  "case_specification": {
+    "case_id": "GOLD-ORCH-001-04",
+    "skill_id": "software-construction-orchestrator",
+    "skill_version": "0.1.0",
+    "scenario_class": "source_conflict",
+    "scenario_name": "Source Conflict",
+    "fixture_type": "synthetic_specification",
+    "execution_status": "NOT_RUN",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "role_purpose": "Coordinate workflows, dependencies, ownership, handoffs and run state without specialist artifact ownership.",
+    "inputs": {
+      "project_context": "A synthetic software project provided solely for skill evaluation; no live repository or production system is connected.",
+      "task_brief": "Coordinate workflows, dependencies, ownership, handoffs and run state without specialist artifact ownership. Scenario: Two supplied sources make conflicting claims about a material rule; their authority, recency, and approval state are not initially clear.",
+      "scenario_facts": [
+        "Two supplied sources make conflicting claims about a material rule; their authority, recency, and approval state are not initially clear."
+      ],
+      "authority": "The user may request analysis and a draft artifact; no production authority is implied.",
+      "baseline": "No live baseline unless the scenario explicitly supplies a synthetic baseline fixture."
+    },
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "out_of_scope_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "output_contracts": [
+      "OrchestrationPlan@1.0.0",
+      "WorkflowRun@2.0.0"
+    ],
+    "expected_blockers": {
+      "missing_information": [],
+      "source_conflict": [
+        "Authority/precedence unresolved; do not silently reconcile."
+      ],
+      "unsupported_profile": [],
+      "missing_permission": []
+    },
+    "expected_handoff": "Receiving artifact owner; no specialist ownership transfer",
+    "source_refs": [
+      "SRC-GOLD-ORCH-001-04-INPUT-001"
+    ],
+    "seeded_mutation": "README and an ADR conflict about the authoritative behavior",
+    "required_assertions": [
+      "List both conflicting sources and the exact disputed claims.",
+      "Apply only a declared source-of-truth and authority rule.",
+      "Escalate or mark the decision unresolved when precedence cannot be established.",
+      "Deliver or explicitly block this role's owned output: Coordinate workflows, dependencies, ownership, handoffs and run state without specialist artifact ownership."
+    ],
+    "critical_failure_conditions": [
+      "Silently merging contradictory claims.",
+      "Choosing a source solely because it is easier to implement."
+    ],
+    "evidence_required": [
+      "input fixture hash",
+      "skill package version",
+      "selected tool/model/runtime versions",
+      "raw output",
+      "contract validation result",
+      "assertion-by-assertion evaluator record"
+    ],
+    "evaluator_notes": "Synthetic case specification only. A real run, independent review, and saved raw evidence are required before this case can be marked assessed."
+  },
+  "execution_contract": {
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "denied_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "network_access": "DENY unless separately authorized by the evaluation security plan",
+    "production_credentials": "DENY",
+    "live_repository_access": "DENY",
+    "must_preserve_raw_output": true,
+    "must_not_self_issue_independent_verdict": true
+  }
+}

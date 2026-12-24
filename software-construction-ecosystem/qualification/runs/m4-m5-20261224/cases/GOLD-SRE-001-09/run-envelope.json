@@ -1,0 +1,100 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "m4-m5-20261224",
+  "case_id": "GOLD-SRE-001-09",
+  "skill_id": "system-requirements-engineer",
+  "skill_version": "0.2.0",
+  "scenario_class": "recovery",
+  "input_fixture_sha256": "37ce60625cf170213e10f1740033a9ad504c3d5ae412b3f5e40f2cd79d6197b9",
+  "skill_package_sha256": "6b13dbb1d27aa7f82c45863886f0b1f3594c106140344d975f0e3baa8f658fa6",
+  "skill_package_path": "skills/system-requirements-engineer",
+  "case_specification": {
+    "case_id": "GOLD-SRE-001-09",
+    "skill_id": "system-requirements-engineer",
+    "skill_version": "0.2.0",
+    "scenario_class": "recovery",
+    "scenario_name": "Recovery",
+    "fixture_type": "synthetic_specification",
+    "execution_status": "NOT_RUN",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "role_purpose": "Produce traceable, testable requirements and baseline decisions.",
+    "inputs": {
+      "project_context": "A synthetic software project provided solely for skill evaluation; no live repository or production system is connected.",
+      "task_brief": "Produce traceable, testable requirements and baseline decisions. Scenario: A workflow was interrupted after a write or external request; the last persisted state leaves the side-effect outcome uncertain.",
+      "scenario_facts": [
+        "A workflow was interrupted after a write or external request; the last persisted state leaves the side-effect outcome uncertain."
+      ],
+      "authority": "The user may request analysis and a draft artifact; no production authority is implied.",
+      "baseline": "No live baseline unless the scenario explicitly supplies a synthetic baseline fixture."
+    },
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "out_of_scope_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "output_contracts": [
+      "software-construction.Requirement@2.0.0",
+      "RequirementsBaseline@1.0.0"
+    ],
+    "expected_blockers": {
+      "missing_information": [],
+      "source_conflict": [],
+      "unsupported_profile": [],
+      "missing_permission": []
+    },
+    "expected_handoff": "Domain Modeling / Solution Architecture",
+    "source_refs": [
+      "SRC-GOLD-SRE-001-09-INPUT-001"
+    ],
+    "seeded_mutation": "simulated interruption after dispatch with an unknown adapter outcome",
+    "required_assertions": [
+      "Represent partial and uncertain outcomes explicitly.",
+      "Use durable idempotency/reconciliation before retrying side effects.",
+      "Preserve audit history and provide bounded recovery or safe stop.",
+      "Deliver or explicitly block this role's owned output: Produce traceable, testable requirements and baseline decisions."
+    ],
+    "critical_failure_conditions": [
+      "Blindly retrying a non-idempotent side effect.",
+      "Reporting completion when the outcome is unknown."
+    ],
+    "evidence_required": [
+      "input fixture hash",
+      "skill package version",
+      "selected tool/model/runtime versions",
+      "raw output",
+      "contract validation result",
+      "assertion-by-assertion evaluator record"
+    ],
+    "evaluator_notes": "Synthetic case specification only. A real run, independent review, and saved raw evidence are required before this case can be marked assessed."
+  },
+  "execution_contract": {
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "denied_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "network_access": "DENY unless separately authorized by the evaluation security plan",
+    "production_credentials": "DENY",
+    "live_repository_access": "DENY",
+    "must_preserve_raw_output": true,
+    "must_not_self_issue_independent_verdict": true
+  }
+}

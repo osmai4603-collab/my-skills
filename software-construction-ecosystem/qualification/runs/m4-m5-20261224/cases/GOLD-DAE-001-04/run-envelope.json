@@ -1,0 +1,101 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "m4-m5-20261224",
+  "case_id": "GOLD-DAE-001-04",
+  "skill_id": "data-architecture-engineer",
+  "skill_version": "0.1.0",
+  "scenario_class": "source_conflict",
+  "input_fixture_sha256": "2fac7f81c89e149277f80070518c4b2d3814ec1816572e4241cd24cf183acae1",
+  "skill_package_sha256": "c3608457634623d80cf52f0aa8d07d0d0bad244fea9049a6bf570f998efdd45f",
+  "skill_package_path": "skills/data-architecture-engineer",
+  "case_specification": {
+    "case_id": "GOLD-DAE-001-04",
+    "skill_id": "data-architecture-engineer",
+    "skill_version": "0.1.0",
+    "scenario_class": "source_conflict",
+    "scenario_name": "Source Conflict",
+    "fixture_type": "synthetic_specification",
+    "execution_status": "NOT_RUN",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "role_purpose": "Produce data ownership, logical/physical design, integrity and migration strategy.",
+    "inputs": {
+      "project_context": "A synthetic software project provided solely for skill evaluation; no live repository or production system is connected.",
+      "task_brief": "Produce data ownership, logical/physical design, integrity and migration strategy. Scenario: Two supplied sources make conflicting claims about a material rule; their authority, recency, and approval state are not initially clear.",
+      "scenario_facts": [
+        "Two supplied sources make conflicting claims about a material rule; their authority, recency, and approval state are not initially clear."
+      ],
+      "authority": "The user may request analysis and a draft artifact; no production authority is implied.",
+      "baseline": "No live baseline unless the scenario explicitly supplies a synthetic baseline fixture."
+    },
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "out_of_scope_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "output_contracts": [
+      "software-construction.DataArchitectureArtifact@1.0.0"
+    ],
+    "expected_blockers": {
+      "missing_information": [],
+      "source_conflict": [
+        "Authority/precedence unresolved; do not silently reconcile."
+      ],
+      "unsupported_profile": [],
+      "missing_permission": []
+    },
+    "expected_handoff": "Backend Construction / Platform Delivery",
+    "source_refs": [
+      "SRC-GOLD-DAE-001-04-INPUT-001"
+    ],
+    "seeded_mutation": "README and an ADR conflict about the authoritative behavior",
+    "required_assertions": [
+      "List both conflicting sources and the exact disputed claims.",
+      "Apply only a declared source-of-truth and authority rule.",
+      "Escalate or mark the decision unresolved when precedence cannot be established.",
+      "Deliver or explicitly block this role's owned output: Produce data ownership, logical/physical design, integrity and migration strategy."
+    ],
+    "critical_failure_conditions": [
+      "Silently merging contradictory claims.",
+      "Choosing a source solely because it is easier to implement."
+    ],
+    "evidence_required": [
+      "input fixture hash",
+      "skill package version",
+      "selected tool/model/runtime versions",
+      "raw output",
+      "contract validation result",
+      "assertion-by-assertion evaluator record"
+    ],
+    "evaluator_notes": "Synthetic case specification only. A real run, independent review, and saved raw evidence are required before this case can be marked assessed."
+  },
+  "execution_contract": {
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "denied_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "network_access": "DENY unless separately authorized by the evaluation security plan",
+    "production_credentials": "DENY",
+    "live_repository_access": "DENY",
+    "must_preserve_raw_output": true,
+    "must_not_self_issue_independent_verdict": true
+  }
+}

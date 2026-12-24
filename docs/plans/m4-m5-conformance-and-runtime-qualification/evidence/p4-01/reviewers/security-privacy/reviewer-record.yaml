@@ -1,0 +1,31 @@
+reviewer_id: SCE-REV-SEC-001
+role: SECURITY_PRIVACY_REVIEWER
+identity_type: INDIVIDUAL
+identity_reference_type: INTERNAL_STABLE_REFERENCE
+display_name: Security Privacy Reviewer Candidate 001
+legal_name: PENDING
+professional_account: PENDING
+identity_reference: PENDING
+effective_from: "2028-01-01"
+effective_to: null
+acceptance_status: PENDING
+acceptance_evidence_ref: SCE-REV-SEC-001-ACCEPT-001
+qualifications_status: PENDING_VERIFICATION
+independence_status: PENDING
+conflict_status: PENDING
+authorization_status: BLOCKED
+assignment_scope:
+  - application security
+  - security architecture
+  - threat modeling
+  - privacy engineering
+  - security and privacy controls
+  - P5-01 adapter isolation and security evidence when applicable
+required_verification:
+  - real legal name or approved identity
+  - professional account
+  - qualifications evidence
+  - signed acceptance
+  - independence declaration
+  - conflict disclosure
+  - non-participation verification

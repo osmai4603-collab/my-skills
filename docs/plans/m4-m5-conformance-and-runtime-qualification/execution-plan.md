@@ -109,7 +109,7 @@
 
 | ID | النوع | الحالة | الوصف | المالك |
 | --- | --- | --- | --- | --- |
-| `DEC-001` | قرار | مقترح | جدول معرّفات المراجعين ليس هوية بشرية حقيقية ولا موافقة | Governance Owner |
+| `DEC-001` | قرار | اعتراف موثق من المستخدم بانتظار التحقق الخارجي | معرفات Domain وQA وSecurity المعلنة مختلفة؛ لا يتوفر سند تفويض خارجي مستقل | Governance Owner |
 | `DEC-002` | قرار | مقترح | البدء بمهارات product-manager الأربع | Domain/QA Reviewer |
 | `DEC-003` | قرار | مقترح | بناء Adapter معزول بلا أسرار أو وصول إنتاجي | Security/Privacy Reviewer |
 | `OPEN-001` | سؤال | مفتوح | من الأفراد المعينون رسميًا كـ Domain وQA وSecurity وRelease وGovernance؟ | Governance Owner |

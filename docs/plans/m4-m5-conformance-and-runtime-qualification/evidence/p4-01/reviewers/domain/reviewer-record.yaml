@@ -1,0 +1,30 @@
+reviewer_id: SCE-REV-DOM-001
+role: DOMAIN_REVIEWER
+identity_type: INDIVIDUAL
+account_reference: osm2-domain-reviewer
+identity_reference: null
+legal_name: PENDING
+professional_account: osm2-domain-reviewer
+effective_from: "2028-01-01"
+effective_to: null
+acceptance_status: PENDING
+acceptance_evidence_ref: SCE-REV-DOM-001-ACCEPT-001
+qualifications_status: PENDING_VERIFICATION
+independence_status: PENDING
+conflict_status: PENDING
+authorization_status: BLOCKED
+assignment_scope:
+  - P4-02 evidence verification
+  - P4-03 product-manager skills assessment
+  - P4-04 planning and architecture skills
+  - P4-05 implementation and integration skills
+  - P4-06 specialized skills assessment
+  - P4-07 legacy compatibility assessment
+required_verification:
+  - real legal name or approved identity
+  - qualifications evidence
+  - signed acceptance
+  - independence declaration
+  - conflict disclosure
+  - non-participation verification
+  - signed or verifiable authorization

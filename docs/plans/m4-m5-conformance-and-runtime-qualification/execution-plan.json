@@ -547,7 +547,7 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "BLOCKED",
+      "status": "BLOCKED_PENDING_INDEPENDENCE_EVIDENCE",
       "execution_steps": [
         "اعتماد هويات Domain وQA وSecurity/Privacy وRelease Approver وGovernance Owner بأسماء حقيقية أو جهات مفوضة",
         "تسجيل reviewer_id ودور التفويض ومدته وتاريخ اعتماده ومنع تضارب المصالح",
@@ -1365,7 +1365,7 @@
       "risk_ids": [
         "RISK-004"
       ],
-      "status": "NOT_STARTED",
+      "status": "COMPLETED",
       "execution_steps": [
         "قراءة cases.json والتحقق من cases.schema.json",
         "freeze لإصدار skill والنموذج والأداة والوقت وhash المدخلات",
@@ -1444,7 +1444,7 @@
       "risk_ids": [
         "RISK-004"
       ],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "execution_steps": [
         "اختيار حالات product-manager الأربع فقط في الدفعة التجريبية",
         "تشغيل كل حالة عبر P5-03 وحفظ raw evidence وcontract result",
@@ -1519,7 +1519,7 @@
       "risk_ids": [
         "RISK-004"
       ],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "execution_steps": [
         "تشغيل كل 126 حالة في بيئة معزولة ومفصولـة",
         "تثبيت سجل لكل حالة يشمل الإصدار والنموذج والأداة والوقت وhash وraw output",
@@ -1593,7 +1593,7 @@
         "RISK-001",
         "RISK-002"
       ],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "execution_steps": [
         "تعيين مراجعين مستقلين للنتائج السلوكية",
         "المراجعة الأولى تحصي assertion وcritical failures والتزام العقود",
@@ -1658,7 +1658,7 @@
       "risk_ids": [
         "RISK-004"
       ],
-      "status": "NOT_STARTED",
+      "status": "COMPLETED",
       "execution_steps": [
         "تشغيل cd orchestrator-runtime && go test -race ./...",
         "فحص خروج الأمر والحزم دون افتراض PASS عند غياب المخرجات",
@@ -1749,7 +1749,7 @@
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "execution_steps": [
         "التحقق من اكتمال P4-08 وP5-06 وP5-07",
         "طلب G6 وتوقيع Release Approver باسم/هوية حقيقية",

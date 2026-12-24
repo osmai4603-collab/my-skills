@@ -21,7 +21,7 @@
 
 | المهمة | النتيجة | الاعتماديات الحقيقية | المالك | الحجم/الثقة | الحالة |
 | --- | --- | --- | --- | --- | --- |
-| P4-01 | سجل هويات وتفويض ومصفوفة فصل الواجبات | لا توجد | `GOVERNANCE_OWNER` | S / HIGH | BLOCKED |
+| P4-01 | سجل هويات وتفويض ومصفوفة فصل الواجبات | لا توجد | `GOVERNANCE_OWNER` | S / HIGH | BLOCKED_PENDING_INDEPENDENCE_EVIDENCE |
 | P4-02 | سجل أدلة متحققة وبصمات مطابقة | P4-01: APPROVAL | `DOMAIN_REVIEWER` | L / LOW | NOT_STARTED |
 | P4-03 | إتمام الدفعة التجريبية لمهارات product-manager الأربع | P4-02: DATA | `DOMAIN_REVIEWER` | M / MEDIUM | NOT_STARTED |
 | P4-04 | مطابقة مهارات التخطيط والمعمارية | P4-03: TECHNICAL | `DOMAIN_REVIEWER` | L / MEDIUM | NOT_STARTED |

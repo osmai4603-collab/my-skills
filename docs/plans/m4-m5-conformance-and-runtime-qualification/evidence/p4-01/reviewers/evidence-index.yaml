@@ -1,0 +1,24 @@
+evidence_index_version: "1.0"
+record_status: BLOCKED_PENDING_REAL_INDEPENDENCE_EVIDENCE
+effective_from: "2028-01-01"
+reviewers:
+  - reviewer_id: SCE-REV-DOM-001
+    role: DOMAIN_REVIEWER
+    account_reference: osm2-domain-reviewer
+    record: domain/reviewer-record.yaml
+    acceptance: domain/acceptance-record.md
+    independence: domain/independence-declaration.md
+    status: PENDING
+  - reviewer_id: SCE-REV-QA-001
+    role: QA_REVIEWER
+    record: qa/reviewer-record.yaml
+    acceptance: qa/acceptance-record.md
+    independence: qa/independence-declaration.md
+    status: PENDING
+  - reviewer_id: SCE-REV-SEC-001
+    role: SECURITY_PRIVACY_REVIEWER
+    display_name: Security Privacy Reviewer Candidate 001
+    record: security-privacy/reviewer-record.yaml
+    acceptance: security-privacy/acceptance-record.md
+    independence: security-privacy/independence-declaration.md
+    status: PENDING

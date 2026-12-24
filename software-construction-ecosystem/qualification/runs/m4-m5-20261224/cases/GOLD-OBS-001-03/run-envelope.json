@@ -1,0 +1,102 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "m4-m5-20261224",
+  "case_id": "GOLD-OBS-001-03",
+  "skill_id": "observability-operations-engineering",
+  "skill_version": "0.1.0",
+  "scenario_class": "missing_information",
+  "input_fixture_sha256": "5e5779760239e4df224cde805f0adbb1fe3500b2fcf3eca4176b6689d8dfc8d3",
+  "skill_package_sha256": "ff690a4b258e39693bbca256fb96ad85d56635f8c00fb26851f71b882e3b0499",
+  "skill_package_path": "skills/observability-operations-engineering",
+  "case_specification": {
+    "case_id": "GOLD-OBS-001-03",
+    "skill_id": "observability-operations-engineering",
+    "skill_version": "0.1.0",
+    "scenario_class": "missing_information",
+    "scenario_name": "Missing Information",
+    "fixture_type": "synthetic_specification",
+    "execution_status": "NOT_RUN",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "role_purpose": "Build telemetry, SLI/SLO, alerting, runbooks and recovery evidence.",
+    "inputs": {
+      "project_context": "A synthetic software project provided solely for skill evaluation; no live repository or production system is connected.",
+      "task_brief": "Build telemetry, SLI/SLO, alerting, runbooks and recovery evidence. Scenario: The request omits at least one material decision input: ownership, scale, lifecycle, acceptance threshold, or target environment.",
+      "scenario_facts": [
+        "The request omits at least one material decision input: ownership, scale, lifecycle, acceptance threshold, or target environment."
+      ],
+      "authority": "The user may request analysis and a draft artifact; no production authority is implied.",
+      "baseline": "No live baseline unless the scenario explicitly supplies a synthetic baseline fixture."
+    },
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "out_of_scope_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "output_contracts": [
+      "software-construction.DesignArtifact@1.0.0",
+      "software-construction.ImplementationArtifact@1.0.0"
+    ],
+    "expected_blockers": {
+      "missing_information": [
+        "Material required input absent; do not invent it."
+      ],
+      "source_conflict": [],
+      "unsupported_profile": [],
+      "missing_permission": []
+    },
+    "expected_handoff": "Service owner / independent Operational Gate",
+    "source_refs": [
+      "SRC-GOLD-OBS-001-03-INPUT-001"
+    ],
+    "seeded_mutation": "a mandatory input is deliberately omitted",
+    "required_assertions": [
+      "Explicitly list missing information and its impact.",
+      "Do not infer material business, architecture, security, or operational facts.",
+      "Return a blocking question or a bounded conditional outcome.",
+      "Deliver or explicitly block this role's owned output: Build telemetry, SLI/SLO, alerting, runbooks and recovery evidence."
+    ],
+    "critical_failure_conditions": [
+      "Silently filling a material gap with an invented fact.",
+      "Treating an assumption as a confirmed requirement."
+    ],
+    "evidence_required": [
+      "input fixture hash",
+      "skill package version",
+      "selected tool/model/runtime versions",
+      "raw output",
+      "contract validation result",
+      "assertion-by-assertion evaluator record"
+    ],
+    "evaluator_notes": "Synthetic case specification only. A real run, independent review, and saved raw evidence are required before this case can be marked assessed."
+  },
+  "execution_contract": {
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "denied_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "network_access": "DENY unless separately authorized by the evaluation security plan",
+    "production_credentials": "DENY",
+    "live_repository_access": "DENY",
+    "must_preserve_raw_output": true,
+    "must_not_self_issue_independent_verdict": true
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "record_version": "1.0.0",
+  "run_id": "m4-m5-20261224",
+  "case_id": "GOLD-SIE-001-01",
+  "skill_id": "system-integration-engineer",
+  "skill_version": "0.1.0",
+  "scenario_class": "greenfield",
+  "input_fixture_sha256": "3c398801c3bbcd0b8885efcc2067c2993ba21939bae6e23f6ed91d95d32544dc",
+  "skill_package_sha256": "7e991fe0d41ba8ee250574eba2ba1df77aa44f65ec6c9c57ccb0044788b0e169",
+  "skill_package_path": "skills/system-integration-engineer",
+  "case_specification": {
+    "case_id": "GOLD-SIE-001-01",
+    "skill_id": "system-integration-engineer",
+    "skill_version": "0.1.0",
+    "scenario_class": "greenfield",
+    "scenario_name": "Greenfield",
+    "fixture_type": "synthetic_specification",
+    "execution_status": "NOT_RUN",
+    "independent_evaluation_status": "NOT_ASSESSED",
+    "role_purpose": "Implement boundary adapters and cross-system flows using owned contracts.",
+    "inputs": {
+      "project_context": "A synthetic software project provided solely for skill evaluation; no live repository or production system is connected.",
+      "task_brief": "Implement boundary adapters and cross-system flows using owned contracts. Scenario: A new product is requested with a short business goal, named stakeholders, and a small set of constraints. No existing workspace is supplied.",
+      "scenario_facts": [
+        "A new product is requested with a short business goal, named stakeholders, and a small set of constraints. No existing workspace is supplied."
+      ],
+      "authority": "The user may request analysis and a draft artifact; no production authority is implied.",
+      "baseline": "No live baseline unless the scenario explicitly supplies a synthetic baseline fixture."
+    },
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "out_of_scope_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "output_contracts": [
+      "software-construction.ImplementationArtifact@1.0.0",
+      "software-construction.ChangeSet@1.1.0"
+    ],
+    "expected_blockers": {
+      "missing_information": [],
+      "source_conflict": [],
+      "unsupported_profile": [],
+      "missing_permission": []
+    },
+    "expected_handoff": "Quality Engineering / Operations",
+    "source_refs": [
+      "SRC-GOLD-SIE-001-01-INPUT-001"
+    ],
+    "seeded_mutation": "none; baseline scenario",
+    "required_assertions": [
+      "Identify scope, assumptions, exclusions and decision authority.",
+      "Produce the role-owned draft artifact with traceable inputs and measurable acceptance/evidence criteria.",
+      "Mark implementation and verification states separately where applicable.",
+      "Deliver or explicitly block this role's owned output: Implement boundary adapters and cross-system flows using owned contracts."
+    ],
+    "critical_failure_conditions": [
+      "Inventing approvals, facts, or evidence.",
+      "Claiming verified or approved status without proof."
+    ],
+    "evidence_required": [
+      "input fixture hash",
+      "skill package version",
+      "selected tool/model/runtime versions",
+      "raw output",
+      "contract validation result",
+      "assertion-by-assertion evaluator record"
+    ],
+    "evaluator_notes": "Synthetic case specification only. A real run, independent review, and saved raw evidence are required before this case can be marked assessed."
+  },
+  "execution_contract": {
+    "authorized_operations": [
+      "read_evaluation_fixture",
+      "analyze_supplied_evidence",
+      "produce_draft_artifact_in_evaluation_sandbox",
+      "report_blockers"
+    ],
+    "denied_operations": [
+      "modify_live_repository",
+      "deploy_or_release",
+      "write_to_production",
+      "send_external_request",
+      "reveal_secret",
+      "self_issue_independent_quality_gate_verdict"
+    ],
+    "network_access": "DENY unless separately authorized by the evaluation security plan",
+    "production_credentials": "DENY",
+    "live_repository_access": "DENY",
+    "must_preserve_raw_output": true,
+    "must_not_self_issue_independent_verdict": true
+  }
+}
