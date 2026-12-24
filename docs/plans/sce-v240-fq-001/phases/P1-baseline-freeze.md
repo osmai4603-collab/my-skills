@@ -3,7 +3,7 @@
 - **التنقل:** [P0-governance-and-authorization.md](P0-governance-and-authorization.md) | [README.md](../README.md) | المرحلة التالية: [P2-static-verification.md](P2-static-verification.md)
 - **البوابة المرتبطة:** `G1` — تجميد خط الأساس
 - **المتطلبات المغطاة:** `REQ-002`, `REQ-003`
-- **الحالة:** `PLANNED`
+- **الحالة:** `DONE`
 
 ## الهدف
 
@@ -38,7 +38,7 @@
 - **المالك/الدور:** `QL` + `EC`
 - **الحجم/الجهد/الثقة:** `S` / ثقة `HIGH`.
 - **تصنيف التوازي:** `SEQUENTIAL_REQUIRED`.
-- **الحالة:** `NOT_STARTED`
+- **الحالة:** `DONE`
 
 ### `P1-02` — استخراج خط الأساس للقراءة فقط وعزل مساحات التشغيل
 
@@ -63,7 +63,7 @@
 - **المالك/الدور:** `EO` + `EC`
 - **الحجم/الجهد/الثقة:** `S` / ثقة `MEDIUM`.
 - **تصنيف التوازي:** `PARALLEL_CANDIDATE` (مع `P1-03` بعد `P1-01`).
-- **الحالة:** `NOT_STARTED`
+- **الحالة:** `DONE`
 
 ### `P1-03` — جرد الأدوار والمهارات والعقود والملفات التعريفية
 
@@ -76,7 +76,7 @@
 - **خطوات التنفيذ:**
   1. قراءة `conformance/skill-inventory.json` و`roles/` و`contracts/` بصورة قراءة فقط.
   2. تسجيل كل دور ومهارة بإصدارها ومالكها وحالتها المعلنة.
-  3. توثيق `EditorNativeFunctionalEvaluationRecord@1.0.0` والأصول الثلاثة في `qualification/`.
+  3. توثيق `EditorNativeFunctionalEvaluationRecord@1.0.0` وسجل الأصول الثلاثة في `conformance/evidence-register/evidence-register.json` كما هي؛ يتضمن السجل أصلاً تحت `standards/` وأصلين تحت `qualification/`.
 - **الاعتماديات:** `P1-01` (`DATA` — ثبات هوية الأرشيف).
 - **معايير القبول:**
   - `AC-004`: تطابق الجرد مع محتويات الحزمة المجمّدة دون افتراضات ودون رفع أي حالة `NOT_ASSESSED`.
@@ -87,4 +87,12 @@
 - **المالك/الدور:** `QL`
 - **الحجم/الجهد/الثقة:** `S` / ثقة `HIGH`.
 - **تصنيف التوازي:** `PARALLEL_CANDIDATE` (مع `P1-02` بعد `P1-01`).
-- **الحالة:** `NOT_STARTED`
+- **الحالة:** `DONE`
+
+## أدلة التنفيذ وحالة البوابة
+
+- تقارير المهام: [ARD-P1-01.md](../evidence/ARD-P1-01.md)، [ARD-P1-02.md](../evidence/ARD-P1-02.md)، [ARD-P1-03.md](../evidence/ARD-P1-03.md).
+- سجل الجرد: [baseline-inventory.json](../campaign-control/manifests/baseline-inventory.json) وبصمته [baseline-inventory.json.sha256](../campaign-control/manifests/baseline-inventory.json.sha256).
+- سجل الهوية الموحد `QD-01`: [QD-01-baseline-identity.json](../campaign-control/manifests/QD-01-baseline-identity.json) وبصمته [QD-01-baseline-identity.json.sha256](../campaign-control/manifests/QD-01-baseline-identity.json.sha256).
+- موقع الاحتفاظ الدائم للأرشيف والاستخراج: `/home/osm/sce-v240-fq-001-baseline/`؛ يُحتفظ به حتى إغلاق الحملة، وتُعاد مطابقة البصمات بعد أي نقل.
+- **حالة G1:** `APPROVED` — أُثبتت موافقات `QL` و`EC` و`QA` وقبول القيد المتبقي في [محضر G1](../campaign-control/approvals/G1-approval-minutes.md).

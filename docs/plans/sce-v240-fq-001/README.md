@@ -30,7 +30,7 @@
 | Phase ID | المرحلة | الملف المستقل | البوابة | الحالة |
 | --- | --- | --- | --- | --- |
 | `P0` | الحوكمة وتعيين الأدوار | [P0-governance-and-authorization.md](phases/P0-governance-and-authorization.md) | `G0` | `DONE` (G0 معتمد) |
-| `P1` | تجميد خط الأساس وعزل مساحة العمل | [P1-baseline-freeze.md](phases/P1-baseline-freeze.md) | `G1` | `PLANNED` |
+| `P1` | تجميد خط الأساس وعزل مساحة العمل | [P1-baseline-freeze.md](phases/P1-baseline-freeze.md) | `G1` | `DONE` (G1 معتمد مع توثيق القيد المتبقي) |
 | `P2` | التحقق الثابت من خط الأساس (`SB-01`–`SB-10`) | [P2-static-verification.md](phases/P2-static-verification.md) | قبول `QL` | `PLANNED` |
 | `P3` | جاهزية حزم الاختبار وفحص البيئات | [P3-fixtures-and-environments.md](phases/P3-fixtures-and-environments.md) | `G2` | `PLANNED` |
 | `P4` | تأهيل التصميم الوظيفي (`L1`) | [P4-l1-functional-design.md](phases/P4-l1-functional-design.md) | `G3` | `PLANNED` |

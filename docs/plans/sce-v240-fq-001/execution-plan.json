@@ -535,7 +535,8 @@
       "exit_criteria": [
         "بصمة SHA-256 وعزل وجرد مكتمل"
       ],
-      "approval_gate": "G1 — QL + EC + QA"
+      "approval_gate": "G1 — QL + EC + QA",
+      "status": "DONE"
     },
     {
       "phase_id": "P2",
@@ -749,6 +750,14 @@
         "docs/plans/sce-v240-fq-001/evidence/ARD-P0-01.md",
         "docs/plans/sce-v240-fq-001/campaign-control/approvals/P0-01-role-assignment.md",
         "docs/plans/sce-v240-fq-001/campaign-control/approvals/G0-approval-minutes.md"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-001"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P0-01.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P0-01-role-assignment.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G0-approval-minutes.md"
       ]
     },
     {
@@ -807,7 +816,17 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "NOT_STARTED"
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-002"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P1-01.md",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-01-archive.sha256",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-01-baseline-identity.json",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-01-baseline-identity.json.sha256"
+      ]
     },
     {
       "task_id": "P1-02",
@@ -867,7 +886,19 @@
         "RISK-001",
         "RISK-002"
       ],
-      "status": "NOT_STARTED"
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-003"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P1-02.md",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-isolation-test.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-manifest-verification.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-write-denial.stderr",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-write-denial-persistent.stderr",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-extraction-equivalence.txt"
+      ]
     },
     {
       "task_id": "P1-03",
@@ -876,7 +907,8 @@
       "problem": "تجنب القوائم الافتراضية.",
       "objective": "استخراج جرد موثق من المصدر المجمّد.",
       "deliverables": [
-        "baseline-inventory"
+        "baseline-inventory",
+        "QD-01 (الجرد وهوية خط الأساس)"
       ],
       "scope": {
         "included": [
@@ -922,7 +954,18 @@
         "basis": "استخراج قراءة فقط"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-004"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P1-03.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/baseline-inventory.json",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/baseline-inventory.json.sha256",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-01-baseline-identity.json",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-01-baseline-identity.json.sha256"
+      ]
     },
     {
       "task_id": "P2-01",
