@@ -3,7 +3,7 @@
 - **التنقل:** [README.md](../README.md) | المرحلة التالية: [P1-baseline-freeze.md](P1-baseline-freeze.md)
 - **البوابة المرتبطة:** `G0` — اعتماد الخطة وتفويض الحملة
 - **المتطلبات المغطاة:** `REQ-001`
-- **الحالة:** `PLANNED`
+- **الحالة:** `DONE` (G0 معتمد 2026-12-25)
 
 ## الهدف
 
@@ -39,4 +39,4 @@
 - **المالك/الدور:** `QA`
 - **الحجم/الجهد/الثقة:** `XS` / ثقة `HIGH`.
 - **تصنيف التوازي:** `SEQUENTIAL_REQUIRED` (شرط مسبق لتفويض باقي المهام).
-- **الحالة:** `NOT_STARTED`
+- **الحالة:** `DONE` (2026-12-25) — الأدلة: `../evidence/ARD-P0-01.md`, `../campaign-control/approvals/P0-01-role-assignment.md`, `../campaign-control/approvals/G0-approval-minutes.md`

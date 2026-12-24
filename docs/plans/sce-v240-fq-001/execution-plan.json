@@ -5,7 +5,7 @@
   "title": "الخطة التنفيذية لحملة التأهيل الوظيفي SCE-V240-FQ-001 لـ Software Construction Ecosystem v2.4.0",
   "status": "BASELINED",
   "created_at": "2026-12-25T00:45:00+03:00",
-  "updated_at": "2026-12-25T00:52:00+03:00",
+  "updated_at": "2026-12-25T00:59:30+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -743,7 +743,13 @@
       "risk_ids": [
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P0-01.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P0-01-role-assignment.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G0-approval-minutes.md"
+      ]
     },
     {
       "task_id": "P1-01",
