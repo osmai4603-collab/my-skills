@@ -13,7 +13,7 @@ description: "تخطيط تحول وترحيل محدد النطاق ومعتم�
 - **الإصدار:** `0.1.0`
 - **الحالة:** `Draft — Not Approved`
 - **النمط الأساسي:** `Transformation / Migration`
-- **المعيار الحاكم:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`)
+- **المعيار الحاكم:** `SKL-STD-001 v1.2.0`
 - **التقييم:** `NOT ASSESSED` ما لم يسجل ملف تقييم معتمد خلاف ذلك.
 
 ## 2. الغرض ومتى تستخدم

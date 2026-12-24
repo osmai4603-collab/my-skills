@@ -13,7 +13,7 @@ description: "بناء نموذج صريح للمجال وتطويره مع قا
 - **الإصدار:** `0.2.0`
 - **الحالة:** `Draft — Independent Evaluation Required`
 - **النمط الأساسي:** `Design / Specification`
-- **المعيار الحاكم:** `SKL-STD-001 v1.2.0` (`Published — Engineering Reference`)
+- **المعيار الحاكم:** `SKL-STD-001 v1.2.0`
 - **التقييم:** `NOT ASSESSED` ما لم يسجل ملف تقييم معتمد خلاف ذلك.
 
 ## 2. الغرض ومتى تستخدم

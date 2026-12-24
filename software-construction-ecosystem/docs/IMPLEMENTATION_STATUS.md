@@ -249,7 +249,7 @@ These are implementation and test results for covered code paths, not independen
 
 ### SKL-STD-001 v1.2.0 adoption
 
-An adoption dossier is prepared in `governance/SKL-STD-001-v1.2.0-ADOPTION-RECORD.md`. The standard file itself remains `Proposed — For Adoption`; Governance Owner, Release Approver, formal approval reference and effective date are not assigned. Existing skills remain draft/not assessed; there is no blanket conformance claim.
+`SKL-STD-001 v1.2.0` (`standards/SKL-STD-001-v1.2.0.md`) is the single guiding reference for building, modifying, and developing skills. Adoption dossiers and human-approval governance records have been removed. Existing skills remain draft/not assessed; there is no blanket conformance claim.
 
 ### Ecosystem boundaries preserved
 

@@ -323,7 +323,7 @@ def scan_inventory() -> list[dict[str, Any]]:
 
 def control_catalog() -> dict[str, Any]:
     return {"standard_id": STANDARD_ID, "standard_version": STANDARD_VERSION,
-            "standard_status": "Published — Engineering Reference", "standard_source": "standards/SKL-STD-001-v1.2.0.md",
+            "standard_status": "Engineering Reference", "standard_source": "standards/SKL-STD-001-v1.2.0.md",
             "standard_sha256": sha256(STANDARD_FILE), "catalog_version": "1.0.0",
             "control_count": len(CONTROLS), "interpretation": "Controls are grouped assessment units mapped to exact sections. Catalog coverage does not replace clause-by-clause reviewer judgment.", "controls": CONTROLS}
 
@@ -343,7 +343,7 @@ def skill_candidate_files(skill: dict[str, Any]) -> list[dict[str, Any]]:
                     except ValueError: continue
                     paths[rel] = p
     # System-wide sources are candidate context only; they are not per-skill proof.
-    for rel in ["standards/SKL-STD-001-v1.2.0.md", "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md", "contracts/CONTRACTS_OVERVIEW.md", "governance/STANDARD-REFERENCE-POLICY.md"]:
+    for rel in ["standards/SKL-STD-001-v1.2.0.md", "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md", "contracts/CONTRACTS_OVERVIEW.md"]:
         p = ROOT / rel
         if p.is_file(): paths[rel] = p
     result = []
@@ -386,7 +386,7 @@ def build_assessment(skill: dict[str, Any], candidates: list[dict[str, Any]]) ->
         "identity_source": skill.get("identity_source"), "index_path": skill.get("index_path"),
         "identity_consistency": skill.get("identity_consistency"),
         "skill_file": skill["skill_file"], "skill_sha256": skill["skill_sha256"],
-        "standard": {"id": STANDARD_ID, "version": STANDARD_VERSION, "status": "Published — Engineering Reference", "source": "standards/SKL-STD-001-v1.2.0.md"},
+        "standard": {"id": STANDARD_ID, "version": STANDARD_VERSION, "source": "standards/SKL-STD-001-v1.2.0.md"},
         "assessment_scope": {"profiles": [], "environment": None, "limitations": ["هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً." ]},
         "assessment_status": "NOT_ASSESSED", "decision": None,
         "controls": controls,
@@ -516,7 +516,7 @@ def create_summary(skills: list[dict[str, Any]], rows: list[dict[str, Any]], cla
         by_arch[s["primary_archetype"]]=by_arch.get(s["primary_archetype"],0)+1
     lines=["# جرد تقييم مطابقة المهارات مع SKL-STD-001 v1.2.0", "", "> هذا جرد آلي وسجلات خط أساس. لا يمثل أحكام مطابقة للمهارات.", "",
            f"- إجمالي ملفات المهارات: **{len(skills)}**", f"- ضوابط التقييم المجمعة: **{len(CONTROLS)}**", f"- صفوف المصفوفة: **{len(rows)}**",
-           f"- حالة التقييم الأولية لكل المهارات: `NOT_ASSESSED`", "- معيار المرجع: `Published — Engineering Reference`", "", "## أنواع السجلات", "",
+           f"- حالة التقييم الأولية لكل المهارات: `NOT_ASSESSED`", "- مرجع بناء المهارات: `SKL-STD-001 v1.2.0`", "", "## أنواع السجلات", "",
            "| النوع | العدد |", "|---|---:|"]
     for k,v in sorted(by_class.items()): lines.append(f"| `{k}` | {v} |")
     lines += ["", "## الأنماط الأساسية", "", "| النمط كما ورد في المصدر | العدد |", "|---|---:|"]
