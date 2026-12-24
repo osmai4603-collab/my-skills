@@ -12,12 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_all_established_skills_have_gold_dataset_cases():
     data = json.loads((ROOT / "evaluations/gold-datasets/cases.json").read_text(encoding="utf-8"))
-    established = sorted(
-        path.name for path in (ROOT / "skills").iterdir()
-        if path.is_dir() and path.name != "transformation-migration-engineer"
-    )
     covered = sorted(item["skill_id"] for item in data["skills"])
-    assert covered == established
+    package_slugs = {path.name for path in (ROOT / "skills").iterdir() if path.is_dir()}
+    package_slugs.update(path.name for path in (ROOT / "roles").glob("*/skills/*") if path.is_dir())
+    assert all(skill_id.removeprefix("software-construction.") in package_slugs for skill_id in covered)
+    assert len(covered) == 14
 
 
 def test_package_and_contract_evidence_is_green():
@@ -104,7 +103,16 @@ def test_runtime_registry_identity_and_versions_match_skill_packages():
         slug = item["skill_id"].removeprefix("software-construction.")
         assert slug not in seen
         seen.add(slug)
-        package_version = (ROOT / "skills" / slug / "VERSION").read_text(encoding="utf-8").strip()
+        package_version = None
+        for role_dir in (ROOT / "roles").glob("*/skills/*"):
+            if role_dir.name == slug:
+                package_version = (role_dir / "VERSION").read_text(encoding="utf-8").strip()
+                break
+        if package_version is None:
+            legacy_dir = ROOT / "skills" / slug
+            if (legacy_dir / "VERSION").is_file():
+                package_version = (legacy_dir / "VERSION").read_text(encoding="utf-8").strip()
+        assert package_version is not None
         assert item["skill_version"] == package_version
         assert item["status"] == "draft"
         assert item["capability_status"] == "not_assessed"

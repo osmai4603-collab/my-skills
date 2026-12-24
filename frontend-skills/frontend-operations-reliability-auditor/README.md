@@ -4,7 +4,7 @@
 
 ## النطاق
 
-- تغطي البوابتين `QG-5` و`QG-7` في [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md).
+- تغطي البوابتين `QG-5` و`QG-7` في [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../software-construction-ecosystem/docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md).
 
 ## الملفات الرئيسية
 

@@ -46,7 +46,7 @@ The role-based reconstruction defined 16 Draft role packages and added role regi
 
 ### Package verification
 
-See `PACKAGE_QA_REPORT-v0.8.0.md` and `qualification/QUALIFICATION_STATUS-v0.8.0.md` for exact command results. The unified Python suite, structural/schema/link validator, Profile static qualification, Gold preflight, Go unit/race tests and `go vet` are release gates. All 126 behavioral Gold runs remain blocked because this package does not include a trusted skill execution adapter/model gateway.
+See `docs/archive/PACKAGE_QA_REPORT-v0.8.0.md` and `docs/archive/QUALIFICATION_STATUS-v0.8.0.md` for exact command results. The unified Python suite, structural/schema/link validator, Profile static qualification, Gold preflight, Go unit/race tests and `go vet` are release gates. All 126 behavioral Gold runs remain blocked because this package does not include a trusted skill execution adapter/model gateway.
 
 ### Remaining open evidence
 
@@ -54,7 +54,7 @@ Skill execution and independent review, semantic Profile owner approval, product
 
 ## Historical release — Ecosystem v0.7.0 (2026-12-22)
 
-v0.7.0 repaired contract-example testing and archive self-containment, added ContextProfile v2.0.0 fail-closed resolution, expanded the Gold Dataset to 126 scenario specifications, hardened Runtime configuration, and reconciled identity/version documentation. At that point Gold cases were specifications only and Profile behavioral support remained not assessed. Historical evidence remains in `PACKAGE_QA_REPORT-v0.7.0.md` and `REMEDIATION_REPORT-v0.7.0.md`.
+v0.7.0 repaired contract-example testing and archive self-containment, added ContextProfile v2.0.0 fail-closed resolution, expanded the Gold Dataset to 126 scenario specifications, hardened Runtime configuration, and reconciled identity/version documentation. At that point Gold cases were specifications only and Profile behavioral support remained not assessed. Historical evidence remains in `docs/archive/PACKAGE_QA_REPORT-v0.7.0.md` and `docs/archive/REMEDIATION_REPORT-v0.7.0.md`.
 
 ## Historical baseline — v0.2.0 scope delivered
 
@@ -175,7 +175,7 @@ Six additional draft packages have been created:
 
 ### Verification status
 
-- Package/structural validation: **PASS** (see [`PACKAGE_QA_REPORT-v0.3.0.md`](PACKAGE_QA_REPORT-v0.3.0.md)).
+- Package/structural validation: **PASS** (see [`PACKAGE_QA_REPORT-v0.3.0.md`](archive/PACKAGE_QA_REPORT-v0.3.0.md)).
 - Skill behavior and Profile compatibility: `NOT ASSESSED`.
 - Independent evaluation G4, cross-skill integration G5 and release/governance G6: pending.
 - No real application repository was modified; no live external write, production migration or deployment was performed.
@@ -198,7 +198,7 @@ Six additional draft packages have been created:
 
 ### Verification and limitations
 
-- Structural and contract validation: see `PACKAGE_QA_REPORT-v0.4.0.md`.
+- Structural and contract validation: see `archive/PACKAGE_QA_REPORT-v0.4.0.md`.
 - Orchestrator behavioral evaluation: `NOT ASSESSED`.
 - Real-project multi-skill execution, concurrency, failure-injection, security review, recovery drills and G4/G5/G6: pending.
 - No executable scheduler/runtime, queue, workflow database or autonomous dispatch engine is included.
@@ -270,7 +270,7 @@ The foundational `system-requirements-engineer` pilot was upgraded in three prio
 
 ### Release and verification state
 
-- Package/contract validation: see `PACKAGE_QA_REPORT-v0.6.0.md`.
+- Package/contract validation: see `archive/PACKAGE_QA_REPORT-v0.6.0.md`.
 - Skill package version: `0.2.0`; lifecycle `Draft — Not Approved`; capability `NOT ASSESSED`; registry remains disabled.
 - Profiles are candidate definitions with `NOT ASSESSED` validation; no profile is declared operationally supported.
 - G1/G2/G3 require independent architectural/specification/implementation review; G4 behavioral evaluation, G5 live integration and G6 release approval remain open.

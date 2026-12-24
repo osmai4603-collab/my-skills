@@ -4,7 +4,7 @@
 
 ## النطاق
 
-- تغطي البوابة الأمنية `QG-6` في إطار [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md).
+- تغطي البوابة الأمنية `QG-6` في إطار [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../software-construction-ecosystem/docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md).
 - تفحص: `XSS/DOM Sinks`، `CSP` والترويسات الأمنية، أمان الجلسات والتوكنز، `CSRF/CORS`، `SRI`، الأسرار المكشوفة في العميل، واعتماديات `npm`.
 
 ## الملفات الرئيسية

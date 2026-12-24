@@ -4,7 +4,7 @@
 
 ## النطاق
 
-- تغطي الجوانب البرمجية والمعمارية والتقنية للبوابات `QG-1` و`QG-2` و`QG-3` و`QG-4` في [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md).
+- تغطي الجوانب البرمجية والمعمارية والتقنية للبوابات `QG-1` و`QG-2` و`QG-3` و`QG-4` في [SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md](../../software-construction-ecosystem/docs/guides/SEVEN_LEVEL_QUALITY_GATES_FRAMEWORK.md).
 
 ## الملفات الرئيسية
 

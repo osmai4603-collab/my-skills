@@ -317,7 +317,7 @@ def execute_queue(queue: list[dict[str, Any]], run_dir: Path, adapter_command: s
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["preflight", "prepare", "execute", "status"])
-    parser.add_argument("--run-id", type=validate_run_id, default="v0.8.0-baseline")
+    parser.add_argument("--run-id", type=validate_run_id, default="wave-006-p3-05-20261224")
     parser.add_argument("--dataset", type=Path, default=DATASET, help="Gold Dataset JSON path (relative to the ecosystem root or absolute)")
     parser.add_argument("--adapter-command", help="Trusted adapter executable and arguments; invoked without a shell")
     parser.add_argument("--timeout-seconds", type=int, default=1800)
