@@ -368,3 +368,18 @@ consumes:
       - "Producer provenance, scope, or acceptance evidence cannot be resolved."
     rejected_when:
       - "The artifact is outside the declared producer ownership or authorized scope."
+
+- contract_id: "SolutionCapabilityMap"
+  version: "1.0.0"
+  source: "solution-architect"
+  owner: "solution-architect"
+  acceptance:
+    required_fields: ["map_id", "project_ref", "discovery_ref", "components", "specialist_coverage", "unresolved_gaps"]
+    conditions:
+      - "Cross-system boundaries and required integration components are explicit."
+      - "Unresolved external-system semantics remain blocked."
+  invalid_input:
+    blocked_when:
+      - "Required source evidence, ownership, or version is unresolved."
+    rejected_when:
+      - "The artifact is malformed or outside the declared project scope."

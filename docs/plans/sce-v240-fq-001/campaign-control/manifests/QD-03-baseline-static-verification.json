@@ -1,0 +1,160 @@
+{
+  "deliverable_id": "QD-03",
+  "title": "سجل التحقق الثابت من خط الأساس",
+  "plan_id": "PLAN-SCE-V240-FQ-001",
+  "phase": "P2",
+  "task_id": "P2-01",
+  "recorded_at": "2026-12-25",
+  "evidence_class": "E1",
+  "baseline": {
+    "product": "Software Construction Ecosystem",
+    "version": "2.4.0",
+    "source_commit": "1863fe4267341d56f253faf5b1eb37ce41b54154",
+    "source_report": "docs/V2.4.0_FUNCTIONAL_UPGRADE_REPORT.md",
+    "execution_copy": "/home/osm/sce-v240-fq-001-baseline/working-runs/p2-01-static-verification/software-construction-ecosystem/",
+    "execution_copy_removed_after_run": true,
+    "regular_file_count": 2001,
+    "aggregate_tree_sha256_before": "bc21e8a8e3230c1ea7fabe3f726a8010b968dd286d0aa44aa36b7e170eacc772",
+    "aggregate_tree_sha256_after": "bc21e8a8e3230c1ea7fabe3f726a8010b968dd286d0aa44aa36b7e170eacc772",
+    "archive_sha256_expected_and_observed": "af4dd3e2da3155cbbe11d17a9ee65decb5d92601f19146b7a2ad9192f9290eaf",
+    "manifest_entries": 1963,
+    "manifest_verification": "PASS",
+    "original_baseline_modified": false,
+    "integrity_evidence": {
+      "path": "evidence/P2/P2-01-baseline-integrity.raw.txt",
+      "sha256": "c6c3c6d9ef75f28dd696cff6797b94763c48aee071a472f159abb76d58b74ac3"
+    }
+  },
+  "checks": [
+    {
+      "id": "SB-01",
+      "claim": "16 حزمة دور",
+      "observed": "ROLE_PACKAGES=16; ROLE_MANIFESTS_VALIDATED=16",
+      "command": "python3 validation/validate_ecosystem.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-validate-ecosystem.raw.txt",
+      "raw_output_sha256": "de33333c450b219b3527007b6e1cfc8e83b0cde5732133f29eca8e37e84c5c87"
+    },
+    {
+      "id": "SB-02",
+      "claim": "87 مهارة",
+      "observed": "skills=87; unique_skill_ids=87",
+      "command": "python3 validation/skill_conformance.py validate",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-skill-conformance-validate.raw.txt",
+      "raw_output_sha256": "10f36b9d236f0043bb35ffc76123afc99ddb3ced53ee1c83a60f441fb99d1beb"
+    },
+    {
+      "id": "SB-03",
+      "claim": "52 مخطط schema",
+      "observed": "JSON_SCHEMAS=52; SCHEMA_VALIDATION=PASS",
+      "command": "python3 validation/validate_ecosystem.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-validate-ecosystem.raw.txt",
+      "raw_output_sha256": "de33333c450b219b3527007b6e1cfc8e83b0cde5732133f29eca8e37e84c5c87"
+    },
+    {
+      "id": "SB-04",
+      "claim": "30 مثالاً",
+      "observed": "VALIDATED_EXAMPLES=30",
+      "command": "python3 validation/validate_ecosystem.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-validate-ecosystem.raw.txt",
+      "raw_output_sha256": "de33333c450b219b3527007b6e1cfc8e83b0cde5732133f29eca8e37e84c5c87"
+    },
+    {
+      "id": "SB-05",
+      "claim": "4,089 صف ضوابط",
+      "observed": "matrix_rows=4089",
+      "command": "python3 validation/skill_conformance.py validate",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-skill-conformance-validate.raw.txt",
+      "raw_output_sha256": "10f36b9d236f0043bb35ffc76123afc99ddb3ced53ee1c83a60f441fb99d1beb"
+    },
+    {
+      "id": "SB-06",
+      "claim": "116 مواءمة معايير",
+      "observed": "standard_clause_rows=116",
+      "command": "python3 validation/skill_conformance.py validate",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-skill-conformance-validate.raw.txt",
+      "raw_output_sha256": "10f36b9d236f0043bb35ffc76123afc99ddb3ced53ee1c83a60f441fb99d1beb"
+    },
+    {
+      "id": "SB-07",
+      "claim": "90 اختبار Python ناجحاً",
+      "observed": "90 passed in 14.58s",
+      "command": "pytest -q validation",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-pytest-validation.raw.txt",
+      "raw_output_sha256": "4dff9254850b3a79e4f22d1d7e0f749e33ddfc3962a5cceee8cdcd4fe3f6bd45"
+    },
+    {
+      "id": "SB-08",
+      "claim": "صفر أخطاء مدقّق بنيوي",
+      "observed": "TOTAL_ERRORS=0",
+      "command": "python3 validation/validate_ecosystem.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-validate-ecosystem.raw.txt",
+      "raw_output_sha256": "de33333c450b219b3527007b6e1cfc8e83b0cde5732133f29eca8e37e84c5c87"
+    },
+    {
+      "id": "SB-09",
+      "claim": "صفر روابط Markdown معطّلة",
+      "observed": "BROKEN_LINKS=0; MARKDOWN_FILES=945",
+      "command": "python3 validation/validate_ecosystem.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-validate-ecosystem.raw.txt",
+      "raw_output_sha256": "de33333c450b219b3527007b6e1cfc8e83b0cde5732133f29eca8e37e84c5c87"
+    },
+    {
+      "id": "SB-10",
+      "claim": "ثلاثة أصول أدلة Editor-Native",
+      "observed": "status=PASS; records=3; errors=[]",
+      "command": "python3 conformance/evidence-register/verify_evidence_register.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "raw_output": "evidence/P2/P2-01-editor-native-assets.raw.txt",
+      "raw_output_sha256": "bdaf5abda4f0be8f300bad0485bfe3cf81e283ab379cebef89ba945a5244a5ca",
+      "verified_asset_sha256": {
+        "EV-V240-EDITOR-POLICY": "15c897852a0c165736b5acf336cbbafde4f8471128945d6ad974e616e612667a",
+        "EV-V240-EDITOR-EVALUATION-SCHEMA": "8ab8db13c48e2ad7940d9e382899b7383a87b2b7cf2664b236df80116241d958",
+        "EV-V240-GOLD-SCHEMA": "62263d703e4e1f7738cdd4175809f521c40c6796f276ea7825d2d0183df43d2d"
+      }
+    }
+  ],
+  "result": "PASS",
+  "acceptance_criterion": {
+    "id": "AC-005",
+    "status": "ACCEPTED",
+    "accepted_by": "QL — مالك المشروع",
+    "acceptance_minutes": "../approvals/P2-QL-acceptance-minutes.md",
+    "notes": "اكتمل التحقق الفني وحُفظت المخرجات الخام، ثم قبل QL سجل QD-03."
+  },
+  "parallelism_assessment": {
+    "wave_id": "WAVE-004",
+    "classification": "SINGLE",
+    "task_ids": [
+      "P2-01"
+    ],
+    "parallelizable_tasks": [],
+    "max_concurrency": 1,
+    "reason": "تضم الموجة مهمة واحدة مصنفة SEQUENTIAL_REQUIRED، كما تشترك خطوات الفحص في نسخة اختبار واحدة ونطاق تعارض TEST."
+  },
+  "gate": {
+    "approval_gate": "QL قبول سجل خط الأساس",
+    "status": "APPROVED",
+    "approved_by": "QL — مالك المشروع",
+    "approval_minutes": "../approvals/P2-QL-acceptance-minutes.md",
+    "approved_at": "2026-12-25"
+  }
+}

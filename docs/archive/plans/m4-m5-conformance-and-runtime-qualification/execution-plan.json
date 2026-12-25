@@ -113,7 +113,7 @@
     {
       "source_id": "SRC-007",
       "type": "OTHER",
-      "reference": "docs/plans/m4-m5-conformance-and-runtime-qualification/skill-batch-matrix.md",
+      "reference": "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/skill-batch-matrix.md",
       "version_or_date": "2026-12-24",
       "authority": "PLAN_DERIVATIVE",
       "review_status": "REVIEWED",
@@ -500,7 +500,7 @@
       "problem": "لا يمكن إصدار حكم مطابقة دون مراجعين حقيقيين مستقلين وأدوار مصرح بها.",
       "objective": "توثيق الهويات والتفويضات وقيود الاستقلال وعدم تضارب المصالح لكل دور.",
       "deliverables": [
-        "docs/plans/m4-m5-conformance-and-runtime-qualification/decisions.md"
+        "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/decisions.md"
       ],
       "scope": {
         "included": [
@@ -537,7 +537,7 @@
         "governance"
       ],
       "owned_paths": [
-        "docs/plans/m4-m5-conformance-and-runtime-qualification/"
+        "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/"
       ],
       "owner_role": "GOVERNANCE_OWNER",
       "effort": {
@@ -1615,7 +1615,7 @@
       "problem": "PASS السابق يجب إعادة تشغيله وتوثيقه ضمن م5 في سجل حديث.",
       "objective": "تشغيل race فعليًا وحفظ log ونتيجة وبيئة ووقت التنفيذ.",
       "deliverables": [
-        "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log"
+        "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence/go-test-race.log"
       ],
       "scope": {
         "included": [
@@ -1648,7 +1648,7 @@
         "runtime-race"
       ],
       "owned_paths": [
-        "docs/plans/m4-m5-conformance-and-runtime-qualification/evidence"
+        "docs/archive/plans/m4-m5-conformance-and-runtime-qualification/evidence"
       ],
       "owner_role": "OPERATIONS_OWNER",
       "effort": {
@@ -2138,7 +2138,7 @@
     {
       "change_id": "CR-014",
       "date": "2026-12-24",
-      "summary": "إيقاف الخطة وأرشفتها واستبدالها بخطة المهندس الواحد والوكيل (docs/plans/solo-engineer-ai-role-qualification/).",
+      "summary": "إيقاف الخطة وأرشفتها واستبدالها بخطة المهندس الواحد والوكيل (docs/archive/plans/solo-engineer-ai-role-qualification/).",
       "affected_ids": [
         "PLAN-M4-M5-CONFORMANCE-RUNTIME"
       ],

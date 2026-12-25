@@ -99,3 +99,7 @@ A skill must pause and return `Blocked` or request an explicit approval when:
 - the required input contract is missing or contradictory;
 - the current project state cannot be safely distinguished from the intended change;
 - validation failure indicates a material regression and no safe remediation path is defined.
+
+## 7. Editor-native execution (v2.4.0)
+
+يقرأ الوكيل المضيف تعريف المهارة ومراجعها داخل محرر الأكواد وينفذ فقط الأدوات المتاحة والمصرح بها. تحفظ الخطة والتقدم والأدلة في مساحة العمل باستخدام `EditorWorkflowLedger@1.0.0`. لا يوجد Runtime مستقل أو dispatch خلفي. التنفيذ المتسلسل هو الافتراضي، وأي وظيفة غير متاحة تسجل بوضوح ولا يُدعى نجاحها.

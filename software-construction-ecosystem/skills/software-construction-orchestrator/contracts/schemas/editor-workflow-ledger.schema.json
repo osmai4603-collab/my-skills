@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:orchestrator:editor-workflow-ledger:1.0.0",
+  "title": "Editor Workflow Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "workflow_id",
+    "plan_ref",
+    "host_context",
+    "execution_mode",
+    "baseline_ref",
+    "work_items",
+    "workflow_status",
+    "limitations"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.EditorWorkflowLedger"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "workflow_id": {
+      "type": "string",
+      "pattern": "^EWL-[A-Z0-9-]+$"
+    },
+    "plan_ref": {
+      "type": "string"
+    },
+    "host_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "editor",
+        "agent_or_operator"
+      ],
+      "properties": {
+        "editor": {
+          "type": "string"
+        },
+        "agent_or_operator": {
+          "type": "string"
+        },
+        "available_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "execution_mode": {
+      "enum": [
+        "plan_only",
+        "editor_sequential",
+        "editor_parallel_confirmed",
+        "manual_handoff"
+      ]
+    },
+    "baseline_ref": {
+      "type": "string"
+    },
+    "work_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "work_package_ref",
+          "owner_skill",
+          "status",
+          "artifact_refs",
+          "validation_refs",
+          "next_action"
+        ],
+        "properties": {
+          "work_package_ref": {
+            "type": "string"
+          },
+          "owner_skill": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "ready",
+              "in_progress",
+              "implemented",
+              "validating",
+              "verified",
+              "partially_implemented",
+              "blocked",
+              "rejected",
+              "not_applicable"
+            ]
+          },
+          "artifact_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "validation_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blocker_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_action": {
+            "type": "string"
+          },
+          "updated_by": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "workflow_status": {
+      "enum": [
+        "planned",
+        "in_progress",
+        "partially_completed",
+        "completed",
+        "blocked",
+        "cancelled"
+      ]
+    },
+    "approval_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

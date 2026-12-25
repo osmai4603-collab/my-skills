@@ -28,14 +28,15 @@
       ]
     },
     {
-      "suite_id": "release-and-runtime-regression",
-      "purpose": "Validate release evidence, self-contained test inputs and runtime race/configuration behavior.",
+      "suite_id": "release-and-editor-workflow-validation",
+      "purpose": "Validate release evidence, self-contained test inputs, editor-native workflow contracts, and functional-level acceptance assets.",
       "entrypoints": [
         "validation/test_remediation_completion.py"
       ],
       "required_files": [
-        "orchestrator-runtime/go.mod",
-        "validation/coverage-manifest.json"
+        "validation/coverage-manifest.json",
+        "skills/software-construction-orchestrator/contracts/schemas/editor-workflow-ledger.schema.json",
+        "skills/software-construction-orchestrator/contracts/examples/editor-workflow-ledger.example.json"
       ]
     },
     {

@@ -1,0 +1,7 @@
+baseline_path=baseline-read-only/software-construction-ecosystem-v2.4.0/
+baseline_write_probe=DENIED
+baseline_root_mode=555
+baseline_manifest_entries=1963; result=PASS
+working_runs_write_probe=ALLOWED_AND_CLEANED
+scenario_directories=scenario-a scenario-b scenario-c
+baseline_owner=osm:osmsoftwareengineering

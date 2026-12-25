@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-24
+
+- Editor-native functional capability enhancements and project intelligence upgrades.
+- Clarified functional discovery, skill selection, implementation evidence, and end-to-end verification responsibilities.
+
+
 ## 1.0.0 — Draft package baseline
 
 - Added role identity, scoped authority, and non-verdict audit routing.

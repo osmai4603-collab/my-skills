@@ -1,3 +1,5 @@
+> **Historical record — v2.3 and earlier.** This report describes the removed Go Runtime pilot and is retained only for provenance. It is not an execution path, requirement, or acceptance claim for v2.4.0.
+
 # Pilot Runtime Evidence
 
 **Status:** TEMPORARY LOCAL PILOT EXECUTED / REAL SKILL APPROVAL BLOCKED

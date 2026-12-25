@@ -36,3 +36,10 @@ Declared consumers include the company owner, the specialist role owners listed 
 ## Use and validation status
 
 The package defines coordination behavior and templates; it is not an executable scheduler or dispatch runtime. Do not claim that queues, locking, profile resolution, or gate calls execute automatically. Package tests are review/execution scenarios; a role package's written method or template is not evidence that a capability has run.
+
+
+## نموذج التنفيذ في v2.4.0
+
+تعمل مهارات هذا الدور داخل محرر الأكواد عبر الوكيل المضيف وفق `standards/EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md`. لا تتطلب المنظومة Runtime مستقلاً. يجب أن تحفظ المخرجات والأدلة في مساحة العمل، وأن تفصل حالة التنفيذ عن التحقق، وأن تكشف الفجوات بدلاً من ادعاء تغطية غير مثبتة.
+
+يعتمد الاستقبال على `ProjectDiscoveryRecord@1.0.0`، ويعتمد التنسيق على اختيار المهارات وفق القدرات والأدلة، مع حفظ التقدم في `EditorWorkflowLedger@1.0.0`.

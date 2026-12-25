@@ -14,6 +14,20 @@ produces:
       - "company-owner"
       - "all-assigned-specialist-roles"
     consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
+  - artifact_id: "ProjectDiscoveryRecord"
+    version: "1.0.0"
+    path: ".delivery-orchestrator/coordination-records/discovery/"
+    schema: "../../contracts/json-schema/project-discovery-record.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "delivery-orchestrator"
+    minimum_evidence:
+      - "Project classification across product shape, workload, users, data, integration, lifecycle and environment, with source evidence."
+      - "Clear separation of observed technologies/architecture from candidate or selected decisions."
+      - "Component needs, assumptions, unresolved questions, confidence and decision owner."
+    downstream_consumers:
+      - "requirements-analyst"
+      - "solution-architect"
+      - "dag-planning-and-workpackages"
   - artifact_id: "WorkflowPlan"
     version: "1.0.0"
     path: ".delivery-orchestrator/coordination-records/plans/"
@@ -27,7 +41,7 @@ produces:
     downstream_consumers:
       - "company-owner"
       - "all-assigned-specialist-roles"
-      - "workflow-runtime"
+      - "editor-native-orchestrator"
     consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
   - artifact_id: "WorkPackageSet"
     version: "1.0.0"
@@ -41,7 +55,7 @@ produces:
       - "Permission, approval, due-date-if-provided, and recovery constraints."
     downstream_consumers:
       - "assigned-specialist-role-owners"
-      - "workflow-runtime"
+      - "editor-native-orchestrator"
     consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
   - artifact_id: "HandoffRegister"
     version: "1.0.0"
@@ -69,7 +83,7 @@ produces:
       - "Write-set/resource conflict review and parallelism rationale."
     downstream_consumers:
       - "assigned-specialist-role-owners"
-      - "workflow-runtime"
+      - "editor-native-orchestrator"
     consumer_review: "Provisional; consumer and contract mapping requires P2-07 review."
   - artifact_id: "AuditReferralRegister"
     version: "1.0.0"

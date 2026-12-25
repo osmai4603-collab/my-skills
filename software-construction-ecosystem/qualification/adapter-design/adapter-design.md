@@ -1,9 +1,11 @@
+> **Historical design — v2.3 and earlier.** Adapter-based qualification is not part of the v2.4.0 editor-native workflow.
+
 # Adapter design: local isolated CLI
 
 - Task: `P3-01`
 - Status: `APPROVED_FOR_IMPLEMENTATION`
 - Approved context: `OSM MOHA`, `SOLO_ENGINEER_AI_ROLE_SEPARATED`
-- Contract basis: [adapter-contract.json](../../orchestrator-runtime/contracts/adapter-contract.json)
+- Former contract basis: removed `orchestrator-runtime/contracts/adapter-contract.json` (retained as historical design context; not used by v2.4.0).
 - Gold evidence schema: [gold-run.schema.json](../gold-run.schema.json)
 
 ## Purpose

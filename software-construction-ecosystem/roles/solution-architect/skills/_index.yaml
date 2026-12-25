@@ -1,5 +1,5 @@
 role_id: "software-construction.role.solution-architect"
-role_version: "1.0.0"
+role_version: "1.1.0"
 skills:
   - skill_id: "software-construction.skill.system-views-and-adrs"
     name: "system-views-and-adrs"
@@ -46,7 +46,9 @@ skills:
     primary_archetype: "Design / Specification"
     owned_outputs:
       - "TechnologyDecisionRecord@1.0.0"
+      - "SolutionCapabilityMap@1.0.0"
     consumes:
+      - "ProjectDiscoveryRecord@1.0.0"
       - "RequirementsBaseline@1.0.0"
       - "DomainArchitectureArtifact@1.0.0"
       - "ProjectContext@1.0.0"

@@ -1,63 +1,51 @@
-# Orchestration Model — Graph, State and Scheduling
+# نموذج التنسيق داخل محرر الأكواد
 
-## 1. Model elements
+## 1. عناصر النموذج
 
-- **Workflow Plan:** immutable intent and planned topology for a defined scope/version.
-- **Workflow Run:** one execution attempt against a plan; multiple runs may reference the same plan.
-- **WorkPackage:** bounded specialist assignment with a single primary owner.
-- **Dependency Node:** WorkPackage or externally satisfied prerequisite.
-- **Dependency Edge:** prerequisite relation (`hard`, `soft`, `synchronization`) with rationale and artifact refs.
-- **Handoff:** explicit transfer of work context to a receiving skill; it does not transfer ownership of source artifacts.
-- **Artifact Reference:** stable ID + version + owner + status + verification state.
-- **Decision/Approval Reference:** authority and scope for a human decision or action.
+- **Orchestration Plan:** خطة ذات إصدار ونطاق ومخرجات وتبعيات.
+- **WorkPackage:** تكليف محدود بمالك تخصصي واحد.
+- **Dependency Node/Edge:** مخرج أو مهمة واعتمادية موثقة (`hard`, `soft`, `synchronization`).
+- **Handoff:** نقل سياق ومراجع عمل إلى المهارة التالية؛ لا ينقل ملكية الأصل.
+- **Editor Workflow Ledger:** سجل ملفي لحالة العمل داخل المستودع.
+- **Host Editor/Agent:** البيئة الحالية التي تقرأ المهارات وتنفذ عمليات مساحة العمل المتاحة.
+- **Human Authority:** صاحب الصلاحية للقرارات والموافقات الحساسة.
 
-## 2. Workflow run states
+## 2. ما ليس جزءاً من النموذج
 
-`planned → ready → running ↔ waiting → completed`
+لا يوجد Workflow Runtime مستقل أو خدمة dispatch أو worker pool أو HTTP Skill Adapter أو سجل أحداث مركزي. لا يفرض النموذج لغة برمجة أو خادماً أو قاعدة بيانات. لا يدعي تنفيذ المهارات في الخلفية أو بين الجلسات دون وجود ميزة موثقة من المحرر المضيف.
 
-Additional terminal/partial states: `partially_completed`, `blocked`, `failed`, `cancelled`.
+## 3. دورة الحالة
 
-- `planned`: plan exists but prerequisites for execution may not be satisfied.
-- `ready`: plan validated, authority and prerequisites satisfied for initial dispatch.
-- `running`: one or more steps executing.
-- `waiting`: execution paused for input, approval, handoff response or external dependency.
-- `partially_completed`: at least one required branch completed, while another required branch failed/blocked/cancelled or remains incomplete at close.
-- `completed`: all required branches meet declared completion criteria; no mandatory blocker remains.
-- `blocked`: progress cannot safely continue pending external decision/input.
-- `failed`: workflow execution failed and no safe continuation is available under current plan.
-- `cancelled`: authorized cancellation; preserve completed work and its artifacts.
+`planned → ready → in_progress → implemented → validating → verified`
 
-Transitions require timestamp, actor, reason and source event. Terminal states are not reopened silently; create a new run or explicit reopen event under policy.
+حالات أخرى: `partially_implemented`, `blocked`, `rejected`, `cancelled`, `not_applicable`.
 
-## 3. WorkPackage status dimensions
+حالة Workflow الإجمالية: `planned`, `in_progress`, `partially_completed`, `completed`, `blocked`, `cancelled`.
 
-Implementation and verification are independent. Handoff status is separate. Never map `implemented` to `verified`. A `verified` WorkPackage requires the checks defined in its acceptance criteria and supporting ValidationResult/evidence refs. It does not imply QG pass.
+تسجل كل نقلة: الحالة السابقة/اللاحقة، الفاعل، الوقت، السبب، مراجع الأثر والأدلة. التنفيذ والتحقق وقبول الأعمال حالات منفصلة.
 
-## 4. Dependency semantics
+## 4. تنفيذ خطة DAG
 
-- `hard`: consumer cannot start until prerequisite is satisfied.
-- `soft`: consumer may begin a bounded preparatory activity, but must reach a synchronization point before relying on the prerequisite.
-- `synchronization`: parallel branches must exchange/reconcile specified artifacts before continuation.
+1. تحقق من المخرجات المطلوبة والمالكين والعقود والمدخلات.
+2. حدد المهام الجاهزة ذات الاعتماديات المحققة.
+3. نفذ في المحرر موجة واحدة افتراضياً.
+4. بعد كل مخرج، افحصه وسجل التحقق والتسليم.
+5. أعد قراءة حالة المستودع قبل بدء الموجة التالية.
+6. إذا كان المحرر يدعم الوكلاء/المهام المتوازية، استخدمها فقط بعد فحص الموارد والكتابة والقرارات المشتركة، وسجل كيف تم ذلك فعلياً.
+7. عند فشل أداة أو غيابها، أوقف الفرع المعتمد عليها وسجل `tool_unavailable`.
 
-Every edge must have a rationale and a referenced contract, artifact, decision, or user constraint. Unknown edges are not guessed. Cycles block affected nodes until owners revise decomposition/contracts.
+## 5. حل الاعتماديات
 
-## 5. Scheduling algorithm
+- `hard`: لا يبدأ المستهلك قبل اعتماد المخرج السابق.
+- `soft`: يسمح بالتحضير غير المعتمد على المخرج، مع نقطة مزامنة إلزامية.
+- `synchronization`: يتطلب مراجعة/مطابقة مخرجات عدة فروع قبل الاستمرار.
 
-1. Validate node IDs and unique primary owners.
-2. Resolve external prerequisites and artifact versions.
-3. Detect cycles in hard and synchronization edges; surface soft cycles for owner review.
-4. Compute ready nodes whose hard dependencies are satisfied.
-5. Partition ready nodes by resource/write-set conflicts and shared decision dependencies.
-6. Dispatch safe independent groups; otherwise serialize.
-7. Recompute readiness after each state transition or artifact update.
-8. Stop on stale baseline, contract incompatibility, permission failure or unresolved material conflict.
+كل حافة تحتاج مبرراً ومصدر قرار أو عقد أو قيد. الدورات أو المداخل المجهولة تمنع بدء الفرع المتأثر.
 
-The algorithm is a normative planning model; no executable scheduler is included in this package.
+## 6. التوازي
 
-## 6. Retry and idempotency
+التسلسل هو الوضع القياسي. لا يفترض أن المحرر يسمح بتعدد الوكلاء أو العزل أو worktrees. لا ينفذ التوازي إلا إذا دعمه المضيف وكان لكل مهمة نطاق كتابة منفصل ومدخلات ثابتة ولا توجد قرارات مشتركة غير محسومة. عند أي شك، نفذ بالتتابع.
 
-Every retryable step has `max_attempts`, retryable error classes, idempotency key or an explicit `not_retryable` policy, and a baseline recheck requirement. Do not retry external/destructive actions automatically. Reconcile uncertain outcomes with the executor before a retry.
+## 7. الإكمال
 
-## 7. Completion aggregation
-
-Compute required branch status from WorkPackage and Handoff records. Keep optional branches separate. Workflow completion does not aggregate QG verdicts into a score and does not infer release readiness. The completion report includes independent QG references and their own statuses.
+يكون الفرع مكتملاً عند وجود أثر المهارة والقبول المطلوب والتحقق المثبت. إكمال خطة العمل لا يساوي QG PASS ولا قبول الأعمال ولا تصريح الإصدار أو النشر.

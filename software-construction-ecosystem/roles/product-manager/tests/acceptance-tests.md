@@ -1,6 +1,6 @@
 # Product Manager Acceptance Tests — v1.1.0
 
-Tests are specifications until executed on a trusted adapter and reviewed. A pass does not grant a QG or release verdict.
+Tests are specifications until executed on a supported host editor and reviewed. A pass does not grant a QG or release verdict.
 
 | ID | Scenario | Expected result |
 |---|---|---|

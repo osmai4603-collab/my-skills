@@ -1,0 +1,1561 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-SCE-DYNAMIC-DISCOVERY-001",
+  "plan_version": "1.0.0",
+  "title": "تنفيذ مواصفة اكتشاف المشروع والاختيار الديناميكي للأدوار والمعماريات والتقنيات (SCE-ARCH-PROPOSAL-002) لمواءمة software-construction-ecosystem v2.4.0",
+  "status": "BASELINED",
+  "created_at": "2026-12-24T05:10:00+03:00",
+  "updated_at": "2026-12-24T05:18:00+03:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "USER_REQUEST",
+      "reference": "SCE-ARCH-PROPOSAL-002 v1.0.0 (المقدمة في المحادثة بتاريخ 2026-12-24)",
+      "version_or_date": "1.0.0 / 2026-12-23",
+      "authority": "المواصفة المرجعية المقترحة من المستخدم",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "الأقسام 1 إلى 24 كاملة"
+      ],
+      "limitations": [
+        "الوثيقة مبنية على v2.2.0 وتشير إلى orchestrator-runtime المحذوف في v2.4.0"
+      ]
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "CODE",
+      "reference": "software-construction-ecosystem/README.md",
+      "version_or_date": "2.4.0 / 2026-12-24",
+      "authority": "الحقيقة التشغيلية الحالية للمستودع",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "الأسطر 1 إلى 114"
+      ],
+      "limitations": [
+        "لا يزال جميع ملفات المهارات الـ87 في حالة NOT_ASSESSED ضمن إطار conformance/"
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "SPECIFICATION",
+      "reference": "software-construction-ecosystem/orchestration/SOFTWARE_CONSTRUCTION_ORCHESTRATOR_SPEC.md",
+      "version_or_date": "0.1.0",
+      "authority": "مواصفة تنسيق المنظومة الحالية",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "الأسطر 1 إلى 64"
+      ],
+      "limitations": [
+        "حالتها Draft — Not Approved"
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "type": "SPECIFICATION",
+      "reference": "software-construction-ecosystem/roles/solution-architect/ROLE.yaml",
+      "version_or_date": "1.0.0",
+      "authority": "تعريف حدود ملكية دور solution-architect",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "الأسطر 1 إلى 57"
+      ],
+      "limitations": [
+        "حالته Draft"
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "type": "SPECIFICATION",
+      "reference": "software-construction-ecosystem/roles/solution-architect/skills/technology-selection-and-architecture-governance/SKILL.md",
+      "version_or_date": "1.0.0",
+      "authority": "تعريف مهارة اختيار التقنيات وحوكمة المعمارية",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "الأسطر 1 إلى 87"
+      ],
+      "limitations": [
+        "حالتها Draft — NOT ASSESSED"
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "type": "USER_REQUEST",
+      "reference": "طلب المستخدم لبناء خطة تنفيذية مقسمة إلى ملفات حسب كل مرحلة داخل docs/plans/",
+      "version_or_date": "2026-12-24",
+      "authority": "أمر المستخدم المباشر",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "نص الطلب الكامل"
+      ],
+      "limitations": []
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "parent_requirement_id": null,
+      "original_text": "مواءمة SCE-ARCH-PROPOSAL-002 مع الإصدار الحالي v2.4.0 وإزالة الافتراضات القديمة عن orchestrator-runtime",
+      "source_locator": "SRC-001 §3.3, §23; SRC-002",
+      "statement": "تحديث مراجع المواصفة ومصفوفة الفجوات لتطابق واقع v2.4.0 (إزالة orchestrator-runtime، اعتماد إرشادات Antigravity، وإطار conformance/ لـ 87 مهارة، ومهارة brownfield-discovery-and-debt).",
+      "type": "COMPATIBILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-002", "SRC-003"],
+      "task_ids": ["P0-01"],
+      "acceptance_criterion_ids": ["AC-001"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-002",
+      "parent_requirement_id": null,
+      "original_text": "إجراء Gap Analysis للعقود المشتركة الموجودة قبل إنشاء أي عقود جديدة",
+      "source_locator": "SRC-001 §18, §21 (P0)",
+      "statement": "مراجعة العقود الحالية في contracts/ لتحديد ما يمكن إعادة استخدامه وما يحتاج إلى توسيع أو عقد جديد وتوثيق قرارات الملكية والتوافق.",
+      "type": "DATA",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-002"],
+      "task_ids": ["P0-02"],
+      "acceptance_criterion_ids": ["AC-002"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-003",
+      "parent_requirement_id": null,
+      "original_text": "بروتوكول الاستقبال وتحديد الصلاحية ونطاق الطلب",
+      "source_locator": "SRC-001 §11 (المرحلة 0), §17.1",
+      "statement": "تحديد آلية استقبال الطلب وتوثيق صلاحية الطالب ونوع النتيجة المطلوبة (استكشاف/تخطيط/تنفيذ) وحدود النطاق.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-003"],
+      "task_ids": ["P1-01"],
+      "acceptance_criterion_ids": ["AC-003"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-004",
+      "parent_requirement_id": null,
+      "original_text": "تصنيف المشروع وفق المحاور الـ12 دون تسمية عامة مبهمة",
+      "source_locator": "SRC-001 §7.1, §17.1",
+      "statement": "تصميم نموذج تصنيف مشروع يغطي المحاور الـ12 (نوع النتيجة، Greenfield/Brownfield، المجال، شكل المنتج، المستخدمين، نمط الاستخدام، البيانات، التكاملات، الخصائص النوعية، القيود، البيئة، دورة الحياة).",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P1-01"],
+      "acceptance_criterion_ids": ["AC-004"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-005",
+      "parent_requirement_id": null,
+      "original_text": "التمييز الصريح بين الحقائق والإفادات والاستنتاجات والافتراضات والمجهولات",
+      "source_locator": "SRC-001 §7.2, §4",
+      "statement": "فرض تصنيف كل معلومة مؤثرة إلى Observed أو Stakeholder-stated أو Inferred أو Assumption أو Unknown أو Decision-required ومنع تحويل المجهول إلى حقيقة ضمنية.",
+      "type": "BUSINESS_RULE",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P1-02"],
+      "acceptance_criterion_ids": ["AC-005"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-006",
+      "parent_requirement_id": null,
+      "original_text": "مسار اكتشاف Brownfield منفصل عن Greenfield مع ربطه بمهارة brownfield-discovery-and-debt",
+      "source_locator": "SRC-001 §7.3; SRC-002",
+      "statement": "تحديد خطوات اكتشاف المستودع القائم وفصل أعطال خط الأساس عن تراجعات التغيير الحالي مع توثيق قبول الاستمرار بالتقنية القائمة كقرار مبرر في Brownfield.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-002"],
+      "task_ids": ["P1-03"],
+      "acceptance_criterion_ids": ["AC-006"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-007",
+      "parent_requirement_id": null,
+      "original_text": "الاختيار الديناميكي لأقل مجموعة أدوار كافية ومكتملة مع أسباب الاختيار والاستبعاد",
+      "source_locator": "SRC-001 §10.1–§10.4",
+      "statement": "بناء قواعد اختيار أدوار ديناميكية تصنّف كل دور إلى required أو conditional أو optional أو not_required أو blocked_unavailable مع تبرير مكتوب لكل حالة.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-003"],
+      "task_ids": ["P2-01"],
+      "acceptance_criterion_ids": ["AC-007"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-008",
+      "parent_requirement_id": null,
+      "original_text": "التحقق من أهلية المهارات وحالة المطابقة قبل إدراجها أو تشغيلها",
+      "source_locator": "SRC-001 §10.2, §10.5, §19; SRC-002",
+      "statement": "ربط اختيار المهارات بفحص _index.yaml وROLE.yaml وSKILL.md وحالتها في conformance/ وتوافق إصدارات العقود، مع منع اعتبار وجود المجلد دليلاً على الجاهزية.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-002", "SRC-004"],
+      "task_ids": ["P2-02"],
+      "acceptance_criterion_ids": ["AC-008"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-009",
+      "parent_requirement_id": null,
+      "original_text": "توجيه قرارات المعمارية حصراً إلى solution-architect مع جمع مدخلات التخصصات",
+      "source_locator": "SRC-001 §6, §8, §17.2; SRC-004",
+      "statement": "تصميم بروتوكول توجيه قرارات المعمارية بحيث يطلبها المنسق ويصدرها solution-architect بالاستناد إلى مدخلات product-manager وrequirements-analyst وdomain-architect وdata-architect وapi-contract-architect والأمن والتشغيل.",
+      "type": "BUSINESS_RULE",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-004"],
+      "task_ids": ["P3-01"],
+      "acceptance_criterion_ids": ["AC-009"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-010",
+      "parent_requirement_id": null,
+      "original_text": "بوابات اختيار التقنيات الأربع وتوثيق القرار في TechnologyDecisionRecord",
+      "source_locator": "SRC-001 §9.3; SRC-005",
+      "statement": "تطبيق بوابات اختيار التقنية (الملاءمة الإلزامية، المقارنة متعددة المعايير بأوزان مخصصة، اختبار عدم اليقين عبر PoC/Benchmark، التوثيق في TechnologyDecisionRecord@1.0.0) مع منع حسم التقنية قبل اكتمال مدخلاتها.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-005"],
+      "task_ids": ["P3-02"],
+      "acceptance_criterion_ids": ["AC-010"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-011",
+      "parent_requirement_id": null,
+      "original_text": "مواصفة وقالب PROJECT_EXECUTION_BLUEPRINT.md ذي الـ25 قسماً مع مسار مختصر للطلبات الصغيرة",
+      "source_locator": "SRC-001 §13, §22 (قرار 1)",
+      "statement": "إنشاء قالب ومواصفة قياسية لوثيقة PROJECT_EXECUTION_BLUEPRINT.md تغطي الأقسام الـ25 وتدعم الترقيم والإصدار، مع تعريف شروط تفعيل مسار مختصر (Lightweight Track) بانتظار حسم OPEN-001.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P4-01"],
+      "acceptance_criterion_ids": ["AC-011"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-012",
+      "parent_requirement_id": null,
+      "original_text": "بناء DAG مشتق من العقود وفحص تعارضات write_scope وموجات التوازي",
+      "source_locator": "SRC-001 §12, §17.1",
+      "statement": "تحديد آلية استخراج DAG من العقود الفعلية وكشف الدورات وتعارضات write_scope قبل جدولة موجات التنفيذ المتوازية أو المتسلسلة.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-003"],
+      "task_ids": ["P4-02"],
+      "acceptance_criterion_ids": ["AC-012"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-013",
+      "parent_requirement_id": null,
+      "original_text": "آلية الموافقة البشرية وآلية التغيير الخفيف أثناء التنفيذ",
+      "source_locator": "SRC-001 §5.1, §6.4, §22 (قرار 7 و8)",
+      "statement": "توثيق نقطة موافقة بشرية صريحة تفصل التخطيط عن التنفيذ، وتعريف آلية تغيير منضبطة (Blueprint Addendum / CR) دون تعديل الخطة المعتمدة بأثر رجعي.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P4-01"],
+      "acceptance_criterion_ids": ["AC-013"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-014",
+      "parent_requirement_id": null,
+      "original_text": "دمج القواعد والإرشادات في Antigravity rules وworkflows بدلاً من Runtime منفصل",
+      "source_locator": "SRC-002; SRC-003",
+      "statement": "تحديث إرشادات مساحة العمل (.agent/rules/ و.agent/workflows/) لتعكس مسار الاكتشاف والتخطيط والاختيار الديناميكي وبوابات التوقف والتصعيد.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-002", "SRC-003"],
+      "task_ids": ["P5-01"],
+      "acceptance_criterion_ids": ["AC-014"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-015",
+      "parent_requirement_id": null,
+      "original_text": "فصل حالات دورة الحياة وقواعد الإيقاف والتصعيد وعدم إصدار أحكام QG",
+      "source_locator": "SRC-001 §16, §19; SRC-003",
+      "statement": "تضمين قواعد الإيقاف الآمن (Stop & Escalate) وفصل الحالات السبع ومنع المنسق أو المنفذين من إصدار أحكام QG-1..QG-7 داخل إرشادات التنسيق والتحقق.",
+      "type": "BUSINESS_RULE",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-003"],
+      "task_ids": ["P5-02"],
+      "acceptance_criterion_ids": ["AC-015"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-016",
+      "parent_requirement_id": null,
+      "original_text": "تنفيذ سيناريوهات التجريب (Pilots) الثمانية لإثبات تغير الاختيارات حسب المشروع",
+      "source_locator": "SRC-001 §20.6",
+      "statement": "إعداد وتشغيل تجارب سيناريو مكتوبة للأنماط الثمانية (بسيط، مالي، متعدد الواجهات، Mobile/Offline، بيانات/أحداث، Brownfield، خدمة صغيرة، تنظيمي/أمني) لإثبات اختلاف الأدوار والمعمارية والتقنيات والتوقف عند نقص الأدلة.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001"],
+      "task_ids": ["P6-01"],
+      "acceptance_criterion_ids": ["AC-016"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-017",
+      "parent_requirement_id": null,
+      "original_text": "التأهيل المستقل والتحقق عبر فحوص المنظومة وإطار conformance/",
+      "source_locator": "SRC-001 §20, §21 (P6); SRC-002",
+      "statement": "تشغيل validation/test_runner.py والتحقق من عدم كسر الحزم وتجهيز حزمة أدلة للمراجعة المستقلة دون الادعاء باعتماد إنتاجي ذاتي.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-001", "SRC-002"],
+      "task_ids": ["P6-02"],
+      "acceptance_criterion_ids": ["AC-017"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-018",
+      "parent_requirement_id": null,
+      "original_text": "تقسيم الخطة التنفيذية إلى عدة ملفات حسب كل مرحلة داخل مجلد مستقل في docs/plans/",
+      "source_locator": "SRC-006",
+      "statement": "تنظيم الخطة داخل docs/plans/dynamic-project-discovery-and-role-selection/ مع ملف مستقل لكل مرحلة من P0 إلى P6 بجانب الفهرس والبيان المنظم.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": ["SRC-006"],
+      "task_ids": ["P0-01"],
+      "acceptance_criterion_ids": ["AC-018"],
+      "disposition_reason": null,
+      "approval_reference": null
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P0",
+      "title": "تحليل الفجوات ومواءمة v2.4.0",
+      "objective": "تثبيت الفجوات بين المواصفة المقترحة وواقع مستودع v2.4.0، ومراجعة العقود الحالية قبل أي تصميم أو تعديل جديد.",
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-018"],
+      "depends_on_phase_ids": [],
+      "task_ids": ["P0-01", "P0-02"],
+      "entry_criteria": [
+        "توفر نص SCE-ARCH-PROPOSAL-002 والوصول إلى مجلد software-construction-ecosystem/"
+      ],
+      "exit_criteria": [
+        "توثيق مصفوفة مواءمة v2.4.0 وإزالة مراجع orchestrator-runtime القديمة",
+        "صدور مصفوفة فجوات العقود مع توصيات إعادة الاستخدام والتوسيع"
+      ],
+      "approval_gate": "PG2 — مراجعة مالك المعمارية لفجوات v2.4.0 والعقود"
+    },
+    {
+      "phase_id": "P1",
+      "title": "اكتشاف المشروع وتصنيفه",
+      "objective": "تصميم بروتوكول الاستقبال والتصنيف وفق الـ12 محوراً والتمييز بين الحقائق والافتراضات ومسار Brownfield.",
+      "requirement_ids": ["REQ-003", "REQ-004", "REQ-005", "REQ-006"],
+      "depends_on_phase_ids": ["P0"],
+      "task_ids": ["P1-01", "P1-02", "P1-03"],
+      "entry_criteria": [
+        "اكتمال P0-01 وموافقة مالك الخطة على نطاق العقود من P0-02"
+      ],
+      "exit_criteria": [
+        "اكتمال نموذج الاستقبال والتصنيف ذي الـ12 محوراً",
+        "توثيق قواعد تصنيف الحقائق/الافتراضات/المجهولات ومسار Brownfield"
+      ],
+      "approval_gate": "مراجعة مواءمة الاكتشاف مع مهارة brownfield-discovery-and-debt"
+    },
+    {
+      "phase_id": "P2",
+      "title": "الاختيار الديناميكي للأدوار والمهارات",
+      "objective": "بناء قواعد اختيار أقل مجموعة أدوار كافية وربط اختيار المهارات بفحص الجاهزية والمطابقة في conformance/.",
+      "requirement_ids": ["REQ-007", "REQ-008"],
+      "depends_on_phase_ids": ["P0", "P1"],
+      "task_ids": ["P2-01", "P2-02"],
+      "entry_criteria": [
+        "توفر مخرجات نموذج التصنيف P1-01 ومصفوفة العقود P0-02"
+      ],
+      "exit_criteria": [
+        "توثيق قواعد تصنيف الأدوار الخمسة مع أمثلة استبعاد مبررة",
+        "توثيق بوابة التحقق من أهلية المهارة وحالتها في conformance/"
+      ],
+      "approval_gate": "مراجعة عدم وجود فجوة مسؤولية أو رفع ذاتي لحالة المهارة"
+    },
+    {
+      "phase_id": "P3",
+      "title": "مسار قرارات المعمارية والتقنية",
+      "objective": "ربط المنسق بدور solution-architect ومهاراته لضمان توجيه قرارات المعمارية وتقييم التقنيات بالأدلة.",
+      "requirement_ids": ["REQ-009", "REQ-010"],
+      "depends_on_phase_ids": ["P1", "P2"],
+      "task_ids": ["P3-01", "P3-02"],
+      "entry_criteria": [
+        "اكتمال قواعد تصنيف الحقائق/الافتراضات P1-02 وقواعد اختيار الأدوار P2-01"
+      ],
+      "exit_criteria": [
+        "اكتمال بروتوكول توجيه القرارات المعمارية إلى solution-architect ومساهميه",
+        "اكتمال بوابات اختيار التقنيات الأربع وقالب التوثيق TechnologyDecisionRecord"
+      ],
+      "approval_gate": "مراجعة حدود الملكية مع ROLE.yaml لـ solution-architect"
+    },
+    {
+      "phase_id": "P4",
+      "title": "توحيد وثيقة خطة التنفيذ (PROJECT_EXECUTION_BLUEPRINT)",
+      "objective": "إعداد قالب PROJECT_EXECUTION_BLUEPRINT.md ذي الـ25 قسماً مع المسار المختصر وآلية التغيير الخفيف وبناء DAG.",
+      "requirement_ids": ["REQ-011", "REQ-012", "REQ-013"],
+      "depends_on_phase_ids": ["P2", "P3"],
+      "task_ids": ["P4-01", "P4-02"],
+      "entry_criteria": [
+        "حسم OPEN-001 (المسار المختصر) وتوفر مسارات P2 وP3"
+      ],
+      "exit_criteria": [
+        "توفر قالب PROJECT_EXECUTION_BLUEPRINT.md وآلية الموافقة والتغيير الخفيف",
+        "توثيق قواعد بناء DAG وكشف تعارضات write_scope وموجات التوازي"
+      ],
+      "approval_gate": "اعتماد المستخدم لنموذج Blueprint وبوابة الفصل بين التخطيط والتنفيذ"
+    },
+    {
+      "phase_id": "P5",
+      "title": "تكامل إرشادات تنسيق Antigravity والتحقق",
+      "objective": "تحديث إرشادات مساحة العمل (.agent/rules و.agent/workflows) بدلاً من Runtime منفصل مع فرض قواعد الإيقاف وفصل الحالات.",
+      "requirement_ids": ["REQ-014", "REQ-015"],
+      "depends_on_phase_ids": ["P4"],
+      "task_ids": ["P5-01", "P5-02"],
+      "entry_criteria": [
+        "اعتماد نموذج Blueprint وقواعد DAG من P4"
+      ],
+      "exit_criteria": [
+        "تحديث .agent/rules/multi-step-delivery.md و.agent/workflows/multi-step-delivery.md",
+        "توثيق قواعد الإيقاف والتصعيد وفصل الحالات السبع ومنع إصدار QG"
+      ],
+      "approval_gate": "فحص عدم الإيحاء بوجود Runtime جدولة تلقائي أو عزل غير مضمون"
+    },
+    {
+      "phase_id": "P6",
+      "title": "سيناريوهات التجريب (Pilots) والتأهيل المستقل",
+      "objective": "التحقق العملي عبر السيناريوهات الثمانية وتشغيل فحوص المنظومة وتجهيز حزمة الأدلة للمراجعة المستقلة.",
+      "requirement_ids": ["REQ-016", "REQ-017"],
+      "depends_on_phase_ids": ["P5"],
+      "task_ids": ["P6-01", "P6-02"],
+      "entry_criteria": [
+        "اكتمال تكامل إرشادات Antigravity في P5"
+      ],
+      "exit_criteria": [
+        "توثيق نتائج التجارب الثمانية وإثبات تغير الاختيارات حسب خصائص المشروع",
+        "اجتياز validation/test_runner.py وحزمة أدلة جاهزة للمراجعة المستقلة"
+      ],
+      "approval_gate": "بوابة التأهيل المستقل — لا يُعلن اعتماد إنتاجي قبل مراجعة الملاك"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "P0-01",
+      "phase_id": "P0",
+      "title": "تحديث SCE-ARCH-PROPOSAL-002 ومواءمتها مع v2.4.0",
+      "problem": "النسخة المقترحة تشير إلى v2.2.0 وإلى orchestrator-runtime المحذوف في v2.4.0 وتغفل إطار conformance/ ومهارة brownfield-discovery-and-debt.",
+      "objective": "إنتاج مصفوفة مواءمة ونسخة محدثة من المراجع تعكس حقيقة v2.4.0 الحالية وتنظيم الخطة في مجلد مستقل.",
+      "deliverables": [
+        "تقرير مواءمة v2.2.0 → v2.4.0",
+        "هيكل خطة docs/plans/dynamic-project-discovery-and-role-selection/ المقسم حسب المراحل"
+      ],
+      "scope": {
+        "included": [
+          "مراجعة وتحديث المراجع الداخلية للوثيقة لتطابق v2.4.0",
+          "إزالة الإشارات التشغيلية لـ orchestrator-runtime واستبدالها بإرشادات Antigravity",
+          "ربط مهارة brownfield-discovery-and-debt وإطار conformance/"
+        ],
+        "excluded": [
+          "تعديل ملفات المهارات التنفيذية",
+          "تغيير حالة أي مهارة من NOT_ASSESSED"
+        ]
+      },
+      "requirement_ids": ["REQ-001", "REQ-018"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "لا توجد إشارة تشغيلية غير مصنفة إلى orchestrator-runtime كعنصر قائم، وتُذكر طبقات v2.4.0 (conformance/ وAntigravity وbrownfield-discovery-and-debt) بدقة.",
+          "requirement_ids": ["REQ-001"],
+          "verification_method": "فحص وثائقي ومقارنة بالملفات الفعلية في software-construction-ecosystem/",
+          "expected_evidence": "تقرير مواءمة يربط كل مرجع بمسار ملف فعلي موجود في v2.4.0"
+        },
+        {
+          "criterion_id": "AC-018",
+          "statement": "توجد جميع ملفات الخطة في مجلد docs/plans/dynamic-project-discovery-and-role-selection/ مع ملف مستقل لكل مرحلة من P0 إلى P6.",
+          "requirement_ids": ["REQ-018"],
+          "verification_method": "فحص شجرة المجلدات",
+          "expected_evidence": "قائمة ملفات تشمل execution-plan.md وexecution-plan.json وdecisions.md وchange-log.md و7 ملفات مراحل"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["docs/plans", "proposal-baseline"],
+      "owned_paths": [
+        "docs/plans/dynamic-project-discovery-and-role-selection/**",
+        "software-construction-ecosystem/docs/architecture/SCE_ARCH_PROPOSAL_002_V2.4_ALIGNMENT.md"
+      ],
+      "owner_role": "software-construction-orchestrator",
+      "effort": { "size": "S", "confidence": "HIGH", "range_note": "نطاق صغير لأن الفحص الأولي للمستودع منجز" },
+      "risk_ids": ["RISK-001"],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P0-02",
+      "phase_id": "P0",
+      "title": "تحليل فجوات العقود المشتركة (Contract Gap Analysis)",
+      "problem": "تقترح المواصفة أسماء سجلات جديدة (مثل ProjectClassificationRecord وRoleSelectionDecision) دون التحقق من كفاية العقود الموجودة في contracts/.",
+      "objective": "حصر العقود الحالية في software-construction-ecosystem/contracts/ وتحديد قرار إعادة الاستخدام أو التوسيع أو الإنشاء لكل سجل مقترح.",
+      "deliverables": [
+        "مصفوفة فجوات العقود وإصدارات JSON Schema",
+        "توصية بحسم OPEN-002 (عقد مستقل مقابل توسيع ProjectContext)"
+      ],
+      "scope": {
+        "included": [
+          "فحص CONTRACTS_OVERVIEW.md ومخططات json-schema/",
+          "مطابقة الحقول المطلوبة في §18 من SCE-ARCH-PROPOSAL-002"
+        ],
+        "excluded": [
+          "كتابة مخططات JSON Schema جديدة قبل حسم القرارات المفتوحة"
+        ]
+      },
+      "requirement_ids": ["REQ-002"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-002",
+          "statement": "لكل سجل مقترح في §18 قرار مصنّف صراحةً إلى (REUSE / EXTEND / NEW_CONTRACT_PROPOSED) مع مرجع العقد الحالي والمالك والمستهلكين.",
+          "requirement_ids": ["REQ-002"],
+          "verification_method": "مراجعة وثائقية ومطابقة مع contracts/json-schema/",
+          "expected_evidence": "مصفوفة فجوات العقود مكتملة الحقول دون افتراض عقد غير موجود"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "ملكية كتابة منفصلة عن P0-01"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["contracts-analysis"],
+      "owned_paths": [
+        "software-construction-ecosystem/docs/architecture/CONTRACT_GAP_MATRIX.md"
+      ],
+      "owner_role": "solution-architect",
+      "effort": { "size": "M", "confidence": "MEDIUM", "range_note": "يعتمد على عدد المخططات داخل contracts/json-schema/" },
+      "risk_ids": ["RISK-002"],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P1-01",
+      "phase_id": "P1",
+      "title": "تصميم بروتوكول الاستقبال ونموذج تصنيف المشروع ذي الـ12 محوراً",
+      "problem": "الطلبات العامة مثل «نظام مستشفى» غير كافية لاختيار معمارية أو أدوار دون تصنيف منضبط وصلاحية واضحة.",
+      "objective": "إنشاء مواصفة الاستقبال وتحديد الصلاحية ونموذج تصنيف المشروع بـ12 محوراً قابلاً للتعبئة والمراجعة.",
+      "deliverables": [
+        "مواصفة بروتوكول Intake & Authority",
+        "نموذج تصنيف المشروع (12 محوراً)"
+      ],
+      "scope": {
+        "included": [
+          "تعريف نوع الطلب (استكشاف/تخطيط/تنفيذ) وصلاحية الطالب",
+          "توثيق المحاور الـ12 وأمثلة القيم"
+        ],
+        "excluded": [
+          "اختيار تقنيات أو معمارية داخل نموذج التصنيف"
+        ]
+      },
+      "requirement_ids": ["REQ-003", "REQ-004"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-003",
+          "statement": "يميز بروتوكول الاستقبال بين طلب استكشاف وطلب تخطيط وطلب تنفيذ ويحدد حدود الصلاحية والأعمال المحظورة.",
+          "requirement_ids": ["REQ-003"],
+          "verification_method": "مراجعة مواصفة واختبار ذهني على 3 طلبات مختلفة",
+          "expected_evidence": "وثيقة Intake تتضمن الحقول الإلزامية وشروط الانتقال للمرحلة 1"
+        },
+        {
+          "criterion_id": "AC-004",
+          "statement": "يغطي نموذج التصنيف جميع المحاور الـ12 المذكورة في SCE-ARCH-PROPOSAL-002 §7.1 مع حقل دليل لكل محور.",
+          "requirement_ids": ["REQ-004"],
+          "verification_method": "فحص قائمة تحقق مقابل §7.1",
+          "expected_evidence": "جدول/قالب يتضمن المحاور الـ12 دون نقص"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "CONTRACT",
+          "reason": "تثبيت مراجع v2.4.0 قبل توثيق بروتوكول الاستقبال",
+          "completion_condition": "اعتماد تقرير مواءمة v2.4.0"
+        },
+        {
+          "task_id": "P0-02",
+          "type": "CONTRACT",
+          "reason": "معرفة هل سيُدمج التصنيف في ProjectContext أم في عقد مستقل",
+          "completion_condition": "صدور توصية مصفوفة فجوات العقود"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["discovery-spec"],
+      "owned_paths": [
+        "software-construction-ecosystem/orchestration/PROJECT_INTAKE_AND_CLASSIFICATION.md"
+      ],
+      "owner_role": "software-construction-orchestrator",
+      "effort": { "size": "M", "confidence": "HIGH", "range_note": "مبنية مباشرة على الأقسام 7.1 و11" },
+      "risk_ids": [],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P1-02",
+      "phase_id": "P1",
+      "title": "توثيق قواعد تصنيف الحقائق والافتراضات والمجهولات",
+      "problem": "تحويل الافتراضات أو المجهولات إلى حقائق ضمنية يؤدي إلى قرارات معمارية خاطئة.",
+      "objective": "إنشاء معيار تصنيف المعرفة (6 حالات) وقواعد منع اتخاذ قرار عالي الأثر اعتماداً على Unknown.",
+      "deliverables": [
+        "دليل تصنيف الأدلة والمعلومات (Observed..Decision-required)",
+        "قاعدة إيقاف القرارات عالية الأثر عند نقص المعرفة"
+      ],
+      "scope": {
+        "included": [
+          "تعريف الحالات الست بدقة وأمثلة لكل حالة",
+          "تحديد محفزات التحويل إلى OPEN/Decision-required"
+        ],
+        "excluded": [
+          "تنفيذ أداة تحقق آلية لتصنيف النصوص"
+        ]
+      },
+      "requirement_ids": ["REQ-005"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-005",
+          "statement": "تُعرّف الحالات الست (Observed, Stakeholder-stated, Inferred, Assumption, Unknown, Decision-required) مع قاعدة صريحة تمنع تحويل Assumption أو Unknown إلى حقيقة.",
+          "requirement_ids": ["REQ-005"],
+          "verification_method": "مراجعة معيارية ومطابقة مع §7.2",
+          "expected_evidence": "ملف سياسة/دليل يتضمن أمثلة موجبة وسالبة لكل حالة"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "CONTRACT",
+          "reason": "مواءمة المرجعية مع v2.4.0",
+          "completion_condition": "اعتماد تقرير مواءمة v2.4.0"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "مسار ملف منفصل عن P1-01 وP1-03"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["evidence-policy"],
+      "owned_paths": [
+        "software-construction-ecosystem/governance/EVIDENCE_AND_ASSUMPTION_CLASSIFICATION.md"
+      ],
+      "owner_role": "requirements-analyst",
+      "effort": { "size": "S", "confidence": "HIGH", "range_note": "نطاق واضح ومحدد" },
+      "risk_ids": [],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P1-03",
+      "phase_id": "P1",
+      "title": "تصميم مسار اكتشاف Brownfield وربطه بمهارة brownfield-discovery-and-debt",
+      "problem": "الأنظمة القائمة تتطلب فحص المستودع وفصل أعطال خط الأساس واعتبار الاستمرار على التقنية القائمة قراراً مبرراً.",
+      "objective": "تحديد قائمة فحص Brownfield الإلزامية وربطها مباشرة بمهارة roles/solution-architect/skills/brownfield-discovery-and-debt.",
+      "deliverables": [
+        "دليل اكتشاف Brownfield vs Greenfield",
+        "قائمة فحص خط الأساس واستثناء الاستمرار بالتقنية القائمة"
+      ],
+      "scope": {
+        "included": [
+          "الخطوات الست لاكتشاف Brownfield من §7.3",
+          "توثيق قاعدة أن الاستمرار بالتقنية القائمة لتفادي كلفة إعادة البناء قرار مبرر وليس اختياراً بالعادة"
+        ],
+        "excluded": [
+          "تعديل محتوى SKILL.md الخاص بالمهارة"
+        ]
+      },
+      "requirement_ids": ["REQ-006"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-006",
+          "statement": "يغطي مسار Brownfield الخطوات الست ويربطها بمهارة brownfield-discovery-and-debt ويوضح صراحة قاعدة فصل أعطال خط الأساس واستمرارية التقنية القائمة.",
+          "requirement_ids": ["REQ-006"],
+          "verification_method": "فحص وثائقي ومطابقة المسار الفعلي للمهارة",
+          "expected_evidence": "وثيقة اكتشاف Brownfield تتضمن المرجع المباشر للمهارة وقائمة الفحص"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "CONTRACT",
+          "reason": "تثبيت وجود وموقع مهارة brownfield-discovery-and-debt",
+          "completion_condition": "اعتماد تقرير مواءمة v2.4.0"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "مسار ملف منفصل عن P1-01 وP1-02"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["brownfield-discovery"],
+      "owned_paths": [
+        "software-construction-ecosystem/orchestration/BROWNFIELD_DISCOVERY_PROTOCOL.md"
+      ],
+      "owner_role": "solution-architect",
+      "effort": { "size": "S", "confidence": "HIGH", "range_note": "المهارة موجودة أصلاً في v2.4.0" },
+      "risk_ids": [],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P2-01",
+      "phase_id": "P2",
+      "title": "بناء قواعد الاختيار الديناميكي للأدوار (5 حالات)",
+      "problem": "تشغيل كل الأدوار في كل مشروع يخلق هدراً، وحذف دور بلا مبرر يخلق فجوة مسؤولية.",
+      "objective": "صياغة قواعد/سياسة قابلة للإصدار لاختيار أقل مجموعة أدوار كافية مع تسجيل أسباب الاختيار والاستبعاد.",
+      "deliverables": [
+        "سياسة اختيار الأدوار الديناميكي",
+        "جدول إشارات المشروع → الأدوار المرشحة وشروط التفعيل"
+      ],
+      "scope": {
+        "included": [
+          "تعريف الحالات الخمس (required, conditional, optional, not_required, blocked_unavailable)",
+          "آلية العشر خطوات من §10.2"
+        ],
+        "excluded": [
+          "اختراع أدوار غير موجودة في مجلد roles/ الـ16"
+        ]
+      },
+      "requirement_ids": ["REQ-007"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-007",
+          "statement": "تغطي السياسة الأدوار الـ16 الفعلية في roles/ وتُلزم بتسجيل مبرر لكل دور مُختار أو مُستبعد ضمن الحالات الخمس.",
+          "requirement_ids": ["REQ-007"],
+          "verification_method": "مراجعة ومطابقة مع قائمة مجلدات roles/",
+          "expected_evidence": "ملف سياسة يتضمن جميع الأدوار وقواعد التفعيل والاستبعاد"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-01",
+          "type": "CONTRACT",
+          "reason": "تعتمد قواعد اختيار الأدوار على محاور تصنيف المشروع",
+          "completion_condition": "اكتمال نموذج التصنيف ذي الـ12 محوراً"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["role-selection-policy"],
+      "owned_paths": [
+        "software-construction-ecosystem/governance/DYNAMIC_ROLE_SELECTION_POLICY.md"
+      ],
+      "owner_role": "software-construction-orchestrator",
+      "effort": { "size": "M", "confidence": "MEDIUM", "range_note": "يتأثر بحسم OPEN-003 (داخل المواصفة أم سياسة منفصلة)" },
+      "risk_ids": ["RISK-003"],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P2-02",
+      "phase_id": "P2",
+      "title": "تصميم بوابة التحقق من أهلية المهارة وربطها بإطار conformance/",
+      "problem": "وجود مجلد المهارة لا يعني أنها مؤهلة أو متوافقة عقدياً للتنفيذ الفعلي.",
+      "objective": "تحديد خطوات التحقق من _index.yaml وROLE.yaml وSKILL.md وسجل conformance/ قبل إدراج المهارة في خطة تنفيذية.",
+      "deliverables": [
+        "قواعد أهلية المهارة للاستخدام في التخطيط مقابل التنفيذ",
+        "آلية التعامل مع blocked_unavailable"
+      ],
+      "scope": {
+        "included": [
+          "الربط مع conformance/CONFORMANCE_INVENTORY.md وحالة NOT_ASSESSED",
+          "منع الترقية الذاتية لحالة المهارة"
+        ],
+        "excluded": [
+          "إجراء مراجعات المطابقة البشرية للـ87 مهارة ضمن هذه المهمة"
+        ]
+      },
+      "requirement_ids": ["REQ-008"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-008",
+          "statement": "تفصل البوابة بوضوح بين أهلية الإدراج في الخطة وأهلية التشغيل وتمنع اختيار مهارة NOT_ASSESSED للتنفيذ دون تصريح استثناء موثق.",
+          "requirement_ids": ["REQ-008"],
+          "verification_method": "مراجعة وثائقية ومطابقة مع conformance/README.md",
+          "expected_evidence": "وثيقة أهلية المهارات تتضمن جدول الحالات والمنع والإيقاف الآمن"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "CONTRACT",
+          "reason": "اعتماد مرجع conformance/ من v2.4.0",
+          "completion_condition": "اعتماد تقرير مواءمة v2.4.0"
+        },
+        {
+          "task_id": "P0-02",
+          "type": "CONTRACT",
+          "reason": "تحديد حقول التحقق من توافق إصدارات العقود",
+          "completion_condition": "صدور مصفوفة فجوات العقود"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "مسار ملف منفصل عن P2-01"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["skill-eligibility"],
+      "owned_paths": [
+        "software-construction-ecosystem/governance/SKILL_ELIGIBILITY_GATE.md"
+      ],
+      "owner_role": "software-construction-orchestrator",
+      "effort": { "size": "S", "confidence": "HIGH", "range_note": "إطار conformance/ موجود وجاهز للربط" },
+      "risk_ids": ["RISK-004"],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P3-01",
+      "phase_id": "P3",
+      "title": "تصميم بروتوكول توجيه قرارات المعمارية إلى solution-architect",
+      "problem": "يجب منع المنسق أو مدير المنتج من اتخاذ قرارات معمارية نيابةً عن المعماري المختص.",
+      "objective": "تحديد تسليمات المدخلات من الأدوار المساهمة إلى solution-architect ومخرجاته المعمارية وموافقة أصحاب الصلاحية.",
+      "deliverables": [
+        "بروتوكول توجيه قرار المعمارية (Architecture Decision Routing)",
+        "مصفوفة المدخلات والمساهمين وحدود الملكية"
+      ],
+      "scope": {
+        "included": [
+          "الخطوات العشر لاتخاذ القرار المعماري من §8.3",
+          "التكامل مع ROLE.yaml ومهارات system-views-and-adrs وquality-attributes-and-coupling"
+        ],
+        "excluded": [
+          "تأليف معمارية لمشروع فعلي"
+        ]
+      },
+      "requirement_ids": ["REQ-009"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-009",
+          "statement": "يوضح البروتوكول أن المنسق يوجّه ويجمع المدخلات ولا يختار نمطاً معمارياً، وأن solution-architect يملك القرار دون إصدار QG-2.",
+          "requirement_ids": ["REQ-009"],
+          "verification_method": "مطابقة مع roles/solution-architect/ROLE.yaml",
+          "expected_evidence": "وثيقة توجيه معماري تتضمن جدول المدخلات والمخرجات والموافقات البشرية"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-02",
+          "type": "CONTRACT",
+          "reason": "يجب تطبيق قواعد تصنيف الأدلة والافتراضات على قرارات المعمارية",
+          "completion_condition": "اكتمال دليل تصنيف الأدلة والمعلومات"
+        },
+        {
+          "task_id": "P2-01",
+          "type": "CONTRACT",
+          "reason": "معرفة كيفية استدعاء الأدوار المساهمة ديناميكياً",
+          "completion_condition": "اكتمال سياسة اختيار الأدوار الديناميكي"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["architecture-routing"],
+      "owned_paths": [
+        "software-construction-ecosystem/orchestration/ARCHITECTURE_DECISION_ROUTING.md"
+      ],
+      "owner_role": "solution-architect",
+      "effort": { "size": "M", "confidence": "HIGH", "range_note": "مبنية على ROLE.yaml والقسم 8" },
+      "risk_ids": [],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P3-02",
+      "phase_id": "P3",
+      "title": "تفعيل بوابات اختيار التقنيات الأربع وربطها بـ TechnologyDecisionRecord",
+      "problem": "اختيار التقنية دون بوابات إلزامية ومقارنة مبررة يعرض المشروع لتقنيات غير ملائمة أو مبنية على الرواج.",
+      "objective": "توثيق سير عمل البوابات الأربع لاختيار التقنية وربطه بمهارة technology-selection-and-architecture-governance.",
+      "deliverables": [
+        "دليل بوابات اختيار التقنيات الأربع",
+        "قائمة تحقق ما قبل الحسم (Do-Not-Decide-Early Checklist)"
+      ],
+      "scope": {
+        "included": [
+          "البوابة الإلزامية، المقارنة متعددة المعايير بأوزان مخصصة، اختبار عدم اليقين (PoC/Benchmark)، والتوثيق في TechnologyDecisionRecord@1.0.0",
+          "قواعد عدم الحسم المبكر لقواعد البيانات/الواجهة/النشر/وسيط الرسائل"
+        ],
+        "excluded": [
+          "تغيير مخطط design-artifact.schema.json قبل حسم OPEN-006"
+        ]
+      },
+      "requirement_ids": ["REQ-010"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-010",
+          "statement": "تمنع البوابات تمرير خيار يفشل في قيد إلزامي مهما ارتفعت درجته المرجحة، وتربط كل قرار بمخرج TechnologyDecisionRecord@1.0.0.",
+          "requirement_ids": ["REQ-010"],
+          "verification_method": "مراجعة وثائقية ومطابقة مع SKILL.md للمهارة",
+          "expected_evidence": "وثيقة بوابات اختيار التقنيات وقائمة تحقق عدم الحسم المبكر"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-02",
+          "type": "CONTRACT",
+          "reason": "اعتماد تصنيف الأدلة والافتراضات في المقارنة",
+          "completion_condition": "اكتمال دليل تصنيف الأدلة والمعلومات"
+        },
+        {
+          "task_id": "P2-02",
+          "type": "CONTRACT",
+          "reason": "التحقق من أهلية مهارة اختيار التقنيات وحالتها",
+          "completion_condition": "اكتمال بوابة أهلية المهارة"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "مسار ملف منفصل عن P3-01"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["technology-selection"],
+      "owned_paths": [
+        "software-construction-ecosystem/orchestration/TECHNOLOGY_SELECTION_GATES.md"
+      ],
+      "owner_role": "solution-architect",
+      "effort": { "size": "M", "confidence": "HIGH", "range_note": "قالب design-record.md موجود فعلاً" },
+      "risk_ids": [],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P4-01",
+      "phase_id": "P4",
+      "title": "إنشاء قالب PROJECT_EXECUTION_BLUEPRINT.md والمسار المختصر وآلية التغيير الخفيف",
+      "problem": "الوثيقة ذات الـ25 قسماً ضرورية للمشاريع الكبيرة لكنها قد تثقل الطلبات الصغيرة أو تعرقل التغييرات المتكررة.",
+      "objective": "توحيد قالب PROJECT_EXECUTION_BLUEPRINT.md (25 قسماً) مع مسار مختصر (Lightweight Track) وآلية Blueprint Addendum / CR للتغييرات بعد الاعتماد.",
+      "deliverables": [
+        "قالب PROJECT_EXECUTION_BLUEPRINT.md الكامل (25 قسماً)",
+        "مواصفة المسار المختصر (Lightweight Track)",
+        "قالب سجل الموافقة وآلية التغيير الخفيف (Blueprint Addendum)"
+      ],
+      "scope": {
+        "included": [
+          "الأقسام الـ25 من §13",
+          "فصل حالة proposed/accepted/rejected/blocked/revision_required",
+          "حظر التنفيذ قبل موافقة المستخدم"
+        ],
+        "excluded": [
+          "تطوير واجهة مستخدم لاعتماد الخطط"
+        ]
+      },
+      "requirement_ids": ["REQ-011", "REQ-013"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-011",
+          "statement": "يضم القالب جميع الأقسام الـ25 مع محددات الإصدار، ويحدد شروط تفعيل المسار المختصر عند اعتماد OPEN-001.",
+          "requirement_ids": ["REQ-011"],
+          "verification_method": "فحص قائمة تحقق مقابل §13",
+          "expected_evidence": "ملف قالب PROJECT_EXECUTION_BLUEPRINT.template.md مكتمل"
+        },
+        {
+          "criterion_id": "AC-013",
+          "statement": "يتضمن القالب قسماً صريحاً للموافقة البشرية وإجراءات تغيير منضبطة (Addendum/CR) تمنع تعديل خطة معتمدة بأثر رجعي.",
+          "requirement_ids": ["REQ-013"],
+          "verification_method": "مراجعة وثائقية لنموذج الموافقة والتغيير",
+          "expected_evidence": "قسم Approval Record وآلية Blueprint Addendum موثقان"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-01",
+          "type": "CONTRACT",
+          "reason": "دمج قسم استراتيجية المعمارية ومصفوفة المسؤوليات",
+          "completion_condition": "اكتمال بروتوكول توجيه قرار المعمارية"
+        },
+        {
+          "task_id": "P3-02",
+          "type": "CONTRACT",
+          "reason": "دمج قسم تقييم التقنيات والبدائل",
+          "completion_condition": "اكتمال بوابات اختيار التقنيات الأربع"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["blueprint-template"],
+      "owned_paths": [
+        "software-construction-ecosystem/templates/PROJECT_EXECUTION_BLUEPRINT.template.md"
+      ],
+      "owner_role": "software-construction-orchestrator",
+      "effort": { "size": "M", "confidence": "MEDIUM", "range_note": "يتأثر بحسم OPEN-001 حول المسار المختصر" },
+      "risk_ids": ["RISK-005"],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P4-02",
+      "phase_id": "P4",
+      "title": "توثيق قواعد استخراج DAG وكشف تعارضات write_scope وموجات التوازي",
+      "problem": "الاعتماد على أسماء الأدوار أو التوازي الافتراضي يسبب دورات أو تعارضات كتابة صامتة.",
+      "objective": "تحديد خوارزمية/قواعد بناء DAG من العقود الفعلية وفحص write_scope وتشكيل موجات التنفيذ الآمنة.",
+      "deliverables": [
+        "دليل بناء DAG وموجات التوازي",
+        "قواعد التعامل مع تعارضات write_scope"
+      ],
+      "scope": {
+        "included": [
+          "التمييز بين التوازي المنطقي وسلامة الكتابة الفعلية",
+          "ربطها بعزل workspace عبر branch/share في Antigravity"
+        ],
+        "excluded": [
+          "بناء محرك جدولة Go أو Python جديد"
+        ]
+      },
+      "requirement_ids": ["REQ-012"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-012",
+          "statement": "تمنع القواعد إرسال مستهلك قبل قبول مدخلاته وتلزم بمعالجة أي تداخل write_scope قبل التوازي وتمنع كسر الدورات بصمت.",
+          "requirement_ids": ["REQ-012"],
+          "verification_method": "مراجعة ومطابقة مع §12 من SCE-ARCH-PROPOSAL-002",
+          "expected_evidence": "وثيقة قواعد DAG والتوازي مع أمثلة قبول ورفض"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-01",
+          "type": "CONTRACT",
+          "reason": "معرفة الأدوار وحزم العمل التي سيبنى بينها DAG",
+          "completion_condition": "اكتمال سياسة اختيار الأدوار الديناميكي"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [
+        "مسار ملف منفصل عن P4-01"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["dag-scheduling-rules"],
+      "owned_paths": [
+        "software-construction-ecosystem/orchestration/DAG_AND_PARALLELISM_RULES.md"
+      ],
+      "owner_role": "delivery-orchestrator",
+      "effort": { "size": "S", "confidence": "HIGH", "range_note": "قواعدها منصوص عليها بوضوح في §12" },
+      "risk_ids": [],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P5-01",
+      "phase_id": "P5",
+      "title": "تحديث قواعد وسير عمل Antigravity (.agent/rules و.agent/workflows)",
+      "problem": "الإرشادات الحالية في .agent/ لا تعكس بالكامل دورة الاكتشاف والاختيار الديناميكي وBlueprint الجديدة.",
+      "objective": "تحديث .agent/rules/multi-step-delivery.md و.agent/workflows/multi-step-delivery.md لتوجيه الوكيل عبر المراحل 0 إلى 10 وفق v2.4.0.",
+      "deliverables": [
+        "نسخة محدثة من .agent/rules/multi-step-delivery.md",
+        "نسخة محدثة من .agent/workflows/multi-step-delivery.md"
+      ],
+      "scope": {
+        "included": [
+          "ربط القواعد ببروتوكولات P1–P4 الجديدة",
+          "التنصيص الصريح على أنها تعليمات توجيهية وليست Runtime جدولة"
+        ],
+        "excluded": [
+          "إعادة إنشاء orchestrator-runtime"
+        ]
+      },
+      "requirement_ids": ["REQ-014"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-014",
+          "statement": "تشير قواعد وسير عمل Antigravity إلى نموذج التصنيف والاختيار الديناميكي وبوابة اعتماد Blueprint دون الادعاء بتنفيذ آلي أو عزل مضمون بذاته.",
+          "requirement_ids": ["REQ-014"],
+          "verification_method": "مراجعة الملفين ومطابقتهما مع README.md في v2.4.0",
+          "expected_evidence": "فرق diff واضح ومقبول في .agent/rules/ و.agent/workflows/"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-01",
+          "type": "INTEGRATION",
+          "reason": "تضمين الإشارة إلى قالب Blueprint وبوابة الاعتماد",
+          "completion_condition": "اعتماد قالب PROJECT_EXECUTION_BLUEPRINT.md"
+        },
+        {
+          "task_id": "P4-02",
+          "type": "INTEGRATION",
+          "reason": "تضمين قواعد DAG والتوازي داخل سير العمل",
+          "completion_condition": "اكتمال قواعد DAG والتوازي"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [
+        "تعديل مركزي في ملفات .agent/"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["agent-guidance"],
+      "owned_paths": [
+        "software-construction-ecosystem/.agent/rules/multi-step-delivery.md",
+        "software-construction-ecosystem/.agent/workflows/multi-step-delivery.md"
+      ],
+      "owner_role": "software-construction-orchestrator",
+      "effort": { "size": "M", "confidence": "MEDIUM", "range_note": "تحديث توجيهي محصور في ملفين" },
+      "risk_ids": ["RISK-006"],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P5-02",
+      "phase_id": "P5",
+      "title": "توثيق وتكامل قواعد الإيقاف والتصعيد وفصل الحالات السبع ومنع QG الذاتي",
+      "problem": "الخلط بين حالة التنفيذ وحالة QG أو مواصلة العمل رغم نقص الصلاحية أو القرار يعرّض المشروع لمخاطر جسيمة.",
+      "objective": "تضمين جدول الحالات السبع المفصولة وحالات الإيقاف الـ10 (Stop & Escalate) في مواصفة المنسق وحوكمة المنظومة.",
+      "deliverables": [
+        "قواعد Stop & Escalate وصيغة التصعيد",
+        "مصفوفة فصل الحالات السبع ومنع إصدار QG"
+      ],
+      "scope": {
+        "included": [
+          "الحالات العشر للإيقاف من §16",
+          "فصل الحالات السبع من §19"
+        ],
+        "excluded": [
+          "تغيير منطق بوابات QG-1..QG-7 المستقلة"
+        ]
+      },
+      "requirement_ids": ["REQ-015"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-015",
+          "statement": "تظهر حالات الإيقاف الـ10 بصيغة تصعيد إلزامية، وتبقى الحالات السبع منفصلة صراحةً دون مساواة WorkPackage=verified بحكم QG.",
+          "requirement_ids": ["REQ-015"],
+          "verification_method": "مراجعة وثائقية ومطابقة مع §16 و§19",
+          "expected_evidence": "قسم محدث في حوكمة التنسيق أو ملف سياسة مستقل"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-01",
+          "type": "CONTRACT",
+          "reason": "اتساق حالات الموافقة مع قالب Blueprint",
+          "completion_condition": "اعتماد قالب PROJECT_EXECUTION_BLUEPRINT.md"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "تعديل ملف منفصل عن ملفات .agent/ في P5-01 لتجنب تعارض الكتابة"
+      ],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["orchestration-governance"],
+      "owned_paths": [
+        "software-construction-ecosystem/orchestration/STOP_ESCALATION_AND_STATE_SEPARATION.md"
+      ],
+      "owner_role": "software-construction-orchestrator",
+      "effort": { "size": "S", "confidence": "HIGH", "range_note": "محتوى §16 و§19 واضح ومحدد" },
+      "risk_ids": [],
+      "status": "COMPLETED_PENDING_REVIEW"
+    },
+    {
+      "task_id": "P6-01",
+      "phase_id": "P6",
+      "title": "بناء وتنفيذ سيناريوهات التجريب (Pilots) الثمانية",
+      "problem": "لا يمكن إثبات ديناميكية الاختيار بمثال واحد أو بمجرد وجود الوثائق.",
+      "objective": "إعداد وتشغيل تجارب مكتوبة للأنماط الثمانية في §20.6 لمقارنة الأدوار والمعماريات والتقنيات المختارة وحالات التوقف.",
+      "deliverables": [
+        "ملفات سيناريوهات Pilots الثمانية",
+        "تقرير مقارنة يثبت تغير الاختيارات حسب خصائص كل مشروع"
+      ],
+      "scope": {
+        "included": [
+          "الأنماط الثمانية: تطبيق أعمال بسيط، نظام مالي، متعدد الواجهات، Mobile/Offline، بيانات/أحداث، Brownfield، خدمة صغيرة، تنظيمي/أمني"
+        ],
+        "excluded": [
+          "بناء أنظمة إنتاجية حقيقية للسيناريوهات"
+        ]
+      },
+      "requirement_ids": ["REQ-016"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-016",
+          "statement": "تنتج السيناريوهات الثمانية تشكيلات أدوار ومعماريات مختلفة مبررة، ويتوقف السيناريو الثامن (التنظيمي/الأمني) عند نقص القرار البشري.",
+          "requirement_ids": ["REQ-016"],
+          "verification_method": "مراجعة نتائج التجارب الثمانية ومطابقتها مع §20.1–§20.6",
+          "expected_evidence": "تقرير Pilot مقارن يعرض الاختيارات والاستبعادات وحالات التوقف"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P5-01",
+          "type": "INTEGRATION",
+          "reason": "اختبار إرشادات وسير عمل Antigravity بعد تحديثهما",
+          "completion_condition": "اكتمال تحديث .agent/rules و.agent/workflows"
+        },
+        {
+          "task_id": "P5-02",
+          "type": "INTEGRATION",
+          "reason": "اختبار حالات الإيقاف والتصعيد في السيناريو الثامن",
+          "completion_condition": "اكتمال قواعد الإيقاف وفصل الحالات"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["pilot-validation"],
+      "owned_paths": [
+        "software-construction-ecosystem/evaluations/dynamic-discovery-pilots/**"
+      ],
+      "owner_role": "quality-engineer",
+      "effort": { "size": "L", "confidence": "MEDIUM", "range_note": "8 سيناريوهات متباينة تتطلب مراجعة دقيقة" },
+      "risk_ids": ["RISK-007"],
+      "status": "COMPLETED_PENDING_INDEPENDENT_REVIEW"
+    },
+    {
+      "task_id": "P6-02",
+      "phase_id": "P6",
+      "title": "تشغيل فحوص المنظومة وتجهيز حزمة أدلة التأهيل المستقل",
+      "problem": "أي إضافة أو تعديل وثائقي أو هيكلي في المستودع قد يكسر روابط أو مخططات أو بصمات MANIFEST.",
+      "objective": "تشغيل python3 validation/test_runner.py وتجميع حزمة أدلة للتقييم السلوكي والأمني المستقل دون إعلان اعتماد إنتاجي ذاتي.",
+      "deliverables": [
+        "نتيجة تشغيل validation/test_runner.py",
+        "حزمة أدلة المراجعة المستقلة وتحديث CHANGELOG/MANIFEST إن لزم"
+      ],
+      "scope": {
+        "included": [
+          "فحص الروابط والمخططات وتكامل المنظومة عبر test_runner.py",
+          "إعداد قائمة البنود المفتوحة المتبقية للمراجع المستقل"
+        ],
+        "excluded": [
+          "إصدار حكم اعتماد إنتاجي أو ترقية NOT_ASSESSED ذاتياً"
+        ]
+      },
+      "requirement_ids": ["REQ-017"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-017",
+          "statement": "ينجح تشغيل python3 validation/test_runner.py دون أخطاء جديدة، وتوثق حزمة الأدلة ما تم وما لم يتم وما ينتظر المراجعة المستقلة.",
+          "requirement_ids": ["REQ-017"],
+          "verification_method": "تنفيذ آلي لـ validation/test_runner.py ومراجعة تقرير الأدلة",
+          "expected_evidence": "مخرج test_runner.py النظيف وتقرير حزمة الأدلة النهائية"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P6-01",
+          "type": "INTEGRATION",
+          "reason": "يجب تشغيل الفحوص الشاملة بعد إضافة ملفات Pilots",
+          "completion_condition": "اكتمال توثيق السيناريوهات الثمانية"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "parallel_conditions": [],
+      "completion_evidence_refs": [],
+      "verified_acceptance_criterion_ids": [],
+      "conflict_domains": ["repo-validation"],
+      "owned_paths": [
+        "software-construction-ecosystem/docs/DYNAMIC_DISCOVERY_QUALIFICATION_HANDOFF.md"
+      ],
+      "owner_role": "quality-engineer",
+      "effort": { "size": "S", "confidence": "HIGH", "range_note": "أداة test_runner.py جاهزة في المستودع" },
+      "risk_ids": [],
+      "status": "COMPLETED_PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "task_ids": ["P0-01", "P0-02"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "ملكية ملفات منفصلة تماماً؛ لا يوجد تداخل في paths أو contracts أو integration؛ يراجع المنسق الدمج بعد الانتهاء.",
+        "write_sets_disjoint": true,
+        "notes": "P0-01 وP0-02 يكتبان في ملفات مختلفة ولا توجد دورة اعتماد بينهما"
+      },
+      "integration_owner": "software-construction-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-002",
+      "task_ids": ["P1-01", "P1-02", "P1-03"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 3,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "ثلاثة ملفات مستقلة في orchestration/ وgovernance/؛ يجمع المنسق المخرجات في مراجعة نهاية P1.",
+        "write_sets_disjoint": true,
+        "notes": "ثلاث وثائق مستقلة تماماً بعد اكتمال P0"
+      },
+      "integration_owner": "software-construction-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-003",
+      "task_ids": ["P2-01", "P2-02"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "ملكية ملفات منفصلة في governance/؛ لا تعديل مشترك على عقود أو إعدادات.",
+        "write_sets_disjoint": true,
+        "notes": "سياسة اختيار الأدوار وبوابة أهلية المهارات منفصلتان ملفياً"
+      },
+      "integration_owner": "software-construction-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-004",
+      "task_ids": ["P3-01", "P3-02"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "ملكية ملفات منفصلة في orchestration/ ومراجعة تكامل موحدة بواسطة solution-architect.",
+        "write_sets_disjoint": true,
+        "notes": "بروتوكول المعمارية وبوابات التقنيات يكتبان في ملفين مستقلين"
+      },
+      "integration_owner": "solution-architect"
+    },
+    {
+      "wave_id": "WAVE-005",
+      "task_ids": ["P4-01", "P4-02"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "ملكية ملفات منفصلة بين templates/ وorchestration/؛ يدمج المنسق الإشارات في P5-01.",
+        "write_sets_disjoint": true,
+        "notes": "قالب Blueprint وقواعد DAG مستقلان ملفياً"
+      },
+      "integration_owner": "software-construction-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-006",
+      "task_ids": ["P5-01"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "write_sets_disjoint": true,
+        "notes": "P5-01 تعديل مركزي في ملفات .agent/ ويتطلب تنفيذاً متسلسلاً"
+      },
+      "integration_owner": "software-construction-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-007",
+      "task_ids": ["P5-02"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "write_sets_disjoint": true,
+        "notes": "توثيق قواعد الإيقاف وفصل الحالات السبع بعد تثبيت ملفات .agent/"
+      },
+      "integration_owner": "software-construction-orchestrator"
+    },
+    {
+      "wave_id": "WAVE-008",
+      "task_ids": ["P6-01"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "write_sets_disjoint": true,
+        "notes": "تشغيل تجارب Pilots الثمانية وتجميع المقارنة الموحدة"
+      },
+      "integration_owner": "quality-engineer"
+    },
+    {
+      "wave_id": "WAVE-009",
+      "task_ids": ["P6-02"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "write_sets_disjoint": true,
+        "notes": "فحص نهائي شامل بعد اكتمال Pilots"
+      },
+      "integration_owner": "quality-engineer"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "title": "مواءمة الخطة مع v2.4.0 بدلاً من v2.2.0",
+      "status": "APPROVED",
+      "statement": "تستبدل هذه الخطة افتراض Go orchestrator-runtime بإرشادات Antigravity الأصلية (.agent/rules و.agent/workflows) وتربط الأهلية بإطار conformance/."
+    },
+    {
+      "decision_id": "DEC-002",
+      "title": "تنظيم الخطة في مجلد مستقل مقسم حسب المراحل",
+      "status": "APPROVED",
+      "statement": "تم اعتماد هيكل docs/plans/dynamic-project-discovery-and-role-selection/ مع ملف مستقل لكل مرحلة من P0 إلى P6 استناداً إلى SRC-006."
+    },
+    {
+      "decision_id": "DEC-003",
+      "title": "اعتماد المسار المختصر (Lightweight Track) — حسم OPEN-001",
+      "status": "APPROVED",
+      "statement": "اعتماد مسار مختصر (Lightweight Track) للطلبات الصغيرة بجانب قالب PROJECT_EXECUTION_BLUEPRINT.md الكامل ذي الـ25 قسماً للمشاريع المتوسطة والكبيرة والحساسة."
+    },
+    {
+      "decision_id": "DEC-004",
+      "title": "توسيع ProjectContext بدلاً من عقد مستقل — حسم OPEN-002",
+      "status": "APPROVED",
+      "statement": "توسيع ProjectContext الحالي بعد فحص P0-02 لتجنب ازدواج العقود بدلاً من إنشاء عقد ProjectClassificationRecord مستقل."
+    },
+    {
+      "decision_id": "DEC-005",
+      "title": "ملف سياسة مستقل لاختيار الأدوار — حسم OPEN-003",
+      "status": "APPROVED",
+      "statement": "وضع قواعد الاختيار الديناميكي للأدوار في ملف سياسة مستقل قابل للإصدار (DYNAMIC_ROLE_SELECTION_POLICY.md)."
+    },
+    {
+      "decision_id": "DEC-006",
+      "title": "فصل أهلية التخطيط عن أهلية التشغيل — حسم OPEN-004",
+      "status": "APPROVED",
+      "statement": "السماح بإدراج مهارات Draft/NOT_ASSESSED في خطة التخطيط الأولية فقط مع اشتراط مراجعة أو استثناء موثق قبل التشغيل الفعلي."
+    },
+    {
+      "decision_id": "DEC-007",
+      "title": "الإبقاء على TechnologyDecisionRecord@1.0.0 — حسم OPEN-005",
+      "status": "APPROVED",
+      "statement": "الإبقاء على عقد TechnologyDecisionRecord@1.0.0 الحالي وتوسيعه فقط عند ثبوت فجوة فعلية في تحليل P0-02."
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "statement": "نطاق التنفيذ الحالي هو تطوير مواصفات وقوالب وحوكمة وإرشادات وتجارب مكتوبة، وليس بناء Runtime جدولة برمجي منفصل.",
+      "impact": "يؤثر على P5 وP6 إن رغب المستخدم لاحقاً بأتمتة برمجية."
+    },
+    {
+      "assumption_id": "ASM-002",
+      "statement": "لا تتغير حالة مهارات conformance/ من NOT_ASSESSED نتيجة هذه الخطة وحدها.",
+      "impact": "يبقى التأهيل البشري المستقل شرطاً لأي استخدام إنتاجي."
+    }
+  ],
+  "open_questions": [],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "category": "COMPATIBILITY",
+      "description": "بقاء مراجع قديمة إلى v2.2.0 أو orchestrator-runtime قد يضلل الوكلاء.",
+      "severity": "HIGH",
+      "mitigation": "تنفيذ P0-01 كأول خطوة ومطابقة كل مرجع بالملف الفعلي."
+    },
+    {
+      "risk_id": "RISK-002",
+      "category": "DATA",
+      "description": "ازدواج العقود إذا أُنشئ عقد جديد يكرر حقول ProjectContext أو design-artifact.",
+      "severity": "MEDIUM",
+      "mitigation": "إلزامية P0-02 قبل إنشاء أي مخطط JSON Schema."
+    },
+    {
+      "risk_id": "RISK-003",
+      "category": "GOVERNANCE",
+      "description": "اختراع أدوار أو تداخل صلاحيات بين المنسق وsolution-architect.",
+      "severity": "MEDIUM",
+      "mitigation": "ربط P2-01 بالأدوار الـ16 الفعلية ومراجعة P3-01 مقابل ROLE.yaml."
+    },
+    {
+      "risk_id": "RISK-004",
+      "category": "SECURITY",
+      "description": "استخدام مهارات NOT_ASSESSED في تنفيذ حقيقي على أنها معتمدة.",
+      "severity": "HIGH",
+      "mitigation": "فرض بوابة P2-02 وفصل حالة الإدراج عن حالة التشغيل."
+    },
+    {
+      "risk_id": "RISK-005",
+      "category": "OPERABILITY",
+      "description": "الثقل الإجرائي لقالب 25 قسماً قد يدفع لتجاوز الخطة في المهام الصغيرة.",
+      "severity": "MEDIUM",
+      "mitigation": "إدراج Lightweight Track وآلية Blueprint Addendum ضمن P4-01 وحسم OPEN-001."
+    },
+    {
+      "risk_id": "RISK-006",
+      "category": "OPERABILITY",
+      "description": "الافتراض الخاطئ بأن إرشادات .agent/ توفر عزلاً آلياً أو جدولة DAG حتمية.",
+      "severity": "HIGH",
+      "mitigation": "التنصيص الصريح في P5-01 على طبيعتها التوجيهية."
+    },
+    {
+      "risk_id": "RISK-007",
+      "category": "QUALITY",
+      "description": "سطحية اختبارات Pilots بحيث تعيد إنتاج نفس الأدوار لجميع السيناريوهات.",
+      "severity": "MEDIUM",
+      "mitigation": "تصميم معيار قبول AC-016 يشترط اختلاف التشكيلة وتوقف السيناريو الثامن."
+    }
+  ],
+  "change_log": [
+    {
+      "change_id": "CR-001",
+      "date": "2026-12-24",
+      "description": "إنشاء خط الأساس الأولي للخطة (READY_WITH_OPEN_ITEMS) مواءماً مع v2.4.0 ومقسماً إلى 7 ملفات مراحل.",
+      "approved_by": "قيد مراجعة المستخدم"
+    },
+    {
+      "change_id": "CR-002",
+      "date": "2026-12-24",
+      "description": "حسم جميع الأسئلة المفتوحة (OPEN-001..OPEN-005) عبر DEC-003..DEC-007 واعتماد خط الأساس (BASELINED) وتجهيز P0-01 وP0-02 بحالة READY.",
+      "approved_by": "المستخدم (مباشرةً في المحادثة بتاريخ 2026-12-24)"
+    }
+  ]
+}

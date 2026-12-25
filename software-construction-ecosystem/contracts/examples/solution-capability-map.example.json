@@ -1,0 +1,84 @@
+{
+  "contract_id": "software-construction.SolutionCapabilityMap",
+  "contract_version": "1.0.0",
+  "map_id": "SCM-CASHFLOW-ERP",
+  "project_ref": "CASHFLOW-ERP",
+  "discovery_ref": "PDR-CASHFLOW-ERP",
+  "solution_scope": "Bounded sales-to-invoice slice; not a full-system redesign.",
+  "components": [
+    {
+      "component_id": "backend",
+      "responsibility": "Expose sales and invoice use cases",
+      "decision_status": "required",
+      "capabilities": [
+        "API operations",
+        "business rules",
+        "persistence"
+      ],
+      "architecture_options": [
+        {
+          "option": "Modular monolith",
+          "fit_rationale": "Current bounded domain and existing deployment model may favor a cohesive service",
+          "tradeoffs": [
+            "Requires module boundary discipline"
+          ]
+        },
+        {
+          "option": "Service-based split",
+          "fit_rationale": "Consider only if independent deployment or scaling needs are evidenced",
+          "tradeoffs": [
+            "Higher operational complexity"
+          ]
+        }
+      ],
+      "selected_architecture": "undetermined",
+      "technology_options": [
+        {
+          "option": "Retain observed Go stack",
+          "fit_rationale": "Existing code and team capability may reduce migration risk",
+          "constraints_checked": [
+            "compatibility with existing service"
+          ],
+          "limitations": [
+            "Must verify current support and project constraints"
+          ]
+        }
+      ],
+      "selected_technologies": [],
+      "decision_refs": [],
+      "dependency_refs": []
+    }
+  ],
+  "cross_cutting_capabilities": [
+    {
+      "capability": "Identity and authorization",
+      "applicability": "conditional",
+      "rationale": "Determine from user roles and existing host security design."
+    },
+    {
+      "capability": "Audit trail",
+      "applicability": "required",
+      "rationale": "Financial and operational changes require traceability."
+    }
+  ],
+  "specialist_coverage": [
+    {
+      "capability": "Backend service implementation",
+      "coverage_status": "covered_but_not_assessed",
+      "skill_refs": [
+        "software-construction.skill.service-and-handler-implementation"
+      ],
+      "rationale": "A general backend skill exists; project-specific behavior is not yet assessed."
+    }
+  ],
+  "unresolved_gaps": [
+    "Mobile client scope requires confirmation",
+    "Architecture and technology decisions require owner approval"
+  ],
+  "approval_state": "pending_human_decision",
+  "validation_status": "not_assessed",
+  "validation_refs": [],
+  "source_refs": [
+    "PDR-CASHFLOW-ERP"
+  ]
+}

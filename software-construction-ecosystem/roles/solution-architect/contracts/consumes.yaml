@@ -1,6 +1,24 @@
 # Inputs are checked at the role boundary; a matching name alone is not acceptance.
 role_id: "software-construction.role.solution-architect"
 consumes:
+- contract_id: "ProjectDiscoveryRecord"
+  version: "1.0.0"
+  source: "delivery-orchestrator"
+  owner: "delivery-orchestrator"
+  acceptance:
+    required_fields:
+      - "record_id"
+      - "classification"
+      - "workload_profile"
+      - "component_needs"
+      - "source_refs"
+    conditions:
+      - "Observed technology and architecture are separated from candidate choices."
+      - "Material unknowns and decision owners are visible."
+  invalid_input:
+    blocked_when:
+      - "Project classification is materially ambiguous or required evidence is absent."
+      - "A critical business or quality constraint remains unresolved."
 - contract_id: "RequirementsBaseline"
   version: "1.0.0"
   source: "requirements-analyst"

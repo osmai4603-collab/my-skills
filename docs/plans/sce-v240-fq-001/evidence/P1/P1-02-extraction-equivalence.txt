@@ -1,0 +1,4 @@
+archive_regular_files=2001
+extracted_regular_files=2001
+path_coverage=EXACT
+sha256_content_comparison=PASS

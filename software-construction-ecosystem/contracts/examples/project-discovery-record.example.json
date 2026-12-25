@@ -1,0 +1,112 @@
+{
+  "contract_id": "software-construction.ProjectDiscoveryRecord",
+  "contract_version": "1.0.0",
+  "record_id": "PDR-CASHFLOW-ERP",
+  "project_ref": "CASHFLOW-ERP",
+  "lifecycle_mode": "brownfield_evolution",
+  "classification": {
+    "primary_category": "business_application",
+    "secondary_categories": [
+      "api_service",
+      "web_application",
+      "mobile_application",
+      "data_solution"
+    ],
+    "confidence": "high",
+    "confirmation_state": "provisional",
+    "evidence_refs": [
+      "repository:go.mod",
+      "repository:pubspec.yaml",
+      "docs/current-scope.md"
+    ],
+    "rationale": "A business management system with existing backend and client applications."
+  },
+  "product_shape": "application",
+  "business_context": {
+    "domain": "Enterprise business operations",
+    "outcomes": [
+      "Manage operational and financial workflows"
+    ],
+    "user_groups": [
+      "internal users",
+      "administrators"
+    ],
+    "critical_workflows": [
+      "sales order to invoice",
+      "payment posting"
+    ]
+  },
+  "workload_profile": {
+    "interaction_patterns": [
+      "human_ui",
+      "api_request_response",
+      "scheduled_job"
+    ],
+    "processing_patterns": [
+      "transactional",
+      "batch"
+    ],
+    "data_characteristics": [
+      "operational records",
+      "financial records"
+    ],
+    "quality_drivers": [
+      "data integrity",
+      "traceability",
+      "availability"
+    ]
+  },
+  "component_needs": [
+    {
+      "component_id": "backend",
+      "component_type": "backend_service",
+      "need_status": "required",
+      "rationale": "Existing application services are part of the target scope.",
+      "requirement_refs": [
+        "REQ-001"
+      ]
+    },
+    {
+      "component_id": "client",
+      "component_type": "mobile_frontend",
+      "need_status": "candidate",
+      "rationale": "A mobile client is present; scope needs confirmation.",
+      "requirement_refs": []
+    }
+  ],
+  "existing_state": {
+    "repository_state": "existing_repository",
+    "observed_technologies": [
+      "Go",
+      "PostgreSQL",
+      "Flutter/Dart"
+    ],
+    "observed_architecture": [
+      "not yet verified"
+    ],
+    "evidence_refs": [
+      "repository:go.mod",
+      "repository:pubspec.yaml"
+    ],
+    "known_systems": []
+  },
+  "constraints": [
+    {
+      "constraint": "Preserve existing data and behavior outside approved scope",
+      "source": "owner instruction",
+      "impact": "Requires baseline and bounded ChangeSet"
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Is a mobile client included in this delivery slice?",
+      "impact": "Affects frontend skill selection",
+      "decision_owner": "product owner"
+    }
+  ],
+  "decision_status": "needs_confirmation",
+  "source_refs": [
+    "repository inspection",
+    "owner request"
+  ]
+}

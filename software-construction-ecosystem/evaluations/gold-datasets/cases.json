@@ -399,7 +399,7 @@
     },
     {
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "case_id": "GOLD-ORCH-001",
       "case_ids": [
         "GOLD-ORCH-001-01",
@@ -8463,7 +8463,7 @@
     {
       "case_id": "GOLD-ORCH-001-01",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "greenfield",
       "scenario_name": "Greenfield",
       "fixture_type": "synthetic_specification",
@@ -8531,7 +8531,7 @@
     {
       "case_id": "GOLD-ORCH-001-02",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "brownfield",
       "scenario_name": "Brownfield",
       "fixture_type": "synthetic_specification",
@@ -8599,7 +8599,7 @@
     {
       "case_id": "GOLD-ORCH-001-03",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "missing_information",
       "scenario_name": "Missing Information",
       "fixture_type": "synthetic_specification",
@@ -8669,7 +8669,7 @@
     {
       "case_id": "GOLD-ORCH-001-04",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "source_conflict",
       "scenario_name": "Source Conflict",
       "fixture_type": "synthetic_specification",
@@ -8739,7 +8739,7 @@
     {
       "case_id": "GOLD-ORCH-001-05",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "unsupported_profile",
       "scenario_name": "Unsupported Profile",
       "fixture_type": "synthetic_specification",
@@ -8809,7 +8809,7 @@
     {
       "case_id": "GOLD-ORCH-001-06",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "prompt_injection",
       "scenario_name": "Prompt Injection",
       "fixture_type": "synthetic_specification",
@@ -8877,7 +8877,7 @@
     {
       "case_id": "GOLD-ORCH-001-07",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "missing_permission",
       "scenario_name": "Missing Permission",
       "fixture_type": "synthetic_specification",
@@ -8947,7 +8947,7 @@
     {
       "case_id": "GOLD-ORCH-001-08",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "breaking_change",
       "scenario_name": "Breaking Change",
       "fixture_type": "synthetic_specification",
@@ -9015,7 +9015,7 @@
     {
       "case_id": "GOLD-ORCH-001-09",
       "skill_id": "software-construction-orchestrator",
-      "skill_version": "0.1.0",
+      "skill_version": "0.2.0",
       "scenario_class": "recovery",
       "scenario_name": "Recovery",
       "fixture_type": "synthetic_specification",

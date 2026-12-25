@@ -265,3 +265,18 @@ consumes:
     - Decision applies to a different ProductBrief revision, batch or acceptance record.
     rejected_when:
     - Decision record is malformed or was issued by an unauthorized actor.
+
+- contract_id: "FunctionalTraceabilityMatrix"
+  version: "1.0.0"
+  source: "quality-engineer"
+  owner: "quality-engineer"
+  acceptance:
+    required_fields: ["matrix_id", "project_ref", "rows", "coverage_summary", "limitations"]
+    conditions:
+      - "Trace rows are evidence for acceptance review, not a substitute for business-owner approval."
+      - "Uncovered, blocked, or untested criteria remain visible in the acceptance record."
+  invalid_input:
+    blocked_when:
+      - "Required source evidence, ownership, or version is unresolved."
+    rejected_when:
+      - "The artifact is malformed or outside the declared project scope."

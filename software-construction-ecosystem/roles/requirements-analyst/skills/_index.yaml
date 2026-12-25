@@ -1,6 +1,6 @@
 # Role skill index — four atomic skills; role-level authority remains in ROLE.yaml.
 role_id: "software-construction.role.requirements-analyst"
-role_version: "1.0.0"
+role_version: "1.1.0"
 skills:
   - skill_id: "software-construction.skill.elicitation-and-stakeholder-mapping"
     name: "elicitation-and-stakeholder-mapping"

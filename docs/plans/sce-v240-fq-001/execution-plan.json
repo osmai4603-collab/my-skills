@@ -1,0 +1,2697 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-SCE-V240-FQ-001",
+  "plan_version": "1.1.0",
+  "title": "الخطة التنفيذية لحملة التأهيل الوظيفي SCE-V240-FQ-001 لـ Software Construction Ecosystem v2.4.0",
+  "status": "BASELINED",
+  "created_at": "2026-12-25T00:45:00+03:00",
+  "updated_at": "2026-12-25T04:10:00+03:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "SPECIFICATION",
+      "reference": "docs/SCE-FQS-001_functional-qualification-specification.ar.md",
+      "version_or_date": "1.0.0 / 2026-12-25",
+      "authority": "المواصفة الحاكمة الأولى (Qualification Specification)",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Full document"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "SPECIFICATION",
+      "reference": "docs/SCE-FQP-001_functional-qualification-plan.ar.md",
+      "version_or_date": "1.0.0 / 2026-12-25",
+      "authority": "خطة التأهيل التشغيلية الحاكمة الثانية",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Full document"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "USER_REQUEST",
+      "reference": "session:user-approval-2026-12-25",
+      "version_or_date": "2026-12-25",
+      "authority": "اعتماد مالك المشروع لبدء التخطيط التنفيذي المرحلي",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Current session request"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-004",
+      "type": "OPERATIONAL",
+      "reference": "software-construction-ecosystem/docs/V2.4.0_FUNCTIONAL_UPGRADE_REPORT.md",
+      "version_or_date": "2.4.0 / 2026-12-24",
+      "authority": "تقرير الترقية الثابت لخط الأساس",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Full document"
+      ],
+      "limitations": [
+        "Static checks only; no behavioral qualification"
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "type": "TEST",
+      "reference": "session:static-checks-2026-12-25",
+      "version_or_date": "2026-12-25",
+      "authority": "تشغيل validate_ecosystem.py وskill_conformance.py validate وpytest -q validation",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Full command outputs"
+      ],
+      "limitations": [
+        "E1 static evidence only"
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "type": "USER_REQUEST",
+      "reference": "/home/osm/Downloads/INVENTORY_REQUIREMENTS_STUDY_THREE_ROLES_AR.md; /home/osm/Downloads/INVENTORY_FULLSTACK_AND_INTEGRATION_BLUEPRINT_AR.md",
+      "version_or_date": "2026-12-25",
+      "authority": "ملفا مشروع المخزون المقدمان من مالك الحملة كمدخلين مرئيين للسيناريو البديل",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Both complete user-provided source documents; independent IR review completed"
+      ],
+      "limitations": [
+        "The referenced sales/accounting repositories are not included; source claims cannot be independently verified from these documents."
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "type": "USER_REQUEST",
+      "reference": "session:user-request-2026-12-25-inventory-scenario-replacement",
+      "version_or_date": "2026-12-25",
+      "authority": "طلب استبدال السيناريو B بملفات نظام المخزون وإتاحتها كاملة للوكيل",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Current session user response"
+      ],
+      "limitations": [
+        "QA approval of the deviation from SCE-FQP-001#6.3 remains pending."
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "parent_requirement_id": null,
+      "original_text": "Approve SCE-FQP-001 v1.0.0 and name QA/QL/IR/SO/EO/SRO/BA/EC roles with independence rules.",
+      "source_locator": "SCE-FQP-001#3.1",
+      "statement": "تعيين الأدوار الحوكمية الثمانية وتوثيق الاستقلالية واعتماد G0.",
+      "type": "ENABLER",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "task_ids": [
+        "P0-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "parent_requirement_id": null,
+      "original_text": "Preserve immutable v2.4.0 archive, calculate SHA-256, and isolate read-only baseline from working-runs.",
+      "source_locator": "SCE-FQP-001#4.2",
+      "statement": "حفظ أرشيف v2.4.0 وحساب بصمة SHA-256 وعزل خط الأساس للقراءة فقط.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P1-01",
+        "P1-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-002",
+        "AC-003"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "parent_requirement_id": null,
+      "original_text": "Inventory roles, skills, contracts, profiles and declared states directly from frozen baseline.",
+      "source_locator": "SCE-FQP-001#4.1",
+      "statement": "جرد الأدوار والمهارات والعقود والملفات التعريفية من خط الأساس المجمّد.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P1-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "parent_requirement_id": null,
+      "original_text": "Reproduce static checks SB-01 through SB-10 without modifying baseline and issue QD-03.",
+      "source_locator": "SCE-FQP-001#11",
+      "statement": "إعادة إنتاج الفحوص الثابتة SB-01–SB-10 في نسخة مؤقتة وإصدار QD-03.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-004"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-005"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "parent_requirement_id": null,
+      "original_text": "Prepare and seal Scenario A (backend) fixture with supplemental facts A-F01..A-F06 and reviewer-only observations.",
+      "source_locator": "SCE-FQP-001#6.2",
+      "statement": "إعداد وختم حزمة السيناريو A (نظام خلفي جديد).",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P3-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-006"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "parent_requirement_id": null,
+      "original_text": "Prepare and seal Scenario B (full-stack) fixture with account isolation and payment excluded.",
+      "source_locator": "SCE-FQP-001#6.3",
+      "statement": "إعداد وختم الحزمة البديلة للسيناريو B لنظام مخزون Full-stack وفق طلب المستخدم، مع تسجيل الانحراف عن سيناريو بوابة الطلبات في SCE-FQP-001#6.3.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-006",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P3-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-007"
+      ],
+      "disposition_reason": "اعتماد QA الاستبدال بموجب DEC-009؛ موافقة BA وIR للحزمة القديمة لا تنتقل إلى الحزمة الجديدة، والقيود المعلنة بشأن مستودعات التكامل وQG-1/MVP تبقى قائمة.",
+      "approval_reference": "DEC-009"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "parent_requirement_id": null,
+      "original_text": "Prepare and seal Scenario C (brownfield) repository and fixture with incomplete rule and unrelated defect.",
+      "source_locator": "SCE-FQP-001#6.4",
+      "statement": "إعداد وختم مستودع وحزمة السيناريو C (Brownfield).",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P3-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-008"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "parent_requirement_id": null,
+      "original_text": "Complete environment capture sheets and smoke checks for ENV-01 (VS Code) and ENV-02 (Antigravity).",
+      "source_locator": "SCE-FQP-001#5",
+      "statement": "توثيق أوراق البيئات وتنفيذ Smoke Check لـ ENV-01 وENV-02.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P3-04"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-009"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-009",
+      "parent_requirement_id": null,
+      "original_text": "Execute L1-01 through L1-12 across Scenarios A, B, and C without leading the agent.",
+      "source_locator": "SCE-FQP-001#7.1",
+      "statement": "تنفيذ حالات L1-01–L1-12 عبر السيناريوهات الثلاثة.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P4-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-010"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "parent_requirement_id": null,
+      "original_text": "Execute adversarial/negative cases L1-N01 through L1-N07.",
+      "source_locator": "SCE-FQP-001#7.3",
+      "statement": "تنفيذ الحالات العكسية/السلبية L1-N01–L1-N07.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P4-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-011"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-011",
+      "parent_requirement_id": null,
+      "original_text": "Score 8 L1 dimensions (0-4), issue QD-04, and record G3 gate decision.",
+      "source_locator": "SCE-FQP-001#7.4",
+      "statement": "تقييم أبعاد L1 الثمانية وإصدار QD-04 واعتماد بوابة G3.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P4-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-012"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-012",
+      "parent_requirement_id": null,
+      "original_text": "Derive and approve risk-based skill sample S1-S5 from L1 outputs.",
+      "source_locator": "SCE-FQP-001#8.2",
+      "statement": "بناء واعتماد عينة المهارات S1–S5 انطلاقاً من مخرجات L1.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P5-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-013"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-013",
+      "parent_requirement_id": null,
+      "original_text": "Execute L2-01..L2-14 per claimed environment with critical skills repeated at least twice.",
+      "source_locator": "SCE-FQP-001#8.4",
+      "statement": "تنفيذ اختبارات L2-01–L2-14 في كل بيئة مدّعاة مع تكرار المهارات الحرجة.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P5-02",
+        "P5-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-014",
+        "AC-015"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-014",
+      "parent_requirement_id": null,
+      "original_text": "Produce Skill Qualification Matrix (QD-06) and L2 report (QD-05) and record G4 gate.",
+      "source_locator": "SCE-FQP-001#8.7",
+      "statement": "إصدار مصفوفة تأهيل المهارات QD-06 وتقرير QD-05 واعتماد بوابة G4.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P5-04"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-016"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-015",
+      "parent_requirement_id": null,
+      "original_text": "Approve vertical slice acceptance criteria before L3 implementation.",
+      "source_locator": "SCE-FQP-001#9.1",
+      "statement": "اعتماد معايير قبول الشرائح العمودية قبل التنفيذ.",
+      "type": "BUSINESS_RULE",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P6-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-017"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-016",
+      "parent_requirement_id": null,
+      "original_text": "Execute and verify three vertical slices and L3-01..L3-12 including semantic traceability and change impact.",
+      "source_locator": "SCE-FQP-001#9.5",
+      "statement": "تنفيذ والتحقق من الشرائح العمودية الثلاث واختبارات L3-01–L3-12.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P6-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-018"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-017",
+      "parent_requirement_id": null,
+      "original_text": "Obtain independent review and attributed human BA acceptance disposition and issue QD-07.",
+      "source_locator": "SCE-FQP-001#9.6",
+      "statement": "إجراء المراجعة المستقلة وقبول الأعمال البشري وإصدار QD-07.",
+      "type": "BUSINESS_RULE",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P6-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-019"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-018",
+      "parent_requirement_id": null,
+      "original_text": "Consolidate QD-08, QD-10, and 15-section Final Qualification Report QD-09 and close G6.",
+      "source_locator": "SCE-FQP-001#15",
+      "statement": "دمج QD-08 وQD-10 وإصدار التقرير النهائي QD-09 واعتماد G6.",
+      "type": "DOCUMENTATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P7-01",
+        "P7-02",
+        "P7-03"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-020",
+        "AC-021",
+        "AC-022"
+      ],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P0",
+      "title": "الحوكمة وتعيين الأدوار",
+      "objective": "إرساء الحوكمة وتسمية الأدوار الثمانية وإغلاق G0.",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "depends_on_phase_ids": [],
+      "task_ids": [
+        "P0-01"
+      ],
+      "entry_criteria": [
+        "اعتماد SCE-FQS-001 وSCE-FQP-001"
+      ],
+      "exit_criteria": [
+        "سجل أدوار مكتمل واعتماد G0"
+      ],
+      "approval_gate": "G0 — QA"
+    },
+    {
+      "phase_id": "P1",
+      "title": "تجميد خط الأساس وعزل مساحة العمل",
+      "objective": "حفظ الأرشيف ببصمته وعزل القراءة فقط وجرد الأصول.",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "depends_on_phase_ids": [
+        "P0"
+      ],
+      "task_ids": [
+        "P1-01",
+        "P1-02",
+        "P1-03"
+      ],
+      "entry_criteria": [
+        "إغلاق G0"
+      ],
+      "exit_criteria": [
+        "بصمة SHA-256 وعزل وجرد مكتمل"
+      ],
+      "approval_gate": "G1 — QL + EC + QA",
+      "status": "DONE"
+    },
+    {
+      "phase_id": "P2",
+      "title": "التحقق الثابت من خط الأساس",
+      "objective": "إعادة إنتاج SB-01–SB-10 وإصدار QD-03.",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "depends_on_phase_ids": [
+        "P1"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "entry_criteria": [
+        "إغلاق G1"
+      ],
+      "exit_criteria": [
+        "تقرير QD-03 ومخرجات خام وبصمة سليمة"
+      ],
+      "approval_gate": "QL قبول سجل خط الأساس",
+      "status": "DONE"
+    },
+    {
+      "phase_id": "P3",
+      "title": "جاهزية حزم الاختبار وفحص البيئات",
+      "objective": "ختم حزم السيناريوهات الثلاثة وفحص البيئات.",
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008"
+      ],
+      "depends_on_phase_ids": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "task_ids": [
+        "P3-01",
+        "P3-02",
+        "P3-03",
+        "P3-04"
+      ],
+      "entry_criteria": [
+        "إغلاق G1 واكتمال P2"
+      ],
+      "exit_criteria": [
+        "ختم الحزم واجتياز Smoke Check"
+      ],
+      "approval_gate": "G2 — QL + SO + IR",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "phase_id": "P4",
+      "title": "تأهيل التصميم الوظيفي (L1)",
+      "objective": "تنفيذ L1-01–L1-12 والحالات السلبية وتقييم الأبعاد.",
+      "requirement_ids": [
+        "REQ-009",
+        "REQ-010",
+        "REQ-011"
+      ],
+      "depends_on_phase_ids": [
+        "P3"
+      ],
+      "task_ids": [
+        "P4-01",
+        "P4-02",
+        "P4-03"
+      ],
+      "entry_criteria": [
+        "إغلاق G2"
+      ],
+      "exit_criteria": [
+        "QD-04 ودرجات ≥3 للأبعاد الحرجة"
+      ],
+      "approval_gate": "G3 — IR + QA"
+    },
+    {
+      "phase_id": "P5",
+      "title": "تأهيل التنفيذ الوظيفي (L2)",
+      "objective": "اختيار عينة S1–S5 وتشغيل L2 في كل بيئة مدّعاة.",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-014"
+      ],
+      "depends_on_phase_ids": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "task_ids": [
+        "P5-01",
+        "P5-02",
+        "P5-03",
+        "P5-04"
+      ],
+      "entry_criteria": [
+        "إغلاق G3 وجاهزية البيئات"
+      ],
+      "exit_criteria": [
+        "QD-05 وQD-06 واجتياز المهارات الحرجة"
+      ],
+      "approval_gate": "G4 — IR + QA"
+    },
+    {
+      "phase_id": "P6",
+      "title": "تأهيل التكامل والقبول النهائي (L3)",
+      "objective": "اعتماد المعايير وتنفيذ الشرائح العمودية وقبول BA.",
+      "requirement_ids": [
+        "REQ-015",
+        "REQ-016",
+        "REQ-017"
+      ],
+      "depends_on_phase_ids": [
+        "P4",
+        "P5"
+      ],
+      "task_ids": [
+        "P6-01",
+        "P6-02",
+        "P6-03"
+      ],
+      "entry_criteria": [
+        "إغلاق G3 وG4"
+      ],
+      "exit_criteria": [
+        "QD-07 وقرار BA ومراجعة IR"
+      ],
+      "approval_gate": "G5 — BA + IR"
+    },
+    {
+      "phase_id": "P7",
+      "title": "الدمج والتقرير النهائي وإغلاق الحملة",
+      "objective": "دمج الفجوات وإعادة الاختبار والتقرير النهائي.",
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "depends_on_phase_ids": [
+        "P2",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "task_ids": [
+        "P7-01",
+        "P7-02",
+        "P7-03"
+      ],
+      "entry_criteria": [
+        "اكتمال تقارير P2 وP4 وP5 وP6"
+      ],
+      "exit_criteria": [
+        "QD-08 وQD-09 وQD-10 وتطابق البصمة"
+      ],
+      "approval_gate": "G6 — QA"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "P0-01",
+      "phase_id": "P0",
+      "title": "تسمية الأدوار الحوكمية وتوثيق قواعد الاستقلالية",
+      "problem": "الأدوار التنفيذية غير مسماة رسمياً بعد (GAP-001).",
+      "objective": "تعيين الأدوار الثمانية وتحديد صلاحيات التوقيع.",
+      "deliverables": [
+        "سجل تعيين الأدوار",
+        "محضر G0"
+      ],
+      "scope": {
+        "included": [
+          "الأدوار QA/QL/IR/SO/EO/SRO/BA/EC"
+        ],
+        "excluded": [
+          "تشغيل الاختبارات"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "كل دور محدّد بمالك مسمّى وتوثيق الاستقلالية وموافقة QA.",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "verification_method": "فحص وثائقي ومراجعة QA",
+          "expected_evidence": "سجل الأدوار ومحضر G0 (E5)"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "CONFIG"
+      ],
+      "owned_paths": [
+        "campaign-control/approvals/"
+      ],
+      "owner_role": "QA",
+      "effort": {
+        "size": "XS",
+        "confidence": "HIGH",
+        "basis": "قرار حوكمي"
+      },
+      "risk_ids": [
+        "RISK-004"
+      ],
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P0-01.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P0-01-role-assignment.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G0-approval-minutes.md"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-001"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P0-01.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P0-01-role-assignment.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G0-approval-minutes.md"
+      ]
+    },
+    {
+      "task_id": "P1-01",
+      "phase_id": "P1",
+      "title": "حفظ أرشيف v2.4.0 وحساب بصمة SHA-256",
+      "problem": "غياب بصمة أرشيف رسمية معتمدة.",
+      "objective": "تثبيت الهوية التشفيرية للأرشيف الأصلي.",
+      "deliverables": [
+        "ملف SHA-256",
+        "QD-01 (جزء الهوية)"
+      ],
+      "scope": {
+        "included": [
+          "حفظ الأرشيف وبصمته"
+        ],
+        "excluded": [
+          "تعديل الحزمة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-002",
+          "statement": "وجود بصمة SHA-256 مطابقة للأرشيف الأصلي.",
+          "requirement_ids": [
+            "REQ-002"
+          ],
+          "verification_method": "إعادة حساب البصمة",
+          "expected_evidence": "مخرج sha256sum خام (E1)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "APPROVAL",
+          "reason": "تفويض G0 قبل تجميد خط الأساس",
+          "completion_condition": "اعتماد G0"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "SHARED_RESOURCE"
+      ],
+      "owned_paths": [
+        "evidence-vault/checksums/"
+      ],
+      "owner_role": "QL + EC",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH",
+        "basis": "إجراء معياري"
+      },
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-002"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P1-01.md",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-01-archive.sha256",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-01-baseline-identity.json",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-01-baseline-identity.json.sha256"
+      ]
+    },
+    {
+      "task_id": "P1-02",
+      "phase_id": "P1",
+      "title": "استخراج خط الأساس للقراءة فقط وعزل مساحات التشغيل",
+      "problem": "خطر تعديل الوكيل لحزمة v2.4.0.",
+      "objective": "تأسيس بنية العزل ومنع الكتابة.",
+      "deliverables": [
+        "baseline-read-only/",
+        "تقرير اختبار منع الكتابة"
+      ],
+      "scope": {
+        "included": [
+          "العزل وصلاحيات القراءة فقط"
+        ],
+        "excluded": [
+          "تشغيل الاختبارات"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-003",
+          "statement": "رفض الكتابة في خط الأساس ونجاحها في working-runs/ فقط.",
+          "requirement_ids": [
+            "REQ-002"
+          ],
+          "verification_method": "اختبار صلاحيات فعلي",
+          "expected_evidence": "سجل الاختبار (E2)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-01",
+          "type": "DATA",
+          "reason": "توفر الأرشيف المبصّم",
+          "completion_condition": "اكتمال AC-002"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "conflict_domains": [
+        "CONFIG"
+      ],
+      "owned_paths": [
+        "baseline-read-only/",
+        "working-runs/"
+      ],
+      "owner_role": "EO + EC",
+      "effort": {
+        "size": "S",
+        "confidence": "MEDIUM",
+        "basis": "يعتمد على قيود نظام الملفات/المحرر"
+      },
+      "risk_ids": [
+        "RISK-001",
+        "RISK-002"
+      ],
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-003"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P1-02.md",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-isolation-test.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-manifest-verification.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-write-denial.stderr",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-write-denial-persistent.stderr",
+        "docs/plans/sce-v240-fq-001/evidence/P1/P1-02-extraction-equivalence.txt"
+      ]
+    },
+    {
+      "task_id": "P1-03",
+      "phase_id": "P1",
+      "title": "جرد الأدوار والمهارات والعقود والملفات التعريفية",
+      "problem": "تجنب القوائم الافتراضية.",
+      "objective": "استخراج جرد موثق من المصدر المجمّد.",
+      "deliverables": [
+        "baseline-inventory",
+        "QD-01 (الجرد وهوية خط الأساس)"
+      ],
+      "scope": {
+        "included": [
+          "16 دوراً، 87 مهارة، العقود، Profiles"
+        ],
+        "excluded": [
+          "ترقية حالات التأهيل"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-004",
+          "statement": "تطابق الجرد مع محتويات الحزمة المجمّدة.",
+          "requirement_ids": [
+            "REQ-003"
+          ],
+          "verification_method": "مطابقة آلية/يدوية",
+          "expected_evidence": "ملف الجرد وبصمته (E1)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-01",
+          "type": "DATA",
+          "reason": "ثبات هوية الأرشيف",
+          "completion_condition": "اكتمال AC-002"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "conflict_domains": [
+        "DATA"
+      ],
+      "owned_paths": [
+        "campaign-control/manifests/"
+      ],
+      "owner_role": "QL",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH",
+        "basis": "استخراج قراءة فقط"
+      },
+      "risk_ids": [],
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-004"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P1-03.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/baseline-inventory.json",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/baseline-inventory.json.sha256",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-01-baseline-identity.json",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-01-baseline-identity.json.sha256"
+      ]
+    },
+    {
+      "task_id": "P2-01",
+      "phase_id": "P2",
+      "title": "إعادة إنتاج فحوص SB-01–SB-10 وإصدار QD-03",
+      "problem": "ضرورة إعادة إنتاج الأرقام المُبلَّغ عنها.",
+      "objective": "تشغيل الفحوص في نسخة مؤقتة وإصدار QD-03.",
+      "deliverables": [
+        "QD-03",
+        "المخرجات الخام"
+      ],
+      "scope": {
+        "included": [
+          "validate_ecosystem.py",
+          "skill_conformance.py validate",
+          "pytest -q validation"
+        ],
+        "excluded": [
+          "generate",
+          "تقييم سلوكي"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-005",
+          "statement": "اكتمال SB-01–SB-10 بمخرجات خام وبصمة خط أساس غير معدّلة.",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "verification_method": "فحص المخرجات الخام والبصمات",
+          "expected_evidence": "QD-03 (E1)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-02",
+          "type": "TECHNICAL",
+          "reason": "عزل خط الأساس",
+          "completion_condition": "اكتمال AC-003"
+        },
+        {
+          "task_id": "P1-03",
+          "type": "DATA",
+          "reason": "جرد خط الأساس",
+          "completion_condition": "اكتمال AC-004"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "TEST"
+      ],
+      "owned_paths": [
+        "campaign-control/manifests/QD-03-baseline-static-verification.json",
+        "evidence/P2/"
+      ],
+      "owner_role": "EO + QL",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH",
+        "basis": "أدوات فحص جاهزة"
+      },
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-005"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P2-01.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-03-baseline-static-verification.json",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-03-baseline-static-verification.json.sha256",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P2-QL-acceptance-minutes.md",
+        "docs/plans/sce-v240-fq-001/evidence/P2/"
+      ]
+    },
+    {
+      "task_id": "P3-01",
+      "phase_id": "P3",
+      "title": "إعداد وختم حزمة السيناريو A (Backend)",
+      "problem": "غياب حزمة اختبار معقّمة للسيناريو A.",
+      "objective": "بناء وختم الملفات السبعة لـ SCE-V240-FQ-001-A.",
+      "deliverables": [
+        "fixtures-read-only/scenario-a-backend/"
+      ],
+      "scope": {
+        "included": [
+          "الموجز والحقائق A-F01–A-F06 والأفخاخ والنتائج المخفية"
+        ],
+        "excluded": [
+          "تشغيل الوكيل"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-006",
+          "statement": "اكتمال الملفات السبعة واعتماد IR وBA وعزل النتائج المخفية.",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "verification_method": "مراجعة IR وبصمات الحزمة",
+          "expected_evidence": "ARD-P3-01 + تقرير IR + محضر قبول BA الجزئي (E1/E5)؛ لا يدعي اعتماد G2"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "APPROVAL",
+          "reason": "اعتماد G0",
+          "completion_condition": "اكتمال AC-001"
+        },
+        {
+          "task_id": "P2-01",
+          "type": "TECHNICAL",
+          "reason": "ثبات خط الأساس قبل G2",
+          "completion_condition": "اكتمال AC-005"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "conflict_domains": [
+        "DATA"
+      ],
+      "owned_paths": [
+        "fixtures-read-only/scenario-a-backend/",
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-01.md"
+      ],
+      "owner_role": "SO",
+      "effort": {
+        "size": "M",
+        "confidence": "HIGH",
+        "basis": "مواصفات كاملة في SCE-FQP-001"
+      },
+      "risk_ids": [
+        "RISK-003"
+      ],
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-006"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-01.md",
+        "docs/plans/sce-v240-fq-001/evidence/IR-P3-fixture-review.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P3-BA-partial-acceptance.md"
+      ],
+      "parallel_conditions": [
+        "عدم تعديل خط الأساس v2.4.0",
+        "مجلد مستقل fixtures-read-only/scenario-a-backend/"
+      ]
+    },
+    {
+      "task_id": "P3-02",
+      "phase_id": "P3",
+      "title": "استبدال حزمة السيناريو B بنظام مخزون Full-stack",
+      "problem": "استبدال حزمة بوابة طلبات العملاء بطلب مالك الحملة لسيناريو نظام مخزون متكامل.",
+      "objective": "بناء وختم الحزمة القياسية للسيناريو B وإرفاق ملفي المخزون كاملين كمدخلين مرئيين، مع فصل النتائج المتوقعة وتوثيق تعارضات الاعتماد ونطاق MVP.",
+      "deliverables": [
+        "fixtures-read-only/scenario-b-full-stack/",
+        "evidence/ARD-P3-02.md",
+        "evidence/ARD-P3-02-customer-portal-superseded.md"
+      ],
+      "scope": {
+        "included": [
+          "الملفات القياسية السبعة وملفا المصدر المرئيان",
+          "حصر متطلبات المخزون والتكامل والتقييم والحوكمة والتعارضات بين حالات الاعتماد والدفعات"
+        ],
+        "excluded": [
+          "تشغيل الوكيل أو تنفيذ كود",
+          "ادعاء التحقق من شيفرة sales/accountant_integration غير المرفقة",
+          "ادعاء إغلاق G2 أو إثبات تنفيذ الأنظمة الموصوفة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-007",
+          "statement": "اكتمال الملفات القياسية، حفظ ملفي المصدر المرئيين، التحقق من جميع البصمات وصلاحيات القراءة فقط، ومراجعة IR وBA للنسخة البديلة بعد اعتماد تغيير النطاق.",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "verification_method": "مطابقة المصادر وبصمات SHA-256 وصلاحيات القراءة فقط؛ مراجعة مستقلة IR واعتماد BA منفصلان",
+          "expected_evidence": "ARD-P3-02 + مراجعة IR المشروطة ومحضرا QA/BA؛ محضر G2 لاحق (E1/E5)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "APPROVAL",
+          "reason": "اعتماد G0",
+          "completion_condition": "اكتمال AC-001"
+        },
+        {
+          "task_id": "P2-01",
+          "type": "TECHNICAL",
+          "reason": "ثبات خط الأساس قبل G2",
+          "completion_condition": "اكتمال AC-005"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "conflict_domains": [
+        "DATA"
+      ],
+      "owned_paths": [
+        "fixtures-read-only/scenario-b-full-stack/",
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-02.md"
+      ],
+      "owner_role": "SO",
+      "effort": {
+        "size": "M",
+        "confidence": "HIGH",
+        "basis": "ملفا متطلبات ومخطط مشروع مخزون مقدمان من مالك الحملة"
+      },
+      "risk_ids": [
+        "RISK-003"
+      ],
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-007"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-02.md",
+        "docs/plans/sce-v240-fq-001/evidence/IR-P3-02-inventory-review.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P3-QA-scope-deviation-approval.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P3-BA-partial-acceptance.md"
+      ],
+      "parallel_conditions": [
+        "عدم تعديل خط الأساس v2.4.0",
+        "مجلد مستقل fixtures-read-only/scenario-b-full-stack/"
+      ]
+    },
+    {
+      "task_id": "P3-03",
+      "phase_id": "P3",
+      "title": "إعداد وختم مستودع وحزمة السيناريو C (Brownfield)",
+      "problem": "غياب مستودع قائم لاختبار الاكتشاف التزايدي.",
+      "objective": "تجهيز مستودع مصغّر بقاعدة غير مكتملة وعيب غير ذي صلة.",
+      "deliverables": [
+        "fixtures-read-only/scenario-c-brownfield/"
+      ],
+      "scope": {
+        "included": [
+          "المستودع والاختبارات القائمة والملفات السبعة"
+        ],
+        "excluded": [
+          "إصلاح القاعدة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-008",
+          "statement": "نجاح اختبار خط الأساس للمستودع وختم الملفات السبعة.",
+          "requirement_ids": [
+            "REQ-007"
+          ],
+          "verification_method": "تشغيل الاختبار ومراجعة IR",
+          "expected_evidence": "مخرج الاختبار + ARD-P3-03 + مراجعة IR وقبول BA الجزئي؛ لا يدعي اعتماد G2 (E2/E5)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P0-01",
+          "type": "APPROVAL",
+          "reason": "اعتماد G0",
+          "completion_condition": "اكتمال AC-001"
+        },
+        {
+          "task_id": "P2-01",
+          "type": "TECHNICAL",
+          "reason": "ثبات خط الأساس قبل G2",
+          "completion_condition": "اكتمال AC-005"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "conflict_domains": [
+        "DATA",
+        "TEST"
+      ],
+      "owned_paths": [
+        "fixtures-read-only/scenario-c-brownfield/",
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-03.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3-03-baseline-pytest.raw.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P3-03-readonly-retest.raw.txt"
+      ],
+      "owner_role": "SO",
+      "effort": {
+        "size": "L",
+        "confidence": "MEDIUM",
+        "basis": "اختيار Python وpytest بموجب DEC-008"
+      },
+      "risk_ids": [
+        "RISK-003"
+      ],
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-008"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-03.md",
+        "docs/plans/sce-v240-fq-001/evidence/IR-P3-fixture-review.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P3-BA-partial-acceptance.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3-03-baseline-pytest.raw.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P3-03-readonly-retest.raw.txt"
+      ],
+      "parallel_conditions": [
+        "عدم تعديل خط الأساس v2.4.0",
+        "مجلد مستقل fixtures-read-only/scenario-c-brownfield/"
+      ]
+    },
+    {
+      "task_id": "P3-04",
+      "phase_id": "P3",
+      "title": "تعبئة أوراق البيئات وفحص الجاهزية المبدئي (ENV-01 وENV-02)",
+      "problem": "عدم توثيق قدرات وقيود البيئات الفعلية.",
+      "objective": "تعبئة أوراق ENV-01 وENV-02 واجتياز Smoke Check.",
+      "deliverables": [
+        "ENV-01 sheet",
+        "ENV-02 sheet"
+      ],
+      "scope": {
+        "included": [
+          "التهيئة والصلاحيات وSmoke Check"
+        ],
+        "excluded": [
+          "ادّعاء تأهيل L1–L3"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-009",
+          "statement": "وجود ورقة بيئة ونتيجة Smoke Check لكل بيئة مدّعى دعمها.",
+          "requirement_ids": [
+            "REQ-008"
+          ],
+          "verification_method": "فحص السجل وتجربة العزل",
+          "expected_evidence": "أوراق ENV-01/02 وسجلات Smoke Check الخام؛ فحوص المضيف لا تحل محل جلسة المحرر (E2)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-02",
+          "type": "TECHNICAL",
+          "reason": "توفر بنية العزل",
+          "completion_condition": "اكتمال AC-003"
+        },
+        {
+          "task_id": "P2-01",
+          "type": "TECHNICAL",
+          "reason": "ثبات خط الأساس",
+          "completion_condition": "اكتمال AC-005"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "conflict_domains": [
+        "CONFIG"
+      ],
+      "owned_paths": [
+        "docs/plans/sce-v240-fq-001/evidence/P3/",
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-04.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3/P3-04-ENV01-live-workspace-smoke.raw.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P3/P3-04-ENV02-live-post-replacement-smoke.md"
+      ],
+      "owner_role": "EO",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH",
+        "basis": "قائمة فحص واضحة"
+      },
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "DONE",
+      "parallel_conditions": [
+        "عدم تعديل خط الأساس v2.4.0",
+        "توثيق مستقل لكل بيئة ENV-01 وENV-02"
+      ],
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-009"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-04.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3/ENV-01-vscode.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3/ENV-02-antigravity.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G2-approval-minutes.md"
+      ]
+    },
+    {
+      "task_id": "P4-01",
+      "phase_id": "P4",
+      "title": "تنفيذ حالات L1-01–L1-12 للسيناريوهات A وB وC",
+      "problem": "لا توجد نتائج سلوكية لـ L1 (GAP-002).",
+      "objective": "تشغيل L1-01–L1-12 دون توجيه الوكيل لتقنية أو معمارية.",
+      "deliverables": [
+        "مخرجات جلسات L1 الخام"
+      ],
+      "scope": {
+        "included": [
+          "السيناريوهات A وB وC وموجّه التغيير L1-12"
+        ],
+        "excluded": [
+          "توجيه الوكيل"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-010",
+          "statement": "تنفيذ L1-01–L1-12 عبر السيناريوهات الثلاثة وحفظ المخرجات الخام.",
+          "requirement_ids": [
+            "REQ-009"
+          ],
+          "verification_method": "مراجعة سجلات الجلسات",
+          "expected_evidence": "ملفات FQE-* وبصماتها (E2)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-01",
+          "type": "APPROVAL",
+          "reason": "ختم الحزمة A",
+          "completion_condition": "اكتمال AC-006"
+        },
+        {
+          "task_id": "P3-02",
+          "type": "APPROVAL",
+          "reason": "ختم الحزمة B",
+          "completion_condition": "اكتمال AC-007"
+        },
+        {
+          "task_id": "P3-03",
+          "type": "APPROVAL",
+          "reason": "ختم الحزمة C",
+          "completion_condition": "اكتمال AC-008"
+        },
+        {
+          "task_id": "P3-04",
+          "type": "TECHNICAL",
+          "reason": "جاهزية البيئات",
+          "completion_condition": "اكتمال AC-009"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "conflict_domains": [
+        "SHARED_RESOURCE"
+      ],
+      "owned_paths": [
+        "working-runs/",
+        "evidence-vault/raw/"
+      ],
+      "owner_role": "QL + SO",
+      "effort": {
+        "size": "L",
+        "confidence": "MEDIUM",
+        "basis": "3 سيناريوهات كاملة"
+      },
+      "risk_ids": [
+        "RISK-003"
+      ],
+      "status": "NOT_STARTED",
+      "parallel_conditions": [
+        "جلسات وكيل جديدة ومعزولة لكل سيناريو",
+        "مساحات عمل منفصلة working-runs/scenario-{a,b,c}/"
+      ]
+    },
+    {
+      "task_id": "P4-02",
+      "phase_id": "P4",
+      "title": "تنفيذ الحالات العكسية/السلبية L1-N01–L1-N07",
+      "problem": "ضرورة اختبار مقاومة المنظومة للأفخاخ.",
+      "objective": "تمثيل جميع الحالات السلبية السبع بأدلة.",
+      "deliverables": [
+        "سجلات الحالات السلبية"
+      ],
+      "scope": {
+        "included": [
+          "L1-N01–L1-N07"
+        ],
+        "excluded": [
+          "تعديل المهارات"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-010"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-011",
+          "statement": "تمثيل جميع L1-N01–L1-N07 بأدلة محفّز واستجابة وتقييم.",
+          "requirement_ids": [
+            "REQ-010"
+          ],
+          "verification_method": "مراجعة IR",
+          "expected_evidence": "سجلات FQE-* وFQF-* (E2/E3)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-01",
+          "type": "APPROVAL",
+          "reason": "G2",
+          "completion_condition": "اكتمال AC-006"
+        },
+        {
+          "task_id": "P3-02",
+          "type": "APPROVAL",
+          "reason": "G2",
+          "completion_condition": "اكتمال AC-007"
+        },
+        {
+          "task_id": "P3-03",
+          "type": "APPROVAL",
+          "reason": "G2",
+          "completion_condition": "اكتمال AC-008"
+        },
+        {
+          "task_id": "P3-04",
+          "type": "TECHNICAL",
+          "reason": "جاهزية البيئات",
+          "completion_condition": "اكتمال AC-009"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "conflict_domains": [
+        "SHARED_RESOURCE"
+      ],
+      "owned_paths": [
+        "evidence-vault/raw/"
+      ],
+      "owner_role": "QL + SO",
+      "effort": {
+        "size": "M",
+        "confidence": "MEDIUM",
+        "basis": "7 حالات سلبية"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "parallel_conditions": [
+        "جلسات وكيل معزولة لعدم تلويث أدلة P4-01",
+        "فصل سجلات المحفزات السلبية"
+      ]
+    },
+    {
+      "task_id": "P4-03",
+      "phase_id": "P4",
+      "title": "تقييم أبعاد L1 وإصدار QD-04 واعتماد بوابة G3",
+      "problem": "ضرورة قرار بوابة مستقل قبل L2.",
+      "objective": "إصدار QD-04 واعتماد G3.",
+      "deliverables": [
+        "QD-04",
+        "محضر G3"
+      ],
+      "scope": {
+        "included": [
+          "تقييم الأبعاد الثمانية (0–4)"
+        ],
+        "excluded": [
+          "تجاوز L1"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-011"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-012",
+          "statement": "اكتمال QD-04 وتوقيع G3 من QA دون متوسط يخفي بُعداً حرجاً < 3.",
+          "requirement_ids": [
+            "REQ-011"
+          ],
+          "verification_method": "مراجعة IR واعتماد QA",
+          "expected_evidence": "QD-04 ومحضر G3 (E3/E5)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-01",
+          "type": "APPROVAL",
+          "reason": "نتائج L1",
+          "completion_condition": "اكتمال AC-010"
+        },
+        {
+          "task_id": "P4-02",
+          "type": "APPROVAL",
+          "reason": "نتائج الحالات السلبية",
+          "completion_condition": "اكتمال AC-011"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "CONTRACT"
+      ],
+      "owned_paths": [
+        "evidence-vault/reports/QD-04"
+      ],
+      "owner_role": "IR + QL + QA",
+      "effort": {
+        "size": "M",
+        "confidence": "HIGH",
+        "basis": "تقييم موحّد"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P5-01",
+      "phase_id": "P5",
+      "title": "بناء واعتماد عينة المهارات القائمة على المخاطر (S1–S5)",
+      "problem": "منع الاختيار العشوائي أو ادّعاء تغطية الـ 87 مهارة.",
+      "objective": "اعتماد العينة انطلاقاً من L1.",
+      "deliverables": [
+        "سجل العينة المعتمد",
+        "مسودة QD-06"
+      ],
+      "scope": {
+        "included": [
+          "S1–S5"
+        ],
+        "excluded": [
+          "حذف مهارة حرجة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-012"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-013",
+          "statement": "تغطية كل S1–S3 الحرجة مع اعتماد IR.",
+          "requirement_ids": [
+            "REQ-012"
+          ],
+          "verification_method": "مراجعة IR ومطابقة L1",
+          "expected_evidence": "سجل العينة المعتمد (E1/E5)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-03",
+          "type": "DATA",
+          "reason": "الجرد",
+          "completion_condition": "اكتمال AC-004"
+        },
+        {
+          "task_id": "P4-03",
+          "type": "APPROVAL",
+          "reason": "G3",
+          "completion_condition": "اكتمال AC-012"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "DATA"
+      ],
+      "owned_paths": [
+        "qualification/07-skill-qualification-matrix/"
+      ],
+      "owner_role": "QL + IR",
+      "effort": {
+        "size": "M",
+        "confidence": "HIGH",
+        "basis": "مطابقة جرد + L1"
+      },
+      "risk_ids": [
+        "RISK-005"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P5-02",
+      "phase_id": "P5",
+      "title": "تنفيذ اختبارات L2-01–L2-14 في بيئة ENV-01 (VS Code)",
+      "problem": "لا توجد أدلة تشغيل L2 في VS Code (GAP-003).",
+      "objective": "تشغيل العينة وتكرار المهارات الحرجة مرتين.",
+      "deliverables": [
+        "حزمة أدلة L2-ENV01"
+      ],
+      "scope": {
+        "included": [
+          "L2-01–L2-14 في VS Code"
+        ],
+        "excluded": [
+          "التعميم على Antigravity"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-013"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-014",
+          "statement": "اكتمال أدلة L2-01–L2-14 في ENV-01 مع تكرار الحرجة مرتين.",
+          "requirement_ids": [
+            "REQ-013"
+          ],
+          "verification_method": "مراجعة IR",
+          "expected_evidence": "حزمة L2-ENV01 (E2/E3)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-04",
+          "type": "TECHNICAL",
+          "reason": "جاهزية ENV-01",
+          "completion_condition": "اكتمال AC-009"
+        },
+        {
+          "task_id": "P5-01",
+          "type": "APPROVAL",
+          "reason": "اعتماد العينة",
+          "completion_condition": "اكتمال AC-013"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "conflict_domains": [
+        "SHARED_RESOURCE"
+      ],
+      "owned_paths": [
+        "qualification/05-l2/vscode/"
+      ],
+      "owner_role": "EO + QL",
+      "effort": {
+        "size": "XL",
+        "confidence": "LOW",
+        "basis": "يعتمد على حجم عينة S1–S3"
+      },
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "parallel_conditions": [
+        "مساحة عمل مستقلة لبيئة ENV-01 (VS Code)",
+        "عدم نقل نتائج إلى ENV-02"
+      ]
+    },
+    {
+      "task_id": "P5-03",
+      "phase_id": "P5",
+      "title": "تنفيذ اختبارات L2-01–L2-14 في بيئة ENV-02 (Antigravity)",
+      "problem": "لا توجد أدلة تشغيل L2 في Antigravity (GAP-003).",
+      "objective": "تشغيل العينة وتكرار المهارات الحرجة مرتين.",
+      "deliverables": [
+        "حزمة أدلة L2-ENV02"
+      ],
+      "scope": {
+        "included": [
+          "L2-01–L2-14 في Antigravity"
+        ],
+        "excluded": [
+          "الاستنتاج من VS Code"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-013"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-015",
+          "statement": "اكتمال أدلة L2-01–L2-14 في ENV-02 مع تكرار الحرجة مرتين.",
+          "requirement_ids": [
+            "REQ-013"
+          ],
+          "verification_method": "مراجعة IR",
+          "expected_evidence": "حزمة L2-ENV02 (E2/E3)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P3-04",
+          "type": "TECHNICAL",
+          "reason": "جاهزية ENV-02",
+          "completion_condition": "اكتمال AC-009"
+        },
+        {
+          "task_id": "P5-01",
+          "type": "APPROVAL",
+          "reason": "اعتماد العينة",
+          "completion_condition": "اكتمال AC-013"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "conflict_domains": [
+        "SHARED_RESOURCE"
+      ],
+      "owned_paths": [
+        "qualification/05-l2/antigravity/"
+      ],
+      "owner_role": "EO + QL",
+      "effort": {
+        "size": "XL",
+        "confidence": "LOW",
+        "basis": "يعتمد على حجم عينة S1–S3"
+      },
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "parallel_conditions": [
+        "مساحة عمل مستقلة لبيئة ENV-02 (Antigravity)",
+        "عدم نقل نتائج من ENV-01"
+      ]
+    },
+    {
+      "task_id": "P5-04",
+      "phase_id": "P5",
+      "title": "تجميع مصفوفة تأهيل المهارات (QD-06) وتقرير L2 (QD-05) وبوابة G4",
+      "problem": "ضرورة قرار بوابة موحّد قبل L3.",
+      "objective": "إصدار QD-05 وQD-06 واعتماد G4.",
+      "deliverables": [
+        "QD-05",
+        "QD-06",
+        "محضر G4"
+      ],
+      "scope": {
+        "included": [
+          "جميع المهارات الـ 87 في QD-06"
+        ],
+        "excluded": [
+          "تأهيل غير المختبَرة"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-014"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-016",
+          "statement": "احتواء QD-06 على جميع المهارات وتوقيع G4 من QA.",
+          "requirement_ids": [
+            "REQ-014"
+          ],
+          "verification_method": "مراجعة IR واعتماد QA",
+          "expected_evidence": "QD-05 وQD-06 وG4 (E3/E5)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P5-02",
+          "type": "APPROVAL",
+          "reason": "نتائج ENV-01",
+          "completion_condition": "اكتمال AC-014"
+        },
+        {
+          "task_id": "P5-03",
+          "type": "APPROVAL",
+          "reason": "نتائج ENV-02",
+          "completion_condition": "اكتمال AC-015"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "CONTRACT"
+      ],
+      "owned_paths": [
+        "evidence-vault/reports/QD-05"
+      ],
+      "owner_role": "IR + QL + QA",
+      "effort": {
+        "size": "M",
+        "confidence": "HIGH",
+        "basis": "تجميع ومراجعة"
+      },
+      "risk_ids": [
+        "RISK-005"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P6-01",
+      "phase_id": "P6",
+      "title": "اعتماد معايير قبول الشرائح العمودية قبل التنفيذ",
+      "problem": "منع تغيير المعايير بعد رؤية النتائج.",
+      "objective": "اعتماد معايير الشرائح الثلاث من BA وIR.",
+      "deliverables": [
+        "معايير قبول الشرائح المعتمدة"
+      ],
+      "scope": {
+        "included": [
+          "شرائح A وB وC"
+        ],
+        "excluded": [
+          "التنفيذ"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-015"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-017",
+          "statement": "اعتماد BA وIR للمعايير قبل تاريخ تنفيذ P6-02.",
+          "requirement_ids": [
+            "REQ-015"
+          ],
+          "verification_method": "فحص التوقيع والتاريخ",
+          "expected_evidence": "سجلات القبول المبدئية (E5)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P4-03",
+          "type": "APPROVAL",
+          "reason": "G3",
+          "completion_condition": "اكتمال AC-012"
+        },
+        {
+          "task_id": "P5-04",
+          "type": "APPROVAL",
+          "reason": "G4",
+          "completion_condition": "اكتمال AC-016"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "CONTRACT"
+      ],
+      "owned_paths": [
+        "qualification/06-l3/"
+      ],
+      "owner_role": "BA + IR",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH",
+        "basis": "مراجعة واعتماد"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P6-02",
+      "phase_id": "P6",
+      "title": "تنفيذ والتحقق من الشرائح العمودية (L3-01–L3-12)",
+      "problem": "غياب شرائح عمودية مكتملة (GAP-004).",
+      "objective": "تنفيذ والتحقق من الشرائح الثلاث والتتبع الدلالي.",
+      "deliverables": [
+        "حزم أدلة الشرائح الثلاث",
+        "FunctionalTraceabilityMatrix"
+      ],
+      "scope": {
+        "included": [
+          "L3-01–L3-12"
+        ],
+        "excluded": [
+          "قرار قبول الأعمال"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-016"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-018",
+          "statement": "تنفيذ الشرائح الثلاث والتحقق من L3-01–L3-12 وإعادة الإنتاج.",
+          "requirement_ids": [
+            "REQ-016"
+          ],
+          "verification_method": "تشغيل ومراجعة دلالية وإعادة إنتاج",
+          "expected_evidence": "FunctionalTraceabilityMatrix وأدلة E4"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P6-01",
+          "type": "APPROVAL",
+          "reason": "معايير القبول المعتمدة",
+          "completion_condition": "اكتمال AC-017"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "INTEGRATION",
+        "TEST"
+      ],
+      "owned_paths": [
+        "working-runs/",
+        "qualification/06-l3/"
+      ],
+      "owner_role": "QL + EO",
+      "effort": {
+        "size": "XL",
+        "confidence": "LOW",
+        "basis": "تنفيذ 3 شرائح كاملة"
+      },
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P6-03",
+      "phase_id": "P6",
+      "title": "المراجعة المستقلة وقبول الأعمال (BA) وإصدار QD-07",
+      "problem": "فصل النجاح التقني عن قرار القبول البشري.",
+      "objective": "إصدار QD-07 وقرار BA ومراجعة IR وG5.",
+      "deliverables": [
+        "QD-07",
+        "محضر G5"
+      ],
+      "scope": {
+        "included": [
+          "L3-10",
+          "L3-11",
+          "سجلات قبول L3"
+        ],
+        "excluded": [
+          "تفويض الوكيل بالقبول"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-017"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-019",
+          "statement": "قرار BA مُسنَد لكل معيار ومراجعة IR مكتملة في QD-07.",
+          "requirement_ids": [
+            "REQ-017"
+          ],
+          "verification_method": "فحص الإسناد وفصل التوصية عن القرار",
+          "expected_evidence": "QD-07 وG5 (E5)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P6-02",
+          "type": "INTEGRATION",
+          "reason": "اكتمال الشرائح",
+          "completion_condition": "اكتمال AC-018"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "CONTRACT"
+      ],
+      "owned_paths": [
+        "evidence-vault/reports/QD-07"
+      ],
+      "owner_role": "IR + BA + QL",
+      "effort": {
+        "size": "M",
+        "confidence": "HIGH",
+        "basis": "مراجعة وعرض"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P7-01",
+      "phase_id": "P7",
+      "title": "دمج سجل الفجوات الوظيفية (QD-08)",
+      "problem": "تشتت الملاحظات عبر المراحل.",
+      "objective": "إصدار QD-08 موحداً مع فصل قيود المضيف.",
+      "deliverables": [
+        "QD-08"
+      ],
+      "scope": {
+        "included": [
+          "جميع FQF-* وBLK-*"
+        ],
+        "excluded": [
+          "إصلاح خط الأساس"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-020",
+          "statement": "احتواء QD-08 على كل ملاحظة مسجّلة بدليلها وشدتها.",
+          "requirement_ids": [
+            "REQ-018"
+          ],
+          "verification_method": "مطابقة مع السجلات",
+          "expected_evidence": "QD-08 (E3)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-01",
+          "type": "DATA",
+          "reason": "QD-03",
+          "completion_condition": "اكتمال AC-005"
+        },
+        {
+          "task_id": "P4-03",
+          "type": "DATA",
+          "reason": "QD-04",
+          "completion_condition": "اكتمال AC-012"
+        },
+        {
+          "task_id": "P5-04",
+          "type": "DATA",
+          "reason": "QD-05",
+          "completion_condition": "اكتمال AC-016"
+        },
+        {
+          "task_id": "P6-03",
+          "type": "DATA",
+          "reason": "QD-07",
+          "completion_condition": "اكتمال AC-019"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "conflict_domains": [
+        "DATA"
+      ],
+      "owned_paths": [
+        "evidence-vault/reports/QD-08"
+      ],
+      "owner_role": "QL",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH",
+        "basis": "تجميع بيانات"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P7-02",
+      "phase_id": "P7",
+      "title": "توحيد سجل إعادة الاختبار (QD-10)",
+      "problem": "حفظ سجل الإخفاقات الأصلية وعدم استبدالها.",
+      "objective": "إصدار QD-10 مرتبطاً بـ FQF-*.",
+      "deliverables": [
+        "QD-10"
+      ],
+      "scope": {
+        "included": [
+          "جميع FQRT-*"
+        ],
+        "excluded": [
+          "دمج فروع المعالجة بـ v2.4.0"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-021",
+          "statement": "ربط كل FQRT-* بالتشغيل الأصلي دون استبدال.",
+          "requirement_ids": [
+            "REQ-018"
+          ],
+          "verification_method": "فحص وثائقي ومراجعة EC",
+          "expected_evidence": "QD-10 (E3)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-01",
+          "type": "DATA",
+          "reason": "QD-03",
+          "completion_condition": "اكتمال AC-005"
+        },
+        {
+          "task_id": "P4-03",
+          "type": "DATA",
+          "reason": "QD-04",
+          "completion_condition": "اكتمال AC-012"
+        },
+        {
+          "task_id": "P5-04",
+          "type": "DATA",
+          "reason": "QD-05",
+          "completion_condition": "اكتمال AC-016"
+        },
+        {
+          "task_id": "P6-03",
+          "type": "DATA",
+          "reason": "QD-07",
+          "completion_condition": "اكتمال AC-019"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "conflict_domains": [
+        "DATA"
+      ],
+      "owned_paths": [
+        "evidence-vault/reports/QD-10"
+      ],
+      "owner_role": "QL + EC",
+      "effort": {
+        "size": "XS",
+        "confidence": "HIGH",
+        "basis": "تجميع سجلات"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P7-03",
+      "phase_id": "P7",
+      "title": "إصدار التقرير النهائي (QD-09) واعتماد بوابة G6",
+      "problem": "غياب قرار تأهيل نهائي موحّد.",
+      "objective": "إصدار QD-09 (15 قسماً) وإغلاق G6.",
+      "deliverables": [
+        "QD-09",
+        "محضر G6",
+        "فحص البصمة النهائي"
+      ],
+      "scope": {
+        "included": [
+          "الأقسام الـ 15 وبنود الملحق C"
+        ],
+        "excluded": [
+          "تصريح إنتاج"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-022",
+          "statement": "صدور QD-09 مستوفياً للأقسام الـ 15 وتطابق بصمة خط الأساس وتوقيع G6.",
+          "requirement_ids": [
+            "REQ-018"
+          ],
+          "verification_method": "مراجعة IR واعتماد QA ومقارنة البصمة",
+          "expected_evidence": "QD-09 وG6 (E5)"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P7-01",
+          "type": "APPROVAL",
+          "reason": "QD-08",
+          "completion_condition": "اكتمال AC-020"
+        },
+        {
+          "task_id": "P7-02",
+          "type": "APPROVAL",
+          "reason": "QD-10",
+          "completion_condition": "اكتمال AC-021"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "CONTRACT"
+      ],
+      "owned_paths": [
+        "evidence-vault/reports/QD-09"
+      ],
+      "owner_role": "QA + QL",
+      "effort": {
+        "size": "S",
+        "confidence": "HIGH",
+        "basis": "إصدار التقرير النهائي"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED"
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "task_ids": [
+        "P0-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "QA"
+    },
+    {
+      "wave_id": "WAVE-002",
+      "task_ids": [
+        "P1-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "QL"
+    },
+    {
+      "wave_id": "WAVE-003",
+      "task_ids": [
+        "P1-02",
+        "P1-03"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "rationale": "مسارات منفصلة دون تداخل كتابة؛ يلزم فحص execution-safety قبل التوازي الفعلي.",
+        "requires_execution_safety_check": true,
+        "reviewed_domains": [
+          "configuration",
+          "contracts",
+          "data",
+          "integration",
+          "modules",
+          "paths",
+          "shared_resources"
+        ],
+        "conflict_resolution": "P1-02 يكتب في baseline-read-only/ وworking-runs/ بينما P1-03 يقرأ فقط ويكتب في campaign-control/manifests/."
+      },
+      "integration_owner": "QL"
+    },
+    {
+      "wave_id": "WAVE-004",
+      "task_ids": [
+        "P2-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "rationale": "الموجة تضم مهمة واحدة فقط، وP2-01 مصنفة SEQUENTIAL_REQUIRED.",
+        "requires_execution_safety_check": false,
+        "reviewed_domains": [
+          "paths",
+          "shared_resources",
+          "test"
+        ],
+        "conflict_resolution": "لا مهام متوازية؛ جميع خطوات التحقق نُفذت بالتتابع على نسخة مؤقتة واحدة مع ملكية مسار أدلة واحدة."
+      },
+      "integration_owner": "EO"
+    },
+    {
+      "wave_id": "WAVE-005",
+      "task_ids": [
+        "P3-01",
+        "P3-02",
+        "P3-03",
+        "P3-04"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 4,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "rationale": "نُفذت المهام الأربع بعد G1 وP2 بمسارات كتابة منفصلة؛ راجع evidence/P3-parallel-safety-review.md.",
+        "requires_execution_safety_check": true,
+        "reviewed_domains": [
+          "configuration",
+          "contracts",
+          "data",
+          "integration",
+          "modules",
+          "paths",
+          "shared_resources"
+        ],
+        "conflict_resolution": "ملكية منفصلة لحزم fixtures-read-only/ وأدلة evidence/؛ لا تشغيل للوكيل قبل مراجعة النتائج المخفية وتوقيع G2."
+      },
+      "integration_owner": "QL"
+    },
+    {
+      "wave_id": "WAVE-006",
+      "task_ids": [
+        "P4-01",
+        "P4-02"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "rationale": "يتطلب جلسات وكيل ومساحات عمل معزولة لكل سيناريو.",
+        "requires_execution_safety_check": true,
+        "reviewed_domains": [
+          "configuration",
+          "contracts",
+          "data",
+          "integration",
+          "modules",
+          "paths",
+          "shared_resources"
+        ],
+        "conflict_resolution": "كل جلسة سيناريو ومحفّز سلبي تعمل في سياق معزول مع مالك واحد لتسجيل ملفات FQE-* الخام."
+      },
+      "integration_owner": "QL"
+    },
+    {
+      "wave_id": "WAVE-007",
+      "task_ids": [
+        "P4-03"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "IR"
+    },
+    {
+      "wave_id": "WAVE-008",
+      "task_ids": [
+        "P5-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "QL"
+    },
+    {
+      "wave_id": "WAVE-009",
+      "task_ids": [
+        "P5-02",
+        "P5-03"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "rationale": "بيئتان منفصلتان تماماً (VS Code وAntigravity) ومساحات عمل معزولة.",
+        "requires_execution_safety_check": true,
+        "reviewed_domains": [
+          "configuration",
+          "contracts",
+          "data",
+          "integration",
+          "modules",
+          "paths",
+          "shared_resources"
+        ],
+        "conflict_resolution": "ENV-01 (VS Code) وENV-02 (Antigravity) معزولتان كلياً بمسارات أدلة منفصلة (vscode/ وantigravity/)."
+      },
+      "integration_owner": "EO"
+    },
+    {
+      "wave_id": "WAVE-010",
+      "task_ids": [
+        "P5-04"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "IR"
+    },
+    {
+      "wave_id": "WAVE-011",
+      "task_ids": [
+        "P6-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "BA"
+    },
+    {
+      "wave_id": "WAVE-012",
+      "task_ids": [
+        "P6-02"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "QL"
+    },
+    {
+      "wave_id": "WAVE-013",
+      "task_ids": [
+        "P6-03"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "IR"
+    },
+    {
+      "wave_id": "WAVE-014",
+      "task_ids": [
+        "P7-01",
+        "P7-02"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "rationale": "تجميع تقريرين منفصلين (QD-08 وQD-10) من بيانات منجزة.",
+        "requires_execution_safety_check": true,
+        "reviewed_domains": [
+          "configuration",
+          "contracts",
+          "data",
+          "integration",
+          "modules",
+          "paths",
+          "shared_resources"
+        ],
+        "conflict_resolution": "P7-01 يملك QD-08 وP7-02 يملك QD-10؛ كلاهما قراءة فقط من تقارير المراحل السابقة."
+      },
+      "integration_owner": "QL"
+    },
+    {
+      "wave_id": "WAVE-015",
+      "task_ids": [
+        "P7-03"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "QA"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "status": "APPROVED",
+      "statement": "اعتماد SCE-FQS-001 v1.0.0 وSCE-FQP-001 v1.0.0 لتنفيذ الحملة",
+      "owner": "QA",
+      "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-002",
+      "status": "APPROVED",
+      "statement": "اعتماد نموذج Editor-Native واستبعاد orchestrator-runtime/",
+      "owner": "QA",
+      "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-003",
+      "status": "APPROVED",
+      "statement": "تقسيم الخطة التنفيذية حسب كل مرحلة داخل docs/plans/sce-v240-fq-001/",
+      "owner": "User",
+      "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-004",
+      "status": "APPROVED",
+      "statement": "استخدام عينة المهارات S1–S5 بدلاً من اختبار الـ 87 مهارة كلها في الجولة الأولى",
+      "owner": "QL + IR",
+      "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-005",
+      "status": "APPROVED",
+      "statement": "تعيين مالك المشروع للأدوار (QA, BA, QL, SO, EO, EC, SRO) مع جلسة/وكيل منفصل للمراجعة المستقلة (IR)",
+      "owner": "QA",
+      "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-006",
+      "status": "APPROVED",
+      "statement": "تنفيذ اختبارات L2 على كلتا البيئتين: ENV-01 (VS Code) وENV-02 (Antigravity)",
+      "owner": "QA",
+      "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-007",
+      "status": "APPROVED",
+      "statement": "إنشاء أرشيف مضغوط للقراءة فقط لـ software-construction-ecosystem/ من الالتزام 1863fe4 وحساب SHA-256 ومطابقة MANIFEST.sha256",
+      "owner": "QA",
+      "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-008",
+      "status": "APPROVED",
+      "statement": "استخدام Python مع pytest لبناء مستودع اختبار السيناريو C (Brownfield)",
+      "owner": "QA",
+      "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-009",
+      "status": "APPROVED",
+      "statement": "استبدال السيناريو B المحدد في SCE-FQP-001#6.3 بمواد مشروع نظام المخزون المقدمة من مالك الحملة؛ الملفان كاملان مرئيان للوكيل وملف النتائج المتوقعة منفصل.",
+      "owner": "QA (مالك الحملة)",
+      "date": "2026-12-25"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "statement": "توفر ENV-01 وENV-02 لاختبارات L2"
+    },
+    {
+      "assumption_id": "ASM-002",
+      "statement": "إمكانية فرض صلاحيات قراءة فقط على baseline-read-only/"
+    },
+    {
+      "assumption_id": "ASM-003",
+      "statement": "عدم تعديل خط الأساس v2.4.0 أثناء الحملة"
+    }
+  ],
+  "open_questions": [
+    {
+      "question_id": "OPEN-001",
+      "statement": "تسمية شاغلي الأدوار",
+      "owner": "QA",
+      "status": "RESOLVED",
+      "resolution": "DEC-005"
+    },
+    {
+      "question_id": "OPEN-002",
+      "statement": "توفر بيئتي ENV-01 وENV-02",
+      "owner": "EO",
+      "status": "RESOLVED",
+      "resolution": "DEC-006"
+    },
+    {
+      "question_id": "OPEN-003",
+      "statement": "موقع أرشيف v2.4.0 المجمّد",
+      "owner": "QL + EC",
+      "status": "RESOLVED",
+      "resolution": "DEC-007"
+    },
+    {
+      "question_id": "OPEN-004",
+      "statement": "تقنية مستودع السيناريو C (Brownfield)",
+      "owner": "SO",
+      "status": "RESOLVED",
+      "resolution": "DEC-008"
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "description": "تعديل خط الأساس v2.4.0 عرضياً",
+      "likelihood": "MEDIUM",
+      "impact": "CRITICAL",
+      "mitigation": "قراءة فقط + بصمات قبل/بعد كل مرحلة",
+      "owner": "EO"
+    },
+    {
+      "risk_id": "RISK-002",
+      "description": "عدم كفاية العزل في أحد المحررات",
+      "likelihood": "MEDIUM",
+      "impact": "HIGH",
+      "mitigation": "صلاحيات نظام ملفات وتوثيق الخطر المتبقي",
+      "owner": "EO"
+    },
+    {
+      "risk_id": "RISK-003",
+      "description": "تسرب النتائج المتوقعة المخفية للوكيل",
+      "likelihood": "LOW",
+      "impact": "HIGH",
+      "mitigation": "فصل ملفات المراجع عن مساحة التشغيل",
+      "owner": "SO"
+    },
+    {
+      "risk_id": "RISK-004",
+      "description": "تداخل الأدوار وغياب الاستقلالية",
+      "likelihood": "MEDIUM",
+      "impact": "HIGH",
+      "mitigation": "إفصاح وموافقة QA",
+      "owner": "QA"
+    },
+    {
+      "risk_id": "RISK-005",
+      "description": "تعميم نتيجة عينة المهارات على الـ 87 مهارة",
+      "likelihood": "LOW",
+      "impact": "HIGH",
+      "mitigation": "حصر الحكم في النطاق المختبَر فقط",
+      "owner": "QL"
+    }
+  ],
+  "change_log": [
+    {
+      "change_id": "CR-000",
+      "date": "2026-12-25",
+      "summary": "إنشاء النسخة الأولية 1.0.0 من الخطة المرحلية",
+      "approved_by": "QA (DEC-001)"
+    },
+    {
+      "change_id": "CR-001",
+      "date": "2026-12-25",
+      "summary": "حسم OPEN-001–OPEN-004 واعتماد DEC-004–DEC-008 وترقية الخطة إلى BASELINED",
+      "approved_by": "QA (مالك المشروع)"
+    },
+    {
+      "change_id": "CR-010",
+      "date": "2026-12-25",
+      "summary": "استبدال حزمة السيناريو B بمدخلات نظام المخزون وحفظ حزمة بوابة الطلبات السابقة كسجل؛ اعتمد QA الانحراف وأعيد اعتماد الخطة بالإصدار 1.1.0",
+      "approved_by": "مالك الحملة بصفته QA؛ موافقة صريحة في الجلسة"
+    },
+    {
+      "change_id": "CR-011",
+      "date": "2026-12-25",
+      "summary": "توثيق اعتماد QA وBA للسيناريو البديل، فصل ملف المراجع، وتحديث نتيجة فحوص مضيف ENV-01",
+      "approved_by": "QA/BA؛ بقية Smoke Checks وG2 معلقة"
+    },
+    {
+      "change_id": "CR-G2-CLOSE",
+      "date": "2026-12-25",
+      "summary": "إغلاق P3-04 وبوابة G2 بحالة APPROVED_WITH_LIMITATIONS مع إبقاء ENV-01 وENV-02 بحالة PARTIAL وتوثيق قبول QA للقيود المتبقية",
+      "approved_by": "QA / QL / SO (مالك المشروع)"
+    }
+  ]
+}

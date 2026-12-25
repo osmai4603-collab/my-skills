@@ -20,3 +20,8 @@ This role owns only the outputs declared in `contracts/produces.yaml`. It works 
 ## Lifecycle
 
 Draft and not assessed for operational certification. Resolve applicable profiles and authority before work; preserve source provenance; stop on material ambiguity; escalate rather than infer approval.
+
+
+## نموذج التنفيذ في v2.4.0
+
+تعمل مهارات هذا الدور داخل محرر الأكواد عبر الوكيل المضيف وفق `standards/EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md`. لا تتطلب المنظومة Runtime مستقلاً. يجب أن تحفظ المخرجات والأدلة في مساحة العمل، وأن تفصل حالة التنفيذ عن التحقق، وأن تكشف الفجوات بدلاً من ادعاء تغطية غير مثبتة.

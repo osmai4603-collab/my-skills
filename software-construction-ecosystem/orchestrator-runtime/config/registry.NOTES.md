@@ -1,1 +1,0 @@
-The canonical registry file is `skill-registry.json`. All 13 specialist entries are deliberately disabled and remain `draft` / `not_assessed` until their respective independent skill evaluations and approvals are complete and an adapter endpoint has been commissioned. The separate Orchestrator skill is not one of the 13 specialist entries.

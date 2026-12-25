@@ -1,0 +1,36 @@
+{
+  "contract_id": "software-construction.EditorWorkflowLedger",
+  "contract_version": "1.0.0",
+  "workflow_id": "EWL-CASHFLOW-SLICE-001",
+  "plan_ref": ".delivery-orchestrator/coordination-records/plans/WP-PLAN-001.json",
+  "host_context": {
+    "editor": "VS Code",
+    "agent_or_operator": "editor agent",
+    "available_tools": [
+      "workspace read/write",
+      "terminal tests"
+    ]
+  },
+  "execution_mode": "editor_sequential",
+  "baseline_ref": "git:abc1234 + dirty-tree-inventory:BASE-001",
+  "work_items": [
+    {
+      "work_package_ref": "WP-BACKEND-001",
+      "owner_skill": "software-construction.skill.service-and-handler-implementation",
+      "status": "implemented",
+      "artifact_refs": [
+        "src/backend/sales/handler.go"
+      ],
+      "validation_refs": [],
+      "blocker_refs": [],
+      "next_action": "Run scoped backend tests and record result",
+      "updated_by": "editor agent"
+    }
+  ],
+  "workflow_status": "in_progress",
+  "approval_refs": [],
+  "evidence_refs": [],
+  "limitations": [
+    "No independent adapter or background runtime is involved"
+  ]
+}

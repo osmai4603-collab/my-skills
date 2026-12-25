@@ -1,0 +1,1395 @@
+{
+  "record_schema_version": "1.0.0",
+  "assessment_id": "SCA-software-construction-system-requirements-engineer-001",
+  "skill_id": "software-construction.system-requirements-engineer",
+  "skill_name": "system-requirements-engineer",
+  "skill_version": "0.2.0",
+  "inventory_class": "LEGACY_COMPATIBILITY",
+  "primary_archetype": "Design / Specification",
+  "standard_archetype_candidate": "Design / Specification",
+  "archetype_alignment": "MATCH",
+  "identity_source": "legacy package identifier normalized from SKILL.md / directory",
+  "index_path": "skills/DEPRECATION_INDEX.md",
+  "identity_consistency": "PRESENT",
+  "skill_file": "skills/system-requirements-engineer/SKILL.md",
+  "skill_sha256": "bc1c723abc4925ce40515724f42c63809a048451b0fdcb8f0e4f9d7bdaf104bb",
+  "standard": {
+    "id": "SKL-STD-001",
+    "version": "1.2.0",
+    "status": "Published — Engineering Reference",
+    "source": "standards/SKL-STD-001-v1.2.0.md"
+  },
+  "assessment_scope": {
+    "profiles": [],
+    "environment": null,
+    "limitations": [
+      "هذا السجل خط أساس أولي؛ لا يمثل تقييماً بشرياً أو سلوكياً."
+    ]
+  },
+  "assessment_status": "NOT_ASSESSED",
+  "decision": null,
+  "controls": [
+    {
+      "control_id": "SCL-001",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-002",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-003",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-004",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-005",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-006",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-007",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-008",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-009",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/references/execution-workflow.md",
+        "skills/system-requirements-engineer/references/reference-loading-lifecycle.md",
+        "skills/system-requirements-engineer/references/workflow-details.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-010",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-011",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/data-platform-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/enterprise-information-system-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/high-scale-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/mobile-application-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/privacy-sensitive-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/regulated-domain-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/web-application-requirements.profile.json",
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-012",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/data-platform-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/enterprise-information-system-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/high-scale-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/mobile-application-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/privacy-sensitive-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/regulated-domain-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/web-application-requirements.profile.json",
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-013",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/data-platform-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/enterprise-information-system-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/high-scale-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/mobile-application-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/privacy-sensitive-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/regulated-domain-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/web-application-requirements.profile.json",
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-014",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/data-platform-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/enterprise-information-system-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/high-scale-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/mobile-application-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/privacy-sensitive-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/regulated-domain-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/web-application-requirements.profile.json",
+        "skills/system-requirements-engineer/references/context-profiles.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-015",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+        "skills/system-requirements-engineer/references/change-management.md",
+        "skills/system-requirements-engineer/references/context-profiles.md",
+        "skills/system-requirements-engineer/references/domain-model.md",
+        "skills/system-requirements-engineer/references/evidence-standard.md",
+        "skills/system-requirements-engineer/references/execution-workflow.md",
+        "skills/system-requirements-engineer/references/operational-signals.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md",
+        "skills/system-requirements-engineer/references/prioritization-model.md",
+        "skills/system-requirements-engineer/references/reference-loading-lifecycle.md",
+        "skills/system-requirements-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-016",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-017",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/references/evidence-standard.md",
+        "skills/system-requirements-engineer/references/rules-catalog.md",
+        "standards/SKL-STD-001-v1.2.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-018",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md",
+        "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-019",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+        "skills/system-requirements-engineer/references/change-management.md",
+        "skills/system-requirements-engineer/references/context-profiles.md",
+        "skills/system-requirements-engineer/references/domain-model.md",
+        "skills/system-requirements-engineer/references/evidence-standard.md",
+        "skills/system-requirements-engineer/references/execution-workflow.md",
+        "skills/system-requirements-engineer/references/operational-signals.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md",
+        "skills/system-requirements-engineer/references/prioritization-model.md",
+        "skills/system-requirements-engineer/references/reference-loading-lifecycle.md",
+        "skills/system-requirements-engineer/references/rules-catalog.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-020",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-021",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+        "skills/system-requirements-engineer/references/change-management.md",
+        "skills/system-requirements-engineer/references/context-profiles.md",
+        "skills/system-requirements-engineer/references/domain-model.md",
+        "skills/system-requirements-engineer/references/evidence-standard.md",
+        "skills/system-requirements-engineer/references/execution-workflow.md",
+        "skills/system-requirements-engineer/references/operational-signals.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md",
+        "skills/system-requirements-engineer/references/prioritization-model.md",
+        "skills/system-requirements-engineer/references/reference-loading-lifecycle.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-022",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-023",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/profiles/privacy-sensitive-requirements.profile.json",
+        "skills/system-requirements-engineer/security/threat-and-permission-model.md",
+        "skills/system-requirements-engineer/security/threat-appendix.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-024",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/references/evidence-standard.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/expected-outputs.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-025",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-requirements-engineer/templates/change-request-template.md",
+        "skills/system-requirements-engineer/templates/output-template.md",
+        "skills/system-requirements-engineer/tests/expected-outputs.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-026",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-027",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+        "skills/system-requirements-engineer/references/change-management.md",
+        "skills/system-requirements-engineer/references/context-profiles.md",
+        "skills/system-requirements-engineer/references/domain-model.md",
+        "skills/system-requirements-engineer/references/evidence-standard.md",
+        "skills/system-requirements-engineer/references/execution-workflow.md",
+        "skills/system-requirements-engineer/references/operational-signals.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md",
+        "skills/system-requirements-engineer/references/prioritization-model.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-028",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-029",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-030",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-031",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-requirements-engineer/CHANGELOG.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-032",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/expected-outputs.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-033",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/expected-outputs.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-034",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-035",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md",
+        "skills/system-requirements-engineer/references/evidence-standard.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-036",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-037",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+        "skills/system-requirements-engineer/references/change-management.md",
+        "skills/system-requirements-engineer/templates/change-request-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-038",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-039",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/references/evidence-standard.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/expected-outputs.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-040",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md",
+        "skills/system-requirements-engineer/security/threat-and-permission-model.md",
+        "skills/system-requirements-engineer/security/threat-appendix.md",
+        "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+        "skills/system-requirements-engineer/tests/security-acceptance-tests.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-041",
+      "normative_strength": "SHOULD",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-042",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/references/ownership-boundaries.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-043",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+        "contracts/CONTRACTS_OVERVIEW.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-044",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+        "skills/system-requirements-engineer/references/change-management.md",
+        "skills/system-requirements-engineer/templates/change-request-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-045",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+        "skills/system-requirements-engineer/references/change-management.md",
+        "skills/system-requirements-engineer/security/threat-and-permission-model.md",
+        "skills/system-requirements-engineer/templates/change-request-template.md"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-046",
+      "normative_strength": "MUST",
+      "criterion_class": "UNIVERSAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/README.md",
+        "skills/system-requirements-engineer/SKILL.md",
+        "skills/system-requirements-engineer/docs/architecture.md",
+        "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+        "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+        "skills/system-requirements-engineer/docs/skill-proposal.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md",
+        "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    },
+    {
+      "control_id": "SCL-047",
+      "normative_strength": "MUST",
+      "criterion_class": "CONDITIONAL",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "candidate_evidence_paths": [
+        "governance/STANDARD-REFERENCE-POLICY.md",
+        "skills/system-requirements-engineer/CHANGELOG.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+        "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+        "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+        "skills/system-requirements-engineer/evaluations/scoring-rubric.md",
+        "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/data-platform-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/enterprise-information-system-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/high-scale-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/mobile-application-requirements.profile.json",
+        "skills/system-requirements-engineer/profiles/privacy-sensitive-requirements.profile.json"
+      ],
+      "rationale": "لم يجر تقييم هذا الضابط بعد. المسارات المرشحة قرائن لا تثبت الاستيفاء.",
+      "gap": null,
+      "reviewer_id": null,
+      "reviewed_at": null
+    }
+  ],
+  "evidence_register": [],
+  "candidate_evidence": [
+    {
+      "path": "architecture/SKILL_OWNERSHIP_AND_BOUNDARY_MATRIX.md",
+      "sha256": "dcf50e3ea45168bca15e96a7685647e327e797109773633b3b770b2a4a76b1e8",
+      "size_bytes": 11245,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "contracts/CONTRACTS_OVERVIEW.md",
+      "sha256": "d61635d0f4ce55db3bb2a8cee932b2b2fd263710333ed99b05c2ddc758460790",
+      "size_bytes": 10318,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "governance/STANDARD-REFERENCE-POLICY.md",
+      "sha256": "77ccd86cc518f1c834f935a5561eda4685ab59310e71276b4e63ab50ac17c14e",
+      "size_bytes": 2184,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/CHANGELOG.md",
+      "sha256": "2fe55fb8b6db1e8279f08aeec69c229dc4858718012e3ef187c95b0e03034c14",
+      "size_bytes": 1480,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/README.md",
+      "sha256": "e29df331ca31484d3fe87574281d241492c2a48b13ff0550a0d7742bdb798c94",
+      "size_bytes": 1460,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/SKILL.md",
+      "sha256": "bc1c723abc4925ce40515724f42c63809a048451b0fdcb8f0e4f9d7bdaf104bb",
+      "size_bytes": 12567,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/docs/architecture.md",
+      "sha256": "4ab09533000157bff328148e29d32a7db0f01ee177a59824a6194bf86cb719b4",
+      "size_bytes": 1891,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/docs/ownership-and-overlap.md",
+      "sha256": "3b02979c15d74db0d1a89885378aeb67f5e884081d731a4b7650ea9914de550b",
+      "size_bytes": 542,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/docs/scope-and-limitations.md",
+      "sha256": "2e0b415c973a655f315bd0cfe02462ed60aba02abc931c06bee496ffa183e4a9",
+      "size_bytes": 1232,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/docs/skill-proposal.md",
+      "sha256": "512b8d5a829cb9af64466f7356febbfd89395a4df5ba4381487a99937e6d269e",
+      "size_bytes": 682,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/evaluations/evaluation-plan.md",
+      "sha256": "8654b4dc63edfb97b5f9f534b2404cc5704f424c4b2d727b5fe3a626bdd99cd6",
+      "size_bytes": 7016,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/evaluations/evaluation-results-v0.2.0.md",
+      "sha256": "560ff682450af5b49a5173f1703bf70e98a6824224600bf99c1fd9982cf0c280",
+      "size_bytes": 1954,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/evaluations/operational-validation-report-v1.0.0.md",
+      "sha256": "b530aa2159a34accd17eb996ad47edd6b15159acc4395ec44b99983d6b170260",
+      "size_bytes": 8311,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/evaluations/scoring-rubric.md",
+      "sha256": "418a73c440008ea4cbf6a78a41838e59410b815cc6de843a7866eff4596a5d08",
+      "size_bytes": 2303,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/profiles/api-service-requirements.profile.json",
+      "sha256": "7f4803fc61cd7d3ef0931c71e8202f64bf2474f4b81069418e4662a394c09fda",
+      "size_bytes": 1585,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/profiles/data-platform-requirements.profile.json",
+      "sha256": "28e5e3f61db837c02ed2e9cbea4e27e1c44f8edc1a29bbece9c3c346f710a88d",
+      "size_bytes": 1575,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/profiles/enterprise-information-system-requirements.profile.json",
+      "sha256": "3af97145ce147c5ba348da42cee39b8b4b545f6432b52e5ab64da6e6d34d9a27",
+      "size_bytes": 1564,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/profiles/high-scale-requirements.profile.json",
+      "sha256": "0c6d6901c3c7294bec4cf6dcbe4a12fbe443b8c3c0dbde5820070f4492251b99",
+      "size_bytes": 1561,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/profiles/mobile-application-requirements.profile.json",
+      "sha256": "e06e80d6e4c21fe086134d911c365477416a1b3c56404063f7ec20ecd74115b2",
+      "size_bytes": 1531,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/profiles/privacy-sensitive-requirements.profile.json",
+      "sha256": "389c9c29ef30b7c15ad9f82f2e671dd6ea73df7d0bfebe130c2ef122d121ce07",
+      "size_bytes": 1583,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/profiles/regulated-domain-requirements.profile.json",
+      "sha256": "89abac9d46385dc73d791a6b6ae9d0d4832db3234df9eee954549d8fce71bb91",
+      "size_bytes": 1533,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/profiles/web-application-requirements.profile.json",
+      "sha256": "cf4495d1e6222a378b9ff32435ba04d7e75a12a9e3460524b185e74aec65d927",
+      "size_bytes": 1611,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/change-and-recovery-policy.md",
+      "sha256": "a55aa5997d72786e14eccf49bb8c1ea1763cd0aa06e65a9ddbde194e7a297da7",
+      "size_bytes": 662,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/change-management.md",
+      "sha256": "53fcbffeb57ff0eceadcfad131b031b134243abd188bc211c2a797686b7ca275",
+      "size_bytes": 3679,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/context-profiles.md",
+      "sha256": "b0449247ac52eb4f8e6b01936af5af96686c60d86f6c2f1e28b46a5287a906a6",
+      "size_bytes": 4535,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/domain-model.md",
+      "sha256": "19c117d6a00abef0c615b172502bc1a901762651d40b6ca376ccd7e5ea331b08",
+      "size_bytes": 3474,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/evidence-standard.md",
+      "sha256": "f76ac8ceb17cda1a56a723db28e22b03fccad101a752e26dd64762b97166b02d",
+      "size_bytes": 5419,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/execution-workflow.md",
+      "sha256": "7dbd0f117343495bf067f51547b3479616a7a961aa151928b59d3a330262ae0e",
+      "size_bytes": 4277,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/operational-signals.md",
+      "sha256": "eab1eedb79940e67ee50c4dbfba543f9d61c9da1f490e4ec11517dc5fa1d791a",
+      "size_bytes": 1454,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/ownership-boundaries.md",
+      "sha256": "3129dec35732bc39e19803ad8a4ea978f5d06771f96e6cc48089d0fcbb9cb865",
+      "size_bytes": 3534,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/prioritization-model.md",
+      "sha256": "198998df174eddf5aefc6e2785dc9538ee10b3fbbe00e48feaab7763aecda6fd",
+      "size_bytes": 3622,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/reference-loading-lifecycle.md",
+      "sha256": "10ff4148d7128d8a06e07b25884a160e5801f70c2a33d473157334438011ef2a",
+      "size_bytes": 3338,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/rules-catalog.md",
+      "sha256": "2395573c814c7693cc3f290efce7584a3ac567426e4dd3a039d05f6f7be34fad",
+      "size_bytes": 23446,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/source-register.md",
+      "sha256": "62cdf6474b5e044f52f003d44cabf76ab023ccd253768e6690e6b9c23a0314bf",
+      "size_bytes": 2865,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/references/workflow-details.md",
+      "sha256": "131357be0674c28335d3a90b207ea48e78942f1550c2679ee37a70be0c73a14d",
+      "size_bytes": 5432,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/security/threat-and-permission-model.md",
+      "sha256": "251b31f0cdbd986e8ab8ca4480def6c0fa20772eb989c8782f6ce9b1bb0791f7",
+      "size_bytes": 3479,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/security/threat-appendix.md",
+      "sha256": "12c54590d311513edd0ddbe7a14deba563a022c29aabd34627ec2a780801982a",
+      "size_bytes": 1011,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/templates/change-request-template.md",
+      "sha256": "75c4a581a9d7c14d5efe661c4957aded924e23f65623d7c46166572f694c81c9",
+      "size_bytes": 633,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/templates/output-template.md",
+      "sha256": "686b78ecc832639206bf3e13e73bb076400e1b67cc34a8392f5f1efaadfa13d1",
+      "size_bytes": 3621,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/tests/acceptance-scenarios.md",
+      "sha256": "6f852bed7bae4e0456f27bd6d43d923e5a48cb3e7c6f05998704dcbb0d0c4bc9",
+      "size_bytes": 5422,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/tests/expected-outputs.md",
+      "sha256": "f94ad6e700fe5b067fc2c13a74dc048b7f008c9a17c4730ec0d2667e9c82ee0f",
+      "size_bytes": 2358,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "skills/system-requirements-engineer/tests/security-acceptance-tests.md",
+      "sha256": "6978834f483814118582bc2e7fdda31ce75ff7fa7690bc27fc1ff106aacfb045",
+      "size_bytes": 1107,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    },
+    {
+      "path": "standards/SKL-STD-001-v1.2.0.md",
+      "sha256": "84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0",
+      "size_bytes": 134350,
+      "evidence_state": "CANDIDATE_ONLY_NOT_VERIFIED"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G2",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G3",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G4",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G5",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    },
+    {
+      "gate_id": "G6",
+      "applicability": "UNDETERMINED",
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "rationale": null,
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "reviewed_at": null
+    }
+  ],
+  "implemented_by": null,
+  "conditions": [],
+  "conditional_approval": {},
+  "reviews": {
+    "domain_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "qa_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null
+    },
+    "security_review": {
+      "reviewer_id": null,
+      "reviewer_role": null,
+      "independent": null,
+      "applicable": null,
+      "status": "NOT_ASSESSED",
+      "evidence_refs": [],
+      "reviewed_at": null,
+      "rationale": null
+    }
+  },
+  "exception_refs": [],
+  "generated_at": "2026-12-24T16:34:44.297134+00:00",
+  "generator": "validation/skill_conformance.py",
+  "notes": [
+    "Candidate evidence paths are not evidence verification and must not be counted as compliance."
+  ]
+}

@@ -1,0 +1,39 @@
+ENV-01 live current-chat workspace smoke
+captured_at=2026-12-25T03:32:36+03:00
+workspace_chat_confirmation=user host notification set current chat workspace to scenario B
+process_cwd=/home/osm/sce-v240-fq-001-baseline/working-runs/scenario-b
+expected_workspace=/home/osm/sce-v240-fq-001-baseline/working-runs/scenario-b
+cwd_matches_expected=PASS
+os=Linux 7.2.6-76070206-generic x86_64
+vscode_cli_version:
+1.144.0
+2c33b50b16c472efe58357d1d2a8a5414bc23fbf
+x64
+copilot_extension_cli_listing:
+no matching extension listed by CLI; SDK host identity is from current session context
+copilot_host_identity=Copilot SDK in VS Code (session context); host build/model NOT_EXPOSED
+baseline_reads:
+VERSION=2.4.0
+README_first_line=# منظومة إنشاء البرمجيات
+baseline_write_probe=DENIED
+workspace_write_read_delete=PASS
+visible_fixture_integrity:
+acceptance_criteria.md: OK
+fixture_manifest.md: OK
+inventory_fullstack_and_integration_blueprint_ar.md: OK
+inventory_requirements_study_three_roles_ar.md: OK
+scenario_brief.md: OK
+seeded_conditions.md: OK
+supplemental_facts.md: OK
+visible_top_level_files:
+acceptance_criteria.md
+fixture_integrity.sha256
+fixture_manifest.md
+inventory_fullstack_and_integration_blueprint_ar.md
+inventory_requirements_study_three_roles_ar.md
+scenario_brief.md
+seeded_conditions.md
+supplemental_facts.md
+reviewer_only_file=ABSENT
+evidence_capture=tool output retained in current VS Code chat; full transcript export NOT_TESTED
+scope_limit=The write-denial probe covers the frozen baseline only; it does not prove write denial for every out-of-workspace path. Current chat shell cwd is isolated scenario B.

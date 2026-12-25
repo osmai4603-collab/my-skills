@@ -1,0 +1,74 @@
+{
+  "deliverable_id": "QD-01",
+  "title": "سجل هوية خط الأساس والجرد",
+  "plan_id": "PLAN-SCE-V240-FQ-001",
+  "phase": "P1",
+  "recorded_at": "2026-12-25",
+  "evidence_class": "E1",
+  "baseline": {
+    "product": "Software Construction Ecosystem",
+    "version": "2.4.0",
+    "source_commit": "1863fe4267341d56f253faf5b1eb37ce41b54154",
+    "source_commit_date": "2026-12-25T00:09:18+03:00",
+    "archive": {
+      "filename": "software-construction-ecosystem-v2.4.0-1863fe4.tar.gz",
+      "storage_path": "/home/osm/sce-v240-fq-001-baseline/evidence-vault/raw/software-construction-ecosystem-v2.4.0-1863fe4.tar.gz",
+      "size_bytes": 2546077,
+      "sha256": "af4dd3e2da3155cbbe11d17a9ee65decb5d92601f19146b7a2ad9192f9290eaf",
+      "permissions": "0444",
+      "checksum_evidence": "../../evidence/P1/P1-01-archive.sha256",
+      "checksum_verification": "sha256sum -c: OK"
+    },
+    "extracted_baseline": {
+      "path": "/home/osm/sce-v240-fq-001-baseline/baseline-read-only/software-construction-ecosystem-v2.4.0/",
+      "directory_permissions": "0555",
+      "file_permissions": "0444",
+      "archive_regular_file_count": 2001,
+      "extraction_path_coverage": "EXACT",
+      "archive_to_extraction_sha256_comparison": "PASS",
+      "manifest_path": "MANIFEST.sha256",
+      "manifest_entry_count": 1963,
+      "manifest_verification": "all entries verified"
+    },
+    "retention_path": "/home/osm/sce-v240-fq-001-baseline/",
+    "retention_instruction": "Retain through campaign closure; if moved, reverify archive and inventory SHA-256 checksums."
+  },
+  "inventory": {
+    "path": "baseline-inventory.json",
+    "sha256_file": "baseline-inventory.json.sha256",
+    "sha256": "e79ed57948b5043eb8a577349fa1c6d6cb724da6d2e71f6fdbbf1bf77c5a1198",
+    "roles": 16,
+    "skills": 87,
+    "contract_files": 166,
+    "contract_file_counts_by_category": {
+      "package": 57,
+      "roles": 96,
+      "skills": 10,
+      "templates": 3
+    },
+    "profile_files": 126,
+    "profile_file_counts_by_owner_type": {
+      "roles": 16,
+      "skills": 110
+    },
+    "qualification_files": 463,
+    "editor_native_evidence_register_assets": 3,
+    "declared_skill_statuses": {
+      "Draft": 65,
+      "LEGACY_COMPATIBILITY / NOT ASSESSED": 15,
+      "NOT ASSESSED": 7
+    }
+  },
+  "qualification_record": {
+    "type": "EditorNativeFunctionalEvaluationRecord",
+    "version": "1.0.0",
+    "schema_id": "urn:software-construction:qualification:editor-native-evaluation-record:1.0.0",
+    "behavioral_qualification_claimed": false
+  },
+  "gate": {
+    "id": "G1",
+    "status": "APPROVED",
+    "approval_minutes": "../approvals/G1-approval-minutes.md",
+    "accepted_limitation": "POSIX read-only permissions prevent ordinary writes but can be changed by the local file owner; SHA-256 detects subsequent archive changes."
+  }
+}

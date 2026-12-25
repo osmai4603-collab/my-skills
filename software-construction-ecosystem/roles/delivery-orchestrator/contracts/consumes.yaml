@@ -508,3 +508,46 @@ consumes:
     - Producer provenance, scope, or acceptance evidence cannot be resolved.
     rejected_when:
     - The artifact is outside the declared producer ownership or authorized scope.
+
+- contract_id: SolutionCapabilityMap
+  version: 1.0.0
+  source: solution-architect
+  owner: solution-architect
+  acceptance:
+    required_fields:
+    - map_id
+    - project_ref
+    - components
+    - discovery_ref
+    - specialist_coverage
+    - unresolved_gaps
+    conditions:
+    - The map is derived from the current ProjectDiscoveryRecord and declared requirements.
+    - Observed, candidate, and selected technologies remain distinct.
+    - Capability gaps and decision owners are preserved.
+  invalid_input:
+    blocked_when:
+    - Required evidence, source ownership, or current version cannot be resolved.
+    rejected_when:
+    - The payload is malformed or claims acceptance/verification without evidence.
+
+- contract_id: FunctionalTraceabilityMatrix
+  version: 1.0.0
+  source: quality-engineer
+  owner: quality-engineer
+  acceptance:
+    required_fields:
+    - matrix_id
+    - project_ref
+    - rows
+    - coverage_summary
+    - limitations
+    conditions:
+    - Trace rows connect business outcomes and requirements to design, implementation, validation, and acceptance.
+    - Uncovered or blocked rows remain explicit and are not counted as verified.
+    - Quality Engineering retains ownership of the matrix and independent gate decisions.
+  invalid_input:
+    blocked_when:
+    - Required evidence, source ownership, or current version cannot be resolved.
+    rejected_when:
+    - The payload is malformed or claims acceptance/verification without evidence.

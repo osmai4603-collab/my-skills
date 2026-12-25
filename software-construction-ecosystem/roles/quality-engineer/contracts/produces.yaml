@@ -1,5 +1,19 @@
 role_id: "software-construction.role.quality-engineer"
 produces:
+  - artifact_id: "FunctionalTraceabilityMatrix"
+    version: "1.0.0"
+    path: "artifacts/functional-traceability-matrix/"
+    schema: "../../contracts/json-schema/functional-traceability-matrix.schema.json"
+    lifecycle_status: "Draft"
+    primary_owner: "quality-engineer"
+    minimum_evidence:
+      - "Trace links from business outcomes and requirements through design, implementation, tests and acceptance."
+      - "Explicit uncovered, unimplemented, untested, blocked and not-applicable rows with reasons."
+      - "Acceptance references remain owned by the authorized product/business owner."
+    downstream_consumers:
+      - "delivery-orchestrator"
+      - "product-manager"
+      - "independent quality gate owners"
   - artifact_id: "TestStrategy"
     version: "1.0.0"
     path: "artifacts/test-strategy-and-planning.yaml"

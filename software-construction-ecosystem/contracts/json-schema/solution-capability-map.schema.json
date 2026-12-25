@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:solution-capability-map:1.0.0",
+  "title": "Solution Capability Map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "map_id",
+    "project_ref",
+    "discovery_ref",
+    "solution_scope",
+    "components",
+    "cross_cutting_capabilities",
+    "specialist_coverage",
+    "unresolved_gaps",
+    "approval_state",
+    "source_refs"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.SolutionCapabilityMap"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "map_id": {
+      "type": "string",
+      "pattern": "^SCM-[A-Z0-9-]+$"
+    },
+    "project_ref": {
+      "type": "string"
+    },
+    "discovery_ref": {
+      "type": "string"
+    },
+    "solution_scope": {
+      "type": "string"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component_id",
+          "responsibility",
+          "decision_status",
+          "capabilities",
+          "architecture_options",
+          "technology_options",
+          "decision_refs"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string"
+          },
+          "responsibility": {
+            "type": "string"
+          },
+          "decision_status": {
+            "enum": [
+              "required",
+              "optional",
+              "not_required",
+              "undetermined"
+            ]
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "architecture_options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "option",
+                "fit_rationale",
+                "tradeoffs"
+              ],
+              "properties": {
+                "option": {
+                  "type": "string"
+                },
+                "fit_rationale": {
+                  "type": "string"
+                },
+                "tradeoffs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "selected_architecture": {
+            "type": "string"
+          },
+          "technology_options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "option",
+                "fit_rationale",
+                "constraints_checked"
+              ],
+              "properties": {
+                "option": {
+                  "type": "string"
+                },
+                "fit_rationale": {
+                  "type": "string"
+                },
+                "constraints_checked": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "selected_technologies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "decision_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dependency_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "cross_cutting_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability",
+          "applicability",
+          "rationale"
+        ],
+        "properties": {
+          "capability": {
+            "type": "string"
+          },
+          "applicability": {
+            "enum": [
+              "required",
+              "conditional",
+              "not_applicable",
+              "undetermined"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "specialist_coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability",
+          "coverage_status",
+          "skill_refs",
+          "rationale"
+        ],
+        "properties": {
+          "capability": {
+            "type": "string"
+          },
+          "coverage_status": {
+            "enum": [
+              "covered_by_assessed_skill",
+              "covered_but_not_assessed",
+              "partially_covered",
+              "missing_skill",
+              "external_expert_required",
+              "not_applicable"
+            ]
+          },
+          "skill_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "gap_action": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unresolved_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval_state": {
+      "enum": [
+        "draft",
+        "pending_human_decision",
+        "approved_for_detailed_design",
+        "blocked"
+      ]
+    },
+    "validation_status": {
+      "enum": [
+        "not_assessed",
+        "partially_verified",
+        "verified"
+      ]
+    },
+    "validation_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

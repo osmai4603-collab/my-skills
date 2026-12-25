@@ -321,3 +321,16 @@ consumes:
       - "Producer provenance, scope, or acceptance evidence cannot be resolved."
     rejected_when:
       - "The artifact is outside the declared producer ownership or authorized scope."
+
+- contract_id: "SolutionCapabilityMap"
+  version: "1.0.0"
+  source: "solution-architect"
+  owner: "solution-architect"
+  acceptance:
+    required_fields: ["map_id", "project_ref", "components", "specialist_coverage"]
+    conditions:
+      - "Component and capability decisions are traceable to current project evidence."
+      - "Unresolved architecture and technology decisions remain explicit."
+  invalid_input:
+    blocked_when: ["Project context or critical decision evidence is missing."]
+    rejected_when: ["The map is malformed or outside the approved project scope."]

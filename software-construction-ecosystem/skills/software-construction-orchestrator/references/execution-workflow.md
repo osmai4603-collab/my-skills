@@ -1,78 +1,56 @@
-# Execution Workflow — Software Construction Orchestrator
+# سير التنفيذ — منسق إنشاء البرمجيات داخل المحرر
 
-## Phase 0 — Request classification
+## المرحلة 0 — الطلب والصلاحية
 
-Classify the requested outcome as one or more of: discovery, design, implementation, integration, quality enablement, security enablement, delivery, operations readiness, remediation, or audit evidence preparation. Determine whether the user requests a plan only or authorizes execution. Identify explicit exclusions and decisions that require the user/product owner.
+حدد المطلوب والسلطة والنطاق والخيار بين التخطيط والتنفيذ والاستثناءات والموافقات. افحص workspace وتعليمات المشروع بحذر.
 
-## Phase 1 — Discovery and baseline
+## المرحلة 1 — اكتشاف المشروع
 
-1. Resolve project identity and Greenfield/Brownfield mode.
-2. Inspect available project instructions, architecture docs, manifests, tests and artifacts.
-3. Capture inventory and current artifact versions/statuses.
-4. For Brownfield mutation, require baseline from the executor: commit/snapshot/manifest, dirty changes and protected paths.
-5. Record inaccessible or uninspected areas as limitations.
+1. اقرأ الأدلة الحالية والملفات المرجعية.
+2. حدد Greenfield/Brownfield/Targeted Change.
+3. صنف شكل المنتج والمجال والمستخدمين وأحمال العمل والبيانات والتكامل والبيئة.
+4. أنشئ `ProjectDiscoveryRecord@1.0.0`؛ لا تختر التقنية أو المعمارية في الاستقبال.
+5. سجل ما هو معروف ومرصود ومفترض ومجهول.
 
-## Phase 2 — Profile resolution
+## المرحلة 2 — اشتقاق الحل
 
-Select applicable Profiles from product/workload, technology, architecture, environment, assurance and scale dimensions. Resolve compatibility before task selection. Use most restrictive permissions. Do not treat a draft or untested profile as supported. Escalate conflicting same-priority Profiles.
+1. استكمل Product Brief والمتطلبات ونموذج المجال وخصائص الجودة.
+2. اشتق المكونات المطلوبة والقدرات التي يجب أن توفرها.
+3. اشتق معمارية النظام ومعمارية كل مكون وبياناته وتكامله وتشغيله.
+4. قارن تقنيات المكونات كل على حدة بعد حسم احتياجاتها.
+5. أنشئ `SolutionCapabilityMap@1.0.0` وقرارات المعمارية والتقنية.
 
-## Phase 3 — Artifact and ownership map
+## المرحلة 3 — المهارات والخطة
 
-For each requested output, identify:
+1. طابق الاحتياجات مع مهارات الفهارس الحالية والعقود والمخرجات وحالة التقييم.
+2. حدد أقل مجموعة مهارات مناسبة.
+3. سجل الفجوات عند غياب مهارة أو غياب إثبات الملاءمة.
+4. أنشئ WorkPackages وDAG بخطة مرتبة، ومالك واحد لكل مخرج.
+5. لا تخطط لتنفيذ يعتمد على قدرة غير متاحة أو قرار غير معتمد.
 
-- canonical artifact type and owning skill;
-- authoritative existing artifact, version and status;
-- consumers and compatibility requirements;
-- acceptance criteria and evidence required;
-- missing decisions and approvals.
+## المرحلة 4 — تنفيذ المهارات
 
-Reject any plan that assigns multiple primary owners to the same artifact.
+1. اقرأ تعريف المهارة ومراجعها.
+2. زود الوكيل المضيف فقط بالسياق والملفات اللازمة.
+3. افحص خط الأساس والصلاحيات.
+4. نفذ أصغر تغيير ممكن داخل نطاق المهارة.
+5. راجع diff وشغّل الفحوص المتاحة.
+6. سجل الحالة والأدلة في Editor Workflow Ledger.
+7. انتقل للمهمة التابعة بعد قبول المخرج.
 
-## Phase 4 — Skill selection and decomposition
+## المرحلة 5 — التكامل والقبول
 
-Choose the minimum skill set. Decompose outputs into independently owned WorkPackages. Do not create a WorkPackage merely for a conversational step; create one when there is a distinct owner, artifact, acceptance criterion or independently trackable dependency.
+1. بنّ Functional Traceability Matrix.
+2. طابق المجال والبيانات والعقود والواجهة والخدمات والتكاملات.
+3. شغّل تدفقات عمودية حقيقية ممثلة لمتطلبات الأعمال.
+4. سجل الاختبارات والنتائج والحالات التي لم تُنفذ.
+5. أحل أدلة التدقيق إلى بواباتها المستقلة.
+6. احصل على قبول صاحب العمل المخول بصورة منفصلة عن توصية المهارة.
 
-Each WorkPackage must declare objective, in/out scope, owner, required inputs, expected outputs, dependency IDs, acceptance checks, allowed operations, approval requirements, risks and due date if supplied.
+## المرحلة 6 — التسليم
 
-## Phase 5 — Dependency graph
+اعرض المخرجات والحالات والفجوات والقرارات والمخاطر والاختبارات والقبول وما لم ينفذ. حدّث السجلات واحفظها داخل مساحة العمل. لا تدعي نجاحاً غير مثبت.
 
-Represent tasks as nodes and prerequisite relationships as directed edges. Each edge must include type (`hard`, `soft`, `synchronization`) and rationale. Validate:
+## شروط الإيقاف
 
-- every node has one owner;
-- every hard dependency references a known node/artifact;
-- no dependency cycle exists;
-- every external prerequisite has an owner or is explicitly user-supplied;
-- no task consumes a version that is stale or incompatible.
-
-A cycle or unknown hard prerequisite blocks affected scheduling. Soft dependencies can be managed through explicit synchronization points, not silently ignored.
-
-## Phase 6 — Schedule and dispatch
-
-Compute a topological order. Group independent ready nodes into waves. Before parallel dispatch, check shared write resources, common decisions, contract version pins, and concurrency controls. If safety cannot be demonstrated, use sequential execution. Dispatch through trusted skill identifiers only. Include the full Handoff and WorkPackage context.
-
-## Phase 7 — Handoff lifecycle
-
-- `requested`: source has sent a complete handoff.
-- `accepted`: receiver confirms scope, inputs, ownership and readiness.
-- `rejected`: receiver declines with reason and correction request.
-- `blocked`: receiver cannot proceed because of missing/conflicting input or authority.
-- `not_applicable`: receiving skill confirms the handoff does not apply, with rationale.
-- `completed`: receiving skill completes its assigned output and supplies artifact/evidence refs.
-
-The sender retains the handoff record. Rejection does not transfer artifact ownership. Re-dispatch requires a new or explicitly revised handoff record with version history.
-
-## Phase 8 — Run monitoring
-
-Record step transitions with actor, timestamp, reason, attempt, artifact refs, validation refs and error classification. Keep workflow state, WorkPackage implementation, WorkPackage verification, Handoff and QG verdict states distinct. A retry must be bounded and must not duplicate side effects.
-
-## Phase 9 — Audit referral
-
-Use `integration/software-levels/QUALITY_GATES_INTEGRATION.md` to identify the gate owner and expected evidence. Submit only the evidence package and context; record the gate's returned verdict/report reference. If no gate report is available, state `Not Assessed`/`Not Available`.
-
-## Phase 10 — Completion and reporting
-
-A required branch is complete only when its owner has supplied the expected artifact and declared required verification evidence. Aggregate workflow completion independently from QG status. Report partial completion, optional pending work, blockers, accepted risks, open decisions and next actions.
-
-## Stop conditions
-
-Stop the affected branch on missing authority, scope drift, unresolved Profile conflict, dependency cycle, stale baseline, contradictory artifact, missing mandatory input, unauthorized action, unsafe parallel write, non-idempotent retry ambiguity, or material regression without an approved recovery path.
+غياب الصلاحية، تغير النطاق، عدم وضوح تصنيف المشروع المؤثر، تعارض Profile أو قرار، اعتماد مفقود، أداة غير متاحة، خط أساس متغير، كتابة خارج النطاق، مهارة غير مناسبة، فشل تحقق حاسم أو نتيجة جانبية غير محسومة.

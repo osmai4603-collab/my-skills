@@ -1,5 +1,5 @@
 role_id: software-construction.role.product-manager
-role_version: 1.1.0
+role_version: "1.2.0"
 skills:
 - skill_id: software-construction.skill.product-vision-and-prd
   name: product-vision-and-prd

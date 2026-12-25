@@ -255,14 +255,7 @@ def scan_inventory() -> list[dict[str, Any]]:
         entries.append(item); seen_ids.add(skill_id)
 
     # Legacy top-level packages retained for compatibility; assess as artifacts, not role-atomic duplicates.
-    registry = {}
-    registry_path = ROOT / "orchestrator-runtime/config/skill-registry.json"
-    if registry_path.is_file():
-        try:
-            raw = json.loads(registry_path.read_text(encoding="utf-8"))
-            for x in raw.get("skills", []): registry[x.get("name", "")] = x.get("skill_id")
-        except Exception:
-            pass
+    # v2.4.0 has no Runtime registry; legacy identity comes from embedded metadata or package slug.
     deprecation_map = {}
     dep_path = ROOT / "skills/DEPRECATION_INDEX.md"
     if dep_path.is_file():
@@ -274,7 +267,7 @@ def scan_inventory() -> list[dict[str, Any]]:
         if slug == "DEPRECATION_INDEX": continue
         text = skill_file.read_text(encoding="utf-8")
         embedded = parse_skill_text_id(text)
-        canonical = embedded or registry.get(slug) or f"software-construction.{slug}"
+        canonical = embedded or f"software-construction.{slug}"
         # Canonicalize old unqualified IDs while preserving the source literal as an alias.
         canonical = canonical if canonical.startswith("software-construction.") else f"software-construction.{canonical}"
         if canonical in seen_ids:
@@ -285,7 +278,7 @@ def scan_inventory() -> list[dict[str, Any]]:
             "status": "LEGACY_COMPATIBILITY / NOT ASSESSED", "primary_archetype": parse_archetype(text),
             "inventory_class": "LEGACY_COMPATIBILITY", "owner_role": None,
             "package_root": f"skills/{slug}", "skill_root": f"skills/{slug}", "skill_file": f"skills/{slug}/SKILL.md",
-            "identity_source": "legacy package identifier normalized from SKILL.md / runtime registry / directory",
+            "identity_source": "legacy package identifier normalized from SKILL.md / directory",
             "index_path": "skills/DEPRECATION_INDEX.md",
             "embedded_skill_id": embedded, "embedded_skill_id_raw": embedded,
             "mapped_role": deprecation_map.get(slug),
@@ -456,15 +449,18 @@ def generate_inventory(write_assessments: bool = True) -> dict[str, Any]:
     inventory = {"inventory_version":"1.0.0", "standard_id":STANDARD_ID, "standard_version":STANDARD_VERSION,
                  "generated_at":datetime.now(timezone.utc).isoformat(), "skill_count":len(skills), "control_count":len(CONTROLS), "skills":skills}
     write_json(INVENTORY_FILE, inventory)
+    baseline_dir = ROOT / "conformance/baseline-assessments"
     work_dir = ROOT / "conformance/assessments"
-    work_dir.mkdir(parents=True, exist_ok=True)
+    baseline_dir.mkdir(parents=True, exist_ok=True); work_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for skill in skills:
         candidates = skill_candidate_files(skill)
         assessment = build_assessment(skill, candidates)
+        base_file = baseline_dir / f"{skill['record_key']}.json"
         work_file = work_dir / f"{skill['record_key']}.json"
+        write_json(base_file, assessment)
         if write_assessments and not work_file.exists():
-            write_json(work_file, assessment)
+            shutil.copy2(base_file, work_file)
         elif write_assessments and work_file.exists():
             # Additive schema migration only: preserve all reviewer-entered data.
             # The security review was promoted to an explicit independent review
@@ -528,6 +524,7 @@ def create_summary(skills: list[dict[str, Any]], rows: list[dict[str, Any]], cla
               "5. لا يجوز إصدار `COMPLIANT` إلا بعد اكتمال الضوابط المنطبقة وبوابات G1–G4 وG6، وG5 عند انطباق التكامل، والمراجعات المستقلة.",
               "", "## ملفات العمل", "", "- `skill-inventory.json`: سجل الهوية والمسار والإصدار والنمط.",
               "- `catalog/controls.json`: الضوابط الـ47 ومراجعها المعيارية.",
+              "- `baseline-assessments/`: نسخ خط أساس مولدة لا تُستخدم مباشرة للتحرير.",
               "- `assessments/`: سجلات عمل مستقلة قابلة للمراجعة؛ إعادة التهيئة لا تستبدل السجلات الموجودة.",
               "- `skill-control-matrix.csv`: صف لكل مهارة وضابط.",
               "- `standard-clause-control-matrix.csv`: تتبع عناوين وفقرات المعيار المرقمة إلى الضوابط مباشرة أو عبر القسم الأب؛ لا يمثل ذلك إثبات استيفاء.", ""]
@@ -760,6 +757,12 @@ def cmd_validate() -> int:
             errors.append(f"SKILL_SOURCE_HASH_DRIFT:{skill['skill_id']}")
         if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", str(skill.get("version", ""))):
             errors.append(f"INVALID_SKILL_VERSION:{skill['skill_id']}")
+        baseline_path = ROOT/"conformance/baseline-assessments"/f"{key}.json"
+        if not baseline_path.is_file(): errors.append(f"MISSING_BASELINE_ASSESSMENT:{skill['skill_id']}")
+        else:
+            baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+            if baseline.get("skill_id") != skill["skill_id"] or baseline.get("assessment_status") != "NOT_ASSESSED":
+                errors.append(f"BASELINE_IDENTITY_OR_STATUS_INVALID:{skill['skill_id']}")
         p=ROOT/"conformance/assessments"/f"{key}.json"
         if not p.is_file(): errors.append(f"MISSING_ASSESSMENT:{skill['skill_id']}"); continue
         record=json.loads(p.read_text(encoding="utf-8")); assessed+=1

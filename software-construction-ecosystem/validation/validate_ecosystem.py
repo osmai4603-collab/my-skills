@@ -506,6 +506,8 @@ orchestrator_files = [
     'security/threat-and-permission-model.md', 'templates/orchestration-plan.md',
     'templates/completion-report.md', 'tests/acceptance-tests.md',
     'evaluations/evaluation-plan.md', 'tools/validate_orchestration_plan.py',
+    'contracts/schemas/editor-workflow-ledger.schema.json',
+    'contracts/examples/editor-workflow-ledger.example.json',
 ]
 for rel in orchestrator_files:
     if not (orchestrator / rel).is_file():
@@ -513,58 +515,39 @@ for rel in orchestrator_files:
 orch_entry = orchestrator / 'SKILL.md'
 if orch_entry.is_file():
     orch_content = orch_entry.read_text(encoding='utf-8')
-    for marker in required_skill_sections:
-        if not any(option in orch_content for option in marker):
-            errors.append(f'MISSING_ORCHESTRATOR_SECTION: {marker[0]}')
-    for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'ChangeSet v1.1.0', 'NOT ASSESSED']:
+    orchestrator_sections = [
+        'هوية المهارة', 'الغرض ومتى تستخدم', 'ما لا تفعله',
+        'نموذج التشغيل داخل محرر الأكواد', 'المسؤولية والملكية',
+        'مستويات القدرة الوظيفية الثلاثة', 'سير العمل التنفيذي',
+    ]
+    for marker in orchestrator_sections:
+        if marker not in orch_content:
+            errors.append(f'MISSING_ORCHESTRATOR_SECTION: {marker}')
+    for marker in ['SKL-STD-001 v1.2.0', 'Draft — Not Approved', 'NOT ASSESSED', 'Editor-Native']:
         if marker not in orch_content:
             errors.append(f'MISSING_ORCHESTRATOR_MARKER: {marker}')
-    if 'Do not issue a QG gate verdict.' not in orch_content and 'لا تصدر حكماً مستقلاً لأي بوابة جودة QG.' not in orch_content:
+    if 'لا تصدر أحكام QG مستقلة' not in orch_content:
         errors.append('MISSING_ORCHESTRATOR_MARKER: QG independence boundary')
 
-# Verify upgraded SRE registry entry remains disabled until independent capability approval.
-registry_path = ROOT / 'orchestrator-runtime' / 'config' / 'skill-registry.json'
-if registry_path.is_file():
-    try:
-        registry_data = json.loads(registry_path.read_text(encoding='utf-8'))
-        registry_entries = registry_data.get('skills', [])
-        expected_registry_slugs = set(pilot_skills + new_skills)
-        actual_registry_slugs = set()
-        for item in registry_entries:
-            skill_id = item.get('skill_id', '')
-            prefix = 'software-construction.'
-            if not skill_id.startswith(prefix):
-                errors.append(f'RUNTIME_SKILL_ID_NOT_CANONICAL: {skill_id}')
-                continue
-            slug = skill_id[len(prefix):]
-            actual_registry_slugs.add(slug)
-            version_file = ROOT / 'skills' / slug / 'VERSION'
-            if not version_file.is_file():
-                errors.append(f'RUNTIME_SKILL_PACKAGE_MISSING: {skill_id}')
-                continue
-            package_version = version_file.read_text(encoding='utf-8').strip()
-            if item.get('skill_version') != package_version:
-                errors.append(
-                    f'RUNTIME_SKILL_VERSION_MISMATCH: {skill_id}: '
-                    f'registry={item.get("skill_version")} package={package_version}'
-                )
-            if item.get('enabled') is not False or item.get('status') != 'draft' or item.get('capability_status') != 'not_assessed':
-                errors.append(f'UNASSESSED_SKILL_MUST_REMAIN_DISABLED: {skill_id}')
-        if actual_registry_slugs != expected_registry_slugs:
-            errors.append(
-                'RUNTIME_REGISTRY_BASELINE_MISMATCH: '
-                f'missing={sorted(expected_registry_slugs - actual_registry_slugs)} '
-                f'unexpected={sorted(actual_registry_slugs - expected_registry_slugs)}'
-            )
-        sre_entries = [x for x in registry_entries if x.get('skill_id') == 'software-construction.system-requirements-engineer']
-        if len(sre_entries) != 1:
-            errors.append('SRE_REGISTRY_ENTRY_COUNT_INVALID')
-        else:
-            item = sre_entries[0]
-            if item.get('skill_version') != '0.2.0' or item.get('status') != 'draft' or item.get('capability_status') != 'not_assessed' or item.get('enabled') is not False or item.get('endpoint') != '':
-                errors.append('SRE_REGISTRY_STATE_INVALID')
-    except Exception as exc:
-        errors.append(f'SRE_REGISTRY_JSON_INVALID: {exc}')
+# v2.4.0 is editor-native: no independent Go Runtime or runtime registry is part of the product.
+runtime_path = ROOT / 'orchestrator-runtime'
+if runtime_path.exists():
+    errors.append('LEGACY_RUNTIME_DIRECTORY_MUST_NOT_BE_IN_V2_4_0')
+editor_native_required = [
+    ROOT / 'standards' / 'EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md',
+    ROOT / 'architecture' / 'FUNCTIONAL_CAPABILITY_LEVELS.md',
+    ROOT / 'architecture' / 'PROJECT_INTELLIGENCE_AND_SOLUTION_DERIVATION.md',
+    ROOT / 'architecture' / 'CONDITIONAL_SPECIALIST_CAPABILITY_MODEL.md',
+    ROOT / 'skills' / 'software-construction-orchestrator' / 'contracts' / 'schemas' / 'editor-workflow-ledger.schema.json',
+    ROOT / 'skills' / 'software-construction-orchestrator' / 'contracts' / 'examples' / 'editor-workflow-ledger.example.json',
+    ROOT / 'architecture' / 'EDITOR_NATIVE_ORCHESTRATION_MODEL.md',
+    ROOT / 'qualification' / 'EDITOR_NATIVE_QUALIFICATION_PROTOCOL.md',
+    ROOT / 'qualification' / 'editor-native-evaluation-record.schema.json',
+    ROOT / 'qualification' / 'editor-native-evaluation-record.example.json',
+]
+for required_path in editor_native_required:
+    if not required_path.is_file():
+        errors.append(f'MISSING_EDITOR_NATIVE_ASSET: {required_path.relative_to(ROOT)}')
 
 # Parse JSON files and meta-validate all JSON Schemas.
 schemas: dict[str, dict] = {}

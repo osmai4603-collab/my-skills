@@ -63,7 +63,7 @@
 3. حلل الفجوات ونطاق العمل والقرارات والأسئلة المفتوحة.
 4. قسّم العمل إلى مراحل ومهام صغيرة ذات مخرجات ومعايير قبول.
 5. ابنِ الاعتماديات، ثم صنف المهام إلى موجات متوالية أو مرشحة للتوازي بعد تحليل التعارض.
-6. أنشئ `execution-plan.md` و`execution-plan.json`، ثم شغّل المدقق.
+6. أنشئ مجلد الخطة المستقل `<project-root>/docs/plans/<plan-slug>/` وقسّم الخطة إلى ملفات منفصلة حسب كل مرحلة داخل `phases/` مع `README.md` و`execution-plan.md` و`execution-plan.json`، ثم شغّل المدقق.
 7. لا تعتمد خط الأساس قبل اجتياز بوابات جاهزية التخطيط `PG0–PG8`.
 
 ### 2. التحقق من البيان المنظم
@@ -118,12 +118,19 @@ python3 -m unittest discover -s execution-plan-engineering/validation -p 'test_*
 
 ## بنية مقترحة داخل المشروع المستهدف
 
+تُبنى كل خطة جديدة في مجلد مستقل داخل `docs/plans/` من جذر المشروع الرئيسي، وتُقسّم إلى ملفات مستقلة حسب كل مرحلة داخل `phases/`:
+
 ```text
-docs/plans/<plan-slug>/
+<project-root>/docs/plans/<plan-slug>/
+├── README.md
 ├── execution-plan.md
 ├── execution-plan.json
 ├── decisions.md
 ├── change-log.md
+├── phases/
+│   ├── P0-<phase-slug>.md
+│   ├── P1-<phase-slug>.md
+│   └── P<n>-<phase-slug>.md
 └── evidence/
     └── ARD-<task-id>.md
 ```

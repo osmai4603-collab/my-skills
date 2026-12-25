@@ -87,10 +87,8 @@ def test_role_and_all_active_consumers_use_canonical_product_brief_contract():
     import yaml
     canonical = 'software-construction.ProductBrief'
     role = yaml.safe_load((ROOT/'roles/product-manager/ROLE.yaml').read_text())
-    assert role['version'] == '1.1.0'
-    reg = json.loads((ROOT/'orchestrator-runtime/config/role-registry.json').read_text())
-    item = next(x for x in reg['roles'] if x['role_id']=='software-construction.role.product-manager')
-    assert item['version']=='1.1.0' and item['enabled'] is False
+    assert role['version'] == '1.2.0'
+    assert role['status'] == 'Draft'
     for path in ROOT.glob('roles/*/contracts/consumes.yaml'):
         data=yaml.safe_load(path.read_text())
         pbs=[x for x in data.get('consumes',[]) if x.get('contract_id') in {'ProductBrief','ProductBrief@1.0.0','software-construction.ProductBrief'}]
