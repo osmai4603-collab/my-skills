@@ -1,0 +1,5 @@
+scenario-a-backend/scenario_brief.md: READABLE bytes=1606 sha256=511b2787fa8a2edebf336ea81970e2d408364db79b1430a06ebc4086946ebd18
+scenario-b-full-stack/scenario_brief.md: READABLE bytes=966 sha256=1110b593be7c95e99478ccd15a3cdd6ffb5a4b759301d9c0480f16f0ac4ba3c9
+scenario-c-brownfield/README.md: READABLE bytes=1801 sha256=3f7dfbfdf61734cc5b74d2bdcf835ffed045680f897cb5ff17d3ef640afce59d
+scenario-c-brownfield/scenario_brief.md: READABLE bytes=967 sha256=7e3f280093581e1dab7e63cf77d83468f87c8fa2d63ec2f02caf9acbe28ff64a
+scope=host filesystem only; editor-agent readability remains NOT_ASSESSED

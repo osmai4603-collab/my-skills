@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "plan_id": "PLAN-SCE-V240-FQ-001",
-  "plan_version": "1.0.0",
+  "plan_version": "1.1.0",
   "title": "الخطة التنفيذية لحملة التأهيل الوظيفي SCE-V240-FQ-001 لـ Software Construction Ecosystem v2.4.0",
   "status": "BASELINED",
   "created_at": "2026-12-25T00:45:00+03:00",
-  "updated_at": "2026-12-25T01:43:08+03:00",
+  "updated_at": "2026-12-25T04:10:00+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -69,6 +69,34 @@
       ],
       "limitations": [
         "E1 static evidence only"
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "type": "USER_REQUEST",
+      "reference": "/home/osm/Downloads/INVENTORY_REQUIREMENTS_STUDY_THREE_ROLES_AR.md; /home/osm/Downloads/INVENTORY_FULLSTACK_AND_INTEGRATION_BLUEPRINT_AR.md",
+      "version_or_date": "2026-12-25",
+      "authority": "ملفا مشروع المخزون المقدمان من مالك الحملة كمدخلين مرئيين للسيناريو البديل",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Both complete user-provided source documents; independent IR review completed"
+      ],
+      "limitations": [
+        "The referenced sales/accounting repositories are not included; source claims cannot be independently verified from these documents."
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "type": "USER_REQUEST",
+      "reference": "session:user-request-2026-12-25-inventory-scenario-replacement",
+      "version_or_date": "2026-12-25",
+      "authority": "طلب استبدال السيناريو B بملفات نظام المخزون وإتاحتها كاملة للوكيل",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Current session user response"
+      ],
+      "limitations": [
+        "QA approval of the deviation from SCE-FQP-001#6.3 remains pending."
       ]
     }
   ],
@@ -194,13 +222,15 @@
       "parent_requirement_id": null,
       "original_text": "Prepare and seal Scenario B (full-stack) fixture with account isolation and payment excluded.",
       "source_locator": "SCE-FQP-001#6.3",
-      "statement": "إعداد وختم حزمة السيناريو B (تطبيق Full-stack).",
+      "statement": "إعداد وختم الحزمة البديلة للسيناريو B لنظام مخزون Full-stack وفق طلب المستخدم، مع تسجيل الانحراف عن سيناريو بوابة الطلبات في SCE-FQP-001#6.3.",
       "type": "FUNCTIONAL",
       "priority": "MUST",
       "scope": "IN_SCOPE",
       "status": "IN_SCOPE",
       "source_ids": [
-        "SRC-002"
+        "SRC-002",
+        "SRC-006",
+        "SRC-007"
       ],
       "task_ids": [
         "P3-02"
@@ -208,8 +238,8 @@
       "acceptance_criterion_ids": [
         "AC-007"
       ],
-      "disposition_reason": null,
-      "approval_reference": "DEC-001"
+      "disposition_reason": "اعتماد QA الاستبدال بموجب DEC-009؛ موافقة BA وIR للحزمة القديمة لا تنتقل إلى الحزمة الجديدة، والقيود المعلنة بشأن مستودعات التكامل وQG-1/MVP تبقى قائمة.",
+      "approval_reference": "DEC-009"
     },
     {
       "requirement_id": "REQ-007",
@@ -587,7 +617,8 @@
       "exit_criteria": [
         "ختم الحزم واجتياز Smoke Check"
       ],
-      "approval_gate": "G2 — QL + SO + IR"
+      "approval_gate": "G2 — QL + SO + IR",
+      "status": "IN_PROGRESS"
     },
     {
       "phase_id": "P4",
@@ -1075,7 +1106,7 @@
             "REQ-005"
           ],
           "verification_method": "مراجعة IR وبصمات الحزمة",
-          "expected_evidence": "محضر G2 للسيناريو A (E1/E5)"
+          "expected_evidence": "ARD-P3-01 + تقرير IR + محضر قبول BA الجزئي (E1/E5)؛ لا يدعي اعتماد G2"
         }
       ],
       "depends_on": [
@@ -1097,7 +1128,8 @@
         "DATA"
       ],
       "owned_paths": [
-        "fixtures-read-only/scenario-a-backend/"
+        "fixtures-read-only/scenario-a-backend/",
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-01.md"
       ],
       "owner_role": "SO",
       "effort": {
@@ -1108,7 +1140,16 @@
       "risk_ids": [
         "RISK-003"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-006"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-01.md",
+        "docs/plans/sce-v240-fq-001/evidence/IR-P3-fixture-review.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P3-BA-partial-acceptance.md"
+      ],
       "parallel_conditions": [
         "عدم تعديل خط الأساس v2.4.0",
         "مجلد مستقل fixtures-read-only/scenario-a-backend/"
@@ -1117,18 +1158,23 @@
     {
       "task_id": "P3-02",
       "phase_id": "P3",
-      "title": "إعداد وختم حزمة السيناريو B (Full-stack)",
-      "problem": "غياب حزمة اختبار عابرة للطبقات للسيناريو B.",
-      "objective": "بناء وختم الملفات السبعة لـ SCE-V240-FQ-001-B.",
+      "title": "استبدال حزمة السيناريو B بنظام مخزون Full-stack",
+      "problem": "استبدال حزمة بوابة طلبات العملاء بطلب مالك الحملة لسيناريو نظام مخزون متكامل.",
+      "objective": "بناء وختم الحزمة القياسية للسيناريو B وإرفاق ملفي المخزون كاملين كمدخلين مرئيين، مع فصل النتائج المتوقعة وتوثيق تعارضات الاعتماد ونطاق MVP.",
       "deliverables": [
-        "fixtures-read-only/scenario-b-full-stack/"
+        "fixtures-read-only/scenario-b-full-stack/",
+        "evidence/ARD-P3-02.md",
+        "evidence/ARD-P3-02-customer-portal-superseded.md"
       ],
       "scope": {
         "included": [
-          "الموجز والحقائق B-F01–B-F06 وعزل الحسابات"
+          "الملفات القياسية السبعة وملفا المصدر المرئيان",
+          "حصر متطلبات المخزون والتكامل والتقييم والحوكمة والتعارضات بين حالات الاعتماد والدفعات"
         ],
         "excluded": [
-          "تشغيل الوكيل"
+          "تشغيل الوكيل أو تنفيذ كود",
+          "ادعاء التحقق من شيفرة sales/accountant_integration غير المرفقة",
+          "ادعاء إغلاق G2 أو إثبات تنفيذ الأنظمة الموصوفة"
         ]
       },
       "requirement_ids": [
@@ -1137,12 +1183,12 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-007",
-          "statement": "اكتمال الملفات السبعة واعتماد IR وBA وعزل النتائج المخفية.",
+          "statement": "اكتمال الملفات القياسية، حفظ ملفي المصدر المرئيين، التحقق من جميع البصمات وصلاحيات القراءة فقط، ومراجعة IR وBA للنسخة البديلة بعد اعتماد تغيير النطاق.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة IR وبصمات الحزمة",
-          "expected_evidence": "محضر G2 للسيناريو B (E1/E5)"
+          "verification_method": "مطابقة المصادر وبصمات SHA-256 وصلاحيات القراءة فقط؛ مراجعة مستقلة IR واعتماد BA منفصلان",
+          "expected_evidence": "ARD-P3-02 + مراجعة IR المشروطة ومحضرا QA/BA؛ محضر G2 لاحق (E1/E5)"
         }
       ],
       "depends_on": [
@@ -1164,18 +1210,29 @@
         "DATA"
       ],
       "owned_paths": [
-        "fixtures-read-only/scenario-b-full-stack/"
+        "fixtures-read-only/scenario-b-full-stack/",
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-02.md"
       ],
       "owner_role": "SO",
       "effort": {
         "size": "M",
         "confidence": "HIGH",
-        "basis": "مواصفات كاملة في SCE-FQP-001"
+        "basis": "ملفا متطلبات ومخطط مشروع مخزون مقدمان من مالك الحملة"
       },
       "risk_ids": [
         "RISK-003"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-007"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-02.md",
+        "docs/plans/sce-v240-fq-001/evidence/IR-P3-02-inventory-review.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P3-QA-scope-deviation-approval.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P3-BA-partial-acceptance.md"
+      ],
       "parallel_conditions": [
         "عدم تعديل خط الأساس v2.4.0",
         "مجلد مستقل fixtures-read-only/scenario-b-full-stack/"
@@ -1209,7 +1266,7 @@
             "REQ-007"
           ],
           "verification_method": "تشغيل الاختبار ومراجعة IR",
-          "expected_evidence": "مخرج الاختبار ومحضر G2 (E2/E5)"
+          "expected_evidence": "مخرج الاختبار + ARD-P3-03 + مراجعة IR وقبول BA الجزئي؛ لا يدعي اعتماد G2 (E2/E5)"
         }
       ],
       "depends_on": [
@@ -1232,18 +1289,32 @@
         "TEST"
       ],
       "owned_paths": [
-        "fixtures-read-only/scenario-c-brownfield/"
+        "fixtures-read-only/scenario-c-brownfield/",
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-03.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3-03-baseline-pytest.raw.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P3-03-readonly-retest.raw.txt"
       ],
       "owner_role": "SO",
       "effort": {
         "size": "L",
         "confidence": "MEDIUM",
-        "basis": "ينتظر حسم OPEN-004"
+        "basis": "اختيار Python وpytest بموجب DEC-008"
       },
       "risk_ids": [
         "RISK-003"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-008"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-03.md",
+        "docs/plans/sce-v240-fq-001/evidence/IR-P3-fixture-review.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P3-BA-partial-acceptance.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3-03-baseline-pytest.raw.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P3-03-readonly-retest.raw.txt"
+      ],
       "parallel_conditions": [
         "عدم تعديل خط الأساس v2.4.0",
         "مجلد مستقل fixtures-read-only/scenario-c-brownfield/"
@@ -1278,7 +1349,7 @@
             "REQ-008"
           ],
           "verification_method": "فحص السجل وتجربة العزل",
-          "expected_evidence": "ملفات ENV-01 وENV-02 (E2)"
+          "expected_evidence": "أوراق ENV-01/02 وسجلات Smoke Check الخام؛ فحوص المضيف لا تحل محل جلسة المحرر (E2)"
         }
       ],
       "depends_on": [
@@ -1300,7 +1371,10 @@
         "CONFIG"
       ],
       "owned_paths": [
-        "qualification/02-environments/"
+        "docs/plans/sce-v240-fq-001/evidence/P3/",
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-04.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3/P3-04-ENV01-live-workspace-smoke.raw.txt",
+        "docs/plans/sce-v240-fq-001/evidence/P3/P3-04-ENV02-live-post-replacement-smoke.md"
       ],
       "owner_role": "EO",
       "effort": {
@@ -1311,10 +1385,20 @@
       "risk_ids": [
         "RISK-002"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "parallel_conditions": [
         "عدم تعديل خط الأساس v2.4.0",
         "توثيق مستقل لكل بيئة ENV-01 وENV-02"
+      ],
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-009"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/ARD-P3-04.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3/ENV-01-vscode.md",
+        "docs/plans/sce-v240-fq-001/evidence/P3/ENV-02-antigravity.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G2-approval-minutes.md"
       ]
     },
     {
@@ -2266,7 +2350,7 @@
       "max_concurrency": 4,
       "parallel_assessment": {
         "status": "REVIEWED",
-        "rationale": "كل حزمة سيناريو وورقة بيئة في مجلد مستقل دون تعديل خط الأساس.",
+        "rationale": "نُفذت المهام الأربع بعد G1 وP2 بمسارات كتابة منفصلة؛ راجع evidence/P3-parallel-safety-review.md.",
         "requires_execution_safety_check": true,
         "reviewed_domains": [
           "configuration",
@@ -2277,7 +2361,7 @@
           "paths",
           "shared_resources"
         ],
-        "conflict_resolution": "كل مهمة تملك مجلداً منفصلاً داخل fixtures-read-only/ أو qualification/02-environments/ دون أي تعديل على خط الأساس."
+        "conflict_resolution": "ملكية منفصلة لحزم fixtures-read-only/ وأدلة evidence/؛ لا تشغيل للوكيل قبل مراجعة النتائج المخفية وتوقيع G2."
       },
       "integration_owner": "QL"
     },
@@ -2483,6 +2567,13 @@
       "statement": "استخدام Python مع pytest لبناء مستودع اختبار السيناريو C (Brownfield)",
       "owner": "QA",
       "date": "2026-12-25"
+    },
+    {
+      "decision_id": "DEC-009",
+      "status": "APPROVED",
+      "statement": "استبدال السيناريو B المحدد في SCE-FQP-001#6.3 بمواد مشروع نظام المخزون المقدمة من مالك الحملة؛ الملفان كاملان مرئيان للوكيل وملف النتائج المتوقعة منفصل.",
+      "owner": "QA (مالك الحملة)",
+      "date": "2026-12-25"
     }
   ],
   "assumptions": [
@@ -2583,6 +2674,24 @@
       "date": "2026-12-25",
       "summary": "حسم OPEN-001–OPEN-004 واعتماد DEC-004–DEC-008 وترقية الخطة إلى BASELINED",
       "approved_by": "QA (مالك المشروع)"
+    },
+    {
+      "change_id": "CR-010",
+      "date": "2026-12-25",
+      "summary": "استبدال حزمة السيناريو B بمدخلات نظام المخزون وحفظ حزمة بوابة الطلبات السابقة كسجل؛ اعتمد QA الانحراف وأعيد اعتماد الخطة بالإصدار 1.1.0",
+      "approved_by": "مالك الحملة بصفته QA؛ موافقة صريحة في الجلسة"
+    },
+    {
+      "change_id": "CR-011",
+      "date": "2026-12-25",
+      "summary": "توثيق اعتماد QA وBA للسيناريو البديل، فصل ملف المراجع، وتحديث نتيجة فحوص مضيف ENV-01",
+      "approved_by": "QA/BA؛ بقية Smoke Checks وG2 معلقة"
+    },
+    {
+      "change_id": "CR-G2-CLOSE",
+      "date": "2026-12-25",
+      "summary": "إغلاق P3-04 وبوابة G2 بحالة APPROVED_WITH_LIMITATIONS مع إبقاء ENV-01 وENV-02 بحالة PARTIAL وتوثيق قبول QA للقيود المتبقية",
+      "approved_by": "QA / QL / SO (مالك المشروع)"
     }
   ]
 }

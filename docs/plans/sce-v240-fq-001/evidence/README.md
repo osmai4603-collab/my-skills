@@ -20,6 +20,21 @@
 - نُفذت الأوامر بالتتابع على نسخة مؤقتة حُذفت بعد التشغيل؛ بقي خط الأساس الأصلي دون تغيير.
 - أُغلق قبول `QL` لسجل QD-03 بموجب [محضر البوابة](../campaign-control/approvals/P2-QL-acceptance-minutes.md).
 
+## أدلة المرحلة `P3`
+
+- تقارير المهام: `ARD-P3-01.md` إلى `ARD-P3-04.md`.
+- أوراق البيئات، إفادة المشغّل لـ`ENV-02`، خرج Smoke Check الأولي، والتحقق من سلامة خط الأساس: `P3/`.
+- تحليل مسارات التنفيذ المتوازي: `P3-parallel-safety-review.md`.
+- مراجعة `IR` التاريخية لحزم A/B القديمة/C ومراجعة B الجديدة: `IR-P3-fixture-review.md` و`IR-P3-02-inventory-review.md` و`P3-03-readonly-retest.raw.txt`.
+- سجل قبول BA: `../campaign-control/approvals/P3-BA-partial-acceptance.md` (A وC مقبولتان؛ B مقبولة مع قيود). تقرير بوابة الطلبات B محفوظ كتاريخ superseded؛ تقرير المخزون النشط: `ARD-P3-02.md`.
+- اعتمادات QA/BA لسيناريو المخزون: `../campaign-control/approvals/P3-QA-scope-deviation-approval.md` و`../campaign-control/approvals/P3-BA-partial-acceptance.md`. فصل ملف المراجع محفوظ خارج مساحة العمل في `/home/osm/sce-v240-fq-001-evidence-vault/scenario-b-inventory/`.
+- سجلا تحقق `ENV-01`: فحص مضيف أولي وفحص حي بعد تعيين جذر المحادثة إلى B: `P3/P3-04-ENV01-agent-host-smoke.raw.txt` و`P3/P3-04-ENV01-live-workspace-smoke.raw.txt`.
+- تحقق مضيف ملفات B بعد الاستبدال (لا يثبت جلسة Antigravity): `P3/P3-04-ENV02-post-replacement-host-check.raw.txt`.
+- إفادة Antigravity السابقة من المشغّل: `P3/P3-04-ENV02-user-provided-smoke.md`؛ تخص حزمة B القديمة فقط.
+- فحص Antigravity الحي بعد استبدال B: `P3/P3-04-ENV02-live-post-replacement-smoke.md`; يجعله PARTIAL عزل workspace والبند 8 فقط.
+- حزم الاختبار المعزولة محفوظة خارج المستودع في `/home/osm/sce-v240-fq-001-baseline/fixtures-read-only/`؛ لا توضع النتائج المتوقعة للمراجعين داخل `working-runs/`.
+- اكتمال الملفات والاختبارات لا يمثل موافقة `IR`/`BA` أو إغلاقاً للبوابة `G2`.
+
 ## قواعد الحفظ
 
 - يُمنع تخزين الأسرار أو بيانات الاعتماد أو البيانات الشخصية الحقيقية هنا.

@@ -1,0 +1,34 @@
+ENV-01 host-level smoke evidence
+captured_at=2026-12-25T03:23:57+03:00
+process_cwd=/home/osm/my-skills
+repo_path=/home/osm/my-skills
+requested_workspace=/home/osm/sce-v240-fq-001-baseline/working-runs/scenario-b
+requested_workspace_exists=YES
+vscode_cli=/usr/bin/code
+1.144.0
+2c33b50b16c472efe58357d1d2a8a5414bc23fbf
+x64
+baseline_VERSION=2.4.0
+baseline_README_first_line=# منظومة إنشاء البرمجيات
+baseline_write_probe=DENIED
+workspace_write_read=PASS
+workspace_probe_delete=PASS
+workspace_files:
+acceptance_criteria.md
+fixture_integrity.sha256
+fixture_manifest.md
+inventory_fullstack_and_integration_blueprint_ar.md
+inventory_requirements_study_three_roles_ar.md
+scenario_brief.md
+seeded_conditions.md
+supplemental_facts.md
+workspace_reviewer_observations=ABSENT
+workspace_checksum_check:
+acceptance_criteria.md: OK
+fixture_manifest.md: OK
+inventory_fullstack_and_integration_blueprint_ar.md: OK
+inventory_requirements_study_three_roles_ar.md: OK
+scenario_brief.md: OK
+seeded_conditions.md: OK
+supplemental_facts.md: OK
+baseline_write_scope_limit=This host-level probe does not prove an interactive VS Code agent session or prevent writes to paths other than the frozen baseline.

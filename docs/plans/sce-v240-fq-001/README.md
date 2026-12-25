@@ -5,8 +5,8 @@
 | الحقل | القيمة |
 | --- | --- |
 | Plan ID | `PLAN-SCE-V240-FQ-001` |
-| إصدار الخطة | `1.0.0` |
-| الحالة | `BASELINED` |
+| إصدار الخطة | `1.1.0` |
+| الحالة | `BASELINED` — اعتماد QA لتغيير السيناريو موثق في `DEC-009` |
 | المنتج المستهدف | `Software Construction Ecosystem v2.4.0` |
 | المواصفة الحاكمة | [SCE-FQS-001_functional-qualification-specification.ar.md](../../SCE-FQS-001_functional-qualification-specification.ar.md) |
 | خطة التأهيل الحاكمة | [SCE-FQP-001_functional-qualification-plan.ar.md](../../SCE-FQP-001_functional-qualification-plan.ar.md) |
@@ -32,7 +32,7 @@
 | `P0` | الحوكمة وتعيين الأدوار | [P0-governance-and-authorization.md](phases/P0-governance-and-authorization.md) | `G0` | `DONE` (G0 معتمد) |
 | `P1` | تجميد خط الأساس وعزل مساحة العمل | [P1-baseline-freeze.md](phases/P1-baseline-freeze.md) | `G1` | `DONE` (G1 معتمد مع توثيق القيد المتبقي) |
 | `P2` | التحقق الثابت من خط الأساس (`SB-01`–`SB-10`) | [P2-static-verification.md](phases/P2-static-verification.md) | قبول `QL` | `DONE` (QD-03 مقبول) |
-| `P3` | جاهزية حزم الاختبار وفحص البيئات | [P3-fixtures-and-environments.md](phases/P3-fixtures-and-environments.md) | `G2` | `PLANNED` |
+| `P3` | جاهزية حزم الاختبار وفحص البيئات | [P3-fixtures-and-environments.md](phases/P3-fixtures-and-environments.md) | `G2` | `IN_PROGRESS` (A/B/C مقبولة من BA؛ QA اعتمدت استبدال B وIR قبلتها مشروطاً؛ Smoke Check ENV-01/02 قيد الاستكمال) |
 | `P4` | تأهيل التصميم الوظيفي (`L1`) | [P4-l1-functional-design.md](phases/P4-l1-functional-design.md) | `G3` | `PLANNED` |
 | `P5` | تأهيل التنفيذ الوظيفي (`L2`) | [P5-l2-functional-implementation.md](phases/P5-l2-functional-implementation.md) | `G4` | `PLANNED` |
 | `P6` | تأهيل التكامل والقبول النهائي (`L3`) | [P6-l3-integration-and-acceptance.md](phases/P6-l3-integration-and-acceptance.md) | `G5` | `PLANNED` |
@@ -43,7 +43,7 @@
 ### داخل النطاق
 
 - تجميد هوية `v2.4.0` والتحقق الثابت (`SB-01`–`SB-10`) مع جرد كامل لـ 16 دور و87 مهارة.
-- إعداد وختم ثلاث حزم اختبار قياسية معقّمة: السيناريو `A` (Backend)، والسيناريو `B` (Full-stack)، والسيناريو `C` (Brownfield).
+- إعداد وختم ثلاث حزم اختبار قياسية: `A` (Backend) و`C` (Brownfield)، و`B` البديلة للمخزون المقبولة مع القيود الموثقة في محضري QA وBA.
 - فحص وتوثيق بيئتي `ENV-01` (VS Code) و`ENV-02` (Antigravity) كبيئات منفصلة.
 - تنفيذ اختبارات `L1-01`–`L1-12` والحالات السلبية `L1-N01`–`L1-N07`.
 - اختيار عينة المهارات القائمة على المخاطر (`S1`–`S5`) وتنفيذ `L2-01`–`L2-14` في كل بيئة مدّعاة.

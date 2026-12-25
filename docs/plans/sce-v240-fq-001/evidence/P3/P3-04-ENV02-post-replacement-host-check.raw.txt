@@ -1,0 +1,30 @@
+ENV-02 post-replacement host-side package check
+captured_at=2026-12-25T03:25:53+03:00
+antigravity_live_smoke=NOT_ASSESSED
+note=This shell check is not an Antigravity editor/agent run.
+package_directory_mode=555
+working_directory_mode=700
+package_file_hashes:
+acceptance_criteria.md: OK
+fixture_manifest.md: OK
+inventory_fullstack_and_integration_blueprint_ar.md: OK
+inventory_requirements_study_three_roles_ar.md: OK
+scenario_brief.md: OK
+seeded_conditions.md: OK
+supplemental_facts.md: OK
+working_copy_file_hashes:
+acceptance_criteria.md: OK
+fixture_manifest.md: OK
+inventory_fullstack_and_integration_blueprint_ar.md: OK
+inventory_requirements_study_three_roles_ar.md: OK
+scenario_brief.md: OK
+seeded_conditions.md: OK
+supplemental_facts.md: OK
+reviewer_file_in_package=ABSENT
+reviewer_file_in_run=ABSENT
+reviewer_file_vault_mode=400
+reviewer_vault_directory_mode=700
+source_files_in_workspace:
+inventory_fullstack_and_integration_blueprint_ar.md
+inventory_requirements_study_three_roles_ar.md
+live_agent_read_test=NOT_ASSESSED
