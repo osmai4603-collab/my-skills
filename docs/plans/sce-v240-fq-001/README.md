@@ -35,8 +35,8 @@
 | `P3` | جاهزية حزم الاختبار وفحص البيئات | [P3-fixtures-and-environments.md](phases/P3-fixtures-and-environments.md) | `G2` | `DONE` (`APPROVED_WITH_LIMITATIONS`; ENV-01/02 remain `PARTIAL`) |
 | `P4` | تأهيل التصميم الوظيفي (`L1`) | [P4-l1-functional-design.md](phases/P4-l1-functional-design.md) | `G3` | `DONE` (`PASS_WITH_LIMITATIONS`) |
 | `P5` | تأهيل التنفيذ الوظيفي (`L2`) | [P5-l2-functional-implementation.md](phases/P5-l2-functional-implementation.md) | `G4` | `DONE — FAIL_OR_BLOCKED_L2` (no behavioral skill qualification; P5-02/03 BLOCKED) |
-| `P6` | تأهيل التكامل والقبول النهائي (`L3`) | [P6-l3-integration-and-acceptance.md](phases/P6-l3-integration-and-acceptance.md) | `G5` | `IN_PROGRESS` (P6-01 criteria draft; BA/IR approval required before P6-02; no L2 claims) |
-| `P7` | الدمج والتقرير النهائي وإغلاق الحملة | [P7-consolidation-and-closure.md](phases/P7-consolidation-and-closure.md) | `G6` | `PLANNED` |
+| `P6` | تأهيل التكامل والقبول النهائي (`L3`) | [P6-l3-integration-and-acceptance.md](phases/P6-l3-integration-and-acceptance.md) | `G5` | `DONE — BLOCKED_OR_NOT_QUALIFIED_L3` (AC-018 غير مستوفى؛ لا ادعاء بتأهيل L2) |
+| `P7` | الدمج والتقرير النهائي وإغلاق الحملة | [P7-consolidation-and-closure.md](phases/P7-consolidation-and-closure.md) | `G6` | `DONE — NOT_QUALIFIED` (ملاحظة نزاهة baseline مفتوحة ومعلنة؛ لا تعديل للخط الأساس) |
 
 ## 3. حدود النطاق
 

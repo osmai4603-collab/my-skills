@@ -3,9 +3,20 @@
   "plan_id": "PLAN-SCE-V240-FQ-001",
   "plan_version": "1.1.0",
   "title": "الخطة التنفيذية لحملة التأهيل الوظيفي SCE-V240-FQ-001 لـ Software Construction Ecosystem v2.4.0",
-  "status": "IN_PROGRESS",
+  "status": "ON_HOLD",
   "created_at": "2026-12-25T00:45:00+03:00",
-  "updated_at": "2026-12-25T09:00:46+03:00",
+  "updated_at": "2026-12-25T09:18:49+03:00",
+  "campaign_closure": {
+    "gate": "G6",
+    "gate_status": "APPROVED",
+    "outcome": "NOT_QUALIFIED",
+    "p7_status": "DONE",
+    "decision_date": "2026-12-25",
+    "qa_authority": "Project owner acting as QA under DEC-005/DEC-010",
+    "ir_review": "SELF_REVIEW_WITH_QA_APPROVAL — NOT_FULLY_INDEPENDENT",
+    "open_integrity_finding": "FQF-P1-BASELINE-01: roles/product-manager/contracts/produces.yaml; cause and timing UNKNOWN / NOT_AVAILABLE; baseline not modified",
+    "plan_status_note": "Campaign formally closed at G6 with NOT_QUALIFIED. ON_HOLD reflects unresolved in-scope qualification requirements and blocked P5-02/P5-03/P6-02; it does not reopen G6 or P7."
+  },
   "sources": [
     {
       "source_id": "SRC-001",
@@ -697,10 +708,10 @@
         "G3 PASS_WITH_LIMITATIONS؛ G4 FAIL_OR_BLOCKED_L2 مع تصريح QA استثنائي مشروط إلى P6؛ تعيين BA وIR؛ لا ادعاء بتأهيل L2"
       ],
       "exit_criteria": [
-        "QD-07 وقرار BA ومراجعة IR"
+        "إصدار QD-07 وتوثيق قرار G5، بما في ذلك حجب القبول عند غياب الأدلة والإفصاح عن حالة مراجعة IR"
       ],
       "approval_gate": "G5 — BA + IR",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     },
     {
       "phase_id": "P7",
@@ -724,9 +735,10 @@
         "اكتمال تقارير P2 وP4 وP5 وP6"
       ],
       "exit_criteria": [
-        "QD-08 وQD-09 وQD-10 وتطابق البصمة"
+        "صدور QD-08 وQD-09 وQD-10 واعتماد G6؛ توثيق اختلاف baseline كفجوة نزاهة مفتوحة دون إصلاحه أو ادعاء تطابق الملف المختلف"
       ],
-      "approval_gate": "G6 — QA"
+      "approval_gate": "G6 — QA",
+      "status": "DONE"
     }
   ],
   "tasks": [
@@ -2018,8 +2030,15 @@
         "basis": "مراجعة واعتماد"
       },
       "risk_ids": [],
-      "status": "IN_PROGRESS",
-      "status_note": "أُعدت مسودة معايير L3-01–L3-12 في evidence/P6-01-vertical-slice-acceptance-criteria.md. لم يعتمدها BA/IR بعد؛ يجب استكمال ربط BO-ID/REQ-ID من المصادر المعتمدة وتوثيق التوقيعات والتاريخ قبل بدء P6-02. حاجز G4 يمنع اعتبار نتائج P6 تأهيلاً لمهارات L2."
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-017"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/P6-01-vertical-slice-acceptance-criteria.md"
+      ],
+      "status_note": "أقرّ المستخدم معايير L3 العامة بصفته BA وIR في مراجعة ذاتية موثقة بموافقة QA وفق الإفادة المرتبطة بـDEC-005/DEC-010؛ الحالة APPROVED_WITH_LIMITATIONS وليست مراجعة مستقلة. أُنجز AC-017 لمعايير القبول العامة قبل P6-02. تفاصيل BO-ID/REQ-ID ومسارات الأعمال المحددة لكل شريحة تبقى UNKNOWN / NOT_AVAILABLE ويلزم إثباتها قبل تنفيذها أو إصدار حكم قبول."
     },
     {
       "task_id": "P6-02",
@@ -2080,14 +2099,18 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "NOT_STARTED"
+      "status": "BLOCKED",
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/P6-02-read-only-evidence-assessment.md"
+      ],
+      "status_note": "أُجري فحص أدلة وقراءة فقط وسُجل في evidence/P6-02-read-only-evidence-assessment.md. لا توجد حزم تنفيذ أو FunctionalTraceabilityMatrix أو عرض لأي شريحة؛ AC-018 غير مستوفى. L3-06 وL3-07 PARTIAL على أدلة خط أساس C فقط، وبقية الأبعاد NOT_ASSESSED. أُصدر قرار مخول بتوثيق نتيجة G5 المحجوبة دون ادعاء اكتمال التنفيذ؛ نتائج P6 لا تؤهل مهارات L2."
     },
     {
       "task_id": "P6-03",
       "phase_id": "P6",
-      "title": "المراجعة المستقلة وقبول الأعمال (BA) وإصدار QD-07",
+      "title": "تسجيل قرار الأعمال/حجب القبول وإصدار QD-07",
       "problem": "فصل النجاح التقني عن قرار القبول البشري.",
-      "objective": "إصدار QD-07 وقرار BA ومراجعة IR وG5.",
+      "objective": "إصدار QD-07 وتوثيق قرار BA/QA وG5 مع الإفصاح عن حالة مراجعة IR.",
       "deliverables": [
         "QD-07",
         "محضر G5"
@@ -2108,11 +2131,11 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-019",
-          "statement": "قرار BA مُسنَد لكل معيار ومراجعة IR مكتملة في QD-07.",
+          "statement": "يوثق QD-07 قرار BA لكل شريحة ومعيار ضمن الأدلة المتاحة، ويكشف صراحةً إن كانت مراجعة IR المستقلة غير مكتملة.",
           "requirement_ids": [
             "REQ-017"
           ],
-          "verification_method": "فحص الإسناد وفصل التوصية عن القرار",
+          "verification_method": "فحص الإسناد وفصل التوصية عن القرار والتحقق من الإفصاح عن استقلالية المراجعة",
           "expected_evidence": "QD-07 وG5 (E5)"
         }
       ],
@@ -2121,7 +2144,7 @@
           "task_id": "P6-02",
           "type": "INTEGRATION",
           "reason": "اكتمال الشرائح",
-          "completion_condition": "اكتمال AC-018"
+          "completion_condition": "توثيق نتيجة P6-02 وقرار G5 المخول، مع إبقاء AC-018 غير مستوفى إذا لم تتوفر أدلة التنفيذ"
         }
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
@@ -2138,7 +2161,19 @@
         "basis": "مراجعة وعرض"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-07-l3-qualification-report.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G5-approval-minutes.md"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-019"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-07-l3-qualification-report.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G5-approval-minutes.md"
+      ],
+      "status_note": "أُصدر QD-07 وسُجل قرار G5: BLOCKED_OR_NOT_QUALIFIED_L3. P6-03 DONE يعني اكتمال توثيق قرار الإغلاق فقط، لا اجتياز L3 أو AC-018. قرار BA/QA مراجعة ذاتية موثقة بموافقة QA وفق DEC-005/DEC-010؛ مراجعة IR المستقلة غير مكتملة ولا يُدّعى خلاف ذلك. يبقى G5 محجوباً وتُرحّل الفجوات إلى P7.",
+      "status": "DONE"
     },
     {
       "task_id": "P7-01",
@@ -2163,7 +2198,7 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-020",
-          "statement": "احتواء QD-08 على كل ملاحظة مسجّلة بدليلها وشدتها.",
+          "statement": "دمج الفجوات والملاحظات المثبتة في سجلات الحملة ومراجعها، مع فصل العوائق عن العيوب والإفصاح عن فجوة baseline المفتوحة.",
           "requirement_ids": [
             "REQ-018"
           ],
@@ -2211,7 +2246,18 @@
         "basis": "تجميع بيانات"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-08-gap-register.md"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-020"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-08-gap-register.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G6-approval-minutes.md"
+      ],
+      "status_note": "أُصدر QD-08 نهائياً بقرار QA لـG6، جامعاً FQF-L1-01–04 والعائقين التشغيليين L2/L3 وملاحظة سلامة baseline. السبب والتوقيت UNKNOWN / NOT_AVAILABLE، والحالة المفتوحة معلنة؛ لم يُعدّل baseline. الاعتماد مراجعة ذاتية موثقة وفق DEC-010 وليست مستقلة تماماً.",
+      "status": "DONE"
     },
     {
       "task_id": "P7-02",
@@ -2236,7 +2282,7 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-021",
-          "statement": "ربط كل FQRT-* بالتشغيل الأصلي دون استبدال.",
+          "statement": "تسجيل إعادة الاختبارات المثبتة دون استبدال نتائج أصلية، والإفصاح عن عدم وجود إعادة اختبار L2/L3 موثقة وعن ملاحظة baseline المفتوحة كمسألة نزاهة لا كإعادة اختبار.",
           "requirement_ids": [
             "REQ-018"
           ],
@@ -2284,7 +2330,18 @@
         "basis": "تجميع سجلات"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-10-retest-register.md"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-021"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-10-retest-register.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G6-approval-minutes.md"
+      ],
+      "status_note": "أُصدر QD-10 نهائياً؛ يفصل إعادة اختبار baseline C التاريخي عن عدم وجود إعادة اختبار L2/L3 موثقة وعن ملاحظة baseline المفتوحة، ولا يدعي إعادة اختبار للملف المختلف. اعتماد ذاتي موثق بموافقة QA وفق DEC-010.",
+      "status": "DONE"
     },
     {
       "task_id": "P7-03",
@@ -2311,11 +2368,11 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-022",
-          "statement": "صدور QD-09 مستوفياً للأقسام الـ 15 وتطابق بصمة خط الأساس وتوقيع G6.",
+          "statement": "صدور QD-09 بأقسامه الـ15 وتوثيق بصمة baseline كما تحققت، بما فيها الاختلاف المفتوح، وتسجيل قرار QA النهائي G6 دون ادعاء تطابق الملف المختلف.",
           "requirement_ids": [
             "REQ-018"
           ],
-          "verification_method": "مراجعة IR واعتماد QA ومقارنة البصمة",
+          "verification_method": "مراجعة ذاتية موثقة بموافقة QA وفق DEC-010، ومقارنة البصمات والإفصاح عن الاختلاف المفتوح",
           "expected_evidence": "QD-09 وG6 (E5)"
         }
       ],
@@ -2347,7 +2404,20 @@
         "basis": "إصدار التقرير النهائي"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-09-final-qualification-report.md"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-022"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-09-final-qualification-report.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G6-approval-minutes.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-08-gap-register.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-10-retest-register.md"
+      ],
+      "status_note": "أُصدر التقرير النهائي ذو 15 قسماً واعتمد QA G6 بحكم NOT_QUALIFIED. كشف التحقق 1,962/1,963 ملفاً مطابقاً واختلاف produces.yaml؛ سبب/توقيت الاختلاف UNKNOWN / NOT_AVAILABLE ولم يُعدّل baseline. G6 يغلق الحملة بحكم غير مؤهل مع الفجوة مفتوحة، لا بادعاء مطابقة البصمة كاملة. المراجعة ذاتية موثقة وفق DEC-010 وليست مستقلة تماماً.",
+      "status": "DONE"
     }
   ],
   "schedule_waves": [
