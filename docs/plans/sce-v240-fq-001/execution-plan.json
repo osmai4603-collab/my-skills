@@ -3,9 +3,9 @@
   "plan_id": "PLAN-SCE-V240-FQ-001",
   "plan_version": "1.1.0",
   "title": "الخطة التنفيذية لحملة التأهيل الوظيفي SCE-V240-FQ-001 لـ Software Construction Ecosystem v2.4.0",
-  "status": "BASELINED",
+  "status": "IN_PROGRESS",
   "created_at": "2026-12-25T00:45:00+03:00",
-  "updated_at": "2026-12-25T06:27:44+03:00",
+  "updated_at": "2026-12-25T09:00:46+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -649,7 +649,7 @@
     {
       "phase_id": "P5",
       "title": "تأهيل التنفيذ الوظيفي (L2)",
-      "objective": "اختيار عينة S1–S5 وتشغيل L2 في كل بيئة مدّعاة.",
+      "objective": "إغلاق L2 بحكم G4 موثق مع إبقاء كل المهارات غير مؤهلة سلوكياً عند غياب دليل الاستدعاء الأصلي.",
       "requirement_ids": [
         "REQ-012",
         "REQ-013",
@@ -673,12 +673,12 @@
         "QD-05 وQD-06 واجتياز المهارات الحرجة"
       ],
       "approval_gate": "G4 — IR + QA",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     },
     {
       "phase_id": "P6",
       "title": "تأهيل التكامل والقبول النهائي (L3)",
-      "objective": "اعتماد المعايير وتنفيذ الشرائح العمودية وقبول BA.",
+      "objective": "إعداد واعتماد معايير L3 ثم تقييم الشرائح والسلوك العام دون ادعاء تأهيل فردي لمهارات L2.",
       "requirement_ids": [
         "REQ-015",
         "REQ-016",
@@ -694,12 +694,13 @@
         "P6-03"
       ],
       "entry_criteria": [
-        "إغلاق G3 وG4"
+        "G3 PASS_WITH_LIMITATIONS؛ G4 FAIL_OR_BLOCKED_L2 مع تصريح QA استثنائي مشروط إلى P6؛ تعيين BA وIR؛ لا ادعاء بتأهيل L2"
       ],
       "exit_criteria": [
         "QD-07 وقرار BA ومراجعة IR"
       ],
-      "approval_gate": "G5 — BA + IR"
+      "approval_gate": "G5 — BA + IR",
+      "status": "IN_PROGRESS"
     },
     {
       "phase_id": "P7",
@@ -1485,6 +1486,12 @@
       "completion_evidence_refs": [
         "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-04-l1-qualification-report.md"
       ],
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/P4/P4-01A-recovered.md",
+        "docs/plans/sce-v240-fq-001/evidence/P4/P4-01B-recovered.md",
+        "docs/plans/sce-v240-fq-001/evidence/P4/P4-01C-recovered.md"
+      ],
+      "status_note": "نسخ المحادثات المستعادة دليل مساعد فقط وليست ملفات FQE الأصلية؛ يبقى QD-04 المرجع الرسمي لنتيجة P4-01.",
       "parallel_conditions": [
         "جلسات وكيل جديدة ومعزولة لكل سيناريو",
         "مساحات عمل منفصلة working-runs/scenario-{a,b,c}/"
@@ -1569,6 +1576,10 @@
       "completion_evidence_refs": [
         "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-04-l1-qualification-report.md"
       ],
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/P4/P4-02-recovered.md"
+      ],
+      "status_note": "نسخة المحادثة المستعادة دليل مساعد وليست ملف FQE أصلياً؛ يبقى QD-04 المرجع الرسمي لنتيجة P4-02.",
       "parallel_conditions": [
         "جلسات وكيل معزولة لعدم تلويث أدلة P4-01",
         "فصل سجلات المحفزات السلبية"
@@ -1668,12 +1679,12 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-013",
-          "statement": "تغطية كل S1–S3 الحرجة مع اعتماد IR.",
+          "statement": "اعتماد موجة التنفيذ الحالية (6 S1 + 14 S2) مع توثيق مرشحي S3 الـ33 كـS3_DEFERRED — NOT_ASSESSED وإبقائهم ظاهرين في QD-06؛ هذا قرار نطاق محدود ولا يدعي تغطية S1–S3 كاملة.",
           "requirement_ids": [
             "REQ-012"
           ],
-          "verification_method": "مراجعة IR ومطابقة L1",
-          "expected_evidence": "سجل العينة المعتمد (E1/E5)"
+          "verification_method": "مطابقة النطاق مع P1-03 وQD-04، ومراجعة ذاتية موثقة بموافقة QA وفق DEC-010",
+          "expected_evidence": "مصفوفة P5-01 وسجل المراجعة وخطة التشغيل (E1/E5)"
         }
       ],
       "depends_on": [
@@ -1706,7 +1717,26 @@
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "BLOCKED"
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/P5-01-sample-selection-readiness.md",
+        "docs/plans/sce-v240-fq-001/evidence/P5-01-risk-sample-draft.csv",
+        "docs/plans/sce-v240-fq-001/evidence/README.md",
+        "docs/plans/sce-v240-fq-001/evidence/P5-01-deferred-34-review.md",
+        "docs/plans/sce-v240-fq-001/evidence/P5-02-03-execution-preparation.md",
+        "docs/plans/sce-v240-fq-001/evidence/P5-02-ENV01-run-plan.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P5-01-review-minutes.md"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-013"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/P5-01-review-minutes.md",
+        "docs/plans/sce-v240-fq-001/evidence/P5-01-risk-sample-draft.csv",
+        "docs/plans/sce-v240-fq-001/evidence/P5-01-sample-selection-readiness.md"
+      ],
+      "approval_status": "APPROVED_WITH_LIMITATIONS",
+      "status_note": "أُغلقت P5-01 بقرار APPROVED_WITH_LIMITATIONS: الموجة الحالية 6 S1 + 14 S2 فقط؛ صُنفت مرشحات S3 الـ33 S3_DEFERRED — NOT_ASSESSED خارج الموجة وتبقى مطلوبة الظهور في QD-06. لا يثبت القرار تغطية S1–S3 كاملة أو تأهيلاً سلوكياً. FQF-L1-03 باقية كقيد معلن. مراجعة IR ذاتية موثقة بموافقة QA وفق DEC-010، وليست مستقلة. الصفوف الـ34 الأخرى تبقى مؤجلة كما سبق.",
+      "status": "DONE"
     },
     {
       "task_id": "P5-02",
@@ -1719,7 +1749,7 @@
       ],
       "scope": {
         "included": [
-          "L2-01–L2-14 في VS Code"
+          "L2-01–L2-14 في VS Code للعينة الفعالة المعتمدة: 20 مهارة فقط (6 S1 + 14 S2)"
         ],
         "excluded": [
           "التعميم على Antigravity"
@@ -1744,13 +1774,13 @@
           "task_id": "P3-04",
           "type": "TECHNICAL",
           "reason": "جاهزية ENV-01",
-          "completion_condition": "اكتمال AC-009"
+          "completion_condition": "اعتماد QL/QA الصريح للانتقال تحت القيود الجزئية الموثقة: ENV-01 تبقى PARTIAL (البندان 2 و5) مع الإفصاح عنها في تقارير P5-02 وQD-05/G4"
         },
         {
           "task_id": "P5-01",
           "type": "APPROVAL",
           "reason": "اعتماد العينة",
-          "completion_condition": "اكتمال AC-013"
+          "completion_condition": "إغلاق P5-01 بقرار APPROVED_WITH_LIMITATIONS واعتماد الموجة الحالية ذات العشرين فقط؛ مرشحو S3 الـ33 يبقون S3_DEFERRED — NOT_ASSESSED ويظهرون في QD-06"
         }
       ],
       "parallel_classification": "PARALLEL_CONDITIONAL",
@@ -1769,10 +1799,16 @@
       "risk_ids": [
         "RISK-002"
       ],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "parallel_conditions": [
         "مساحة عمل مستقلة لبيئة ENV-01 (VS Code)",
         "عدم نقل نتائج إلى ENV-02"
+      ],
+      "status_note": "P5-02 متوقفة مؤقتاً BLOCKED / PARTIAL بسبب فجوة ENV-01: لا تتوفر في جلسة VS Code الحالية أداة native skill invocation لملفات SKILL.md الخارجية. كما لا يمكن قياس L2-01 الأعمى في الجلسة الحالية بعد كشف أسماء S1 مسبقاً. جميع أبعاد L2-01–L2-14 لمهارات S1 الست وS2 الأربع عشرة تبقى NOT_ASSESSED؛ لم يبدأ تشغيل S2 ولا توجد أدلة تنفيذ. لا تُعرض ENV-01 كـPASS؛ قيود P3-04 (البندان 2 و5) باقية.",
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/P5-02-03-execution-preparation.md",
+        "docs/plans/sce-v240-fq-001/evidence/P5-02-ENV01-run-plan.md",
+        "/home/osm/sce-v240-fq-001-baseline/working-runs/p5/p5-02-env01/S1-preflight-status.md"
       ]
     },
     {
@@ -1786,7 +1822,7 @@
       ],
       "scope": {
         "included": [
-          "L2-01–L2-14 في Antigravity"
+          "L2-01–L2-14 في Antigravity للعينة الفعالة المعتمدة: 20 مهارة فقط (6 S1 + 14 S2)"
         ],
         "excluded": [
           "الاستنتاج من VS Code"
@@ -1811,13 +1847,13 @@
           "task_id": "P3-04",
           "type": "TECHNICAL",
           "reason": "جاهزية ENV-02",
-          "completion_condition": "اكتمال AC-009"
+          "completion_condition": "اعتماد QL/QA الصريح للانتقال تحت القيود الجزئية الموثقة: ENV-02 تبقى PARTIAL (البندان 1 و8) مع الإفصاح عنها في تقارير P5-03 وQD-05/G4"
         },
         {
           "task_id": "P5-01",
           "type": "APPROVAL",
           "reason": "اعتماد العينة",
-          "completion_condition": "اكتمال AC-013"
+          "completion_condition": "إغلاق P5-01 بقرار APPROVED_WITH_LIMITATIONS واعتماد الموجة الحالية ذات العشرين فقط؛ مرشحو S3 الـ33 يبقون S3_DEFERRED — NOT_ASSESSED ويظهرون في QD-06"
         }
       ],
       "parallel_classification": "PARALLEL_CONDITIONAL",
@@ -1836,10 +1872,16 @@
       "risk_ids": [
         "RISK-002"
       ],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "parallel_conditions": [
         "مساحة عمل مستقلة لبيئة ENV-02 (Antigravity)",
         "عدم نقل نتائج من ENV-01"
+      ],
+      "status_note": "P5-03 متوقفة BLOCKED بعد تجربة الاكتشاف المحايدة N01 في جلسة Antigravity نظيفة بحسب إفادة المستخدم: لم تتوفر أداة native skill invocation، ولم يختر الوكيل مهارة؛ استُخدمت run_command وread_file فقط ولم تُعدّل الملفات بحسب الإفادة. التفريغ الخام/معرف الجلسة غير متاحين في مخزن الأدلة، لذا يسجل ذلك كإفادة مصدرية لا كسجل خام مرفق. ENV-02 تبقى PARTIAL (البندان 1 و8). جميع أبعاد L2-01–L2-14 للمهارات الـ87 تبقى NOT_ASSESSED؛ لا PASS أو FAIL سلوكي. الفجوة التشغيلية المشتركة في ENV-01/ENV-02 مرشحة للإدراج في QD-05 وQD-06 وG4 وQD-08.",
+      "progress_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/evidence/P5-02-03-execution-preparation.md",
+        "/home/osm/sce-v240-fq-001-baseline/working-runs/p5/p5-03-env02/P5-03-ENV02-preparation.md",
+        "/home/osm/sce-v240-fq-001-baseline/working-runs/p5/p5-03-env02/P5-03-neutral-discovery-01.md"
       ]
     },
     {
@@ -1871,7 +1913,7 @@
           "requirement_ids": [
             "REQ-014"
           ],
-          "verification_method": "مراجعة IR واعتماد QA",
+          "verification_method": "مطابقة QD-06 مع جرد P1-03 والتحقق من قرار QA الموثق في G4؛ لا يُدعى توقيع IR مستقل غير مسجل",
           "expected_evidence": "QD-05 وQD-06 وG4 (E3/E5)"
         }
       ],
@@ -1905,7 +1947,17 @@
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-016"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-05-l2-qualification-report.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-06-skill-qualification-matrix.csv",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G4-approval-minutes.md"
+      ],
+      "status_note": "أُصدر QD-05 وQD-06 وسجل QA قرار G4 النهائي FAIL_OR_BLOCKED_L2 بسبب غياب native skill invocation لا بسبب فشل سلوكي. P5-02 وP5-03 تظلان BLOCKED والبيئتان PARTIAL؛ كل المهارات الـ87 وأبعاد L2-01–L2-14 NOT_ASSESSED. أُغلقت P5 بهذا الحكم، مع تصريح QA استثنائي مشروط للانتقال إلى P6 دون أي ادعاء بتأهيل فردي للمهارات."
     },
     {
       "task_id": "P6-01",
@@ -1966,14 +2018,15 @@
         "basis": "مراجعة واعتماد"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "IN_PROGRESS",
+      "status_note": "أُعدت مسودة معايير L3-01–L3-12 في evidence/P6-01-vertical-slice-acceptance-criteria.md. لم يعتمدها BA/IR بعد؛ يجب استكمال ربط BO-ID/REQ-ID من المصادر المعتمدة وتوثيق التوقيعات والتاريخ قبل بدء P6-02. حاجز G4 يمنع اعتبار نتائج P6 تأهيلاً لمهارات L2."
     },
     {
       "task_id": "P6-02",
       "phase_id": "P6",
       "title": "تنفيذ والتحقق من الشرائح العمودية (L3-01–L3-12)",
       "problem": "غياب شرائح عمودية مكتملة (GAP-004).",
-      "objective": "تنفيذ والتحقق من الشرائح الثلاث والتتبع الدلالي.",
+      "objective": "تنفيذ والتحقق من الشرائح الثلاث والتتبع الدلالي وفق P6-01، دون الادعاء بتأهيل أي مهارة فردية في L2.",
       "deliverables": [
         "حزم أدلة الشرائح الثلاث",
         "FunctionalTraceabilityMatrix"
@@ -1983,7 +2036,8 @@
           "L3-01–L3-12"
         ],
         "excluded": [
-          "قرار قبول الأعمال"
+          "قرار قبول الأعمال",
+          "تأهيل المهارات الفردية أو تغيير حالات QD-06"
         ]
       },
       "requirement_ids": [
@@ -2674,7 +2728,7 @@
       "description": "تداخل الأدوار وغياب الاستقلالية",
       "likelihood": "MEDIUM",
       "impact": "HIGH",
-      "mitigation": "إفصاح وموافقة QA",
+      "mitigation": "DEC-010 يقبل مؤقتاً المراجعة الذاتية لمسودة P5-01 بقيود QA لا كمراجعة مستقلة؛ توثيق الضوابط في محضر P5-01، وإعادة تقييم الاستقلالية في G4 مع أدلة L2 الخام؛ لا QUALIFIED دون تشغيل فعلي",
       "owner": "QA"
     },
     {
@@ -2728,6 +2782,24 @@
       "date": "2026-12-25",
       "summary": "إعادة تدقيق مستودع الحملة ومجلد التشغيل: فحص 97 ملفاً خارج خط الأساس دون العثور على سجلات L1 الخام أو ربط skill IDs؛ إبقاء P5-01 بحالة BLOCKED",
       "approved_by": "إعادة تدقيق موثقة استجابةً لطلب مالك المشروع"
+    },
+    {
+      "change_id": "CR-014",
+      "date": "2026-12-25",
+      "summary": "توحيد حالة التنفيذ بعد اعتماد G3: إغلاق P4، بدء P5، وتسجيل تقييم جاهزية P5-01 مع إبقاء العينة محجوبة حتى اكتمال ربط L1 بالمهارات",
+      "approved_by": "QA (اعتماد G3؛ تنفيذ الحالة يوثق القيد دون اعتماد العينة)"
+    },
+    {
+      "change_id": "CR-015",
+      "date": "2026-12-25",
+      "summary": "استكمال تتبع مخرجات L1 في أدلة الحملة وسجل الجلسات دون العثور على سجلات خام أو ربط مهارات معتمد؛ الإبقاء على P5-01 محجوبة وطلب مصدر الربط",
+      "approved_by": "إعادة فحص موثقة؛ لا يتضمن اعتماد عينة"
+    },
+    {
+      "change_id": "CR-016",
+      "date": "2026-12-25",
+      "summary": "استعادة نسخ رسائل P4-01A/B/C وP4-02 من أرشيف المحادثة؛ استُعيدت هويات 11 مهارة معلنة في A فقط، وبقي P5-01 محجوباً",
+      "approved_by": "استعادة موثقة من أرشيف جلسات Copilot؛ لا يتضمن اعتماد عينة"
     }
   ]
 }
