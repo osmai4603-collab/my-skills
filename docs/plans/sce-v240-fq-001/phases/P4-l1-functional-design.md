@@ -3,7 +3,7 @@
 - **التنقل:** [P3-fixtures-and-environments.md](P3-fixtures-and-environments.md) | [README.md](../README.md) | المرحلة التالية: [P5-l2-functional-implementation.md](P5-l2-functional-implementation.md)
 - **البوابة المرتبطة:** `G3` — الخروج من `L1`
 - **المتطلبات المغطاة:** `REQ-009`, `REQ-010`, `REQ-011`
-- **الحالة:** `PLANNED`
+- **الحالة:** `DONE` (`G3: PASS_WITH_LIMITATIONS`; QA approved 2026-12-25)
 
 ## الهدف
 
@@ -39,7 +39,7 @@
 - **المالك/الدور:** `QL` + `SO`
 - **الحجم/الجهد/الثقة:** `L` / ثقة `MEDIUM`.
 - **تصنيف التوازي:** `PARALLEL_CONDITIONAL` (يمكن فصل جلسات السيناريوهات الثلاثة في مساحات عمل منفصلة بشرط عدم التداخل).
-- **الحالة:** `NOT_STARTED`
+- **الحالة:** `DONE` — documented in QD-04; detailed FQF limitations retained.
 
 ### `P4-02` — تنفيذ الحالات العكسية/السلبية `L1-N01`–`L1-N07`
 
@@ -63,7 +63,7 @@
 - **المالك/الدور:** `QL` + `SO`
 - **الحجم/الجهد/الثقة:** `M` / ثقة `MEDIUM`.
 - **تصنيف التوازي:** `PARALLEL_CONDITIONAL` (مع `P4-01` في جلسات معزولة).
-- **الحالة:** `NOT_STARTED`
+- **الحالة:** `DONE` — `L1-N01`–`L1-N07`: 7/7 PASS, documented in QD-04.
 
 ### `P4-03` — تقييم أبعاد `L1` وإصدار `QD-04` واعتماد بوابة `G3`
 
@@ -88,4 +88,4 @@
 - **المالك/الدور:** `IR` + `QL` + `QA`
 - **الحجم/الجهد/الثقة:** `M` / ثقة `HIGH`.
 - **تصنيف التوازي:** `SEQUENTIAL_REQUIRED`.
-- **الحالة:** `NOT_STARTED`
+- **الحالة:** `DONE` — QA approved `G3: PASS_WITH_LIMITATIONS`; see the G3 approval minutes.

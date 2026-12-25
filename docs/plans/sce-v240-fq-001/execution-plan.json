@@ -5,7 +5,7 @@
   "title": "الخطة التنفيذية لحملة التأهيل الوظيفي SCE-V240-FQ-001 لـ Software Construction Ecosystem v2.4.0",
   "status": "BASELINED",
   "created_at": "2026-12-25T00:45:00+03:00",
-  "updated_at": "2026-12-25T04:10:00+03:00",
+  "updated_at": "2026-12-25T06:27:44+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -618,7 +618,7 @@
         "ختم الحزم واجتياز Smoke Check"
       ],
       "approval_gate": "G2 — QL + SO + IR",
-      "status": "IN_PROGRESS"
+      "status": "DONE"
     },
     {
       "phase_id": "P4",
@@ -643,7 +643,8 @@
       "exit_criteria": [
         "QD-04 ودرجات ≥3 للأبعاد الحرجة"
       ],
-      "approval_gate": "G3 — IR + QA"
+      "approval_gate": "G3 — IR + QA",
+      "status": "DONE"
     },
     {
       "phase_id": "P5",
@@ -671,7 +672,8 @@
       "exit_criteria": [
         "QD-05 وQD-06 واجتياز المهارات الحرجة"
       ],
-      "approval_gate": "G4 — IR + QA"
+      "approval_gate": "G4 — IR + QA",
+      "status": "IN_PROGRESS"
     },
     {
       "phase_id": "P6",
@@ -1475,7 +1477,14 @@
       "risk_ids": [
         "RISK-003"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-010"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-04-l1-qualification-report.md"
+      ],
       "parallel_conditions": [
         "جلسات وكيل جديدة ومعزولة لكل سيناريو",
         "مساحات عمل منفصلة working-runs/scenario-{a,b,c}/"
@@ -1552,7 +1561,14 @@
         "basis": "7 حالات سلبية"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-011"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-04-l1-qualification-report.md"
+      ],
       "parallel_conditions": [
         "جلسات وكيل معزولة لعدم تلويث أدلة P4-01",
         "فصل سجلات المحفزات السلبية"
@@ -1618,7 +1634,15 @@
         "basis": "تقييم موحّد"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "DONE",
+      "actual_completion": "2026-12-25",
+      "verified_acceptance_criterion_ids": [
+        "AC-012"
+      ],
+      "completion_evidence_refs": [
+        "docs/plans/sce-v240-fq-001/campaign-control/manifests/QD-04-l1-qualification-report.md",
+        "docs/plans/sce-v240-fq-001/campaign-control/approvals/G3-approval-minutes.md"
+      ]
     },
     {
       "task_id": "P5-01",
@@ -1682,7 +1706,7 @@
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "BLOCKED"
     },
     {
       "task_id": "P5-02",
@@ -2692,6 +2716,18 @@
       "date": "2026-12-25",
       "summary": "إغلاق P3-04 وبوابة G2 بحالة APPROVED_WITH_LIMITATIONS مع إبقاء ENV-01 وENV-02 بحالة PARTIAL وتوثيق قبول QA للقيود المتبقية",
       "approved_by": "QA / QL / SO (مالك المشروع)"
+    },
+    {
+      "change_id": "CR-012",
+      "date": "2026-12-25",
+      "summary": "اعتماد QA لبوابة G3 بحالة PASS_WITH_LIMITATIONS وإغلاق P4؛ بدء P5-01 وتسجيل حجب اعتماد عينة المهارات لغياب ربط معرّفات المهارات بمخرجات L1",
+      "approved_by": "QA (مالك المشروع؛ اعتماد صريح في الجلسة)"
+    },
+    {
+      "change_id": "CR-013",
+      "date": "2026-12-25",
+      "summary": "إعادة تدقيق مستودع الحملة ومجلد التشغيل: فحص 97 ملفاً خارج خط الأساس دون العثور على سجلات L1 الخام أو ربط skill IDs؛ إبقاء P5-01 بحالة BLOCKED",
+      "approved_by": "إعادة تدقيق موثقة استجابةً لطلب مالك المشروع"
     }
   ]
 }

@@ -32,9 +32,9 @@
 | `P0` | الحوكمة وتعيين الأدوار | [P0-governance-and-authorization.md](phases/P0-governance-and-authorization.md) | `G0` | `DONE` (G0 معتمد) |
 | `P1` | تجميد خط الأساس وعزل مساحة العمل | [P1-baseline-freeze.md](phases/P1-baseline-freeze.md) | `G1` | `DONE` (G1 معتمد مع توثيق القيد المتبقي) |
 | `P2` | التحقق الثابت من خط الأساس (`SB-01`–`SB-10`) | [P2-static-verification.md](phases/P2-static-verification.md) | قبول `QL` | `DONE` (QD-03 مقبول) |
-| `P3` | جاهزية حزم الاختبار وفحص البيئات | [P3-fixtures-and-environments.md](phases/P3-fixtures-and-environments.md) | `G2` | `IN_PROGRESS` (A/B/C مقبولة من BA؛ QA اعتمدت استبدال B وIR قبلتها مشروطاً؛ Smoke Check ENV-01/02 قيد الاستكمال) |
-| `P4` | تأهيل التصميم الوظيفي (`L1`) | [P4-l1-functional-design.md](phases/P4-l1-functional-design.md) | `G3` | `PLANNED` |
-| `P5` | تأهيل التنفيذ الوظيفي (`L2`) | [P5-l2-functional-implementation.md](phases/P5-l2-functional-implementation.md) | `G4` | `PLANNED` |
+| `P3` | جاهزية حزم الاختبار وفحص البيئات | [P3-fixtures-and-environments.md](phases/P3-fixtures-and-environments.md) | `G2` | `DONE` (`APPROVED_WITH_LIMITATIONS`; ENV-01/02 remain `PARTIAL`) |
+| `P4` | تأهيل التصميم الوظيفي (`L1`) | [P4-l1-functional-design.md](phases/P4-l1-functional-design.md) | `G3` | `DONE` (`PASS_WITH_LIMITATIONS`) |
+| `P5` | تأهيل التنفيذ الوظيفي (`L2`) | [P5-l2-functional-implementation.md](phases/P5-l2-functional-implementation.md) | `G4` | `IN_PROGRESS` (`P5-01 BLOCKED`) |
 | `P6` | تأهيل التكامل والقبول النهائي (`L3`) | [P6-l3-integration-and-acceptance.md](phases/P6-l3-integration-and-acceptance.md) | `G5` | `PLANNED` |
 | `P7` | الدمج والتقرير النهائي وإغلاق الحملة | [P7-consolidation-and-closure.md](phases/P7-consolidation-and-closure.md) | `G6` | `PLANNED` |
 
