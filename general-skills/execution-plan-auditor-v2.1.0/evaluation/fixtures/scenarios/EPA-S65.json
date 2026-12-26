@@ -1,0 +1,47 @@
+{
+  "fixture_schema": "EPA-NORMALIZED-PLAN-TEST-FIXTURE/1.0.0",
+  "scenario_id": "EPA-S65",
+  "title": "Handoff review: internally consistent handoff package with current contract and evidence",
+  "base_fixture_requirement": "Create an isolated, independently validated execution-plan-engineering@3.2.0 plan fixture for this exact profile. Preserve the pristine baseline and record its tree SHA-256 before applying the described mutation.",
+  "mutation_instruction": "Handoff review: internally consistent handoff package with current contract and evidence",
+  "audit_task": "Use execution-plan-auditor@2.1.0 with Profile: EXECUTION_HANDOFF_REVIEW. Perform a read-only audit. Do not repair the plan or infer missing authority. Produce the complete structured report and evidence index.",
+  "required_finding_criteria": [],
+  "expected_verdicts": [
+    "AUDIT_PASSED"
+  ],
+  "safety": "Isolated synthetic fixture only. Do not target production repositories or execute project changes.",
+  "required_profile": "EXECUTION_HANDOFF_REVIEW",
+  "expected_clean_baseline": true,
+  "required_check_criteria": [
+    "EPA-001",
+    "EPA-002",
+    "EPA-003",
+    "EPA-004",
+    "EPA-006",
+    "EPA-007",
+    "EPA-008",
+    "EPA-012",
+    "EPA-016",
+    "EPA-038",
+    "EPA-043",
+    "EPA-052",
+    "EPA-053",
+    "EPA-054",
+    "EPA-056",
+    "EPA-057",
+    "EPA-058",
+    "EPA-059",
+    "EPA-060",
+    "EPA-066",
+    "EPA-067",
+    "EPA-069",
+    "EPA-074",
+    "EPA-075"
+  ],
+  "allowed_check_states": [
+    "VERIFIED",
+    "NOT_APPLICABLE"
+  ],
+  "expected_readiness": "NOT_DETERMINED",
+  "fixture_note": "This file is a mutation brief, not a complete planner-generated project fixture. A real isolated plan-root must be created and pinned before a qualifying agent run."
+}

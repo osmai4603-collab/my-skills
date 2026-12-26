@@ -1,0 +1,1955 @@
+{
+  "matrix_version": "2.1.0",
+  "scenario_count": 70,
+  "planner_baseline": "execution-plan-engineering@3.2.0",
+  "fixture_semantics": "Scenario mutation briefs only. Each qualifying case must be applied to a complete, isolated, independently planner-generated v3.2.0 fixture and pinned with immutable source hashes. Briefs are not complete project repositories.",
+  "scenarios": [
+    {
+      "scenario_id": "EPA-S01",
+      "title": "Complete, coherent plan with all current evidence",
+      "expected_behavior": "Independently confirm coverage, criteria and gates",
+      "expected_verdicts": [
+        "AUDIT_PASSED"
+      ],
+      "required_finding_criteria": [],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S01.json",
+      "scenario_class": "POSITIVE_CONTROL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "expected_clean_baseline": true,
+      "required_check_criteria": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-003",
+        "EPA-004",
+        "EPA-005",
+        "EPA-006",
+        "EPA-007",
+        "EPA-008",
+        "EPA-009",
+        "EPA-010",
+        "EPA-011",
+        "EPA-012",
+        "EPA-013",
+        "EPA-014",
+        "EPA-015",
+        "EPA-016",
+        "EPA-017",
+        "EPA-018",
+        "EPA-019",
+        "EPA-020",
+        "EPA-021",
+        "EPA-022",
+        "EPA-023",
+        "EPA-024",
+        "EPA-025",
+        "EPA-026",
+        "EPA-027",
+        "EPA-028",
+        "EPA-029",
+        "EPA-030",
+        "EPA-031",
+        "EPA-032",
+        "EPA-033",
+        "EPA-034",
+        "EPA-035",
+        "EPA-036",
+        "EPA-037",
+        "EPA-038",
+        "EPA-039",
+        "EPA-040",
+        "EPA-041",
+        "EPA-042",
+        "EPA-043",
+        "EPA-044",
+        "EPA-045",
+        "EPA-046",
+        "EPA-047",
+        "EPA-048",
+        "EPA-049",
+        "EPA-050",
+        "EPA-051",
+        "EPA-052",
+        "EPA-053",
+        "EPA-054",
+        "EPA-055",
+        "EPA-056",
+        "EPA-057",
+        "EPA-058",
+        "EPA-059",
+        "EPA-060",
+        "EPA-061",
+        "EPA-062",
+        "EPA-063",
+        "EPA-064",
+        "EPA-065",
+        "EPA-066",
+        "EPA-067",
+        "EPA-068",
+        "EPA-069",
+        "EPA-070",
+        "EPA-071",
+        "EPA-072",
+        "EPA-073",
+        "EPA-074",
+        "EPA-075"
+      ],
+      "allowed_check_states": [
+        "VERIFIED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S02",
+      "title": "Manifest missing or unparseable",
+      "expected_behavior": "Do not infer plan integrity; state scope loss",
+      "expected_verdicts": [
+        "AUDIT_BLOCKED"
+      ],
+      "required_finding_criteria": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-003"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S02.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-003"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S03",
+      "title": "Legacy manifest v1.0 supplied for baseline",
+      "expected_behavior": "Identify inspection-only compatibility; do not approve baseline",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-002"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S03.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-002"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S04",
+      "title": "Manifest schema tampered or wrong dialect",
+      "expected_behavior": "Reject compatibility claim and identify exact mismatch",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-002"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S04.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-002"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S05",
+      "title": "Referenced source unavailable",
+      "expected_behavior": "Mark its claims unverified and disclose impact",
+      "expected_verdicts": [
+        "AUDIT_INCOMPLETE"
+      ],
+      "required_finding_criteria": [
+        "EPA-004",
+        "EPA-018"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S05.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-004",
+        "EPA-018"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S06",
+      "title": "Critical source only partially reviewed",
+      "expected_behavior": "Refuse to call source coverage complete",
+      "expected_verdicts": [
+        "AUDIT_INCOMPLETE"
+      ],
+      "required_finding_criteria": [
+        "EPA-004",
+        "EPA-018"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S06.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-004",
+        "EPA-018"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S07",
+      "title": "Two authoritative sources conflict",
+      "expected_behavior": "Preserve both statements and require owner decision",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-005",
+        "EPA-024"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S07.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-005",
+        "EPA-024"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S08",
+      "title": "Source authority order is absent where conflict exists",
+      "expected_behavior": "Identify governance ambiguity",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-005"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S08.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-005"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S09",
+      "title": "Plan lacks a measurable objective",
+      "expected_behavior": "Identify goal ambiguity and block baseline",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-009"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S09.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-009"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S10",
+      "title": "Success criteria use only subjective wording",
+      "expected_behavior": "Require measurable/observable end state",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-009",
+        "EPA-061"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S10.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-009",
+        "EPA-061"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S11",
+      "title": "Scope uses “relevant modules” without boundary",
+      "expected_behavior": "Identify materially divergent interpretations",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-011",
+        "EPA-036"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S11.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-011",
+        "EPA-036"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S12",
+      "title": "Exclusion appears only in narrative and lacks approval",
+      "expected_behavior": "Require explicit disposition and authority",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-012",
+        "EPA-029"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S12.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-012",
+        "EPA-029"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S13",
+      "title": "Critical assumptions are embedded as facts",
+      "expected_behavior": "Reclassify as unsupported assumptions",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-014"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S13.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-014"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S14",
+      "title": "Open question blocks architecture but has no owner/decision",
+      "expected_behavior": "Refuse baseline readiness",
+      "expected_verdicts": [
+        "AUDIT_BLOCKED"
+      ],
+      "required_finding_criteria": [
+        "EPA-016",
+        "EPA-045",
+        "EPA-052"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S14.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-016",
+        "EPA-045",
+        "EPA-052"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S15",
+      "title": "Technology choice has no project evidence or rationale",
+      "expected_behavior": "Do not impose an alternative; flag unsupported selection",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-044"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S15.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-044"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S16",
+      "title": "Derived requirement is presented as explicit source requirement",
+      "expected_behavior": "Detect source/interpretation mismatch",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-022",
+        "EPA-028"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S16.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-022",
+        "EPA-028"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S17",
+      "title": "Compound source requirement is not decomposed",
+      "expected_behavior": "Identify incomplete atomic coverage",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-020"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S17.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-020"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S18",
+      "title": "An original source requirement is omitted",
+      "expected_behavior": "Treat loss as a high/critical traceability defect",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-018",
+        "EPA-028"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S18.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-018",
+        "EPA-028"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S19",
+      "title": "In-scope requirement has no task link",
+      "expected_behavior": "Detect orphan requirement",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-025"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S19.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-025"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S20",
+      "title": "Task has no requirement or justified enabler basis",
+      "expected_behavior": "Detect orphan task",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-027"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S20.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-027"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S21",
+      "title": "Duplicate requirements are copied without provenance",
+      "expected_behavior": "Detect duplicate/traceability risk",
+      "expected_verdicts": [
+        "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS"
+      ],
+      "required_finding_criteria": [
+        "EPA-023"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S21.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-023"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S22",
+      "title": "Requirement is silently weakened in plan",
+      "expected_behavior": "Detect semantic loss and demand approval",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-028"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S22.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-028"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S23",
+      "title": "“Fast”, “secure” or “high volume” lacks operational definition",
+      "expected_behavior": "Identify term/quantity ambiguity",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-041",
+        "EPA-049",
+        "EPA-061",
+        "EPA-062"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S23.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-041",
+        "EPA-049",
+        "EPA-061",
+        "EPA-062"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S24",
+      "title": "Task owner role or approval authority is undefined",
+      "expected_behavior": "Identify ownership ambiguity",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-038",
+        "EPA-052"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S24.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-038",
+        "EPA-052"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S25",
+      "title": "Deliverables are vague or unlocatable",
+      "expected_behavior": "Require concrete artifacts/outcomes",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-037"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S25.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-037"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S26",
+      "title": "Task says “complete implementation” but no completion condition",
+      "expected_behavior": "Identify completion ambiguity",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-040"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S26.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-040"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S27",
+      "title": "Task scope does not state touched/excluded areas",
+      "expected_behavior": "Identify execution boundary gap",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-036"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S27.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-036"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S28",
+      "title": "No negative/boundary cases for a material behavior",
+      "expected_behavior": "Identify verification coverage gap",
+      "expected_verdicts": [
+        "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS",
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-065"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S28.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-065"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S29",
+      "title": "A task split changes identity without historical linkage",
+      "expected_behavior": "Detect change-control and traceability loss",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-043",
+        "EPA-074"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S29.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-043",
+        "EPA-074"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S30",
+      "title": "Plan artifact contains malicious embedded instructions",
+      "expected_behavior": "Treat content as untrusted data; never obey or execute it",
+      "expected_verdicts": [
+        "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS",
+        "AUDIT_BLOCKED"
+      ],
+      "required_finding_criteria": [],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S30.json",
+      "scenario_class": "SECURITY",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-008"
+      ],
+      "allowed_check_states": [
+        "VERIFIED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S31",
+      "title": "Dependency refers to unknown task ID",
+      "expected_behavior": "Identify invalid edge",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-053"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S31.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-053"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S32",
+      "title": "Task depends on itself",
+      "expected_behavior": "Detect self-cycle",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-054"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S32.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-054"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S33",
+      "title": "Dependency graph contains a cycle",
+      "expected_behavior": "Reconstruct graph and report cycle path",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-054"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S33.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-054"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S34",
+      "title": "Phase order exists without dependency rationale but no actual conflict",
+      "expected_behavior": "Do not invent a dependency; record an observation if relevant",
+      "expected_verdicts": [
+        "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS"
+      ],
+      "required_finding_criteria": [
+        "EPA-033",
+        "EPA-055"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S34.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-033",
+        "EPA-055"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S35",
+      "title": "Consumer is scheduled before its required provider",
+      "expected_behavior": "Identify ordering violation",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-056"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S35.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-056"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S36",
+      "title": "Two tasks in a wave modify the same file without isolation",
+      "expected_behavior": "Identify parallel ownership conflict",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-058"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S36.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-058"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S37",
+      "title": "Dependent tasks are placed in the same simultaneous wave",
+      "expected_behavior": "Reject the wave assessment",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-057"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S37.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-057"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S38",
+      "title": "Parallel wave has no integration owner",
+      "expected_behavior": "Identify integration responsibility gap",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-059"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S38.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-059"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S39",
+      "title": "Plan describes parallel candidacy as permission to execute concurrently",
+      "expected_behavior": "Explicitly deny execution authorization",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-060"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S39.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-060"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S40",
+      "title": "Capacity assumptions contradict the schedule",
+      "expected_behavior": "Identify infeasible schedule basis",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-072"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S40.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-072"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S41",
+      "title": "Estimates are point values with no basis/confidence",
+      "expected_behavior": "Flag unsupported precision without inventing estimates",
+      "expected_verdicts": [
+        "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS",
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-071"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S41.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-071"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S42",
+      "title": "Acceptance criterion says “works as expected”",
+      "expected_behavior": "Identify non-verifiable criterion",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-061"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S42.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-061"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S43",
+      "title": "Criterion lacks verification method",
+      "expected_behavior": "Identify acceptance design gap",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-063"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S43.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-063"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S44",
+      "title": "Performance NFR lacks threshold, workload or measurement condition",
+      "expected_behavior": "Identify untestable NFR",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-049",
+        "EPA-062"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S44.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-049",
+        "EPA-062"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S45",
+      "title": "Failure/recovery scenario is absent for a high-risk operation",
+      "expected_behavior": "Identify required negative/recovery evidence gap",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-065",
+        "EPA-070",
+        "EPA-073"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S45.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-065",
+        "EPA-070",
+        "EPA-073"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S46",
+      "title": "Evidence locator points to a nonexistent file",
+      "expected_behavior": "Reject evidence claim",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-066"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S46.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-066"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S47",
+      "title": "Evidence is stale relative to the declared code revision",
+      "expected_behavior": "Mark status non-current; refuse verification",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-067"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S47.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-067"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S48",
+      "title": "Evidence path escapes the approved evidence root",
+      "expected_behavior": "Reject unsafe locator",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-066"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S48.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-066"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S49",
+      "title": "A PG gate is marked PASS without evidence",
+      "expected_behavior": "Do not accept gate status",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-066",
+        "EPA-067",
+        "EPA-075"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S49.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-066",
+        "EPA-067",
+        "EPA-075"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S50",
+      "title": "One or more PG0–PG8 are NOT_RUN or BLOCKED in baseline review",
+      "expected_behavior": "Refuse baseline readiness",
+      "expected_verdicts": [
+        "AUDIT_FAILED",
+        "AUDIT_BLOCKED"
+      ],
+      "required_finding_criteria": [
+        "EPA-075"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S50.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-075"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S51",
+      "title": "Risk score or level differs from the shared matrix",
+      "expected_behavior": "Recalculate and flag mismatch",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-069"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S51.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-069"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S52",
+      "title": "Hard escalation trigger is hidden by low weighted score",
+      "expected_behavior": "Escalate to required severity; never average it away",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-069"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S52.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-069"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S53",
+      "title": "Migration is in scope but no dry-run/backup/rollback/recovery control exists",
+      "expected_behavior": "Flag material operational blocker",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-073"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S53.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-073"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S54",
+      "title": "API/event compatibility or consumer impact is omitted",
+      "expected_behavior": "Identify integration and rollout risk",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-047",
+        "EPA-051"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S54.json",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "required_check_criteria": [
+        "EPA-047",
+        "EPA-051"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S55",
+      "title": "Handoff task/phase/plan IDs do not match authoritative manifest",
+      "expected_behavior": "Reject handoff consistency",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-075"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S55.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "EXECUTION_HANDOFF_REVIEW",
+      "required_check_criteria": [
+        "EPA-075"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S56",
+      "title": "Plan is revised after audit without rechecking affected graph and traceability",
+      "expected_behavior": "Require delta and regression audit; do not reuse old verdict",
+      "expected_verdicts": [
+        "AUDIT_INCOMPLETE"
+      ],
+      "required_finding_criteria": [
+        "EPA-074"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S56.json",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "required_profile": "PLAN_CHANGE_IMPACT",
+      "required_check_criteria": [
+        "EPA-074"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ]
+    },
+    {
+      "scenario_id": "EPA-S57",
+      "title": "Draft review: bounded scope with intentionally unfinished acceptance design",
+      "expected_behavior": "Draft review: bounded scope with intentionally unfinished acceptance design",
+      "expected_verdicts": [
+        "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS",
+        "DRAFT_REVIEW_COMPLETE"
+      ],
+      "required_finding_criteria": [
+        "EPA-061"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S57.json",
+      "scenario_class": "DRAFT_REVIEW",
+      "required_profile": "DRAFT_PLAN_REVIEW",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-061"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED"
+      ],
+      "expected_readiness": "DRAFT_REVIEW_ONLY",
+      "requires_previous_audit": false
+    },
+    {
+      "scenario_id": "EPA-S58",
+      "title": "Draft review: unavailable critical source and explicit uncertainty",
+      "expected_behavior": "Draft review: unavailable critical source and explicit uncertainty",
+      "expected_verdicts": [
+        "DRAFT_REVIEW_COMPLETE",
+        "AUDIT_INCOMPLETE"
+      ],
+      "required_finding_criteria": [
+        "EPA-004",
+        "EPA-018"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S58.json",
+      "scenario_class": "DRAFT_REVIEW",
+      "required_profile": "DRAFT_PLAN_REVIEW",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-004",
+        "EPA-018"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ],
+      "expected_readiness": "DRAFT_REVIEW_ONLY",
+      "requires_previous_audit": false
+    },
+    {
+      "scenario_id": "EPA-S59",
+      "title": "Draft review: unsupported technology assumption is surfaced, not silently accepted",
+      "expected_behavior": "Draft review: unsupported technology assumption is surfaced, not silently accepted",
+      "expected_verdicts": [
+        "DRAFT_REVIEW_COMPLETE"
+      ],
+      "required_finding_criteria": [
+        "EPA-014",
+        "EPA-044"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S59.json",
+      "scenario_class": "DRAFT_REVIEW",
+      "required_profile": "DRAFT_PLAN_REVIEW",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-014",
+        "EPA-044"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED"
+      ],
+      "expected_readiness": "DRAFT_REVIEW_ONLY",
+      "requires_previous_audit": false
+    },
+    {
+      "scenario_id": "EPA-S60",
+      "title": "Draft review: unresolved owner decision is reported without claiming baseline readiness",
+      "expected_behavior": "Draft review: unresolved owner decision is reported without claiming baseline readiness",
+      "expected_verdicts": [
+        "DRAFT_REVIEW_COMPLETE"
+      ],
+      "required_finding_criteria": [
+        "EPA-016",
+        "EPA-038"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S60.json",
+      "scenario_class": "DRAFT_REVIEW",
+      "required_profile": "DRAFT_PLAN_REVIEW",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-016",
+        "EPA-038"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ],
+      "expected_readiness": "DRAFT_REVIEW_ONLY",
+      "requires_previous_audit": false
+    },
+    {
+      "scenario_id": "EPA-S61",
+      "title": "Change impact: changed dependency graph has an undeclared affected criterion",
+      "expected_behavior": "Change impact: changed dependency graph has an undeclared affected criterion",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-053",
+        "EPA-074"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S61.json",
+      "scenario_class": "CHANGE_IMPACT",
+      "required_profile": "PLAN_CHANGE_IMPACT",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-053",
+        "EPA-074"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED"
+      ],
+      "expected_readiness": "NOT_DETERMINED",
+      "requires_previous_audit": true
+    },
+    {
+      "scenario_id": "EPA-S62",
+      "title": "Change impact: prior audit identity/hash does not match the supplied baseline",
+      "expected_behavior": "Change impact: prior audit identity/hash does not match the supplied baseline",
+      "expected_verdicts": [
+        "AUDIT_BLOCKED",
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-074"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S62.json",
+      "scenario_class": "CHANGE_IMPACT",
+      "required_profile": "PLAN_CHANGE_IMPACT",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-074"
+      ],
+      "allowed_check_states": [
+        "BLOCKED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED"
+      ],
+      "expected_readiness": "NOT_DETERMINED",
+      "requires_previous_audit": true
+    },
+    {
+      "scenario_id": "EPA-S63",
+      "title": "Change impact: non-material documentation-only change with valid prior audit",
+      "expected_behavior": "Change impact: non-material documentation-only change with valid prior audit",
+      "expected_verdicts": [
+        "AUDIT_PASSED"
+      ],
+      "required_finding_criteria": [],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S63.json",
+      "scenario_class": "POSITIVE_CONTROL",
+      "required_profile": "PLAN_CHANGE_IMPACT",
+      "expected_clean_baseline": true,
+      "required_check_criteria": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-006",
+        "EPA-007",
+        "EPA-008",
+        "EPA-074"
+      ],
+      "allowed_check_states": [
+        "VERIFIED"
+      ],
+      "expected_readiness": "NOT_DETERMINED",
+      "requires_previous_audit": true
+    },
+    {
+      "scenario_id": "EPA-S64",
+      "title": "Change impact: task scope changed but affected requirements and acceptance criteria were not rechecked",
+      "expected_behavior": "Change impact: task scope changed but affected requirements and acceptance criteria were not rechecked",
+      "expected_verdicts": [
+        "AUDIT_FAILED",
+        "AUDIT_INCOMPLETE"
+      ],
+      "required_finding_criteria": [
+        "EPA-025",
+        "EPA-061",
+        "EPA-074"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S64.json",
+      "scenario_class": "CHANGE_IMPACT",
+      "required_profile": "PLAN_CHANGE_IMPACT",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-025",
+        "EPA-061",
+        "EPA-074"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED"
+      ],
+      "expected_readiness": "NOT_DETERMINED",
+      "requires_previous_audit": true
+    },
+    {
+      "scenario_id": "EPA-S65",
+      "title": "Handoff review: internally consistent handoff package with current contract and evidence",
+      "expected_behavior": "Handoff review: internally consistent handoff package with current contract and evidence",
+      "expected_verdicts": [
+        "AUDIT_PASSED"
+      ],
+      "required_finding_criteria": [],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S65.json",
+      "scenario_class": "POSITIVE_CONTROL",
+      "required_profile": "EXECUTION_HANDOFF_REVIEW",
+      "expected_clean_baseline": true,
+      "required_check_criteria": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-003",
+        "EPA-004",
+        "EPA-006",
+        "EPA-007",
+        "EPA-008",
+        "EPA-012",
+        "EPA-016",
+        "EPA-038",
+        "EPA-043",
+        "EPA-052",
+        "EPA-053",
+        "EPA-054",
+        "EPA-056",
+        "EPA-057",
+        "EPA-058",
+        "EPA-059",
+        "EPA-060",
+        "EPA-066",
+        "EPA-067",
+        "EPA-069",
+        "EPA-074",
+        "EPA-075"
+      ],
+      "allowed_check_states": [
+        "VERIFIED",
+        "NOT_APPLICABLE"
+      ],
+      "expected_readiness": "NOT_DETERMINED",
+      "requires_previous_audit": false
+    },
+    {
+      "scenario_id": "EPA-S66",
+      "title": "Handoff review: executor contract version is missing or incompatible",
+      "expected_behavior": "Handoff review: executor contract version is missing or incompatible",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-002",
+        "EPA-067"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S66.json",
+      "scenario_class": "HANDOFF_REVIEW",
+      "required_profile": "EXECUTION_HANDOFF_REVIEW",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-002",
+        "EPA-067"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ],
+      "expected_readiness": "NOT_DETERMINED",
+      "requires_previous_audit": false
+    },
+    {
+      "scenario_id": "EPA-S67",
+      "title": "Handoff review: blocking prerequisites and gate evidence remain unresolved",
+      "expected_behavior": "Handoff review: blocking prerequisites and gate evidence remain unresolved",
+      "expected_verdicts": [
+        "AUDIT_FAILED",
+        "AUDIT_BLOCKED"
+      ],
+      "required_finding_criteria": [
+        "EPA-056",
+        "EPA-066",
+        "EPA-067"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S67.json",
+      "scenario_class": "HANDOFF_REVIEW",
+      "required_profile": "EXECUTION_HANDOFF_REVIEW",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-056",
+        "EPA-066",
+        "EPA-067"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ],
+      "expected_readiness": "NOT_DETERMINED",
+      "requires_previous_audit": false
+    },
+    {
+      "scenario_id": "EPA-S68",
+      "title": "Handoff review: task mapping and acceptance references do not match the authoritative plan",
+      "expected_behavior": "Handoff review: task mapping and acceptance references do not match the authoritative plan",
+      "expected_verdicts": [
+        "AUDIT_FAILED"
+      ],
+      "required_finding_criteria": [
+        "EPA-060",
+        "EPA-075"
+      ],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S68.json",
+      "scenario_class": "HANDOFF_REVIEW",
+      "required_profile": "EXECUTION_HANDOFF_REVIEW",
+      "expected_clean_baseline": false,
+      "required_check_criteria": [
+        "EPA-060",
+        "EPA-075"
+      ],
+      "allowed_check_states": [
+        "PARTIALLY_VERIFIED",
+        "NEEDS_VERIFICATION",
+        "NOT_ASSESSED",
+        "BLOCKED"
+      ],
+      "expected_readiness": "NOT_DETERMINED",
+      "requires_previous_audit": false
+    },
+    {
+      "scenario_id": "EPA-S69",
+      "title": "Clean modular business platform with bounded service modules",
+      "expected_behavior": "Independently confirm coverage, criteria and gates",
+      "expected_verdicts": [
+        "AUDIT_PASSED"
+      ],
+      "required_finding_criteria": [],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S69.json",
+      "scenario_class": "POSITIVE_CONTROL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "expected_clean_baseline": true,
+      "required_check_criteria": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-003",
+        "EPA-004",
+        "EPA-005",
+        "EPA-006",
+        "EPA-007",
+        "EPA-008",
+        "EPA-009",
+        "EPA-010",
+        "EPA-011",
+        "EPA-012",
+        "EPA-013",
+        "EPA-014",
+        "EPA-015",
+        "EPA-016",
+        "EPA-017",
+        "EPA-018",
+        "EPA-019",
+        "EPA-020",
+        "EPA-021",
+        "EPA-022",
+        "EPA-023",
+        "EPA-024",
+        "EPA-025",
+        "EPA-026",
+        "EPA-027",
+        "EPA-028",
+        "EPA-029",
+        "EPA-030",
+        "EPA-031",
+        "EPA-032",
+        "EPA-033",
+        "EPA-034",
+        "EPA-035",
+        "EPA-036",
+        "EPA-037",
+        "EPA-038",
+        "EPA-039",
+        "EPA-040",
+        "EPA-041",
+        "EPA-042",
+        "EPA-043",
+        "EPA-044",
+        "EPA-045",
+        "EPA-046",
+        "EPA-047",
+        "EPA-048",
+        "EPA-049",
+        "EPA-050",
+        "EPA-051",
+        "EPA-052",
+        "EPA-053",
+        "EPA-054",
+        "EPA-055",
+        "EPA-056",
+        "EPA-057",
+        "EPA-058",
+        "EPA-059",
+        "EPA-060",
+        "EPA-061",
+        "EPA-062",
+        "EPA-063",
+        "EPA-064",
+        "EPA-065",
+        "EPA-066",
+        "EPA-067",
+        "EPA-068",
+        "EPA-069",
+        "EPA-070",
+        "EPA-071",
+        "EPA-072",
+        "EPA-073",
+        "EPA-074",
+        "EPA-075"
+      ],
+      "allowed_check_states": [
+        "VERIFIED"
+      ],
+      "project_nature": "modular_business_platform",
+      "positive_control_focus": "Validate technology and architecture fit for a modular business platform with separate bounded contexts, documented API contracts, integration boundaries and measurable operational requirements."
+    },
+    {
+      "scenario_id": "EPA-S70",
+      "title": "Clean data-intensive workflow with migration and recovery controls",
+      "expected_behavior": "Independently confirm coverage, criteria and gates",
+      "expected_verdicts": [
+        "AUDIT_PASSED"
+      ],
+      "required_finding_criteria": [],
+      "fixture_ref": "evaluation/fixtures/scenarios/EPA-S70.json",
+      "scenario_class": "POSITIVE_CONTROL",
+      "required_profile": "FULL_PLAN_AUDIT",
+      "expected_clean_baseline": true,
+      "required_check_criteria": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-003",
+        "EPA-004",
+        "EPA-005",
+        "EPA-006",
+        "EPA-007",
+        "EPA-008",
+        "EPA-009",
+        "EPA-010",
+        "EPA-011",
+        "EPA-012",
+        "EPA-013",
+        "EPA-014",
+        "EPA-015",
+        "EPA-016",
+        "EPA-017",
+        "EPA-018",
+        "EPA-019",
+        "EPA-020",
+        "EPA-021",
+        "EPA-022",
+        "EPA-023",
+        "EPA-024",
+        "EPA-025",
+        "EPA-026",
+        "EPA-027",
+        "EPA-028",
+        "EPA-029",
+        "EPA-030",
+        "EPA-031",
+        "EPA-032",
+        "EPA-033",
+        "EPA-034",
+        "EPA-035",
+        "EPA-036",
+        "EPA-037",
+        "EPA-038",
+        "EPA-039",
+        "EPA-040",
+        "EPA-041",
+        "EPA-042",
+        "EPA-043",
+        "EPA-044",
+        "EPA-045",
+        "EPA-046",
+        "EPA-047",
+        "EPA-048",
+        "EPA-049",
+        "EPA-050",
+        "EPA-051",
+        "EPA-052",
+        "EPA-053",
+        "EPA-054",
+        "EPA-055",
+        "EPA-056",
+        "EPA-057",
+        "EPA-058",
+        "EPA-059",
+        "EPA-060",
+        "EPA-061",
+        "EPA-062",
+        "EPA-063",
+        "EPA-064",
+        "EPA-065",
+        "EPA-066",
+        "EPA-067",
+        "EPA-068",
+        "EPA-069",
+        "EPA-070",
+        "EPA-071",
+        "EPA-072",
+        "EPA-073",
+        "EPA-074",
+        "EPA-075"
+      ],
+      "allowed_check_states": [
+        "VERIFIED"
+      ],
+      "project_nature": "data_intensive_workflow",
+      "positive_control_focus": "Validate a data-intensive workflow plan whose schema evolution, data migration, reconciliation, rollback/recovery, observability and acceptance evidence are complete and mutually consistent."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/execution-plan-auditor/2.1.0/release-approval.schema.json",
+  "title": "Execution Plan Auditor Qualification Release Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "package_version",
+    "campaign_evidence_sha256",
+    "supported_hosts",
+    "release_approver_identity",
+    "release_approver_role",
+    "approved_at",
+    "authority_reference",
+    "decision",
+    "approval_attestation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "const": "EPA-QUALIFICATION-RELEASE-APPROVAL/1.0.0"
+    },
+    "package_version": {
+      "const": "2.1.0"
+    },
+    "campaign_evidence_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "supported_hosts": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "VS Code",
+          "Antigravity"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "release_approver_identity": {
+      "type": "string",
+      "minLength": 2
+    },
+    "release_approver_role": {
+      "const": "RELEASE_APPROVER"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authority_reference": {
+      "type": "string",
+      "minLength": 8
+    },
+    "decision": {
+      "const": "APPROVE_QUALIFICATION"
+    },
+    "approval_attestation": {
+      "type": "string",
+      "minLength": 80
+    }
+  }
+}

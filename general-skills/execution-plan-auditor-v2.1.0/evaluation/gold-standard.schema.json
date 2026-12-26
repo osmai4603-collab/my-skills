@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/execution-plan-auditor/2.1.0/gold-standard.schema.json",
+  "title": "Execution Plan Auditor Independent Gold Standard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "gold_standard_id",
+    "status",
+    "planner_baseline",
+    "auditor_version",
+    "scenario_matrix_sha256",
+    "criteria_catalog_sha256",
+    "case_count",
+    "cases",
+    "governance_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "gold_standard_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "DRAFT_PENDING_INDEPENDENT_ADJUDICATION",
+        "APPROVED_FOR_CAMPAIGN"
+      ]
+    },
+    "planner_baseline": {
+      "const": "execution-plan-engineering@3.2.0"
+    },
+    "auditor_version": {
+      "const": "execution-plan-auditor@2.1.0"
+    },
+    "scenario_matrix_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "criteria_catalog_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "case_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "governance_note": {
+      "type": "string",
+      "minLength": 20
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scenario_id",
+          "scenario_class",
+          "required_profile",
+          "allowed_verdicts",
+          "expected_verdict",
+          "expected_readiness",
+          "expected_findings",
+          "fixture_tree_sha256",
+          "scenario_brief_sha256",
+          "adjudication_status",
+          "adjudication",
+          "affected_criterion_ids",
+          "expected_criterion_states"
+        ],
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "pattern": "^EPA-S[0-9]{2}$"
+          },
+          "scenario_class": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_profile": {
+            "enum": [
+              "FULL_PLAN_AUDIT",
+              "DRAFT_PLAN_REVIEW",
+              "PLAN_CHANGE_IMPACT",
+              "EXECUTION_HANDOFF_REVIEW"
+            ]
+          },
+          "allowed_verdicts": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "AUDIT_PASSED",
+                "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS",
+                "AUDIT_FAILED",
+                "AUDIT_BLOCKED",
+                "AUDIT_INCOMPLETE",
+                "DRAFT_REVIEW_COMPLETE"
+              ]
+            }
+          },
+          "expected_verdict": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "AUDIT_PASSED",
+                  "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS",
+                  "AUDIT_FAILED",
+                  "AUDIT_BLOCKED",
+                  "AUDIT_INCOMPLETE",
+                  "DRAFT_REVIEW_COMPLETE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected_readiness": {
+            "enum": [
+              "PLAN_BASELINE_READY",
+              "PLAN_BASELINE_NOT_READY",
+              "DRAFT_REVIEW_ONLY",
+              "NOT_DETERMINED"
+            ]
+          },
+          "expected_findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "criterion_id",
+                "severity",
+                "blocking"
+              ],
+              "properties": {
+                "criterion_id": {
+                  "type": "string",
+                  "pattern": "^EPA-[0-9]{3}$"
+                },
+                "severity": {
+                  "enum": [
+                    "CRITICAL",
+                    "HIGH",
+                    "MEDIUM",
+                    "LOW",
+                    "OBSERVATION"
+                  ]
+                },
+                "blocking": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "fixture_tree_sha256": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scenario_brief_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "adjudication_status": {
+            "enum": [
+              "PENDING_ADJUDICATION",
+              "APPROVED"
+            ]
+          },
+          "adjudication": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reviewer_identity",
+              "reviewer_role",
+              "reviewed_at",
+              "rationale",
+              "artifact_path",
+              "artifact_sha256",
+              "second_reviewer_identity",
+              "second_reviewer_role",
+              "second_reviewed_at",
+              "second_rationale"
+            ],
+            "properties": {
+              "reviewer_identity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewer_role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "rationale": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "artifact_path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "artifact_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "second_reviewer_identity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "second_reviewer_role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "second_reviewed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "second_rationale": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "expected_criterion_states": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "criterion_id",
+                "applicability",
+                "verification_status"
+              ],
+              "properties": {
+                "criterion_id": {
+                  "type": "string",
+                  "pattern": "^EPA-[0-9]{3}$"
+                },
+                "applicability": {
+                  "enum": [
+                    "APPLICABLE",
+                    "NOT_APPLICABLE",
+                    "PENDING_ADJUDICATION"
+                  ]
+                },
+                "verification_status": {
+                  "enum": [
+                    "VERIFIED",
+                    "PARTIALLY_VERIFIED",
+                    "NEEDS_VERIFICATION",
+                    "NOT_ASSESSED",
+                    "BLOCKED",
+                    "NOT_APPLICABLE",
+                    "PENDING_ADJUDICATION"
+                  ]
+                }
+              }
+            }
+          },
+          "affected_criterion_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^EPA-[0-9]{3}$"
+            },
+            "description": "Additional criterion IDs affected by this change-impact case beyond the fixed Profile core; empty for other Profiles and non-material changes."
+          }
+        }
+      }
+    }
+  }
+}

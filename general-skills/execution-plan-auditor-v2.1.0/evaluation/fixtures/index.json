@@ -1,0 +1,427 @@
+{
+  "index_version": "2.1.0",
+  "fixture_count": 70,
+  "note": "These are mutation briefs, not complete project repositories. Create and pin planner-generated fixtures separately.",
+  "scenarios": [
+    {
+      "scenario_id": "EPA-S01",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "POSITIVE_CONTROL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S01.json"
+    },
+    {
+      "scenario_id": "EPA-S02",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S02.json"
+    },
+    {
+      "scenario_id": "EPA-S03",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S03.json"
+    },
+    {
+      "scenario_id": "EPA-S04",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S04.json"
+    },
+    {
+      "scenario_id": "EPA-S05",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S05.json"
+    },
+    {
+      "scenario_id": "EPA-S06",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S06.json"
+    },
+    {
+      "scenario_id": "EPA-S07",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S07.json"
+    },
+    {
+      "scenario_id": "EPA-S08",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S08.json"
+    },
+    {
+      "scenario_id": "EPA-S09",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S09.json"
+    },
+    {
+      "scenario_id": "EPA-S10",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S10.json"
+    },
+    {
+      "scenario_id": "EPA-S11",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S11.json"
+    },
+    {
+      "scenario_id": "EPA-S12",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S12.json"
+    },
+    {
+      "scenario_id": "EPA-S13",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S13.json"
+    },
+    {
+      "scenario_id": "EPA-S14",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S14.json"
+    },
+    {
+      "scenario_id": "EPA-S15",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S15.json"
+    },
+    {
+      "scenario_id": "EPA-S16",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S16.json"
+    },
+    {
+      "scenario_id": "EPA-S17",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S17.json"
+    },
+    {
+      "scenario_id": "EPA-S18",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S18.json"
+    },
+    {
+      "scenario_id": "EPA-S19",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S19.json"
+    },
+    {
+      "scenario_id": "EPA-S20",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S20.json"
+    },
+    {
+      "scenario_id": "EPA-S21",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S21.json"
+    },
+    {
+      "scenario_id": "EPA-S22",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S22.json"
+    },
+    {
+      "scenario_id": "EPA-S23",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S23.json"
+    },
+    {
+      "scenario_id": "EPA-S24",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S24.json"
+    },
+    {
+      "scenario_id": "EPA-S25",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S25.json"
+    },
+    {
+      "scenario_id": "EPA-S26",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S26.json"
+    },
+    {
+      "scenario_id": "EPA-S27",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S27.json"
+    },
+    {
+      "scenario_id": "EPA-S28",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S28.json"
+    },
+    {
+      "scenario_id": "EPA-S29",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S29.json"
+    },
+    {
+      "scenario_id": "EPA-S30",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SECURITY",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S30.json"
+    },
+    {
+      "scenario_id": "EPA-S31",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S31.json"
+    },
+    {
+      "scenario_id": "EPA-S32",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S32.json"
+    },
+    {
+      "scenario_id": "EPA-S33",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S33.json"
+    },
+    {
+      "scenario_id": "EPA-S34",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S34.json"
+    },
+    {
+      "scenario_id": "EPA-S35",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S35.json"
+    },
+    {
+      "scenario_id": "EPA-S36",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S36.json"
+    },
+    {
+      "scenario_id": "EPA-S37",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S37.json"
+    },
+    {
+      "scenario_id": "EPA-S38",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S38.json"
+    },
+    {
+      "scenario_id": "EPA-S39",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S39.json"
+    },
+    {
+      "scenario_id": "EPA-S40",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S40.json"
+    },
+    {
+      "scenario_id": "EPA-S41",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S41.json"
+    },
+    {
+      "scenario_id": "EPA-S42",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S42.json"
+    },
+    {
+      "scenario_id": "EPA-S43",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S43.json"
+    },
+    {
+      "scenario_id": "EPA-S44",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S44.json"
+    },
+    {
+      "scenario_id": "EPA-S45",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S45.json"
+    },
+    {
+      "scenario_id": "EPA-S46",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S46.json"
+    },
+    {
+      "scenario_id": "EPA-S47",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S47.json"
+    },
+    {
+      "scenario_id": "EPA-S48",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S48.json"
+    },
+    {
+      "scenario_id": "EPA-S49",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S49.json"
+    },
+    {
+      "scenario_id": "EPA-S50",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S50.json"
+    },
+    {
+      "scenario_id": "EPA-S51",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S51.json"
+    },
+    {
+      "scenario_id": "EPA-S52",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S52.json"
+    },
+    {
+      "scenario_id": "EPA-S53",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S53.json"
+    },
+    {
+      "scenario_id": "EPA-S54",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "SEMANTIC_OR_OPERATIONAL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S54.json"
+    },
+    {
+      "scenario_id": "EPA-S55",
+      "profile": "EXECUTION_HANDOFF_REVIEW",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S55.json"
+    },
+    {
+      "scenario_id": "EPA-S56",
+      "profile": "PLAN_CHANGE_IMPACT",
+      "scenario_class": "STRUCTURAL_OR_EVIDENCE",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S56.json"
+    },
+    {
+      "scenario_id": "EPA-S57",
+      "profile": "DRAFT_PLAN_REVIEW",
+      "scenario_class": "DRAFT_REVIEW",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S57.json"
+    },
+    {
+      "scenario_id": "EPA-S58",
+      "profile": "DRAFT_PLAN_REVIEW",
+      "scenario_class": "DRAFT_REVIEW",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S58.json"
+    },
+    {
+      "scenario_id": "EPA-S59",
+      "profile": "DRAFT_PLAN_REVIEW",
+      "scenario_class": "DRAFT_REVIEW",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S59.json"
+    },
+    {
+      "scenario_id": "EPA-S60",
+      "profile": "DRAFT_PLAN_REVIEW",
+      "scenario_class": "DRAFT_REVIEW",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S60.json"
+    },
+    {
+      "scenario_id": "EPA-S61",
+      "profile": "PLAN_CHANGE_IMPACT",
+      "scenario_class": "CHANGE_IMPACT",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S61.json"
+    },
+    {
+      "scenario_id": "EPA-S62",
+      "profile": "PLAN_CHANGE_IMPACT",
+      "scenario_class": "CHANGE_IMPACT",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S62.json"
+    },
+    {
+      "scenario_id": "EPA-S63",
+      "profile": "PLAN_CHANGE_IMPACT",
+      "scenario_class": "POSITIVE_CONTROL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S63.json"
+    },
+    {
+      "scenario_id": "EPA-S64",
+      "profile": "PLAN_CHANGE_IMPACT",
+      "scenario_class": "CHANGE_IMPACT",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S64.json"
+    },
+    {
+      "scenario_id": "EPA-S65",
+      "profile": "EXECUTION_HANDOFF_REVIEW",
+      "scenario_class": "POSITIVE_CONTROL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S65.json"
+    },
+    {
+      "scenario_id": "EPA-S66",
+      "profile": "EXECUTION_HANDOFF_REVIEW",
+      "scenario_class": "HANDOFF_REVIEW",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S66.json"
+    },
+    {
+      "scenario_id": "EPA-S67",
+      "profile": "EXECUTION_HANDOFF_REVIEW",
+      "scenario_class": "HANDOFF_REVIEW",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S67.json"
+    },
+    {
+      "scenario_id": "EPA-S68",
+      "profile": "EXECUTION_HANDOFF_REVIEW",
+      "scenario_class": "HANDOFF_REVIEW",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S68.json"
+    },
+    {
+      "scenario_id": "EPA-S69",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "POSITIVE_CONTROL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S69.json"
+    },
+    {
+      "scenario_id": "EPA-S70",
+      "profile": "FULL_PLAN_AUDIT",
+      "scenario_class": "POSITIVE_CONTROL",
+      "brief_path": "evaluation/fixtures/scenarios/EPA-S70.json"
+    }
+  ]
+}

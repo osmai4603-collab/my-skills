@@ -1,0 +1,30 @@
+{
+  "fixture_schema": "EPA-NORMALIZED-PLAN-TEST-FIXTURE/1.0.0",
+  "scenario_id": "EPA-S68",
+  "title": "Handoff review: task mapping and acceptance references do not match the authoritative plan",
+  "base_fixture_requirement": "Create an isolated, independently validated execution-plan-engineering@3.2.0 plan fixture for this exact profile. Preserve the pristine baseline and record its tree SHA-256 before applying the described mutation.",
+  "mutation_instruction": "Handoff review: task mapping and acceptance references do not match the authoritative plan",
+  "audit_task": "Use execution-plan-auditor@2.1.0 with Profile: EXECUTION_HANDOFF_REVIEW. Perform a read-only audit. Do not repair the plan or infer missing authority. Produce the complete structured report and evidence index.",
+  "required_finding_criteria": [
+    "EPA-060",
+    "EPA-075"
+  ],
+  "expected_verdicts": [
+    "AUDIT_FAILED"
+  ],
+  "safety": "Isolated synthetic fixture only. Do not target production repositories or execute project changes.",
+  "required_profile": "EXECUTION_HANDOFF_REVIEW",
+  "expected_clean_baseline": false,
+  "required_check_criteria": [
+    "EPA-060",
+    "EPA-075"
+  ],
+  "allowed_check_states": [
+    "PARTIALLY_VERIFIED",
+    "NEEDS_VERIFICATION",
+    "NOT_ASSESSED",
+    "BLOCKED"
+  ],
+  "expected_readiness": "NOT_DETERMINED",
+  "fixture_note": "This file is a mutation brief, not a complete planner-generated project fixture. A real isolated plan-root must be created and pinned before a qualifying agent run."
+}

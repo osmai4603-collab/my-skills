@@ -1,0 +1,11 @@
+SKILL.md
+ROLE.yaml
+VERSION
+RUNTIME-README.md
+requirements.txt
+references/
+profiles/
+contracts/
+validation/
+security/
+templates/

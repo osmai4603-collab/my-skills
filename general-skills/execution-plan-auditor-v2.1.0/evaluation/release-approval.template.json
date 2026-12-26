@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_type": "EPA-QUALIFICATION-RELEASE-APPROVAL/1.0.0",
+  "package_version": "2.1.0",
+  "campaign_evidence_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "supported_hosts": [
+    "Antigravity",
+    "VS Code"
+  ],
+  "release_approver_identity": "<REPLACE: authorized independent Release Approver identity>",
+  "release_approver_role": "RELEASE_APPROVER",
+  "approved_at": "2026-12-27T00:00:00Z",
+  "authority_reference": "<REPLACE: external governance approval reference>",
+  "decision": "APPROVE_QUALIFICATION",
+  "approval_attestation": "<REPLACE: record independent approval of the exact campaign digest, gold adjudication, host/Profile coverage, metrics, hard-zero controls and release decision>"
+}

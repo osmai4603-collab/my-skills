@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/execution-plan-auditor/2.1.0/review-attestation.schema.json",
+  "title": "Independent Auditor Run Review Attestation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "attestation_type",
+    "scenario_id",
+    "run_id",
+    "reviewer_identity",
+    "reviewer_role",
+    "reviewed_at",
+    "agent_identity",
+    "planner_agent_identity",
+    "fixture_sha256",
+    "scenario_brief_sha256",
+    "gold_standard_case_sha256",
+    "raw_response_sha256",
+    "report_sha256",
+    "review_scope_complete",
+    "all_findings_reviewed",
+    "verdict_reviewed",
+    "all_required_criterion_states_reviewed",
+    "all_applicability_decisions_reviewed",
+    "verified_evidence_support_reviewed",
+    "finding_severity_and_blocking_reviewed",
+    "review_outcome",
+    "reviewer_declaration"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "attestation_type": {
+      "const": "EPA-INDEPENDENT-RUN-REVIEW/1.0.0"
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^EPA-S[0-9]{2}$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agent_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planner_agent_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fixture_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "scenario_brief_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "gold_standard_case_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "raw_response_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "report_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "review_scope_complete": {
+      "const": true
+    },
+    "all_findings_reviewed": {
+      "const": true
+    },
+    "verdict_reviewed": {
+      "const": true
+    },
+    "review_outcome": {
+      "enum": [
+        "CONFIRMED",
+        "REJECTED",
+        "NEEDS_ADJUDICATION"
+      ]
+    },
+    "review_comments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewer_declaration": {
+      "type": "string",
+      "minLength": 40
+    },
+    "all_required_criterion_states_reviewed": {
+      "const": true
+    },
+    "all_applicability_decisions_reviewed": {
+      "const": true
+    },
+    "verified_evidence_support_reviewed": {
+      "const": true
+    },
+    "finding_severity_and_blocking_reviewed": {
+      "const": true
+    }
+  }
+}

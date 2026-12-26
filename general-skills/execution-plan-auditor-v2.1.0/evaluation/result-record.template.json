@@ -1,0 +1,32 @@
+{
+  "schema_version": "2.1.0",
+  "scenario_id": "EPA-S01",
+  "fixture_path": "fixtures/EPA-S01/plan-root",
+  "fixture_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scenario_brief_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "gold_standard_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "gold_standard_case_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "run_id": "RUN-001",
+  "executed_at": "2026-12-27T00:00:00Z",
+  "agent_identity": "<auditor-agent-build-model-and-configuration>",
+  "planner_agent_identity": "<planner-agent-build-model-and-configuration>",
+  "host": "VS Code",
+  "host_version": "<exact-host-version>",
+  "execution_mode": "AGENT_RUN",
+  "qualification_run": true,
+  "raw_response_path": "raw/EPA-S01-RUN-001.txt",
+  "raw_response_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "report_path": "reports/EPA-S01-RUN-001/audit-report.json",
+  "report_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "source_snapshot_path": "snapshots/EPA-S01-before.json",
+  "source_snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "review_attestation_path": "review-attestations/EPA-S01-RUN-001.json",
+  "review_attestation_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "reviewer": "<independent-run-reviewer>",
+  "independent_review": true,
+  "evidence_root": "fixtures/EPA-S01/evidence",
+  "previous_audit_path": "fixtures/EPA-S01/previous-audit/audit-report.json",
+  "notes": [
+    "Replace all placeholders and hashes with actual values. Keep record JSON files directly under RESULTS/; referenced artifacts may be in subdirectories."
+  ]
+}

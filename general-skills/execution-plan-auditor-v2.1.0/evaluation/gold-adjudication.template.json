@@ -1,0 +1,398 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_type": "EPA-GOLD-STANDARD-ADJUDICATION/1.0.0",
+  "scenario_id": "EPA-S01",
+  "reviewer_identity": "<independent-gold-reviewer-1>",
+  "reviewer_role": "<qualified-reviewer-role>",
+  "reviewed_at": "2026-12-27T00:00:00Z",
+  "reviewer_rationale": "<REPLACE: document the first reviewer's independent assessment of the actual fixture and all labels>",
+  "second_reviewer_identity": "<independent-gold-reviewer-2>",
+  "second_reviewer_role": "<qualified-reviewer-role>",
+  "second_reviewed_at": "2026-12-27T00:00:00Z",
+  "second_reviewer_rationale": "<REPLACE: document the second reviewer's independent assessment and resolution of all differences>",
+  "decision": "APPROVE_GOLD_LABELS",
+  "second_review_decision": "APPROVE_GOLD_LABELS",
+  "fixture_tree_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "scenario_brief_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "expected_verdict": "AUDIT_PASSED",
+  "expected_readiness": "PLAN_BASELINE_READY",
+  "expected_findings": [],
+  "expected_criterion_states": [
+    {
+      "criterion_id": "EPA-001",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-002",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-003",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-004",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-005",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-006",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-007",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-008",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-009",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-010",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-011",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-012",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-013",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-014",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-015",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-016",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-017",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-018",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-019",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-020",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-021",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-022",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-023",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-024",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-025",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-026",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-027",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-028",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-029",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-030",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-031",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-032",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-033",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-034",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-035",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-036",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-037",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-038",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-039",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-040",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-041",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-042",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-043",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-044",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-045",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-046",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-047",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-048",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-049",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-050",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-051",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-052",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-053",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-054",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-055",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-056",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-057",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-058",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-059",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-060",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-061",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-062",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-063",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-064",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-065",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-066",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-067",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-068",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-069",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-070",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-071",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-072",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-073",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-074",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    },
+    {
+      "criterion_id": "EPA-075",
+      "applicability": "PENDING_ADJUDICATION",
+      "verification_status": "PENDING_ADJUDICATION"
+    }
+  ],
+  "affected_criterion_ids": []
+}
