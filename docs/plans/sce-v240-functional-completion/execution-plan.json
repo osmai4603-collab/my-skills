@@ -5,7 +5,7 @@
   "title": "الخطة التنفيذية لاستكمال الذكاء المعماري والتقني والتأهيل الوظيفي لمنظومة SCE",
   "status": "BASELINED",
   "created_at": "2026-12-26T22:47:00+03:00",
-  "updated_at": "2026-12-27T02:40:00+03:00",
+  "updated_at": "2026-12-27T02:43:28+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -1471,8 +1471,16 @@
       "depends_on": [],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-BASELINE-MANIFEST-001",
+        "E-STATIC-001",
+        "E-P1-01-INTEGRITY"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -1493,7 +1501,7 @@
       "risk_ids": [
         "RISK-006"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "تعديل أو فك ضغط أي ملف داخل أرشيف v2.4.0 الأصلي"
       ],
@@ -1561,8 +1569,13 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P1-02-RECONCILIATION"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-004",
+        "AC-005"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -1581,7 +1594,7 @@
       "risk_ids": [
         "RISK-006"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "تعديل التقارير التاريخية QD-04..QD-09 أو استنتاج سبب تاريخي غير مثبت"
       ],
@@ -1701,8 +1714,19 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P1-03-INVENTORY",
+        "E-P1-03-SKILLS"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-009",
+        "AC-010",
+        "AC-011",
+        "AC-012"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -1723,7 +1747,7 @@
         "RISK-004",
         "RISK-003"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "إعادة تصميم العقود أو اختيار تقنيات تنفيذية في هذه المرحلة"
       ],
@@ -1874,8 +1898,22 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P1-04-GAPS",
+        "E-P1-04-TRACE"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018",
+        "AC-019",
+        "AC-020",
+        "AC-021",
+        "AC-022"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -1897,7 +1935,7 @@
         "RISK-002",
         "RISK-004"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "تحويل الأسباب الجذرية المجهولة (UNKNOWN) إلى افتراضات أو حلول غير مثبتة"
       ],
@@ -6499,7 +6537,9 @@
       "requirement_ids": [
         "REQ-023"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-002"
+      ],
       "task_ids": [
         "P1-01"
       ],
@@ -6544,7 +6584,9 @@
       "requirement_ids": [
         "REQ-014"
       ],
-      "acceptance_criterion_ids": [],
+      "acceptance_criterion_ids": [
+        "AC-001"
+      ],
       "task_ids": [
         "P1-01"
       ],
@@ -6596,6 +6638,215 @@
       ],
       "limitations": [
         "Baseline approval authorizes plan baseline only; execution-safety preflight remains mandatory before working-copy edits."
+      ]
+    },
+    {
+      "evidence_id": "E-P1-01-INTEGRITY",
+      "evidence_type": "FILE",
+      "locator": "evidence/current-baseline-integrity.md",
+      "created_at": "2026-12-27T02:43:28+03:00",
+      "produced_by": "quality-engineer",
+      "environment": "Local planning workspace",
+      "code_revision": "SCE v2.4.0",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-014",
+        "REQ-024"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-003"
+      ],
+      "task_ids": [
+        "P1-01"
+      ],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "limitations": [
+        "Baseline identity evidence only; no runtime or production qualification"
+      ]
+    },
+    {
+      "evidence_id": "E-P1-02-RECONCILIATION",
+      "evidence_type": "FILE",
+      "locator": "evidence/historical-reconciliation.md",
+      "created_at": "2026-12-27T02:43:28+03:00",
+      "produced_by": "quality-engineer",
+      "environment": "Local planning workspace",
+      "code_revision": "SCE v2.4.0",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-014",
+        "REQ-019"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004",
+        "AC-005"
+      ],
+      "task_ids": [
+        "P1-02"
+      ],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "limitations": [
+        "Historical root cause remains unknown; no L2/L3 qualification claim"
+      ]
+    },
+    {
+      "evidence_id": "E-P1-03-INVENTORY",
+      "evidence_type": "FILE",
+      "locator": "evidence/capability-contract-inventory.md",
+      "created_at": "2026-12-27T02:43:28+03:00",
+      "produced_by": "solution-architect",
+      "environment": "Local planning workspace",
+      "code_revision": "SCE v2.4.0",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-009",
+        "REQ-010"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-006",
+        "AC-007",
+        "AC-008",
+        "AC-009",
+        "AC-010",
+        "AC-011",
+        "AC-012"
+      ],
+      "task_ids": [
+        "P1-03"
+      ],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "limitations": [
+        "Inventory and design review only; no live behavior or runtime invocation proof"
+      ]
+    },
+    {
+      "evidence_id": "E-P1-03-SKILLS",
+      "evidence_type": "FILE",
+      "locator": "evidence/skill-contract-inventory.csv",
+      "created_at": "2026-12-27T02:43:28+03:00",
+      "produced_by": "solution-architect",
+      "environment": "Local planning workspace",
+      "code_revision": "SCE v2.4.0",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-009",
+        "REQ-010"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-011",
+        "AC-012"
+      ],
+      "task_ids": [
+        "P1-03"
+      ],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "limitations": [
+        "Registry inventory does not prove live skill invocation or qualification"
+      ]
+    },
+    {
+      "evidence_id": "E-P1-04-GAPS",
+      "evidence_type": "FILE",
+      "locator": "evidence/gap-register.md",
+      "created_at": "2026-12-27T02:43:28+03:00",
+      "produced_by": "requirements-analyst",
+      "environment": "Local planning workspace",
+      "code_revision": "SCE v2.4.0",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-012",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018",
+        "AC-019",
+        "AC-020",
+        "AC-021",
+        "AC-022"
+      ],
+      "task_ids": [
+        "P1-04"
+      ],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "limitations": [
+        "Unknown causes remain unknown; unassessed work is not converted to pass"
+      ]
+    },
+    {
+      "evidence_id": "E-P1-04-TRACE",
+      "evidence_type": "FILE",
+      "locator": "requirement-traceability.csv",
+      "created_at": "2026-12-27T02:43:28+03:00",
+      "produced_by": "requirements-analyst",
+      "environment": "Local planning workspace",
+      "code_revision": "SCE v2.4.0",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-012",
+        "REQ-015",
+        "REQ-016",
+        "REQ-018",
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-013",
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018",
+        "AC-019",
+        "AC-020",
+        "AC-021",
+        "AC-022"
+      ],
+      "task_ids": [
+        "P1-04"
+      ],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "limitations": [
+        "Traceability evidence only; execution and qualification remain future phases"
       ]
     }
   ]
