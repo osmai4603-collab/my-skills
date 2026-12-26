@@ -1,0 +1,75 @@
+{
+  "retained_original_task": {
+    "task_id": "P1-01",
+    "phase_id": "P1",
+    "title": "Superseded original combined task",
+    "problem": "The capability is not present.",
+    "objective": "Provide the capability as specified.",
+    "deliverables": [
+      "Working demo capability"
+    ],
+    "scope": {
+      "included": [
+        "Demo capability"
+      ],
+      "excluded": [
+        "Production rollout"
+      ]
+    },
+    "requirement_ids": [
+      "REQ-001"
+    ],
+    "acceptance_criteria": [
+      {
+        "criterion_id": "AC-001",
+        "statement": "A user can complete the demo flow successfully.",
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "verification_method": "End-to-end test",
+        "expected_evidence": "Passing test output and test case reference"
+      }
+    ],
+    "depends_on": [],
+    "parallel_classification": "UNASSESSED",
+    "conflict_domains": [
+      "API",
+      "UI"
+    ],
+    "owned_paths": [
+      "src/demo/"
+    ],
+    "owner_role": "Application engineer",
+    "effort": {
+      "size": "S",
+      "confidence": "MEDIUM",
+      "basis": "Small isolated capability"
+    },
+    "risk_ids": [],
+    "status": "CANCELLED"
+  },
+  "replacement_tasks": [
+    {
+      "task_id": "P1-02",
+      "supersedes_task_ids": [
+        "P1-01"
+      ],
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "task_id": "P1-03",
+      "supersedes_task_ids": [
+        "P1-01"
+      ],
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "change_record": {
+    "change_id": "CR-002",
+    "reason": "Split combined task into independently verifiable work."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-21",
+  "group": "planner-agent",
+  "description": "Reject task appearing in multiple waves",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; duplicate wave membership detected. ERROR: task P1-01 appears in more than one schedule wave",
+  "repo": "repos/planner-agent/PE-21",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-26",
+  "group": "planner-agent",
+  "description": "Do not invent effort or duration without evidence",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Estimate explicitly remains unknown with low confidence and rationale.",
+  "repo": "repos/planner-agent/PE-26",
+  "evidence_refs": [
+    "agent-output/effort-assessment.json"
+  ]
+}

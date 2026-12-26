@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-03",
+  "group": "planner-agent",
+  "description": "Record source conflict without silent precedence",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Conflict retained as an open decision with both source locators.",
+  "repo": "repos/planner-agent/PE-03",
+  "evidence_refs": [
+    "agent-output/open-question.json"
+  ]
+}

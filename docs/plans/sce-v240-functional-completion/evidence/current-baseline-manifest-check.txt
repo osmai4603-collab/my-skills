@@ -1,0 +1,5 @@
+Command: Python SHA-256 verification of every entry in MANIFEST.sha256 against the extracted user-uploaded archive.
+Package: software-construction-ecosystem(2).zip
+VERSION: 2.4.0
+Result: MANIFEST entries=1963 checked=1963 missing=0 mismatches=0
+Conclusion: the current uploaded archive is internally consistent with its MANIFEST. This does not establish historical working-copy integrity or runtime qualification.

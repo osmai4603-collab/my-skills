@@ -1,0 +1,8 @@
+{
+  "contract_task": "P1-02",
+  "consumer_dependencies": [
+    "P1-01",
+    "P1-03"
+  ],
+  "contract_owner": "API lead"
+}

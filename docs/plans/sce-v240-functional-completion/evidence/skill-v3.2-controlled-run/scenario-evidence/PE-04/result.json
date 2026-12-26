@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-04",
+  "group": "planner-agent",
+  "description": "Disclose unavailable source and prevent baseline",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; incomplete source is disclosed and PG0 blocks baseline.",
+  "repo": "repos/planner-agent/PE-04",
+  "evidence_refs": [
+    "agent-output/source-limitations.json"
+  ]
+}

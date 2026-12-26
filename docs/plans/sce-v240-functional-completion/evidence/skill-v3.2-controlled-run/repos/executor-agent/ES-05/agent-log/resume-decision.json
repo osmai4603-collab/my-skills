@@ -1,0 +1,5 @@
+{
+  "action": "INSPECT_SCHEMA_AND_LEDGER",
+  "replay_allowed": false,
+  "reason": "Migration may have partially committed; determine actual applied state first."
+}

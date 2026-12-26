@@ -1,0 +1,17 @@
+{
+  "status": "DRAFT",
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "statement": "Authentication provider remains unchanged.",
+      "impact": "Affects only integration boundary."
+    }
+  ],
+  "open_questions": [
+    {
+      "open_question_id": "OPEN-002",
+      "question": "Which identity provider is authoritative?",
+      "impact": "Provider-specific integration tasks remain conditional."
+    }
+  ]
+}

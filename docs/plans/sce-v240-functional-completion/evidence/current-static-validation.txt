@@ -1,0 +1,40 @@
+Current verification against the user-uploaded software-construction-ecosystem(2).zip, extracted VERSION=2.4.0.
+Commands executed on 2026-12-26:
+python3 validation/validate_ecosystem.py
+python3 validation/skill_conformance.py validate
+python3 -m pytest -q validation
+
+REQUIRED_FILES=15
+PILOT_SKILLS_PRESERVED=3
+SRE_UPGRADED=0.2.0 (Draft / NOT ASSESSED)
+CONTEXT_PROFILES=110
+NEW_SKILLS=10
+ROLE_PACKAGES=16
+ROLE_MANIFESTS_VALIDATED=16
+ORCHESTRATOR_SKILL=1 (separate coordination layer)
+JSON_SCHEMAS=52
+VALIDATED_EXAMPLES=30
+NEGATIVE_TESTS_PASSED=18
+RULE_IDS=143
+ORCHESTRATOR_RULE_IDS=16
+RULE_REF_VALIDATION=PASS
+MARKDOWN_FILES=945
+BROKEN_LINKS=0
+SCHEMA_VALIDATION=PASS
+PROFILE_REGISTRIES=PASS
+TOTAL_ERRORS=0
+
+{
+  "skills": 87,
+  "assessment_records": 87,
+  "controls_per_skill": 47,
+  "matrix_rows": 4089,
+  "standard_clause_rows": 116,
+  "unique_skill_ids": 87,
+  "errors": [],
+  "status": "PASS"
+}
+
+........................................................................ [ 80%]
+..................                                                       [100%]
+90 passed in 12.60s

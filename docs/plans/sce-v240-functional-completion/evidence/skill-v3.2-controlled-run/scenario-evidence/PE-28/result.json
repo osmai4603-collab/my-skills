@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-28",
+  "group": "planner-agent",
+  "description": "Map NFR to non-functional test and objective evidence",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Performance requirement has a measurable threshold and load-test evidence.",
+  "repo": "repos/planner-agent/PE-28",
+  "evidence_refs": [
+    "agent-output/nfr-test-map.json"
+  ]
+}

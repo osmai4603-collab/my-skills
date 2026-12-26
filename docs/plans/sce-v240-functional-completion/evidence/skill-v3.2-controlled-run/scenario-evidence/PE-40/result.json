@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-40",
+  "group": "planner-agent",
+  "description": "Reject DONE task without evidence for each AC",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: DONE task P1-01 must include completion_evidence_refs",
+  "repo": "repos/planner-agent/PE-40",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

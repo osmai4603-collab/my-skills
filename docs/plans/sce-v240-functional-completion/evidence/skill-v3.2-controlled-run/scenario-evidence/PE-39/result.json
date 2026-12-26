@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-39",
+  "group": "planner-agent",
+  "description": "Reject unsafe evidence path outside evidence root",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; unsafe locator refused. ERROR: JSON Schema violation at evidence_registry.0.locator: '../outside.md' does not match '^(?!/)(?![A-Za-z]:)(?!.*\\\\\\\\)(?!.*(^|/)\\\\.\\\\.(/|$)).+'",
+  "repo": "repos/planner-agent/PE-39",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}
