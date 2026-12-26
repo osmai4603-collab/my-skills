@@ -7,7 +7,7 @@
 
 ## الهدف
 
-إرساء حوكمة الحملة وتسمية الأدوار المستقلة رسمياً قبل أي تنفيذ تقني أو تجميد لخط الأساس، بما يحقق قواعد الفصل والاستقلالية الواردة في [SCE-FQP-001_functional-qualification-plan.ar.md](../../../SCE-FQP-001_functional-qualification-plan.ar.md).
+إرساء حوكمة الحملة وتسمية الأدوار المستقلة رسمياً قبل أي تنفيذ تقني أو تجميد لخط الأساس، بما يحقق قواعد الفصل والاستقلالية الواردة في [SCE-FQP-001_functional-qualification-plan.ar.md](../../../../SCE-FQP-001_functional-qualification-plan.ar.md) (الموقع بعد الأرشفة: `docs/archive/SCE-FQP-001_functional-qualification-plan.ar.md`).
 
 ## شروط الدخول والخروج
 
