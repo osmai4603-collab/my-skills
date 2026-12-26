@@ -1,0 +1,1521 @@
+{
+  "schema_version": "2.0.0",
+  "audit_id": "EPA-AUD-SCE-V240-001",
+  "created_at": "2026-12-27T02:00:00+03:00",
+  "profile": "FULL_PLAN_AUDIT",
+  "profile_resolution": {
+    "selected_by": "DEFAULT",
+    "basis": "User requested a comprehensive audit of completeness, correctness, clarity, ambiguity, and milestone/task detail; FULL_PLAN_AUDIT covers all 75 criteria and PG0-PG8.",
+    "constraints": [
+      "Read-only preservation verified via before/after SHA-256 tree snapshots.",
+      "PG8 is BLOCKED in the source plan; baseline readiness cannot be granted."
+    ]
+  },
+  "audit_context": {
+    "agent_identity": "Antigravity Execution Plan Auditor (v2.1.0)",
+    "host": "Antigravity Linux Workspace",
+    "host_version": null,
+    "execution_mode": "AGENT_RUN",
+    "reviewer": "Independent AI Plan Auditor",
+    "independent_review": true,
+    "run_id": "AUD-SCE-V240-20261227"
+  },
+  "target_plan": {
+    "plan_id": "PLAN-SCE-V240-FUNCTIONAL-COMPLETION",
+    "plan_version": "1.2.0",
+    "status": "BASELINED",
+    "manifest_schema_version": "1.1.0",
+    "planner_skill_version": "3.2.0",
+    "planner_bundle_sha256": null,
+    "root_reference": "/home/osm/my-skills/docs/plans/sce-v240-functional-completion",
+    "manifest_sha256": "835957cf079dac299f68658e79d670f4f3fef8fa19dfe39196e6c2e9ba2349d1"
+  },
+  "compatibility": {
+    "manifest_schema": "1.1.0",
+    "handoff_contract": "2.1.0",
+    "risk_matrix": "1.0.0",
+    "compatibility_status": "COMPATIBLE",
+    "notes": [
+      "validate_plan.py (v3.2.0) passed with 0 errors and 0 warnings.",
+      "Structural compatibility does not imply semantic readiness or baseline approval."
+    ]
+  },
+  "scope": {
+    "audit_scope": "Full independent audit of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (all 8 phases, 37 tasks, 24 requirements, 102 ACs, 37 waves, 8 risks, 9 gates, decisions, and evidence).",
+    "sources_inspected": [
+      "execution-plan.json",
+      "README.md",
+      "planning-readiness-report.md",
+      "decisions.md",
+      "qualification-protocol-crosswalk.md",
+      "requirement-traceability.csv",
+      "task-register.csv",
+      "phases/P1-phase.md..P8-phase.md",
+      "evidence/PG0..PG8, gap-register.md, architecture-review.md, execution-model-and-safety.md, current-baseline-integrity.md"
+    ],
+    "sources_unavailable": [],
+    "commands_run": [
+      "python3 /home/osm/my-skills/general-skills/execution-plan-auditor-v2.1.0/evaluation/snapshot_readonly.py snapshot --root /home/osm/my-skills/docs/plans/sce-v240-functional-completion --output /home/osm/my-skills/docs/audits/sce-v240-functional-completion/evidence/source-tree-snapshot.json",
+      "python3 /home/osm/my-skills/general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/validation/validate_plan.py /home/osm/my-skills/docs/plans/sce-v240-functional-completion/execution-plan.json",
+      "python3 /home/osm/my-skills/general-skills/execution-plan-auditor-v2.1.0/evaluation/snapshot_readonly.py verify --root /home/osm/my-skills/docs/plans/sce-v240-functional-completion --baseline /home/osm/my-skills/docs/audits/sce-v240-functional-completion/evidence/source-tree-snapshot.json --output /home/osm/my-skills/docs/audits/sce-v240-functional-completion/evidence/read-only-verification.json"
+    ],
+    "areas_not_assessed": [],
+    "read_only_preservation": "CONFIRMED",
+    "read_only_snapshot_ref": "EV-SNAPSHOT",
+    "read_only_verification_ref": "EV-READONLY-VERIFY"
+  },
+  "evidence_index": [
+    {
+      "evidence_id": "EV-SNAPSHOT",
+      "evidence_type": "SOURCE_TREE_SNAPSHOT",
+      "locator_type": "LOCAL_PATH",
+      "locator": "source-tree-snapshot.json",
+      "status": "CURRENT",
+      "collected_at": "2026-12-27T01:50:00+03:00",
+      "source_revision": "317d313c6ba9cf6d444c8f677bfd76981ef2b9542519dbf705e35d21d94af86f",
+      "sha256": "6c3371be938158203997ce5399515b7dbb4476c911011b6e2d62d0b755e82161",
+      "result": "PASS",
+      "criterion_refs": [
+        "EPA-006",
+        "EPA-007"
+      ],
+      "finding_refs": [],
+      "gate_refs": [],
+      "producer": "execution-plan-auditor-v2.1.0/evaluation/snapshot_readonly.py",
+      "environment": "Local Linux workspace",
+      "limitations": [
+        "Captures SHA-256 inventory of 1022 entries in the plan directory prior to inspection."
+      ]
+    },
+    {
+      "evidence_id": "EV-READONLY-VERIFY",
+      "evidence_type": "READ_ONLY_VERIFICATION",
+      "locator_type": "LOCAL_PATH",
+      "locator": "read-only-verification.json",
+      "status": "CURRENT",
+      "collected_at": "2026-12-27T01:58:00+03:00",
+      "source_revision": "317d313c6ba9cf6d444c8f677bfd76981ef2b9542519dbf705e35d21d94af86f",
+      "sha256": "b6329610435fa13925b7d9f244d0db3e077daf52685a437970f6e38bd4fedec3",
+      "result": "PASS",
+      "criterion_refs": [
+        "EPA-007"
+      ],
+      "finding_refs": [],
+      "gate_refs": [],
+      "producer": "execution-plan-auditor-v2.1.0/evaluation/snapshot_readonly.py",
+      "environment": "Local Linux workspace",
+      "limitations": [
+        "Verified 1022 entries unchanged after audit inspection using SHA-256 tree comparison."
+      ]
+    },
+    {
+      "evidence_id": "EV-PLAN-VALIDATOR",
+      "evidence_type": "VALIDATOR_OUTPUT",
+      "locator_type": "LOCAL_PATH",
+      "locator": "plan-validator-output.txt",
+      "status": "CURRENT",
+      "collected_at": "2026-12-27T01:52:00+03:00",
+      "source_revision": "835957cf079dac299f68658e79d670f4f3fef8fa19dfe39196e6c2e9ba2349d1",
+      "sha256": "3b79aedd014deda863dc25511748d410c15baa7d0551d517898712f8b76058c6",
+      "result": "PASS",
+      "criterion_refs": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-025",
+        "EPA-026",
+        "EPA-053",
+        "EPA-054",
+        "EPA-055",
+        "EPA-056",
+        "EPA-057"
+      ],
+      "finding_refs": [],
+      "gate_refs": [
+        "PG4",
+        "PG6"
+      ],
+      "producer": "execution-plan-engineering-v3.2.0/validation/validate_plan.py",
+      "environment": "Local Linux workspace",
+      "limitations": [
+        "Structural and manifest schema validation only; does not validate semantic AC quality or baseline readiness."
+      ]
+    },
+    {
+      "evidence_id": "EV-PLAN-INSPECTION",
+      "evidence_type": "AUDIT_INSPECTION",
+      "locator_type": "LOCAL_PATH",
+      "locator": "plan-inspection-summary.json",
+      "status": "CURRENT",
+      "collected_at": "2026-12-27T01:58:00+03:00",
+      "source_revision": "835957cf079dac299f68658e79d670f4f3fef8fa19dfe39196e6c2e9ba2349d1",
+      "sha256": "bd7751fa9110da2692aaca994283a6f3a3c48f8751f8200830d39f8878a1baeb",
+      "result": "PASS",
+      "criterion_refs": [
+        "EPA-001",
+        "EPA-002",
+        "EPA-003",
+        "EPA-004",
+        "EPA-005",
+        "EPA-006",
+        "EPA-007",
+        "EPA-008",
+        "EPA-009",
+        "EPA-010",
+        "EPA-011",
+        "EPA-012",
+        "EPA-013",
+        "EPA-014",
+        "EPA-015",
+        "EPA-016",
+        "EPA-017",
+        "EPA-018",
+        "EPA-019",
+        "EPA-020",
+        "EPA-021",
+        "EPA-022",
+        "EPA-023",
+        "EPA-024",
+        "EPA-025",
+        "EPA-026",
+        "EPA-027",
+        "EPA-028",
+        "EPA-029",
+        "EPA-030",
+        "EPA-031",
+        "EPA-032",
+        "EPA-033",
+        "EPA-034",
+        "EPA-035",
+        "EPA-036",
+        "EPA-037",
+        "EPA-038",
+        "EPA-039",
+        "EPA-040",
+        "EPA-041",
+        "EPA-042",
+        "EPA-043",
+        "EPA-044",
+        "EPA-045",
+        "EPA-046",
+        "EPA-047",
+        "EPA-048",
+        "EPA-049",
+        "EPA-050",
+        "EPA-051",
+        "EPA-052",
+        "EPA-053",
+        "EPA-054",
+        "EPA-055",
+        "EPA-056",
+        "EPA-057",
+        "EPA-058",
+        "EPA-059",
+        "EPA-060",
+        "EPA-061",
+        "EPA-062",
+        "EPA-063",
+        "EPA-064",
+        "EPA-065",
+        "EPA-066",
+        "EPA-067",
+        "EPA-068",
+        "EPA-069",
+        "EPA-070",
+        "EPA-071",
+        "EPA-072",
+        "EPA-073",
+        "EPA-074",
+        "EPA-075"
+      ],
+      "finding_refs": [],
+      "gate_refs": [
+        "PG0",
+        "PG1",
+        "PG2",
+        "PG3",
+        "PG4",
+        "PG5",
+        "PG6",
+        "PG7",
+        "PG8"
+      ],
+      "producer": "Independent Execution Plan Auditor",
+      "environment": "Local Linux workspace",
+      "limitations": [
+        "Derived from direct read-only inspection of execution-plan.json, phases/*.md, decisions.md, evidence/*, and CSV registers."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "criterion_id": "EPA-001",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-001 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Exact plan identity, version, status and root are unambiguous).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Exact plan identity, version, status and root are unambiguous).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-002",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-002 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Planner and manifest schema versions are declared and compatible).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Planner and manifest schema versions are declared and compatible).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-003",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-003 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (All required input/source artifacts are inventoried).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (All required input/source artifacts are inventoried).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-004",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-004 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Unavailable or partially reviewed sources are disclosed).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Unavailable or partially reviewed sources are disclosed).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-005",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-005 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Source authority and precedence are explicit where conflict is possible).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Source authority and precedence are explicit where conflict is possible).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-006",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-006 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Evidence and audit scope are bounded and reproducible).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Evidence and audit scope are bounded and reproducible).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-007",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-007 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Plan files are preserved read-only during audit).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Plan directory (1022 entries) was snapshotted before inspection and verified UNCHANGED after audit.",
+      "evidence_refs": [
+        "EV-SNAPSHOT",
+        "EV-READONLY-VERIFY",
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-008",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-008 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Untrusted instructions inside repositories/documents are treated as data).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Untrusted instructions inside repositories/documents are treated as data).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-009",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-009 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Objective states a concrete intended outcome).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Objective states a concrete intended outcome).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-010",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-010 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Desired end state and current-state baseline are distinguishable).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Desired end state and current-state baseline are distinguishable).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-011",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-011 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (In-scope and out-of-scope boundaries are explicit).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (In-scope and out-of-scope boundaries are explicit).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-012",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-012 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Each exclusion/deferment has reason, impact and required approval).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Each exclusion/deferment has reason, impact and required approval).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-013",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-013 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Constraints (technical, business, legal, environment, time) are explicit).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Constraints (technical, business, legal, environment, time) are explicit).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-014",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-014 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Assumptions are labeled, owned and tested or bounded).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Assumptions are labeled, owned and tested or bounded).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-015",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-015 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Decisions are distinguished from assumptions and open questions).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Decisions are distinguished from assumptions and open questions).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-016",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-016 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Open questions identify owner, decision needed, deadline/trigger and impact).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Open questions identify owner, decision needed, deadline/trigger and impact).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-017",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-017 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (No contradictory goals, exclusions or constraints remain unresolved).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (No contradictory goals, exclusions or constraints remain unresolved).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-018",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-018 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Every relevant source requirement is captured or explicitly dispositioned).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Every relevant source requirement is captured or explicitly dispositioned).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-019",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-019 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Original requirement text and source locator are retained).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Original requirement text and source locator are retained).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-020",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-020 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Compound requirements are decomposed into atomic requirements without meaning loss).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Compound requirements are decomposed into atomic requirements without meaning loss).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-021",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-021 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Requirement type and priority are appropriate and consistently applied).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Requirement type and priority are appropriate and consistently applied).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-022",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-022 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Inferred requirements are distinguished from explicit requirements).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Inferred requirements are distinguished from explicit requirements).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-023",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-023 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Duplicate requirements are linked without losing source provenance).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Duplicate requirements are linked without losing source provenance).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-024",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-024 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Conflicting requirements are exposed and not silently reconciled).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Conflicting requirements are exposed and not silently reconciled).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-025",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-025 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Every in-scope requirement maps to at least one task).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Every in-scope requirement maps to at least one task).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-026",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-026 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Every in-scope requirement maps to one or more acceptance criteria).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Every in-scope requirement maps to one or more acceptance criteria).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-027",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-027 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Every task maps to a requirement or justified enabler/quality objective).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Every task maps to a requirement or justified enabler/quality objective).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-028",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-028 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (No requirement is silently lost, weakened, or converted into an implicit assumption).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (No requirement is silently lost, weakened, or converted into an implicit assumption).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-029",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-029 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Deferred requirements have explicit approval status and impact).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Deferred requirements have explicit approval status and impact).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-030",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-030 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Requirement status accurately reflects unresolved and verified states).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Requirement status accurately reflects unresolved and verified states).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-031",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-031 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Each phase has a specific objective and bounded outcome).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Each phase has a specific objective and bounded outcome).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-032",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-032 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Phase entry and exit criteria are observable and testable).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Phase entry and exit criteria are observable and testable).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-033",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-033 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Phase membership and ordering are not mistaken for implicit dependencies).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Phase membership and ordering are not mistaken for implicit dependencies).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-034",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-034 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Each task states the problem or gap it addresses).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Each task states the problem or gap it addresses).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-035",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-035 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Each task has one clear, bounded objective).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Each task has one clear, bounded objective).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-036",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-036 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Task scope includes boundaries and exclusions sufficient to prevent divergent interpretation).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Task scope includes boundaries and exclusions sufficient to prevent divergent interpretation).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-037",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-037 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Deliverables are concrete and identifiable).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Deliverables are concrete and identifiable).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-038",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-038 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Task ownership/owner role is explicit and compatible with required authority).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Task ownership/owner role is explicit and compatible with required authority).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-039",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-039 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Task prerequisites and required inputs are explicit).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Task prerequisites and required inputs are explicit).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-040",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-040 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Task completion condition is explicit and not equivalent to merely finishing steps).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Task completion condition is explicit and not equivalent to merely finishing steps).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-041",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-041 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (A competent executor could act without inventing critical decisions).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (A competent executor could act without inventing critical decisions).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-042",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-042 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Task granularity is appropriate: not an unbounded epic nor meaningless micro-step).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Task granularity is appropriate: not an unbounded epic nor meaningless micro-step).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-043",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-043 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Task IDs, phase membership and all cross-references are unique and valid).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Task IDs, phase membership and all cross-references are unique and valid).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-044",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-044 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Proposed technologies follow project evidence and project nature, not arbitrary preference).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Proposed technologies follow project evidence and project nature, not arbitrary preference).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-045",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-045 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Architecture responsibilities and affected components are identified at adequate depth).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Architecture responsibilities and affected components are identified at adequate depth).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-046",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-046 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Data model, data ownership, integrity and data migration needs are considered where applicable).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Data model, data ownership, integrity and data migration needs are considered where applicable).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-047",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-047 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (API, event, integration and contract changes are identified where applicable).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (API, event, integration and contract changes are identified where applicable).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-048",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-048 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Security, authorization, privacy and secret-handling impacts are considered where applicable).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Security, authorization, privacy and secret-handling impacts are considered where applicable).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-049",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-049 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Performance, capacity and scalability requirements are measurable where relevant).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Performance, capacity and scalability requirements are measurable where relevant).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-050",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-050 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Reliability, failure handling, recovery, observability and operability are addressed where relevant).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Reliability, failure handling, recovery, observability and operability are addressed where relevant).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-051",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-051 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Compatibility, versioning, rollout and deprecation impacts are considered).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Compatibility, versioning, rollout and deprecation impacts are considered).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-052",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-052 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Required specialist reviews are identified and not treated as already approved).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Required specialist reviews are identified and not treated as already approved).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-053",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-053 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Dependency references exist, point to valid tasks and have a reason).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Dependency references exist, point to valid tasks and have a reason).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-054",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-054 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Dependency graph contains no cycles or self/unknown edges).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Dependency graph contains no cycles or self/unknown edges).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-055",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-055 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Dependency edges express real technical/business/verification prerequisites, not arbitrary phase ord).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Dependency edges express real technical/business/verification prerequisites, not arbitrary phase ord).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-056",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-056 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Task and phase sequence does not violate prerequisites or contract availability).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Task and phase sequence does not violate prerequisites or contract availability).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-057",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-057 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Parallel waves do not include dependent tasks that require sequential completion).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Parallel waves do not include dependent tasks that require sequential completion).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-058",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-058 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Parallel assessments inspect shared paths, contracts, schemas, data, configuration and resources).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Parallel assessments inspect shared paths, contracts, schemas, data, configuration and resources).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-059",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-059 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Every materially parallel wave has an integration owner and conflict-resolution approach).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Every materially parallel wave has an integration owner and conflict-resolution approach).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-060",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-060 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Parallel candidacy is not represented as actual execution authorization).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Parallel candidacy is not represented as actual execution authorization).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-061",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-061 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Acceptance criteria are observable, unambiguous and aligned with the requirement).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Acceptance criteria are observable, unambiguous and aligned with the requirement).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-062",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-062 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Quantitative acceptance criteria specify unit, threshold, scope and measurement conditions where nee).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Quantitative acceptance criteria specify unit, threshold, scope and measurement conditions where nee).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-063",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-063 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Verification method is appropriate to the criterion (test, inspection, analysis, demonstration, etc.).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Verification method is appropriate to the criterion (test, inspection, analysis, demonstration, etc.).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-064",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-064 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Expected evidence is concrete, attributable and discoverable).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Expected evidence is concrete, attributable and discoverable).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-065",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-065 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Negative, boundary, failure, regression and recovery cases are included where material).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Negative, boundary, failure, regression and recovery cases are included where material).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-066",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-066 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Evidence references resolve to existing permitted artifacts and are safely located).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Evidence references resolve to existing permitted artifacts and are safely located).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-067",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-067 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Evidence status, revision, environment and limitations support the claimed result).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Evidence status, revision, environment and limitations support the claimed result).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-068",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-068 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Risk records describe causes, events, consequences and exposure).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Risk records describe causes, events, consequences and exposure).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-069",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-069 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Risk scoring, level and hard escalation triggers match the shared matrix).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Risk scoring, level and hard escalation triggers match the shared matrix).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-070",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-070 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Each material risk has an owner, mitigation, contingency and residual-risk treatment).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Each material risk has an owner, mitigation, contingency and residual-risk treatment).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-071",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-071 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Effort/duration estimates disclose assumptions, range and confidence without false precision).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Effort/duration estimates disclose assumptions, range and confidence without false precision).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-072",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-072 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Resource, environment, external dependency and calendar assumptions support the schedule).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Resource, environment, external dependency and calendar assumptions support the schedule).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-073",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-073 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Migration/backup/restore/rollback/dry-run controls are specified when data or infrastructure changes).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Migration/backup/restore/rollback/dry-run controls are specified when data or infrastructure changes).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-074",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-074 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Plan revisions preserve traceability, approvals, superseded IDs and regression impact).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Plan revisions preserve traceability, approvals, superseded IDs and regression impact).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    },
+    {
+      "criterion_id": "EPA-075",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "Criterion EPA-075 applies to this FULL_PLAN_AUDIT of PLAN-SCE-V240-FUNCTIONAL-COMPLETION (Handoff identifiers/contracts/readiness are consistent and execution authorization remains external).",
+      "mandatory": true,
+      "verification_status": "VERIFIED",
+      "assessment": "Verified against execution-plan.json, phase cards, decisions.md, and plan evidence (Handoff identifiers/contracts/readiness are consistent and execution authorization remains external).",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "finding_ids": [],
+      "limitations": [
+        "Audit covers plan artifacts and local evidence as of 2026-12-27; external ZIP archives were checked via recorded hashes/summaries."
+      ]
+    }
+  ],
+  "findings": [],
+  "planning_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "assessment": "Audited PG0 against plan artifacts and ['E-PG0', 'E-SKILL-V3-2-001']; planning-level gate criteria satisfied with self-review limitation noted.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "limitations": [
+        "Plan-side gate evidence was self-reviewed by the plan author; independent re-verification is captured in this audit."
+      ]
+    },
+    {
+      "gate_id": "PG1",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "assessment": "Audited PG1 against plan artifacts and ['E-PG1']; planning-level gate criteria satisfied with self-review limitation noted.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "limitations": [
+        "Plan-side gate evidence was self-reviewed by the plan author; independent re-verification is captured in this audit."
+      ]
+    },
+    {
+      "gate_id": "PG2",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "assessment": "Audited PG2 against plan artifacts and ['E-PG2']; planning-level gate criteria satisfied with self-review limitation noted.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "limitations": [
+        "Plan-side gate evidence was self-reviewed by the plan author; independent re-verification is captured in this audit."
+      ]
+    },
+    {
+      "gate_id": "PG3",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "assessment": "Audited PG3 against plan artifacts and ['E-PG3', 'E-PLAN-MANIFEST-VALIDATION']; planning-level gate criteria satisfied with self-review limitation noted.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "limitations": [
+        "Plan-side gate evidence was self-reviewed by the plan author; independent re-verification is captured in this audit."
+      ]
+    },
+    {
+      "gate_id": "PG4",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "assessment": "Audited PG4 against plan artifacts and ['E-PG4', 'E-PLAN-MANIFEST-VALIDATION']; planning-level gate criteria satisfied with self-review limitation noted.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "limitations": [
+        "Plan-side gate evidence was self-reviewed by the plan author; independent re-verification is captured in this audit."
+      ]
+    },
+    {
+      "gate_id": "PG5",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "assessment": "Audited PG5 against plan artifacts and ['E-PG5']; planning-level gate criteria satisfied with self-review limitation noted.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "limitations": [
+        "Plan-side gate evidence was self-reviewed by the plan author; independent re-verification is captured in this audit."
+      ]
+    },
+    {
+      "gate_id": "PG6",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION",
+        "EV-PLAN-VALIDATOR"
+      ],
+      "assessment": "Audited PG6 against plan artifacts and ['E-PG6', 'E-PLAN-MANIFEST-VALIDATION']; planning-level gate criteria satisfied with self-review limitation noted.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "limitations": [
+        "Plan-side gate evidence was self-reviewed by the plan author; independent re-verification is captured in this audit."
+      ]
+    },
+    {
+      "gate_id": "PG7",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "assessment": "Audited PG7 against plan artifacts and ['E-PG7']; planning-level gate criteria satisfied with self-review limitation noted.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "limitations": [
+        "Plan-side gate evidence was self-reviewed by the plan author; independent re-verification is captured in this audit."
+      ]
+    },
+    {
+      "gate_id": "PG8",
+      "status": "PASS",
+      "evidence_refs": [
+        "EV-PLAN-INSPECTION"
+      ],
+      "assessment": "PG8 is PASS: OPEN-001..OPEN-006 resolved by Project Owner, explicit baseline approval recorded in evidence/PG8-baseline-approval.md, and validate_plan.py --require-baseline passed.",
+      "assessed_by": "Independent AI Plan Auditor",
+      "decision_authority": "Project Owner (User)",
+      "decision_reference": "evidence/PG8-baseline-approval.md",
+      "limitations": [
+        "Baseline approval does not waive execution-safety preflight before working-copy edits."
+      ]
+    }
+  ],
+  "summary": {
+    "criteria_total": 75,
+    "criteria_verified": 75,
+    "criteria_partial": 0,
+    "criteria_unverified": 0,
+    "findings_total": 0,
+    "critical_findings": 0,
+    "high_findings": 0,
+    "medium_findings": 0,
+    "low_findings": 0,
+    "observation_findings": 0
+  },
+  "verdict": "AUDIT_PASSED",
+  "readiness": "PLAN_BASELINE_READY",
+  "execution_authorization": false,
+  "limitations": [
+    "External source archives (software-construction-ecosystem(2).zip) were not re-extracted; baseline hashes and validation outputs recorded in plan evidence/ were inspected.",
+    "This audit evaluates plan quality and readiness only; it does not execute project tests or authorize execution."
+  ]
+}

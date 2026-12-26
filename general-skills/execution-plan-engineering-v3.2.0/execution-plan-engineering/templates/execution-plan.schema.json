@@ -520,13 +520,52 @@
           "type": [
             "string",
             "null"
+          ],
+          "description": "Single primary owner role responsible for the task; avoid compound slash-separated roles."
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "completion_condition": {
+          "type": [
+            "string",
+            "null"
           ]
         },
         "effort": {
           "type": [
             "object",
             "null"
-          ]
+          ],
+          "properties": {
+            "size": {
+              "type": "string"
+            },
+            "estimated_range": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "basis": {
+              "type": "string"
+            }
+          }
         },
         "risk_ids": {
           "type": "array",

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
   "plan_id": "PLAN-SCE-V240-FUNCTIONAL-COMPLETION",
-  "plan_version": "1.0.0",
+  "plan_version": "1.2.0",
   "title": "الخطة التنفيذية لاستكمال الذكاء المعماري والتقني والتأهيل الوظيفي لمنظومة SCE",
-  "status": "READY_WITH_OPEN_ITEMS",
+  "status": "BASELINED",
   "created_at": "2026-12-26T22:47:00+03:00",
-  "updated_at": "2026-12-26T22:47:00+03:00",
+  "updated_at": "2026-12-27T02:40:00+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -1442,30 +1442,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-001",
-          "statement": "يُقبل تثبيت هوية خط الأساس والتحقق من سلامته بالنسبة إلى REQ-014 عندما يتحقق التالي: يجب الحفاظ على حزمة v2.4.0 الأصلية كخط أساس قراءة فقط طوال التخطيط والتنفيذ والتأهيل؛ تُجرى التغييرات على نسخة عمل منفصلة لاحقاً.",
+          "statement": "سجل هوية خط الأساس يثبت SHA-256 للأرشيف وVERSION=2.4.0 وتطابق 1,963/1,963 مدخل MANIFEST دون تعديل أي ملف مصدر.",
           "requirement_ids": [
             "REQ-014"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تطابق جميع مداخل MANIFEST الحالية أو توثيق أي اختلاف فعلي مع المسار والبصمة؛ ويجب ألا يحدث أي تعديل على الحزمة الأصلية."
+          "verification_method": "تشغيل فحص SHA-256 على الأرشيف ومدخلات MANIFEST ومقارنة البصمة قبل وبعد الفحص.",
+          "expected_evidence": "ملف current-baseline-integrity.md وcurrent-baseline-manifest-check.txt ببصمات مطابقة."
         },
         {
           "criterion_id": "AC-002",
-          "statement": "يُقبل تثبيت هوية خط الأساس والتحقق من سلامته بالنسبة إلى REQ-023 عندما يتحقق التالي: يجب إعادة تشغيل التحقق الثابت ومطابقة المهارات واختبارات الحزمة بعد أي تعديل في نسخة العمل، مع حفظ المخرجات والبصمات.",
+          "statement": "حفظ لقطة مرجعية لنتائج التحقق الثابت الحالي (validate_ecosystem وskill_conformance و90 اختبار Python) لاستخدامها كمقارنة بعد أي تعديل مستقبلي في نسخة العمل.",
           "requirement_ids": [
             "REQ-023"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تطابق جميع مداخل MANIFEST الحالية أو توثيق أي اختلاف فعلي مع المسار والبصمة؛ ويجب ألا يحدث أي تعديل على الحزمة الأصلية."
+          "verification_method": "تشغيل أوامر التحقق الثابت على النسخة المقروءة وحفظ مخرجاتها الكاملة.",
+          "expected_evidence": "ملف current-static-validation.txt موثقاً بالبصمة وتاريخ التنفيذ."
         },
         {
           "criterion_id": "AC-003",
-          "statement": "يُقبل تثبيت هوية خط الأساس والتحقق من سلامته بالنسبة إلى REQ-024 عندما يتحقق التالي: يجب إبقاء النشر الإنتاجي وترحيل بيانات الإنتاج والتشغيل الخلفي متعدد الوكلاء والجاهزية الإنتاجية خارج نطاق هذه الخطة ما لم يصدر تفويض منفصل.",
+          "statement": "توثيق استبعاد النشر الإنتاجي وترحيل بيانات الإنتاج والـRuntime المستقل صراحةً في وثيقة حدود خط الأساس.",
           "requirement_ids": [
             "REQ-024"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تطابق جميع مداخل MANIFEST الحالية أو توثيق أي اختلاف فعلي مع المسار والبصمة؛ ويجب ألا يحدث أي تعديل على الحزمة الأصلية."
+          "verification_method": "مراجعة وثيقة حدود خط الأساس والتأكد من تطابقها مع DEC-008 وREQ-024.",
+          "expected_evidence": "سجل سياسة القراءة فقط وحدود النطاق في current-baseline-integrity.md."
         }
       ],
       "depends_on": [],
@@ -1479,18 +1479,32 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/evidence/current-baseline-integrity.md",
+        "docs/plans/sce-v240-functional-completion/evidence/current-baseline-manifest-check.txt",
+        "docs/plans/sce-v240-functional-completion/evidence/current-static-validation.txt"
       ],
       "owner_role": "quality-engineer",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-006"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل أو فك ضغط أي ملف داخل أرشيف v2.4.0 الأصلي"
+      ],
+      "inputs": [
+        "أرشيف software-construction-ecosystem(2).zip",
+        "VERSION وMANIFEST.sha256"
+      ],
+      "prerequisites": [
+        "توافر الأرشيف الأصلي بصلاحية قراءة فقط"
+      ],
+      "completion_condition": "إصدار سجل هوية وبصمات SHA-256 كاملة مع مطابقة 1,963/1,963 وحفظ ناتج التحقق الثابت المرجعي."
     },
     {
       "task_id": "P1-02",
@@ -1520,21 +1534,21 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-004",
-          "statement": "يُقبل مصالحة نتائج التأهيل التاريخية مع خط الأساس الحالي بالنسبة إلى REQ-014 عندما يتحقق التالي: يجب الحفاظ على حزمة v2.4.0 الأصلية كخط أساس قراءة فقط طوال التخطيط والتنفيذ والتأهيل؛ تُجرى التغييرات على نسخة عمل منفصلة لاحقاً.",
+          "statement": "سجل المصالحة يوثق أن نسخة خط الأساس الأصلية لم تُمس وأن المقارنة جرت على نسخة قراءة فقط.",
           "requirement_ids": [
             "REQ-014"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يحدد السجل بوضوح أن تقرير QD-08/QD-09 تاريخي، وأن التحقق الحالي من الأرشيف لم يعثر على mismatch (إن ظل الناتج الحالي مطابقاً)، دون الادعاء بحل سبب الحدث التاريخي."
+          "verification_method": "فحص سجل المصالحة ومقارنته ببصمات P1-01.",
+          "expected_evidence": "سجل historical-reconciliation.md مرفقاً بمقارنة البصمات."
         },
         {
           "criterion_id": "AC-005",
-          "statement": "يُقبل مصالحة نتائج التأهيل التاريخية مع خط الأساس الحالي بالنسبة إلى REQ-019 عندما يتحقق التالي: يجب عدم منح حالة QUALIFIED لأي مهارة أو شريحة أو ادعاء جاهزية إنتاج إلا بقدر الأدلة المباشرة ونطاقها المحدد.",
+          "statement": "يفصل سجل المصالحة بين ملاحظة produces.yaml التاريخية في QD-08 ونتيجة الأرشيف الحالي (0 mismatches) دون ادعاء تأهيل L2/L3 أو اختلاق سبب تاريخي.",
           "requirement_ids": [
             "REQ-019"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يحدد السجل بوضوح أن تقرير QD-08/QD-09 تاريخي، وأن التحقق الحالي من الأرشيف لم يعثر على mismatch (إن ظل الناتج الحالي مطابقاً)، دون الادعاء بحل سبب الحدث التاريخي."
+          "verification_method": "مراجعة نصية ومقارنة مع QD-08 وQD-09.",
+          "expected_evidence": "جدول مقارنة تاريخي/حالي في historical-reconciliation.md."
         }
       ],
       "depends_on": [
@@ -1555,18 +1569,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/evidence/historical-reconciliation.md"
       ],
       "owner_role": "quality-engineer",
       "effort": {
         "size": "S",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (2–4 hours (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "2–4 hours (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-006"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل التقارير التاريخية QD-04..QD-09 أو استنتاج سبب تاريخي غير مثبت"
+      ],
+      "inputs": [
+        "QD-08-gap-register.md",
+        "QD-09-final-qualification-report.md",
+        "مخرجات P1-01"
+      ],
+      "prerequisites": [
+        "اكتمال P1-01"
+      ],
+      "completion_condition": "إصدار سجل مصالحة يفصل صراحةً بين الملاحظة التاريخية لـ produces.yaml ونتيجة التحقق الحالي."
     },
     {
       "task_id": "P1-03",
@@ -1602,66 +1629,66 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-006",
-          "statement": "يُقبل جرد القدرات والعقود والمعماريات والأدوار القائمة بالنسبة إلى REQ-001 عندما يتحقق التالي: يجب أن يبدأ تحليل الحل من أدلة المشروع واحتياجاته وتصنيفه، لا من Stack أو معمارية مفروضة مسبقاً.",
+          "statement": "ملخص المعمارية الحالية يثبت مسار الاشتقاق من أدلة المشروع وتصنيفه دون فرض Stack مسبق في وثائق v2.4.0.",
           "requirement_ids": [
             "REQ-001"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل أصل ضمن النطاق مرتبط بمالك ومخرجات وحدود وحالة دليل، مع تمييز القائم والمنصوص عليه والمثبت سلوكياً."
+          "verification_method": "مراجعة SCE-ARCH-PI-001 ووثائق الأدوار ومقارنتها بمتطلب REQ-001.",
+          "expected_evidence": "ملف architecture-review.md يوثق نقاط القوة والفجوات المدعومة بالأدلة."
         },
         {
           "criterion_id": "AC-007",
-          "statement": "يُقبل جرد القدرات والعقود والمعماريات والأدوار القائمة بالنسبة إلى REQ-002 عندما يتحقق التالي: يجب أن ينتج التحليل قراراً معمارياً على مستوى النظام الكامل يحدد الحدود والمكونات وعلاقاتها وتوزيع المسؤوليات والتكاملات.",
+          "statement": "خريطة الجرد تحدد مدى تمثيل المعمارية على مستوى النظام الكامل وحدود المكونات وعلاقاتها في العقود الحالية.",
           "requirement_ids": [
             "REQ-002"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل أصل ضمن النطاق مرتبط بمالك ومخرجات وحدود وحالة دليل، مع تمييز القائم والمنصوص عليه والمثبت سلوكياً."
+          "verification_method": "فحص حقول SolutionCapabilityMap@1.0.0 وSCE-ARCH-PI-001.",
+          "expected_evidence": "سجل الجرد في capability-contract-inventory.md يبين الفجوة النظامية."
         },
         {
           "criterion_id": "AC-008",
-          "statement": "يُقبل جرد القدرات والعقود والمعماريات والأدوار القائمة بالنسبة إلى REQ-003 عندما يتحقق التالي: يجب اختيار وتبرير المعمارية المناسبة لكل مكون بصورة مستقلة عند الحاجة، مع توثيق مستواها وبدائلها ومفاضلاتها.",
+          "statement": "يوثق الجرد كيف تمثل العقود الحالية خيارات المعمارية على مستوى كل مكون ومستوياتها وبدائلها.",
           "requirement_ids": [
             "REQ-003"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل أصل ضمن النطاق مرتبط بمالك ومخرجات وحدود وحالة دليل، مع تمييز القائم والمنصوص عليه والمثبت سلوكياً."
+          "verification_method": "فحص حقول architecture_options وselected_architecture في العقد.",
+          "expected_evidence": "جدول تحليل حقول المعمارية في capability-contract-inventory.md."
         },
         {
           "criterion_id": "AC-009",
-          "statement": "يُقبل جرد القدرات والعقود والمعماريات والأدوار القائمة بالنسبة إلى REQ-004 عندما يتحقق التالي: يجب تقييم واختيار التقنيات لكل مكون وفق متطلباته وقيوده ودورة الدعم والتكلفة والأمن والتشغيل والتوافق، مع تمييز التقنيات المرصودة عن الموصى بها.",
+          "statement": "يوثق الجرد معايير اختيار التقنيات ويميز بين التقنيات المرصودة في المشروع والتقنيات الموصى بها.",
           "requirement_ids": [
             "REQ-004"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل أصل ضمن النطاق مرتبط بمالك ومخرجات وحدود وحالة دليل، مع تمييز القائم والمنصوص عليه والمثبت سلوكياً."
+          "verification_method": "مقارنة حقول technology_options في SolutionCapabilityMap مع SCE-ARCH-PI-001.",
+          "expected_evidence": "قسم تقييم التقنيات في architecture-review.md."
         },
         {
           "criterion_id": "AC-010",
-          "statement": "يُقبل جرد القدرات والعقود والمعماريات والأدوار القائمة بالنسبة إلى REQ-005 عندما يتحقق التالي: يجب التحقق من اتساق القرارات المعمارية والتقنية بين المكونات وتوافق واجهاتها واعتمادياتها وقيودها العابرة للمكونات.",
+          "statement": "يحدد الجرد وجود أو غياب آلية فحص التوافق العابر للمكونات في العقود والأدوار الحالية.",
           "requirement_ids": [
             "REQ-005"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل أصل ضمن النطاق مرتبط بمالك ومخرجات وحدود وحالة دليل، مع تمييز القائم والمنصوص عليه والمثبت سلوكياً."
+          "verification_method": "فحص عقود التسليم البيني ومصفوفة الأدوار ROLE_INTERACTION_MATRIX.",
+          "expected_evidence": "مصفوفة التداخل والاعتماديات في capability-contract-inventory.md."
         },
         {
           "criterion_id": "AC-011",
-          "statement": "يُقبل جرد القدرات والعقود والمعماريات والأدوار القائمة بالنسبة إلى REQ-009 عندما يتحقق التالي: يجب أن تسجل المخرجات معرفات المهارات وإصداراتها الدقيقة وحالة تأهيلها لكل قدرة مطلوبة، لا أسماء أدوار عامة فقط.",
+          "statement": "تحصر مصفوفة الأدوار والمهارات جميع المهارات الـ87 بمعرفاتها وإصداراتها الدقيقة وحالة تأهيلها الحالية.",
           "requirement_ids": [
             "REQ-009"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل أصل ضمن النطاق مرتبط بمالك ومخرجات وحدود وحالة دليل، مع تمييز القائم والمنصوص عليه والمثبت سلوكياً."
+          "verification_method": "استخراج ومطابقة معرفات المهارات وإصداراتها من ملفات SKILL.md وسجل المطابقة.",
+          "expected_evidence": "جدول الجرد الكامل للـ87 مهارة في capability-contract-inventory.md."
         },
         {
           "criterion_id": "AC-012",
-          "statement": "يُقبل جرد القدرات والعقود والمعماريات والأدوار القائمة بالنسبة إلى REQ-010 عندما يتحقق التالي: يجب كشف القدرات غير المغطاة وتسجيل missing_skill أو external_expert_required أو أداة خارجية مناسبة مع أثرها.",
+          "statement": "يوثق الجرد آليات الإبلاغ عن القدرات غير المغطاة (missing_skill / external_expert_required) وحدودها الحالية.",
           "requirement_ids": [
             "REQ-010"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل أصل ضمن النطاق مرتبط بمالك ومخرجات وحدود وحالة دليل، مع تمييز القائم والمنصوص عليه والمثبت سلوكياً."
+          "verification_method": "فحص حقول specialist_coverage وunresolved_gaps في العقد.",
+          "expected_evidence": "قائمة فجوات التغطية وحدود الأدوار في capability-contract-inventory.md."
         }
       ],
       "depends_on": [
@@ -1682,19 +1709,33 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/evidence/architecture-review.md",
+        "docs/plans/sce-v240-functional-completion/evidence/capability-contract-inventory.md"
       ],
       "owner_role": "solution-architect",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-004",
         "RISK-003"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "إعادة تصميم العقود أو اختيار تقنيات تنفيذية في هذه المرحلة"
+      ],
+      "inputs": [
+        "SCE-ARCH-PI-001",
+        "عقود JSON Schema الحالية",
+        "مخرجات P1-02"
+      ],
+      "prerequisites": [
+        "اكتمال P1-02"
+      ],
+      "completion_condition": "تغطية جميع المهارات الـ87 والعقود والأدوار الحالية في مصفوفة جرد موثقة بالمالك وحدود الدليل."
     },
     {
       "task_id": "P1-04",
@@ -1734,93 +1775,93 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-013",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-001 عندما يتحقق التالي: يجب أن يبدأ تحليل الحل من أدلة المشروع واحتياجاته وتصنيفه، لا من Stack أو معمارية مفروضة مسبقاً.",
+          "statement": "سجل الفجوات يربط فجوات الاشتقاق المبدئي (Project-Driven) بمتطلبات ذرية تبدأ من أدلة المشروع.",
           "requirement_ids": [
             "REQ-001"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "مراجعة مصفوفة التتبع بين gap-register.md وrequirement-traceability.csv.",
+          "expected_evidence": "مصفوفة تتبع معتمدة بدون متطلبات يتيمة."
         },
         {
           "criterion_id": "AC-014",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-005 عندما يتحقق التالي: يجب التحقق من اتساق القرارات المعمارية والتقنية بين المكونات وتوافق واجهاتها واعتمادياتها وقيودها العابرة للمكونات.",
+          "statement": "يوثق سجل الفجوات فجوة التوافق العابر للمكونات (GAP-01) وربطها بـREQ-005 دون افتراض توافق ضمني.",
           "requirement_ids": [
             "REQ-005"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "مراجعة مدخل GAP-01 في gap-register.md وربطه بـREQ-005.",
+          "expected_evidence": "مدخل GAP-01 مكتمل المصدر والأثر والمعالجة المخططة."
         },
         {
           "criterion_id": "AC-015",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-006 عندما يتحقق التالي: يجب أن تبقى المجهولات والتعارضات والقيود غير المحسومة صريحة، وألا تتحول إلى افتراضات أو اختيارات تقنية صامتة.",
+          "statement": "يصنف سجل الفجوات كل فجوة بوضوح إلى: مؤكدة (Confirmed)، مستنتجة (Inferred)، أو مجهولة السبب (UNKNOWN) دون اختلاق أسباب.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "فحص عمود Evidence status في gap-register.md لجميع البنود GAP-01..GAP-10.",
+          "expected_evidence": "سجل gap-register.md مصنف الحالة لكل فجوة."
         },
         {
           "criterion_id": "AC-016",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-007 عندما يتحقق التالي: يجب أن تسلم مرحلة L1 سجلاً منظماً صالحاً للتحقق من ProjectDiscoveryRecord@1.0.0 أو عقد توافق معتمد يحل محله.",
+          "statement": "توثيق فجوة تسليم ProjectDiscoveryRecord@1.0.0 كجداول محادثية (GAP-02) وربطها بـREQ-007 ومهام P3/P5.",
           "requirement_ids": [
             "REQ-007"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "مراجعة ربط GAP-02 وREQ-007 في سجل الفجوات ومصفوفة التتبع.",
+          "expected_evidence": "توثيق GAP-02 -> REQ-007 في gap-register.md وrequirement-traceability.csv."
         },
         {
           "criterion_id": "AC-017",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-008 عندما يتحقق التالي: يجب أن تسلم مرحلة L1 خريطة منظمة للمكونات والقدرات والمعمارية والتقنيات والتغطية والفجوات وفق SolutionCapabilityMap أو عقد مكمّل معتمد.",
+          "statement": "توثيق فجوة التمثيل الهيكلي في SolutionCapabilityMap (GAP-01/GAP-02) وربطها بـREQ-008 ومهام P3/P5.",
           "requirement_ids": [
             "REQ-008"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "مراجعة ربط GAP-01/02 بـREQ-008 في سجل التتبع.",
+          "expected_evidence": "توثيق الربط في gap-register.md وrequirement-traceability.csv."
         },
         {
           "criterion_id": "AC-018",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-012 عندما يتحقق التالي: يجب تحديد وإثبات مسار استدعاء المهارات الخارجية داخل كل بيئة محرر مستهدفة قبل إجراء ادعاء L2.",
+          "statement": "توثيق حجب استدعاء المهارات في المحررات (GAP-05) كـUNKNOWN root cause وربطه بـREQ-012 ومهام P4/P6.",
           "requirement_ids": [
             "REQ-012"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "مراجعة مدخل GAP-05 ومقارنته بتقرير QD-05.",
+          "expected_evidence": "مدخل GAP-05 وربطه بـREQ-012 في سجل الفجوات."
         },
         {
           "criterion_id": "AC-019",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-015 عندما يتحقق التالي: يجب أن يتضمن تأهيل L2 أدلة قابلة للتدقيق على استدعاء المهارة وتطبيقها ومخرجاتها وفحوصها في كل مضيف/إصدار مختبر.",
+          "statement": "توثيق متطلبات أدلة L2 القابلة للتدقيق وربطها بفجوة GAP-05 وREQ-015.",
           "requirement_ids": [
             "REQ-015"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "فحص تتبع REQ-015 من المصادر إلى مهام P4 وP6.",
+          "expected_evidence": "سجل التتبع المعتمد لـREQ-015."
         },
         {
           "criterion_id": "AC-020",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-016 عندما يتحقق التالي: يجب أن تتضمن كل شريحة L3 مصفوفة FTM تربط أهداف الأعمال والمتطلبات والقرارات والمخرجات والتنفيذ والاختبارات ومعايير القبول.",
+          "statement": "توثيق غياب مصفوفة FTM والشرائح العمودية (GAP-06) وربطه بـREQ-016 ومهام P7.",
           "requirement_ids": [
             "REQ-016"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "فحص تتبع GAP-06 إلى REQ-016 ومهام P7-01..P7-06.",
+          "expected_evidence": "مدخل GAP-06 وربطه بـREQ-016."
         },
         {
           "criterion_id": "AC-021",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-018 عندما يتحقق التالي: يجب أن تخضع نتائج L1/L2/L3 لمراجعة مستقلة كافية، وأن يتم قبول نتائج الأعمال بواسطة صاحب صلاحية بشري محدد.",
+          "statement": "توثيق محدودية استقلالية المراجعة وقبول الأعمال السابقة (GAP-07) وربطه بـREQ-018.",
           "requirement_ids": [
             "REQ-018"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "فحص مدخل GAP-07 ومقارنته بتقرير QD-09.",
+          "expected_evidence": "مدخل GAP-07 وربطه بـREQ-018."
         },
         {
           "criterion_id": "AC-022",
-          "statement": "يُقبل اعتماد سجل الفجوات والمتطلبات الأولية بالنسبة إلى REQ-020 عندما يتحقق التالي: يجب أن تغطي إعادة تأهيل L1 مشاريع خضراء وقائمة (Brownfield) ومشاريع متعددة المكونات/التطبيقات وحالات تعارض/غموض وحالات سلبية.",
+          "statement": "توثيق متطلب تغطية الأنماط المتعددة والحالات السلبية في L1 وربطه بـREQ-020 ومهام P5.",
           "requirement_ids": [
             "REQ-020"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل فجوة لها مصدر وتصنيف مؤكد/استنتاج/مجهول، وكل متطلب ذري له مصدر وأولوية ونطاق."
+          "verification_method": "مراجعة تغطية سيناريوهات A/B/C/D والحالات السلبية في خط أساس المتطلبات.",
+          "expected_evidence": "تتبع REQ-020 إلى P5-01..P5-04 في requirement-traceability.csv."
         }
       ],
       "depends_on": [
@@ -1841,20 +1882,34 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/evidence/gap-register.md",
+        "docs/plans/sce-v240-functional-completion/requirement-traceability.csv"
       ],
       "owner_role": "requirements-analyst",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-002",
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تحويل الأسباب الجذرية المجهولة (UNKNOWN) إلى افتراضات أو حلول غير مثبتة"
+      ],
+      "inputs": [
+        "مخرجات P1-03",
+        "SCE-FQS-001 v1.0.0",
+        "SRC-001..SRC-019"
+      ],
+      "prerequisites": [
+        "اكتمال P1-03"
+      ],
+      "completion_condition": "اعتماد سجل الفجوات المؤكد/المستنتج/المجهول وربط جميع المتطلبات الذرية الـ24 بمصادرها."
     },
     {
       "task_id": "P2-01",
@@ -1885,30 +1940,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-023",
-          "statement": "يُقبل تعريف نموذج قرار معمارية النظام الكامل بالنسبة إلى REQ-001 عندما يتحقق التالي: يجب أن يبدأ تحليل الحل من أدلة المشروع واحتياجاته وتصنيفه، لا من Stack أو معمارية مفروضة مسبقاً.",
+          "statement": "نموذج قرار معمارية النظام الكامل يشتق البنية من أدلة المشروع وتصنيفه، ويسمح بالتوصية بمكون واحد أو عدة مكونات دون تحيز.",
           "requirement_ids": [
             "REQ-001"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يحتوي النموذج على بدائل وملاءمة ومفاضلات وقيود وأدلة واعتماد وثقة، ويمكنه أن يوصي بنظام ذي مكون واحد أو عدة مكونات."
+          "verification_method": "مراجعة نموذج System Architecture Decision Record على حالتي نظام بمكون واحد ونظام متعدد المكونات.",
+          "expected_evidence": "وثيقة system-architecture-decision-model.md تتضمن معايير الاشتقاق والبدائل."
         },
         {
           "criterion_id": "AC-024",
-          "statement": "يُقبل تعريف نموذج قرار معمارية النظام الكامل بالنسبة إلى REQ-002 عندما يتحقق التالي: يجب أن ينتج التحليل قراراً معمارياً على مستوى النظام الكامل يحدد الحدود والمكونات وعلاقاتها وتوزيع المسؤوليات والتكاملات.",
+          "statement": "يحدد نموذج قرار النظام الكامل الحدود التنظيمية للنظام، المكونات، العلاقات، توزيع المسؤوليات، ونقاط التكامل.",
           "requirement_ids": [
             "REQ-002"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يحتوي النموذج على بدائل وملاءمة ومفاضلات وقيود وأدلة واعتماد وثقة، ويمكنه أن يوصي بنظام ذي مكون واحد أو عدة مكونات."
+          "verification_method": "فحص الحقول الإلزامية في نموذج System Architecture Decision Record.",
+          "expected_evidence": "مخطط ونموذج System Context and Component Topology مكتمل الحقول."
         },
         {
           "criterion_id": "AC-025",
-          "statement": "يُقبل تعريف نموذج قرار معمارية النظام الكامل بالنسبة إلى REQ-006 عندما يتحقق التالي: يجب أن تبقى المجهولات والتعارضات والقيود غير المحسومة صريحة، وألا تتحول إلى افتراضات أو اختيارات تقنية صامتة.",
+          "statement": "يتضمن نموذج قرار النظام الكامل حالة صريحة للمجهولات والتعارضات ومستوى الثقة وشروط الإيقاف عند نقص الدليل.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يحتوي النموذج على بدائل وملاءمة ومفاضلات وقيود وأدلة واعتماد وثقة، ويمكنه أن يوصي بنظام ذي مكون واحد أو عدة مكونات."
+          "verification_method": "اختبار النموذج بحالة نقص دليل والتحقق من منعه للافتراض الصامت.",
+          "expected_evidence": "قسم stop conditions وحقول confidence/unknowns في system-architecture-decision-model.md."
         }
       ],
       "depends_on": [
@@ -1929,18 +1984,29 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/design/system-architecture-decision-model.md"
       ],
       "owner_role": "solution-architect",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل عقود JSON Schema العامة قبل مرحلة P3 أو فرض تقنية مسبقة"
+      ],
+      "inputs": [
+        "مخرجات P1-04"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P1-04"
+      ],
+      "completion_condition": "تسليم System Architecture Decision Record model, System context and component topology model ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P2-02",
@@ -1971,30 +2037,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-026",
-          "statement": "يُقبل توحيد قرار المعمارية على مستوى كل مكون بالنسبة إلى REQ-002 عندما يتحقق التالي: يجب أن ينتج التحليل قراراً معمارياً على مستوى النظام الكامل يحدد الحدود والمكونات وعلاقاتها وتوزيع المسؤوليات والتكاملات.",
+          "statement": "يرتبط نموذج قرار معمارية كل مكون صراحةً بمعرف قرار معمارية النظام الكامل والقيود الموروثة منه.",
           "requirement_ids": [
             "REQ-002"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن للمخرجات تمثيل معماريات مختلفة لمكونات مختلفة مع بيان المستوى والسبب والاعتماد والقرار الموافق عليه."
+          "verification_method": "فحص وجود حقل system_architecture_ref وربطه المرجعي.",
+          "expected_evidence": "وثيقة component-architecture-decision-model.md."
         },
         {
           "criterion_id": "AC-027",
-          "statement": "يُقبل توحيد قرار المعمارية على مستوى كل مكون بالنسبة إلى REQ-003 عندما يتحقق التالي: يجب اختيار وتبرير المعمارية المناسبة لكل مكون بصورة مستقلة عند الحاجة، مع توثيق مستواها وبدائلها ومفاضلاتها.",
+          "statement": "يدعم نموذج المكون اختيار معماريات مختلفة لمكونات مختلفة مع توثيق المستوى (System/Component/Data/Integration/Deployment) والبدائل والمفاضلات.",
           "requirement_ids": [
             "REQ-003"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن للمخرجات تمثيل معماريات مختلفة لمكونات مختلفة مع بيان المستوى والسبب والاعتماد والقرار الموافق عليه."
+          "verification_method": "اختبار النموذج بتمثيل مكونين بمعمارتين مختلفتين مع مبرراتهما.",
+          "expected_evidence": "تصنيف المستويات ونموذج القرار المكوني في component-architecture-decision-model.md."
         },
         {
           "criterion_id": "AC-028",
-          "statement": "يُقبل توحيد قرار المعمارية على مستوى كل مكون بالنسبة إلى REQ-006 عندما يتحقق التالي: يجب أن تبقى المجهولات والتعارضات والقيود غير المحسومة صريحة، وألا تتحول إلى افتراضات أو اختيارات تقنية صامتة.",
+          "statement": "يفرض نموذج قرار المكون إبقاء القيود غير المحسومة صريحة ومنع اعتماد القرار عند تعارضها مع قيود النظام.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن للمخرجات تمثيل معماريات مختلفة لمكونات مختلفة مع بيان المستوى والسبب والاعتماد والقرار الموافق عليه."
+          "verification_method": "مراجعة قواعد التحقق في component-architecture-decision-model.md.",
+          "expected_evidence": "قواعد التحقق وحالات الرفض الموثقة في النموذج."
         }
       ],
       "depends_on": [
@@ -2015,18 +2081,29 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/design/component-architecture-decision-model.md"
       ],
       "owner_role": "solution-architect",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل عقود JSON Schema العامة قبل مرحلة P3 أو فرض تقنية مسبقة"
+      ],
+      "inputs": [
+        "مخرجات P2-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P2-01"
+      ],
+      "completion_condition": "تسليم Component Architecture Decision model, Architecture level/scope taxonomy ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P2-03",
@@ -2057,21 +2134,21 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-029",
-          "statement": "يُقبل بناء نموذج توافق معماري وتقني عابر للمكونات بالنسبة إلى REQ-005 عندما يتحقق التالي: يجب التحقق من اتساق القرارات المعمارية والتقنية بين المكونات وتوافق واجهاتها واعتمادياتها وقيودها العابرة للمكونات.",
+          "statement": "نموذج التوافق العابر للمكونات يمثل مصفوفة/رسم علاقات الواجهات والبروتوكولات والبيانات والهوية ويصنف كل علاقة إلى PASS/FAIL/UNKNOWN.",
           "requirement_ids": [
             "REQ-005"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يظهر النموذج كل علاقة بين المكونات ذات صلة، وحالة توافقها وأدلتها والفجوات وقرار المعالجة؛ ولا يحول القيم المجهولة إلى PASS."
+          "verification_method": "مراجعة نموذج Cross-Component Compatibility Matrix على سيناريو متعدد المكونات.",
+          "expected_evidence": "وثيقة cross-component-compatibility-model.md ومصفوفة قيود التكامل."
         },
         {
           "criterion_id": "AC-030",
-          "statement": "يُقبل بناء نموذج توافق معماري وتقني عابر للمكونات بالنسبة إلى REQ-006 عندما يتحقق التالي: يجب أن تبقى المجهولات والتعارضات والقيود غير المحسومة صريحة، وألا تتحول إلى افتراضات أو اختيارات تقنية صامتة.",
+          "statement": "يمنع نموذج التوافق تحويل أي علاقة UNKNOWN أو متعارضة إلى PASS ويُخرج قائمة تعارضات وقواعد حل صريحة.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يظهر النموذج كل علاقة بين المكونات ذات صلة، وحالة توافقها وأدلتها والفجوات وقرار المعالجة؛ ولا يحول القيم المجهولة إلى PASS."
+          "verification_method": "اختبار قواعد الحسم على حالة تعارض بروتوكول وحالة بيانات ناقصة.",
+          "expected_evidence": "قواعد Conflict Resolution Rules في cross-component-compatibility-model.md."
         }
       ],
       "depends_on": [
@@ -2092,19 +2169,30 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/design/cross-component-compatibility-model.md"
       ],
       "owner_role": "system-integrator",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-003",
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل عقود JSON Schema العامة قبل مرحلة P3 أو فرض تقنية مسبقة"
+      ],
+      "inputs": [
+        "مخرجات P2-02"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P2-02"
+      ],
+      "completion_condition": "تسليم Cross-component compatibility model, Integration constraints matrix, Conflict resolution rules ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P2-04",
@@ -2136,30 +2224,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-031",
-          "statement": "يُقبل توحيد تقييم التقنية لكل مكون وربط التوافق بالنظام بالنسبة إلى REQ-004 عندما يتحقق التالي: يجب تقييم واختيار التقنيات لكل مكون وفق متطلباته وقيوده ودورة الدعم والتكلفة والأمن والتشغيل والتوافق، مع تمييز التقنيات المرصودة عن الموصى بها.",
+          "statement": "نموذج تقييم التقنية لكل مكون يوثق المتطلبات والقيود ودورة الدعم (lifecycle) والترخيص والتكلفة والأمن والتشغيل، ويميز المرصود عن الموصى به.",
           "requirement_ids": [
             "REQ-004"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل اختيار تقنية قابل للتتبع إلى متطلبات وقيود وبدائل ودليل دعم وتوافق ومخاطر وقرار اعتماد."
+          "verification_method": "مراجعة حقول Technology Decision Record وscorecard مقارنةً بمعايير SCE-ARCH-PI-001.",
+          "expected_evidence": "وثيقة technology-decision-model.md ونموذج scorecard."
         },
         {
           "criterion_id": "AC-032",
-          "statement": "يُقبل توحيد تقييم التقنية لكل مكون وربط التوافق بالنظام بالنسبة إلى REQ-005 عندما يتحقق التالي: يجب التحقق من اتساق القرارات المعمارية والتقنية بين المكونات وتوافق واجهاتها واعتمادياتها وقيودها العابرة للمكونات.",
+          "statement": "يتضمن نموذج التقنية خطوة فحص توافق حزمة التقنيات المختارة عبر المكونات (System Stack Compatibility) وليس تقييم كل مكون بمعزل.",
           "requirement_ids": [
             "REQ-005"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل اختيار تقنية قابل للتتبع إلى متطلبات وقيود وبدائل ودليل دعم وتوافق ومخاطر وقرار اعتماد."
+          "verification_method": "فحص ربط scorecard المكوني بمصفوفة التوافق النظامية.",
+          "expected_evidence": "قسم System Stack Compatibility Assessment في technology-decision-model.md."
         },
         {
           "criterion_id": "AC-033",
-          "statement": "يُقبل توحيد تقييم التقنية لكل مكون وربط التوافق بالنظام بالنسبة إلى REQ-006 عندما يتحقق التالي: يجب أن تبقى المجهولات والتعارضات والقيود غير المحسومة صريحة، وألا تتحول إلى افتراضات أو اختيارات تقنية صامتة.",
+          "statement": "يمنع نموذج التقنية اختيار تقنية عند غياب دليل الدعم أو التوافق الأساسي ويسجل الفجوة صراحةً.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل اختيار تقنية قابل للتتبع إلى متطلبات وقيود وبدائل ودليل دعم وتوافق ومخاطر وقرار اعتماد."
+          "verification_method": "اختبار النموذج بحالة تقنية غير مدعومة أو مجهولة الترخيص.",
+          "expected_evidence": "قواعد الإيقاف وحقول المخاطر/المجهولات في technology-decision-model.md."
         }
       ],
       "depends_on": [
@@ -2180,19 +2268,30 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/design/technology-decision-model.md"
       ],
       "owner_role": "solution-architect",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-003",
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل عقود JSON Schema العامة قبل مرحلة P3 أو فرض تقنية مسبقة"
+      ],
+      "inputs": [
+        "مخرجات P2-03"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P2-03"
+      ],
+      "completion_condition": "تسليم Technology decision record model, Per-component technology scorecard, System stack compatibility assessment ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P2-05",
@@ -2223,30 +2322,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-034",
-          "statement": "يُقبل تحديد دورة حياة القرار وإعادة الاشتقاق والتغيير بالنسبة إلى REQ-006 عندما يتحقق التالي: يجب أن تبقى المجهولات والتعارضات والقيود غير المحسومة صريحة، وألا تتحول إلى افتراضات أو اختيارات تقنية صامتة.",
+          "statement": "توثق إجراءات دورة حياة القرار شروط إعادة فتح القرار عند تغير القيود أو ظهور تعارض أو نقص دليل جديد.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن تعقب تغيير مُدخل إلى القرارات والعقود والمهارات المتأثرة، مع تحديد ما يعاد تقييمه وما يبقى كما هو."
+          "verification_method": "مراجعة حالات الانتقال في دورة حياة القرار.",
+          "expected_evidence": "وثيقة decision-lifecycle-resynthesis.md."
         },
         {
           "criterion_id": "AC-035",
-          "statement": "يُقبل تحديد دورة حياة القرار وإعادة الاشتقاق والتغيير بالنسبة إلى REQ-011 عندما يتحقق التالي: يجب أن يؤدي تغيير هدف أو متطلب أو قيد أو حمل أو منصة أو تكامل إلى إعادة تقييم القرارات التابعة فقط مع حفظ سلسلة التتبع.",
+          "statement": "تحدد آلية إعادة الاشتقاق كيفية تتبع تغير مدخل واحد لتحديث القرارات التابعة فقط دون إعادة بناء غير مبررة للحل.",
           "requirement_ids": [
             "REQ-011"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن تعقب تغيير مُدخل إلى القرارات والعقود والمهارات المتأثرة، مع تحديد ما يعاد تقييمه وما يبقى كما هو."
+          "verification_method": "تتبع سيناريو تغيير حمل/قيد على مكون واحد والتحقق من حصر الأثر.",
+          "expected_evidence": "إجراء Change Impact and Resynthesis في decision-lifecycle-resynthesis.md."
         },
         {
           "criterion_id": "AC-036",
-          "statement": "يُقبل تحديد دورة حياة القرار وإعادة الاشتقاق والتغيير بالنسبة إلى REQ-022 عندما يتحقق التالي: يجب أن تحافظ أي تغييرات في العقود العامة على التوافق أو تتبع إصداراً مستقلاً وسياسة SemVer وفحص أثر المستهلكين قبل الاعتماد.",
+          "statement": "تحدد إجراءات دورة الحياة متطلب فحص أثر العقود العامة وقواعد SemVer قبل اعتماد أي تغيير قرار يمس عقداً منشوراً.",
           "requirement_ids": [
             "REQ-022"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن تعقب تغيير مُدخل إلى القرارات والعقود والمهارات المتأثرة، مع تحديد ما يعاد تقييمه وما يبقى كما هو."
+          "verification_method": "مراجعة ربط دورة حياة القرار بسياسة العقود في CONTRACTS_OVERVIEW.md.",
+          "expected_evidence": "قسم توافق العقود في decision-lifecycle-resynthesis.md."
         }
       ],
       "depends_on": [
@@ -2267,19 +2366,30 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "docs/plans/sce-v240-functional-completion/design/decision-lifecycle-resynthesis.md"
       ],
       "owner_role": "solution-architect",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-003",
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل عقود JSON Schema العامة قبل مرحلة P3 أو فرض تقنية مسبقة"
+      ],
+      "inputs": [
+        "مخرجات P2-04"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P2-04"
+      ],
+      "completion_condition": "تسليم Decision lifecycle rules, Change impact and resynthesis procedure ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P3-01",
@@ -2310,30 +2420,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-037",
-          "statement": "يُقبل مراجعة عقد اكتشاف المشروع وتحديد فجوات المخرجات بالنسبة إلى REQ-006 عندما يتحقق التالي: يجب أن تبقى المجهولات والتعارضات والقيود غير المحسومة صريحة، وألا تتحول إلى افتراضات أو اختيارات تقنية صامتة.",
+          "statement": "قائمة التحقق لعقد ProjectDiscoveryRecord تحدد الحقول الإلزامية لتمثيل المجهولات والقيود غير المحسومة دون تحويلها لافتراضات.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تُحدد اختبارات تحقق بنيوية ودلالية واضحة ويُستخدم العقد الحالي ما لم تظهر فجوة موثقة تبرر إصداراً جديداً."
+          "verification_method": "مراجعة schema project-discovery-record.schema.json مقابل REQ-006.",
+          "expected_evidence": "قائمة الفحص الدلالي في project-discovery-record-conformance.md."
         },
         {
           "criterion_id": "AC-038",
-          "statement": "يُقبل مراجعة عقد اكتشاف المشروع وتحديد فجوات المخرجات بالنسبة إلى REQ-007 عندما يتحقق التالي: يجب أن تسلم مرحلة L1 سجلاً منظماً صالحاً للتحقق من ProjectDiscoveryRecord@1.0.0 أو عقد توافق معتمد يحل محله.",
+          "statement": "تحدد وثيقة المطابقة متطلبات تسليم مخرجات L1 كملف JSON صالح للتحقق مقابل ProjectDiscoveryRecord@1.0.0 بدلاً من الجداول المحادثية.",
           "requirement_ids": [
             "REQ-007"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تُحدد اختبارات تحقق بنيوية ودلالية واضحة ويُستخدم العقد الحالي ما لم تظهر فجوة موثقة تبرر إصداراً جديداً."
+          "verification_method": "التحقق من أمثلة JSON الصالحة مقابل المخطط الحالي.",
+          "expected_evidence": "ملف project-discovery-record-conformance.md ونتيجة التحقق من الأمثلة."
         },
         {
           "criterion_id": "AC-039",
-          "statement": "يُقبل مراجعة عقد اكتشاف المشروع وتحديد فجوات المخرجات بالنسبة إلى REQ-022 عندما يتحقق التالي: يجب أن تحافظ أي تغييرات في العقود العامة على التوافق أو تتبع إصداراً مستقلاً وسياسة SemVer وفحص أثر المستهلكين قبل الاعتماد.",
+          "statement": "تثبت المراجعة عدم كسر التوافق الخلفي لعقد ProjectDiscoveryRecord@1.0.0 وتحدد ما إذا كان يكفي كما هو أو يحتاج تحديثاً مبرراً.",
           "requirement_ids": [
             "REQ-022"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تُحدد اختبارات تحقق بنيوية ودلالية واضحة ويُستخدم العقد الحالي ما لم تظهر فجوة موثقة تبرر إصداراً جديداً."
+          "verification_method": "مقارنة حقول العقد مع مستهلكيه وتوثيق أثر SemVer.",
+          "expected_evidence": "تقرير أثر التوافق في project-discovery-record-conformance.md."
         }
       ],
       "depends_on": [
@@ -2354,18 +2464,29 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/contracts/project-discovery-record-conformance.md"
       ],
       "owner_role": "api-contract-architect",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-003"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل أرشيف v2.4.0 الأصلي أو كسر التوافق الخلفي دون تحليل أثر SemVer"
+      ],
+      "inputs": [
+        "مخرجات P1-04"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P1-04"
+      ],
+      "completion_condition": "تسليم ProjectDiscoveryRecord conformance checklist, L1 structured output requirements ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P3-02",
@@ -2398,48 +2519,48 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-040",
-          "statement": "يُقبل تحديد الفجوات البنيوية في SolutionCapabilityMap بالنسبة إلى REQ-002 عندما يتحقق التالي: يجب أن ينتج التحليل قراراً معمارياً على مستوى النظام الكامل يحدد الحدود والمكونات وعلاقاتها وتوزيع المسؤوليات والتكاملات.",
+          "statement": "ورقة تحليل الفجوات تحدد بدقة مواضع قصور SolutionCapabilityMap@1.0.0 في تمثيل قرار معمارية النظام الكامل.",
           "requirement_ids": [
             "REQ-002"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يصدر تحليل أثر موثق يوصي بخيار واحد أو أكثر مع تعليل، ويحدد compatibility/severity/versioning impact."
+          "verification_method": "فحص schema الحالي مقابل متطلبات نموذج P2-01.",
+          "expected_evidence": "ملف solution-capability-map-gap-analysis.md."
         },
         {
           "criterion_id": "AC-041",
-          "statement": "يُقبل تحديد الفجوات البنيوية في SolutionCapabilityMap بالنسبة إلى REQ-003 عندما يتحقق التالي: يجب اختيار وتبرير المعمارية المناسبة لكل مكون بصورة مستقلة عند الحاجة، مع توثيق مستواها وبدائلها ومفاضلاتها.",
+          "statement": "تقيم ورقة الفجوات كفاية تمثيل خيارات المعمارية المكونية (المستوى، النطاق، المعايير، الأدلة) في العقد الحالي.",
           "requirement_ids": [
             "REQ-003"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يصدر تحليل أثر موثق يوصي بخيار واحد أو أكثر مع تعليل، ويحدد compatibility/severity/versioning impact."
+          "verification_method": "مقارنة حقول architecture_options الحالية مع نموذج P2-02.",
+          "expected_evidence": "قسم الفجوات المكونية في solution-capability-map-gap-analysis.md."
         },
         {
           "criterion_id": "AC-042",
-          "statement": "يُقبل تحديد الفجوات البنيوية في SolutionCapabilityMap بالنسبة إلى REQ-004 عندما يتحقق التالي: يجب تقييم واختيار التقنيات لكل مكون وفق متطلباته وقيوده ودورة الدعم والتكلفة والأمن والتشغيل والتوافق، مع تمييز التقنيات المرصودة عن الموصى بها.",
+          "statement": "تقيم ورقة الفجوات كفاية حقول التقنية (الإصدار، دورة الدعم، الترخيص، متطلبات التشغيل) في العقد الحالي.",
           "requirement_ids": [
             "REQ-004"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يصدر تحليل أثر موثق يوصي بخيار واحد أو أكثر مع تعليل، ويحدد compatibility/severity/versioning impact."
+          "verification_method": "مقارنة حقول technology_options الحالية مع نموذج P2-04.",
+          "expected_evidence": "قسم فجوات التقنية في solution-capability-map-gap-analysis.md."
         },
         {
           "criterion_id": "AC-043",
-          "statement": "يُقبل تحديد الفجوات البنيوية في SolutionCapabilityMap بالنسبة إلى REQ-005 عندما يتحقق التالي: يجب التحقق من اتساق القرارات المعمارية والتقنية بين المكونات وتوافق واجهاتها واعتمادياتها وقيودها العابرة للمكونات.",
+          "statement": "تقيم ورقة الفجوات غياب تمثيل رسم التوافق العابر للمكونات وتحدد خيارات المعالجة (عقد مرافق مقابل MAJOR revision مقابل ADR مهيكل).",
           "requirement_ids": [
             "REQ-005"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يصدر تحليل أثر موثق يوصي بخيار واحد أو أكثر مع تعليل، ويحدد compatibility/severity/versioning impact."
+          "verification_method": "مقارنة الخيارات الثلاثة من حيث أثر المستهلكين والتعقيد والتوافق.",
+          "expected_evidence": "جدول مفاضلة الخيارات في solution-capability-map-gap-analysis.md."
         },
         {
           "criterion_id": "AC-044",
-          "statement": "يُقبل تحديد الفجوات البنيوية في SolutionCapabilityMap بالنسبة إلى REQ-022 عندما يتحقق التالي: يجب أن تحافظ أي تغييرات في العقود العامة على التوافق أو تتبع إصداراً مستقلاً وسياسة SemVer وفحص أثر المستهلكين قبل الاعتماد.",
+          "statement": "تحدد ورقة الفجوات تصنيف التوافق (MAJOR/MINOR/PATCH) وأثر المستهلكين لكل خيار معالجة مقترح وفق سياسة SemVer.",
           "requirement_ids": [
             "REQ-022"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يصدر تحليل أثر موثق يوصي بخيار واحد أو أكثر مع تعليل، ويحدد compatibility/severity/versioning impact."
+          "verification_method": "مراجعة تصنيف SemVer لكل خيار مع CONTRACTS_OVERVIEW.md.",
+          "expected_evidence": "قسم تصنيف SemVer في solution-capability-map-gap-analysis.md."
         }
       ],
       "depends_on": [
@@ -2466,19 +2587,31 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/contracts/solution-capability-map-gap-analysis.md"
       ],
       "owner_role": "api-contract-architect",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-003",
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل أرشيف v2.4.0 الأصلي أو كسر التوافق الخلفي دون تحليل أثر SemVer"
+      ],
+      "inputs": [
+        "مخرجات P2-05, P3-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P2-05",
+        "اكتمال واعتماد مخرجات P3-01"
+      ],
+      "completion_condition": "تسليم Contract gap analysis, Options paper: companion contract vs schema revision vs linked ADR artifacts ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P3-03",
@@ -2514,66 +2647,66 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-045",
-          "statement": "يُقبل تصميم العقود المهيكلة للقرارات النظامية والمكونية والتقنية بالنسبة إلى REQ-002 عندما يتحقق التالي: يجب أن ينتج التحليل قراراً معمارياً على مستوى النظام الكامل يحدد الحدود والمكونات وعلاقاتها وتوزيع المسؤوليات والتكاملات.",
+          "statement": "مسودات JSON Schema والأمثلة تمثل قرار معمارية النظام الكامل وحدود المكونات وعلاقاتها بشكل قابل للتحقق الآلي.",
           "requirement_ids": [
             "REQ-002"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "العقود تغطي جميع حالات القرار المهمة، وتفصل النظام عن المكونات، وتحافظ على روابط التتبع والتوافق والإصدارات."
+          "verification_method": "التحقق من صحة مسودات المخطط والأمثلة باستخدام مدقق JSON Schema.",
+          "expected_evidence": "ملفات المخططات والأمثلة في working-copy/contracts/json-schema/."
         },
         {
           "criterion_id": "AC-046",
-          "statement": "يُقبل تصميم العقود المهيكلة للقرارات النظامية والمكونية والتقنية بالنسبة إلى REQ-003 عندما يتحقق التالي: يجب اختيار وتبرير المعمارية المناسبة لكل مكون بصورة مستقلة عند الحاجة، مع توثيق مستواها وبدائلها ومفاضلاتها.",
+          "statement": "تدعم العقود الجديدة تمثيل قرار معماري مستقل لكل مكون مع مستواه وبدائله ومفاضلاته وربطه بقرار النظام.",
           "requirement_ids": [
             "REQ-003"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "العقود تغطي جميع حالات القرار المهمة، وتفصل النظام عن المكونات، وتحافظ على روابط التتبع والتوافق والإصدارات."
+          "verification_method": "التحقق من أمثلة JSON متعددة المكونات بمعماريات مختلفة.",
+          "expected_evidence": "أمثلة JSON ناجحة التحقق في working-copy/contracts/examples/."
         },
         {
           "criterion_id": "AC-047",
-          "statement": "يُقبل تصميم العقود المهيكلة للقرارات النظامية والمكونية والتقنية بالنسبة إلى REQ-004 عندما يتحقق التالي: يجب تقييم واختيار التقنيات لكل مكون وفق متطلباته وقيوده ودورة الدعم والتكلفة والأمن والتشغيل والتوافق، مع تمييز التقنيات المرصودة عن الموصى بها.",
+          "statement": "تدعم العقود الجديدة تمثيل سجل تقييم التقنية لكل مكون مع التمييز بين المرصود والموصى به وحقول الدعم والتكلفة والأمن.",
           "requirement_ids": [
             "REQ-004"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "العقود تغطي جميع حالات القرار المهمة، وتفصل النظام عن المكونات، وتحافظ على روابط التتبع والتوافق والإصدارات."
+          "verification_method": "فحص الحقول والمثال التطبيقي لتقييم التقنية.",
+          "expected_evidence": "مخطط وأمثلة Technology Decision Record."
         },
         {
           "criterion_id": "AC-048",
-          "statement": "يُقبل تصميم العقود المهيكلة للقرارات النظامية والمكونية والتقنية بالنسبة إلى REQ-005 عندما يتحقق التالي: يجب التحقق من اتساق القرارات المعمارية والتقنية بين المكونات وتوافق واجهاتها واعتمادياتها وقيودها العابرة للمكونات.",
+          "statement": "تتضمن العقود الجديدة تمثيلاً مهيكلاً لنتائج التوافق العابر للمكونات وحالة كل تفاعل (PASS/FAIL/UNKNOWN).",
           "requirement_ids": [
             "REQ-005"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "العقود تغطي جميع حالات القرار المهمة، وتفصل النظام عن المكونات، وتحافظ على روابط التتبع والتوافق والإصدارات."
+          "verification_method": "التحقق الآلي من مثال مصفوفة توافق متعددة المكونات.",
+          "expected_evidence": "مخطط وأمثلة Cross-Component Compatibility."
         },
         {
           "criterion_id": "AC-049",
-          "statement": "يُقبل تصميم العقود المهيكلة للقرارات النظامية والمكونية والتقنية بالنسبة إلى REQ-006 عندما يتحقق التالي: يجب أن تبقى المجهولات والتعارضات والقيود غير المحسومة صريحة، وألا تتحول إلى افتراضات أو اختيارات تقنية صامتة.",
+          "statement": "تفرض العقود المهيكلة حقولاً صريحة للمجهولات والتعارضات والقيود المفتوحة وحالة الاعتماد.",
           "requirement_ids": [
             "REQ-006"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "العقود تغطي جميع حالات القرار المهمة، وتفصل النظام عن المكونات، وتحافظ على روابط التتبع والتوافق والإصدارات."
+          "verification_method": "اختبار رفض أمثلة تخفي المجهولات أو تترك حالة الاعتماد فارغة.",
+          "expected_evidence": "نتائج حالات الرفض السلبية للمخطط."
         },
         {
           "criterion_id": "AC-050",
-          "statement": "يُقبل تصميم العقود المهيكلة للقرارات النظامية والمكونية والتقنية بالنسبة إلى REQ-008 عندما يتحقق التالي: يجب أن تسلم مرحلة L1 خريطة منظمة للمكونات والقدرات والمعمارية والتقنيات والتغطية والفجوات وفق SolutionCapabilityMap أو عقد مكمّل معتمد.",
+          "statement": "تحافظ العقود الجديدة أو المرافقة على الترابط مع SolutionCapabilityMap دون ازدواجية متعارضة لمصدر الحقيقة.",
           "requirement_ids": [
             "REQ-008"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "العقود تغطي جميع حالات القرار المهمة، وتفصل النظام عن المكونات، وتحافظ على روابط التتبع والتوافق والإصدارات."
+          "verification_method": "مراجعة خريطة ملكية العقود (contract ownership map).",
+          "expected_evidence": "خريطة الملكية ومذكرة الترحيل في working-copy/contracts/."
         },
         {
           "criterion_id": "AC-051",
-          "statement": "يُقبل تصميم العقود المهيكلة للقرارات النظامية والمكونية والتقنية بالنسبة إلى REQ-022 عندما يتحقق التالي: يجب أن تحافظ أي تغييرات في العقود العامة على التوافق أو تتبع إصداراً مستقلاً وسياسة SemVer وفحص أثر المستهلكين قبل الاعتماد.",
+          "statement": "تلتزم مسودات العقود بسياسة SemVer وتوثق مسار الترحيل والأثر على المستهلكين.",
           "requirement_ids": [
             "REQ-022"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "العقود تغطي جميع حالات القرار المهمة، وتفصل النظام عن المكونات، وتحافظ على روابط التتبع والتوافق والإصدارات."
+          "verification_method": "مراجعة مذكرة الإصدار والترحيل مقابل CONTRACTS_OVERVIEW.md.",
+          "expected_evidence": "وثيقة Versioning/migration note."
         }
       ],
       "depends_on": [
@@ -2594,19 +2727,31 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/contracts/json-schema/",
+        "working-copy/contracts/examples/"
       ],
       "owner_role": "api-contract-architect",
       "effort": {
         "size": "XL",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (3–6 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "3–6 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-003",
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل أرشيف v2.4.0 الأصلي أو كسر التوافق الخلفي دون تحليل أثر SemVer"
+      ],
+      "inputs": [
+        "مخرجات P3-02"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P3-02"
+      ],
+      "completion_condition": "تسليم Draft JSON Schemas, Examples and contract ownership map, Versioning/migration note ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P3-04",
@@ -2639,39 +2784,39 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-052",
-          "statement": "يُقبل توحيد تسجيل معرفات المهارات وإصداراتها والتغطية بالنسبة إلى REQ-009 عندما يتحقق التالي: يجب أن تسجل المخرجات معرفات المهارات وإصداراتها الدقيقة وحالة تأهيلها لكل قدرة مطلوبة، لا أسماء أدوار عامة فقط.",
+          "statement": "يفرض سجل المهارات المهيكل تسجيل skill_id وإصدارها الدقيق وحالة تأهيلها لكل قدرة مطلوبة بدلاً من الاكتفاء باسم الدور.",
           "requirement_ids": [
             "REQ-009"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل skill reference محدد بمعرف ونسخة، وكل حالة تأهيل لها دليل ونطاق؛ وما لا يغطيه أحد يظهر صراحةً."
+          "verification_method": "التحقق الآلي من schema سجل تغطية المهارات.",
+          "expected_evidence": "ملف skill-coverage-schema.json وskill-coverage-registry.json."
         },
         {
           "criterion_id": "AC-053",
-          "statement": "يُقبل توحيد تسجيل معرفات المهارات وإصداراتها والتغطية بالنسبة إلى REQ-010 عندما يتحقق التالي: يجب كشف القدرات غير المغطاة وتسجيل missing_skill أو external_expert_required أو أداة خارجية مناسبة مع أثرها.",
+          "statement": "يدعم سجل التغطية تسجيل حالات missing_skill وexternal_expert_required وأداة خارجية مناسبة مع بيان الأثر التشغيلي.",
           "requirement_ids": [
             "REQ-010"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل skill reference محدد بمعرف ونسخة، وكل حالة تأهيل لها دليل ونطاق؛ وما لا يغطيه أحد يظهر صراحةً."
+          "verification_method": "اختبار السجل بمثال قدرة غير مغطاة بمهارة داخلية.",
+          "expected_evidence": "مثال قدرة غير مغطاة ناجح التحقق في skill-coverage-registry.json."
         },
         {
           "criterion_id": "AC-054",
-          "statement": "يُقبل توحيد تسجيل معرفات المهارات وإصداراتها والتغطية بالنسبة إلى REQ-019 عندما يتحقق التالي: يجب عدم منح حالة QUALIFIED لأي مهارة أو شريحة أو ادعاء جاهزية إنتاج إلا بقدر الأدلة المباشرة ونطاقها المحدد.",
+          "statement": "يمنع سجل المهارات منح حالة QUALIFIED لأي مهارة ما لم ترتبط بدليل تأهيل فعلي ونطاق محدد.",
           "requirement_ids": [
             "REQ-019"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل skill reference محدد بمعرف ونسخة، وكل حالة تأهيل لها دليل ونطاق؛ وما لا يغطيه أحد يظهر صراحةً."
+          "verification_method": "فحص قيود الحقول لحالة qualification_status في المخطط.",
+          "expected_evidence": "قواعد التحقق في skill-coverage-schema.json."
         },
         {
           "criterion_id": "AC-055",
-          "statement": "يُقبل توحيد تسجيل معرفات المهارات وإصداراتها والتغطية بالنسبة إلى REQ-021 عندما يتحقق التالي: يجب أن يكون اختيار عينة مهارات L2 قائماً على المخاطر والأثر والتخصص والاعتماديات والتغطية، مع تسجيل سبب اختيار وتأجيل كل فئة.",
+          "statement": "تتضمن مصفوفة المهارات بيانات الحرجية والمخاطر والاعتماديات اللازمة لاختيار عينة L2 المبررة.",
           "requirement_ids": [
             "REQ-021"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل skill reference محدد بمعرف ونسخة، وكل حالة تأهيل لها دليل ونطاق؛ وما لا يغطيه أحد يظهر صراحةً."
+          "verification_method": "مراجعة حقول الحرجية والمخاطر لجميع الـ87 مهارة.",
+          "expected_evidence": "مصفوفة المهارات المحدثة في working-copy/contracts/."
         }
       ],
       "depends_on": [
@@ -2692,18 +2837,30 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/contracts/skill-coverage-registry.json",
+        "working-copy/contracts/skill-coverage-schema.json"
       ],
       "owner_role": "delivery-orchestrator",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل أرشيف v2.4.0 الأصلي أو كسر التوافق الخلفي دون تحليل أثر SemVer"
+      ],
+      "inputs": [
+        "مخرجات P1-03"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P1-03"
+      ],
+      "completion_condition": "تسليم Skill coverage record, Skill ID/version/status matrix, Gap and external expertise fields ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P3-05",
@@ -2737,39 +2894,39 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-056",
-          "statement": "يُقبل التحقق من العقود والتوافق الخلفي والأمثلة بالنسبة إلى REQ-007 عندما يتحقق التالي: يجب أن تسلم مرحلة L1 سجلاً منظماً صالحاً للتحقق من ProjectDiscoveryRecord@1.0.0 أو عقد توافق معتمد يحل محله.",
+          "statement": "تنجح اختبارات التحقق الآلي لعقد ProjectDiscoveryRecord@1.0.0 على الأمثلة الصالحة وترفض الأمثلة المخالفة.",
           "requirement_ids": [
             "REQ-007"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تنجح الأمثلة الصحيحة وترفض الحالات السلبية المتفق عليها وتظهر نتيجة توافق الإصدارات؛ ولا يكتب شيء في v2.4.0 الأصلي."
+          "verification_method": "تشغيل حزمة اختبارات العقود على الأمثلة الإيجابية والسلبية.",
+          "expected_evidence": "نتائج اختبارات العقود في working-copy/contracts/compatibility-report.md."
         },
         {
           "criterion_id": "AC-057",
-          "statement": "يُقبل التحقق من العقود والتوافق الخلفي والأمثلة بالنسبة إلى REQ-008 عندما يتحقق التالي: يجب أن تسلم مرحلة L1 خريطة منظمة للمكونات والقدرات والمعمارية والتقنيات والتغطية والفجوات وفق SolutionCapabilityMap أو عقد مكمّل معتمد.",
+          "statement": "تنجح اختبارات التحقق الآلي لعقود الحل والمعمارية (SolutionCapabilityMap والعقود المرافقة) على الأمثلة الصالحة وترفض المخالفة.",
           "requirement_ids": [
             "REQ-008"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تنجح الأمثلة الصحيحة وترفض الحالات السلبية المتفق عليها وتظهر نتيجة توافق الإصدارات؛ ولا يكتب شيء في v2.4.0 الأصلي."
+          "verification_method": "تشغيل حزمة اختبارات العقود وتسجيل النتائج الخام.",
+          "expected_evidence": "تقرير compatibility-report.md وسجل الاختبارات."
         },
         {
           "criterion_id": "AC-058",
-          "statement": "يُقبل التحقق من العقود والتوافق الخلفي والأمثلة بالنسبة إلى REQ-022 عندما يتحقق التالي: يجب أن تحافظ أي تغييرات في العقود العامة على التوافق أو تتبع إصداراً مستقلاً وسياسة SemVer وفحص أثر المستهلكين قبل الاعتماد.",
+          "statement": "يثبت تقرير التوافق عدم كسر المستهلكين الحاليين أو يوثق خطة الترحيل المعتمدة وفق SemVer.",
           "requirement_ids": [
             "REQ-022"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تنجح الأمثلة الصحيحة وترفض الحالات السلبية المتفق عليها وتظهر نتيجة توافق الإصدارات؛ ولا يكتب شيء في v2.4.0 الأصلي."
+          "verification_method": "تشغيل اختبارات التوافق الخلفي على أمثلة الإصدار السابق.",
+          "expected_evidence": "قسم التوافق الخلفي في compatibility-report.md."
         },
         {
           "criterion_id": "AC-059",
-          "statement": "يُقبل التحقق من العقود والتوافق الخلفي والأمثلة بالنسبة إلى REQ-023 عندما يتحقق التالي: يجب إعادة تشغيل التحقق الثابت ومطابقة المهارات واختبارات الحزمة بعد أي تعديل في نسخة العمل، مع حفظ المخرجات والبصمات.",
+          "statement": "تُعاد اختبارات الحزمة الثابتة ومطابقة المهارات على نسخة العمل في P3 مع حفظ البصمات دون المساس بأرشيف v2.4.0 الأصلي.",
           "requirement_ids": [
             "REQ-023"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تنجح الأمثلة الصحيحة وترفض الحالات السلبية المتفق عليها وتظهر نتيجة توافق الإصدارات؛ ولا يكتب شيء في v2.4.0 الأصلي."
+          "verification_method": "تشغيل validate_ecosystem.py وskill_conformance.py وpytest على نسخة العمل ومقارنة بصمة الأرشيف الأصلي.",
+          "expected_evidence": "نتائج الاختبارات الثابتة وبصمة عدم تغير الأرشيف الأصلي."
         }
       ],
       "depends_on": [
@@ -2796,18 +2953,31 @@
         "contracts"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/contracts/tests/",
+        "working-copy/contracts/compatibility-report.md"
       ],
       "owner_role": "quality-engineer",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-003"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعديل أرشيف v2.4.0 الأصلي أو كسر التوافق الخلفي دون تحليل أثر SemVer"
+      ],
+      "inputs": [
+        "مخرجات P3-03, P3-04"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P3-03",
+        "اكتمال واعتماد مخرجات P3-04"
+      ],
+      "completion_condition": "تسليم Contract validation test suite, Compatibility report, Versioned working-copy artifacts ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P4-01",
@@ -2838,30 +3008,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-060",
-          "statement": "يُقبل جرد قدرات مضيفي المحرر وإصداراتهم الفعلية بالنسبة إلى REQ-012 عندما يتحقق التالي: يجب تحديد وإثبات مسار استدعاء المهارات الخارجية داخل كل بيئة محرر مستهدفة قبل إجراء ادعاء L2.",
+          "statement": "مصفوفة قدرات المضيف توثق الإصدار الدقيق لـVS Code وAntigravity والوكيل والإضافات والأدوات المتاحة، وتسجل UNKNOWN/BLOCKED لأي قدرة غير مثبتة.",
           "requirement_ids": [
             "REQ-012"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "لكل مضيف سجل إصدار وأدلة فعلية لكل capability، وما لم يمكن التحقق منه يسجل UNKNOWN/BLOCKED."
+          "verification_method": "فحص فعلي لبيئتي المحرر وتسجيل مخرجات الإصدار والأدوات.",
+          "expected_evidence": "ملف host-capability-matrix.md وقائمة الفحص القابلة للتكرار."
         },
         {
           "criterion_id": "AC-061",
-          "statement": "يُقبل جرد قدرات مضيفي المحرر وإصداراتهم الفعلية بالنسبة إلى REQ-013 عندما يتحقق التالي: يجب أن يظل نموذج التنفيذ Editor-Native، مع احترام قدرات المضيف الفعلية وعدم إعادة إدخال Runtime مستقل أو خدمة خلفية أو Worker Pool.",
+          "statement": "تثبت مصفوفة قدرات المضيف الالتزام بنموذج Editor-Native دون إدخال Runtime مستقل أو خدمة خلفية أو Worker Pool.",
           "requirement_ids": [
             "REQ-013"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "لكل مضيف سجل إصدار وأدلة فعلية لكل capability، وما لم يمكن التحقق منه يسجل UNKNOWN/BLOCKED."
+          "verification_method": "مراجعة تصميم المسار ومقارنته بسياسة EDITOR_NATIVE_ORCHESTRATION_MODEL.",
+          "expected_evidence": "تأكيد الالتزام في host-capability-matrix.md."
         },
         {
           "criterion_id": "AC-062",
-          "statement": "يُقبل جرد قدرات مضيفي المحرر وإصداراتهم الفعلية بالنسبة إلى REQ-015 عندما يتحقق التالي: يجب أن يتضمن تأهيل L2 أدلة قابلة للتدقيق على استدعاء المهارة وتطبيقها ومخرجاتها وفحوصها في كل مضيف/إصدار مختبر.",
+          "statement": "تحدد قائمة فحص البيئة البيانات الإلزامية القابلة للتدقيق (معرف الجلسة، المضيف، النموذج، الأدوات، نسخة المهارة) لكل تشغيل L2.",
           "requirement_ids": [
             "REQ-015"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "لكل مضيف سجل إصدار وأدلة فعلية لكل capability، وما لم يمكن التحقق منه يسجل UNKNOWN/BLOCKED."
+          "verification_method": "مراجعة حقول قائمة الفحص مقابل متطلبات L2-01..L2-14.",
+          "expected_evidence": "قائمة Environment capture checklist."
         }
       ],
       "depends_on": [
@@ -2882,19 +3052,30 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/host-qualification/host-capability-matrix.md"
       ],
       "owner_role": "platform-engineer",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-007"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "بناء Runtime مستقل أو خدمة خلفية أو محاكاة PASS عند غياب قدرة المضيف"
+      ],
+      "inputs": [
+        "مخرجات P1-02"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P1-02"
+      ],
+      "completion_condition": "تسليم Host capability matrix, Reproducible environment capture checklist ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P4-02",
@@ -2926,39 +3107,39 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-063",
-          "statement": "يُقبل تصميم مسار استدعاء مهارة متوافق مع Editor-Native بالنسبة إلى REQ-012 عندما يتحقق التالي: يجب تحديد وإثبات مسار استدعاء المهارات الخارجية داخل كل بيئة محرر مستهدفة قبل إجراء ادعاء L2.",
+          "statement": "يحدد تصميم مسار الاستدعاء مساراً فعلياً مثبتاً لاستدعاء SKILL.md داخل كل مضيف، ويفرض حالة BLOCKED الصريحة عند غيابه دون محاكاة.",
           "requirement_ids": [
             "REQ-012"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يعتمد المسار على قدرة مثبتة في المضيف؛ وإن لم تتوفر فلا يبدأ L2 ويصدر blocker واضح دون استبدالها بمحاكاة مضللة."
+          "verification_method": "مراجعة التصميم وتجربة مسار الاستدعاء على قدرة مضيف حقيقية.",
+          "expected_evidence": "وثيقة editor-native-invocation-design.md."
         },
         {
           "criterion_id": "AC-064",
-          "statement": "يُقبل تصميم مسار استدعاء مهارة متوافق مع Editor-Native بالنسبة إلى REQ-013 عندما يتحقق التالي: يجب أن يظل نموذج التنفيذ Editor-Native، مع احترام قدرات المضيف الفعلية وعدم إعادة إدخال Runtime مستقل أو خدمة خلفية أو Worker Pool.",
+          "statement": "يخلو تصميم مسار الاستدعاء تماماً من أي خدمة dispatch خلفية أو runtime مستقل خارج قدرات المضيف الأصلية.",
           "requirement_ids": [
             "REQ-013"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يعتمد المسار على قدرة مثبتة في المضيف؛ وإن لم تتوفر فلا يبدأ L2 ويصدر blocker واضح دون استبدالها بمحاكاة مضللة."
+          "verification_method": "مراجعة معمارية التصميم مقابل قيود DEC-002 وREQ-013.",
+          "expected_evidence": "مراجعة التوافق مع Editor-Native في editor-native-invocation-design.md."
         },
         {
           "criterion_id": "AC-065",
-          "statement": "يُقبل تصميم مسار استدعاء مهارة متوافق مع Editor-Native بالنسبة إلى REQ-015 عندما يتحقق التالي: يجب أن يتضمن تأهيل L2 أدلة قابلة للتدقيق على استدعاء المهارة وتطبيقها ومخرجاتها وفحوصها في كل مضيف/إصدار مختبر.",
+          "statement": "يضمن تصميم الاستدعاء التقاط دليل الاستدعاء وتطبيق المهارة ومخرجاتها ونتائج فحصها بصيغة قابلة للتدقيق.",
           "requirement_ids": [
             "REQ-015"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يعتمد المسار على قدرة مثبتة في المضيف؛ وإن لم تتوفر فلا يبدأ L2 ويصدر blocker واضح دون استبدالها بمحاكاة مضللة."
+          "verification_method": "مراجعة مخرجات التسجيل المقترحة في التصميم.",
+          "expected_evidence": "نموذج سجل الاستدعاء في editor-native-invocation-design.md."
         },
         {
           "criterion_id": "AC-066",
-          "statement": "يُقبل تصميم مسار استدعاء مهارة متوافق مع Editor-Native بالنسبة إلى REQ-024 عندما يتحقق التالي: يجب إبقاء النشر الإنتاجي وترحيل بيانات الإنتاج والتشغيل الخلفي متعدد الوكلاء والجاهزية الإنتاجية خارج نطاق هذه الخطة ما لم يصدر تفويض منفصل.",
+          "statement": "يثبت التصميم أن التشغيل يظل محصوراً في بيئات الاختبار المعزولة دون أي نشر إنتاجي أو تشغيل خلفي متعدد الوكلاء.",
           "requirement_ids": [
             "REQ-024"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يعتمد المسار على قدرة مثبتة في المضيف؛ وإن لم تتوفر فلا يبدأ L2 ويصدر blocker واضح دون استبدالها بمحاكاة مضللة."
+          "verification_method": "مراجعة ضوابط الحدود في التصميم.",
+          "expected_evidence": "قسم حدود التشغيل في editor-native-invocation-design.md."
         }
       ],
       "depends_on": [
@@ -2979,19 +3160,30 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/host-qualification/editor-native-invocation-design.md"
       ],
       "owner_role": "platform-engineer",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-007"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "بناء Runtime مستقل أو خدمة خلفية أو محاكاة PASS عند غياب قدرة المضيف"
+      ],
+      "inputs": [
+        "مخرجات P4-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P4-01"
+      ],
+      "completion_condition": "تسليم Editor-native invocation design, Decision record and blocked-path behavior ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P4-03",
@@ -3024,39 +3216,39 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-067",
-          "statement": "يُقبل استكمال نموذج سير العمل والأدلة داخل المحرر بالنسبة إلى REQ-013 عندما يتحقق التالي: يجب أن يظل نموذج التنفيذ Editor-Native، مع احترام قدرات المضيف الفعلية وعدم إعادة إدخال Runtime مستقل أو خدمة خلفية أو Worker Pool.",
+          "statement": "تحدد مواصفة EditorWorkflowLedger الحقول الإلزامية لتسجيل الجلسة والمضيف والمهارة والمهمة ونتيجة التحقق مع تمييز unsupported/resume not available.",
           "requirement_ids": [
             "REQ-013"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن للمراجع إعادة ربط كل مخرج بجلسة ومضيف ومهارة ومهمة ونتيجة تحقق، مع تمييز unsupported/resume not available."
+          "verification_method": "مراجعة مواصفة السجل مقابل EDITOR_NATIVE_ORCHESTRATION_MODEL.",
+          "expected_evidence": "ملف editor-workflow-ledger-spec.md."
         },
         {
           "criterion_id": "AC-068",
-          "statement": "يُقبل استكمال نموذج سير العمل والأدلة داخل المحرر بالنسبة إلى REQ-015 عندما يتحقق التالي: يجب أن يتضمن تأهيل L2 أدلة قابلة للتدقيق على استدعاء المهارة وتطبيقها ومخرجاتها وفحوصها في كل مضيف/إصدار مختبر.",
+          "statement": "تربط اتفاقيات التقاط الأدلة كل مخرج L2 بالجلسة والمضيف وإصدار المهارة الدقيق ونتائج التحقق.",
           "requirement_ids": [
             "REQ-015"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن للمراجع إعادة ربط كل مخرج بجلسة ومضيف ومهارة ومهمة ونتيجة تحقق، مع تمييز unsupported/resume not available."
+          "verification_method": "فحص نموذج التتبع داخل editor-workflow-ledger-spec.md.",
+          "expected_evidence": "اتفاقيات Evidence capture conventions."
         },
         {
           "criterion_id": "AC-069",
-          "statement": "يُقبل استكمال نموذج سير العمل والأدلة داخل المحرر بالنسبة إلى REQ-017 عندما يتحقق التالي: يجب أن تسجل شرائح L3 تسليمات الأدوار والمهارات، ومالك كل مخرج، ومرجع العقد، وحالة التحقق، والاعتماديات.",
+          "statement": "يتضمن EditorWorkflowLedger حقول تسليمات الأدوار والمهارات ومالك كل مخرج ومرجع العقد وحالة التحقق والاعتماديات اللازمة لـL3.",
           "requirement_ids": [
             "REQ-017"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن للمراجع إعادة ربط كل مخرج بجلسة ومضيف ومهارة ومهمة ونتيجة تحقق، مع تمييز unsupported/resume not available."
+          "verification_method": "مراجعة حقول التسليم البيني في مواصفة السجل.",
+          "expected_evidence": "حقول التسليمات البينية في editor-workflow-ledger-spec.md."
         },
         {
           "criterion_id": "AC-070",
-          "statement": "يُقبل استكمال نموذج سير العمل والأدلة داخل المحرر بالنسبة إلى REQ-019 عندما يتحقق التالي: يجب عدم منح حالة QUALIFIED لأي مهارة أو شريحة أو ادعاء جاهزية إنتاج إلا بقدر الأدلة المباشرة ونطاقها المحدد.",
+          "statement": "تمنع قواعد السجل وسم أي مخرج بـQUALIFIED دون وجود دليل خام مرتبط به ومستوفٍ لنطاقه.",
           "requirement_ids": [
             "REQ-019"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يمكن للمراجع إعادة ربط كل مخرج بجلسة ومضيف ومهارة ومهمة ونتيجة تحقق، مع تمييز unsupported/resume not available."
+          "verification_method": "فحص قواعد التحقق من الحالة في السجل.",
+          "expected_evidence": "قواعد الحالة والحدود في editor-workflow-ledger-spec.md."
         }
       ],
       "depends_on": [
@@ -3077,19 +3269,30 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/host-qualification/editor-workflow-ledger-spec.md"
       ],
       "owner_role": "delivery-orchestrator",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-007"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "بناء Runtime مستقل أو خدمة خلفية أو محاكاة PASS عند غياب قدرة المضيف"
+      ],
+      "inputs": [
+        "مخرجات P4-02"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P4-02"
+      ],
+      "completion_condition": "تسليم EditorWorkflowLedger completion checklist, Evidence capture conventions ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P4-04",
@@ -3121,30 +3324,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-071",
-          "statement": "يُقبل تأمين مساحات اختبار المضيف وتجربة القراءة والكتابة بالنسبة إلى REQ-013 عندما يتحقق التالي: يجب أن يظل نموذج التنفيذ Editor-Native، مع احترام قدرات المضيف الفعلية وعدم إعادة إدخال Runtime مستقل أو خدمة خلفية أو Worker Pool.",
+          "statement": "يثبت فحص ما قبل التشغيل (Preflight) أن مساحات اختبار المضيف تلتزم بنموذج Editor-Native وتقيد عمليات الوكيل داخل working-runs.",
           "requirement_ids": [
             "REQ-013"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تثبت محاكاة/اختبار صلاحيات أن ملف baseline لا يقبل كتابة وأن تشغيل الوكيل محصور في working-runs مع حفظ الحالة السابقة."
+          "verification_method": "تشغيل اختبار صلاحيات ومسار عمل داخل sandbox-layout.",
+          "expected_evidence": "تقرير preflight-safety-evidence.md."
         },
         {
           "criterion_id": "AC-072",
-          "statement": "يُقبل تأمين مساحات اختبار المضيف وتجربة القراءة والكتابة بالنسبة إلى REQ-014 عندما يتحقق التالي: يجب الحفاظ على حزمة v2.4.0 الأصلية كخط أساس قراءة فقط طوال التخطيط والتنفيذ والتأهيل؛ تُجرى التغييرات على نسخة عمل منفصلة لاحقاً.",
+          "statement": "تثبت تجربة القراءة والكتابة أن أرشيف v2.4.0 الأصلي محمي كـread-only ولا يقبل أي كتابة أثناء تشغيل الوكلاء.",
           "requirement_ids": [
             "REQ-014"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تثبت محاكاة/اختبار صلاحيات أن ملف baseline لا يقبل كتابة وأن تشغيل الوكيل محصور في working-runs مع حفظ الحالة السابقة."
+          "verification_method": "إجراء اختبار محاولة كتابة/فحص صلاحيات والتأكد من ثبات SHA-256 للأصل.",
+          "expected_evidence": "نتائج اختبار العزل في preflight-safety-evidence.md."
         },
         {
           "criterion_id": "AC-073",
-          "statement": "يُقبل تأمين مساحات اختبار المضيف وتجربة القراءة والكتابة بالنسبة إلى REQ-015 عندما يتحقق التالي: يجب أن يتضمن تأهيل L2 أدلة قابلة للتدقيق على استدعاء المهارة وتطبيقها ومخرجاتها وفحوصها في كل مضيف/إصدار مختبر.",
+          "statement": "تثبت بيئة الاختبار حفظ الحالة السابقة (Git/filesystem snapshot) قبل كل تشغيل L2 وإمكانية استعادتها.",
           "requirement_ids": [
             "REQ-015"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "تثبت محاكاة/اختبار صلاحيات أن ملف baseline لا يقبل كتابة وأن تشغيل الوكيل محصور في working-runs مع حفظ الحالة السابقة."
+          "verification_method": "التحقق من أخذ لقطة قبلية وبعدية لمساحة working-runs.",
+          "expected_evidence": "سجل لقطات الحالة في preflight-safety-evidence.md."
         }
       ],
       "depends_on": [
@@ -3165,19 +3368,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/host-qualification/sandbox-layout/",
+        "working-copy/host-qualification/preflight-safety-evidence.md"
       ],
-      "owner_role": "execution-safety / quality-engineer",
+      "owner_role": "quality-engineer",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-006"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "بناء Runtime مستقل أو خدمة خلفية أو محاكاة PASS عند غياب قدرة المضيف"
+      ],
+      "inputs": [
+        "مخرجات P4-03"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P4-03"
+      ],
+      "completion_condition": "تسليم Host test workspace layout, Preflight and safety evidence ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P5-01",
@@ -3251,19 +3466,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l1-runs/fixtures/",
+        "working-copy/l1-runs/l1-test-matrix.md"
       ],
       "owner_role": "requirements-analyst",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-004",
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "احتساب قراءة SKILL.md كاستدعاء L2 أو استخدام بيانات إنتاج"
+      ],
+      "inputs": [
+        "مخرجات P3-05"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P3-05"
+      ],
+      "completion_condition": "تسليم L1 scenario portfolio A/B/C plus supplementary D, Fixtures, inputs, expected results and evidence maps, L1-01..L1-12 test matrix and seven negative cases, Eight-dimension 0–4 scoring rubric and gate criteria ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P5-02",
@@ -3349,19 +3576,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l1-runs/outputs/",
+        "working-copy/l1-runs/scorecards/"
       ],
-      "owner_role": "solution-architect / quality-engineer",
+      "owner_role": "solution-architect",
       "effort": {
         "size": "XL",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (3–6 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "3–6 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-004",
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "احتساب قراءة SKILL.md كاستدعاء L2 أو استخدام بيانات إنتاج"
+      ],
+      "inputs": [
+        "مخرجات P5-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P5-01"
+      ],
+      "completion_condition": "تسليم L1 run records for A/B/C/D, Structured contract outputs and validation reports, Eight-dimension scorecards per scenario, L1 gate evidence package ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P5-03",
@@ -3431,19 +3670,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l1-runs/negative-cases/",
+        "working-copy/l1-runs/negative-results.md"
       ],
       "owner_role": "quality-engineer",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-004",
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "احتساب قراءة SKILL.md كاستدعاء L2 أو استخدام بيانات إنتاج"
+      ],
+      "inputs": [
+        "مخرجات P5-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P5-01"
+      ],
+      "completion_condition": "تسليم Seven negative/contradiction test results aligned to SCE-FQS-001 section 7.2, Decision and clarification evidence, Failure/blocked classification report ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P5-04",
@@ -3508,18 +3759,30 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l1-runs/independent-l1-review.md"
       ],
-      "owner_role": "independent-reviewer / quality-engineer",
+      "owner_role": "independent-reviewer",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "احتساب قراءة SKILL.md كاستدعاء L2 أو استخدام بيانات إنتاج"
+      ],
+      "inputs": [
+        "مخرجات P5-02, P5-03"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P5-02",
+        "اكتمال واعتماد مخرجات P5-03"
+      ],
+      "completion_condition": "تسليم Independent L1 review report, L1 gate recommendation ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P6-01",
@@ -3582,18 +3845,29 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l2-runs/l2-sample-plan.json"
       ],
       "owner_role": "quality-engineer",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعميم نتيجة العينة على المهارات الـ87 غير المختبرة أو تشغيل L2 قبل إثبات الاستدعاء"
+      ],
+      "inputs": [
+        "مخرجات P3-04"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P3-04"
+      ],
+      "completion_condition": "تسليم Risk-based L2 sample plan, Per-skill inclusion/defer decision for all 87 entries, Critical skill list per scenario and claimed host environment ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P6-02",
@@ -3663,19 +3937,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l2-runs/invocation-proofs/"
       ],
-      "owner_role": "platform-engineer / quality-engineer",
+      "owner_role": "platform-engineer",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-007"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعميم نتيجة العينة على المهارات الـ87 غير المختبرة أو تشغيل L2 قبل إثبات الاستدعاء"
+      ],
+      "inputs": [
+        "مخرجات P4-04, P6-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P4-04",
+        "اكتمال واعتماد مخرجات P6-01"
+      ],
+      "completion_condition": "تسليم VS Code invocation proof, Antigravity invocation proof, Environment qualification decision ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P6-03",
@@ -3743,20 +4029,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l2-runs/vscode/"
       ],
-      "owner_role": "quality-engineer / skill owners",
+      "owner_role": "quality-engineer",
       "effort": {
         "size": "XL",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (3–6 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "3–6 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-005",
         "RISK-006"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعميم نتيجة العينة على المهارات الـ87 غير المختبرة أو تشغيل L2 قبل إثبات الاستدعاء"
+      ],
+      "inputs": [
+        "مخرجات P6-02"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P6-02"
+      ],
+      "completion_condition": "تسليم VS Code per-skill and per-dimension run records, L2-01..L2-14 evidence and results, Raw outputs, workspace diffs, verification reports and human intervention logs ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P6-04",
@@ -3824,20 +4121,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l2-runs/antigravity/"
       ],
-      "owner_role": "quality-engineer / skill owners",
+      "owner_role": "quality-engineer",
       "effort": {
         "size": "XL",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (3–6 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "3–6 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-005",
         "RISK-007"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعميم نتيجة العينة على المهارات الـ87 غير المختبرة أو تشغيل L2 قبل إثبات الاستدعاء"
+      ],
+      "inputs": [
+        "مخرجات P6-02"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P6-02"
+      ],
+      "completion_condition": "تسليم Antigravity per-skill and per-dimension run records, L2-01..L2-14 evidence and results, Raw outputs, workspace diffs, verification reports and human intervention logs ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P6-05",
@@ -3906,19 +4214,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l2-runs/l2-consolidated-report.md"
       ],
       "owner_role": "quality-engineer",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-001",
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "تعميم نتيجة العينة على المهارات الـ87 غير المختبرة أو تشغيل L2 قبل إثبات الاستدعاء"
+      ],
+      "inputs": [
+        "مخرجات P6-03, P6-04"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P6-03",
+        "اكتمال واعتماد مخرجات P6-04"
+      ],
+      "completion_condition": "تسليم L2 consolidated report, Skill qualification matrix update proposal, G4 decision package ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P7-01",
@@ -3991,19 +4311,32 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l3-slices/charters/",
+        "working-copy/l3-slices/ftm-skeletons/"
       ],
-      "owner_role": "product-manager / business-acceptance-owner",
+      "owner_role": "product-manager",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-002",
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "اعتبار وثيقة أو mock شريحة عمودية أو دمج القبول التجاري مع QA"
+      ],
+      "inputs": [
+        "مخرجات P5-04, P6-05"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P5-04",
+        "اكتمال واعتماد مخرجات P6-05"
+      ],
+      "completion_condition": "تسليم A/B/C normative scenario charters, D supplementary multi-application charter, BO/REQ/AC catalogue and pre-approved FTM skeletons, BA/IR pre-execution approval records ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P7-02",
@@ -4069,19 +4402,30 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l3-slices/slice-a/"
       ],
-      "owner_role": "delivery-orchestrator / implementation owners",
+      "owner_role": "delivery-orchestrator",
       "effort": {
         "size": "XL",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (3–6 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "3–6 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-002",
         "RISK-003"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "اعتبار وثيقة أو mock شريحة عمودية أو دمج القبول التجاري مع QA"
+      ],
+      "inputs": [
+        "مخرجات P7-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P7-01"
+      ],
+      "completion_condition": "تسليم A implemented backend vertical slice, A FTM and business demonstration evidence, Boundary/negative test results ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P7-03",
@@ -4151,20 +4495,31 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l3-slices/slice-b/"
       ],
-      "owner_role": "system-integrator / solution-architect / implementation owners",
+      "owner_role": "system-integrator",
       "effort": {
         "size": "XL",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (3–6 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "3–6 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-002",
         "RISK-003",
         "RISK-004"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "اعتبار وثيقة أو mock شريحة عمودية أو دمج القبول التجاري مع QA"
+      ],
+      "inputs": [
+        "مخرجات P7-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P7-01"
+      ],
+      "completion_condition": "تسليم B full-stack vertical slice, B API/data/UI integration and boundary evidence, B FTM and business demo ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P7-04",
@@ -4257,13 +4612,14 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l3-slices/slice-d/"
       ],
-      "owner_role": "solution-architect / system-integrator / implementation owners",
+      "owner_role": "solution-architect",
       "effort": {
         "size": "XL",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "شريحة إضافية واسعة النطاق؛ لا يوجد تقدير موارد/مدة أو مشروع اختباري محدد بعد."
+        "basis": "تقدير نسبي (3–6 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "3–6 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-002",
@@ -4271,7 +4627,17 @@
         "RISK-004",
         "RISK-008"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "اعتبار وثيقة أو mock شريحة عمودية أو دمج القبول التجاري مع QA"
+      ],
+      "inputs": [
+        "مخرجات P7-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P7-01"
+      ],
+      "completion_condition": "تسليم D multi-application vertical slice, System Architecture Decision Record and component topology, Per-component architecture and technology decisions, Cross-component compatibility/integration matrix, D FTM, end-to-end tests and business demo ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P7-05",
@@ -4340,19 +4706,30 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l3-slices/slice-c/"
       ],
-      "owner_role": "migration-evolution-engineer / quality-engineer",
+      "owner_role": "migration-evolution-engineer",
       "effort": {
         "size": "XL",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (3–6 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "3–6 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-002",
         "RISK-006"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "اعتبار وثيقة أو mock شريحة عمودية أو دمج القبول التجاري مع QA"
+      ],
+      "inputs": [
+        "مخرجات P7-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P7-01"
+      ],
+      "completion_condition": "تسليم C brownfield change and baseline comparison, Observed-vs-proposed technology record, C FTM, compatibility, regression and negative test evidence ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P7-06",
@@ -4444,19 +4821,33 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l3-slices/integration-handoff-report.md"
       ],
-      "owner_role": "system-integrator / quality-engineer",
+      "owner_role": "system-integrator",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-002",
         "RISK-003"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "اعتبار وثيقة أو mock شريحة عمودية أو دمج القبول التجاري مع QA"
+      ],
+      "inputs": [
+        "مخرجات P7-02, P7-03, P7-04, P7-05"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P7-02",
+        "اكتمال واعتماد مخرجات P7-03",
+        "اكتمال واعتماد مخرجات P7-04",
+        "اكتمال واعتماد مخرجات P7-05"
+      ],
+      "completion_condition": "تسليم L3-01..L3-12 test results, Cross-role handoff ledger and ownership review, Integrated semantic/regression test report, FTM reconciliation and reproducibility record ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P7-07",
@@ -4514,18 +4905,29 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/l3-slices/business-acceptance-minutes.md"
       ],
-      "owner_role": "business-acceptance-owner / independent-reviewer",
+      "owner_role": "business-acceptance-owner",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-002"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "اعتبار وثيقة أو mock شريحة عمودية أو دمج القبول التجاري مع QA"
+      ],
+      "inputs": [
+        "مخرجات P7-06"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P7-06"
+      ],
+      "completion_condition": "تسليم A/B/C demo records, Signed/recorded acceptance decisions, G5 recommendation ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P8-01",
@@ -4558,30 +4960,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-094",
-          "statement": "يُقبل مصالحة التتبع والأدلة والادعاءات بالنسبة إلى REQ-019 عندما يتحقق التالي: يجب عدم منح حالة QUALIFIED لأي مهارة أو شريحة أو ادعاء جاهزية إنتاج إلا بقدر الأدلة المباشرة ونطاقها المحدد.",
+          "statement": "تربط مصفوفة الحدود النهائية كل ادعاء تأهيل (L1/L2/L3) بدليله الحالي المباشر، وتُبقي أي فجوة أو BLOCKED أو NOT_ASSESSED منفصلاً بوضوح.",
           "requirement_ids": [
             "REQ-019"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل ادعاء مؤهل مرتبط بدليل حالي ضمن نطاقه؛ وأي فجوة أو فشل أو blocker أو not assessed يبقى منفصلاً."
+          "verification_method": "مراجعة شاملة لمصفوفة Claims boundary مقابل جميع الأدلة الخام.",
+          "expected_evidence": "ملف traceability-reconciliation.md ومصفوفة حدود الادعاء."
         },
         {
           "criterion_id": "AC-095",
-          "statement": "يُقبل مصالحة التتبع والأدلة والادعاءات بالنسبة إلى REQ-023 عندما يتحقق التالي: يجب إعادة تشغيل التحقق الثابت ومطابقة المهارات واختبارات الحزمة بعد أي تعديل في نسخة العمل، مع حفظ المخرجات والبصمات.",
+          "statement": "توثق المصالحة إعادة تشغيل التحقق الثابت ومطابقة المهارات واختبارات الحزمة على نسخة العمل النهائية مع حفظ البصمات.",
           "requirement_ids": [
             "REQ-023"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل ادعاء مؤهل مرتبط بدليل حالي ضمن نطاقه؛ وأي فجوة أو فشل أو blocker أو not assessed يبقى منفصلاً."
+          "verification_method": "مراجعة نتائج إعادة التشغيل النهائية ومطابقة البصمات.",
+          "expected_evidence": "تقرير اكتمال الأدلة وبصمات التحقق الثابت."
         },
         {
           "criterion_id": "AC-096",
-          "statement": "يُقبل مصالحة التتبع والأدلة والادعاءات بالنسبة إلى REQ-024 عندما يتحقق التالي: يجب إبقاء النشر الإنتاجي وترحيل بيانات الإنتاج والتشغيل الخلفي متعدد الوكلاء والجاهزية الإنتاجية خارج نطاق هذه الخطة ما لم يصدر تفويض منفصل.",
+          "statement": "تؤكد المصالحة بقاء النشر الإنتاجي وترحيل البيانات والتشغيل الخلفي خارج نطاق الادعاءات المعتمدة.",
           "requirement_ids": [
             "REQ-024"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل ادعاء مؤهل مرتبط بدليل حالي ضمن نطاقه؛ وأي فجوة أو فشل أو blocker أو not assessed يبقى منفصلاً."
+          "verification_method": "فحص مصفوفة الادعاءات للتأكد من خلوها من أي تصريح إنتاجي.",
+          "expected_evidence": "قسم الاستبعادات الصريحة في traceability-reconciliation.md."
         }
       ],
       "depends_on": [
@@ -4602,19 +5004,30 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/final-qualification/traceability-reconciliation.md"
       ],
       "owner_role": "quality-engineer",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-005",
         "RISK-006"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "إصدار تصريح إنتاج أو رقم إصدار مستقبلي دون قرار المالك"
+      ],
+      "inputs": [
+        "مخرجات P7-07"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P7-07"
+      ],
+      "completion_condition": "تسليم Final traceability matrix, Evidence completeness report, Claims boundary matrix ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P8-02",
@@ -4646,30 +5059,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-097",
-          "statement": "يُقبل المراجعة المستقلة النهائية وإعادة الاختبار بالنسبة إلى REQ-018 عندما يتحقق التالي: يجب أن تخضع نتائج L1/L2/L3 لمراجعة مستقلة كافية، وأن يتم قبول نتائج الأعمال بواسطة صاحب صلاحية بشري محدد.",
+          "statement": "يصدر المراجع المستقل تقريراً موقعاً يفحص أدلة L1/L2/L3 ويؤكد فصل استقلالية المراجعة وقبول الأعمال البشري.",
           "requirement_ids": [
             "REQ-018"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل ملاحظة مغلقة بدليل إعادة اختبار أو تبقى مفتوحة؛ وتحدد المراجعة استقلاليتها ونطاقها وتعارض المصالح."
+          "verification_method": "مراجعة مستقلة من شخص/جهة لم تشارك في التنفيذ أو QA.",
+          "expected_evidence": "ملف independent-final-review.md متضمناً إقرار الاستقلالية."
         },
         {
           "criterion_id": "AC-098",
-          "statement": "يُقبل المراجعة المستقلة النهائية وإعادة الاختبار بالنسبة إلى REQ-019 عندما يتحقق التالي: يجب عدم منح حالة QUALIFIED لأي مهارة أو شريحة أو ادعاء جاهزية إنتاج إلا بقدر الأدلة المباشرة ونطاقها المحدد.",
+          "statement": "تُغلق كل ملاحظة مفتوحة بدليل إعادة اختبار موثق أو تبقى مفتوحةً مع تقييم المخاطر المتبقية دون منح PASS غير مستحق.",
           "requirement_ids": [
             "REQ-019"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل ملاحظة مغلقة بدليل إعادة اختبار أو تبقى مفتوحة؛ وتحدد المراجعة استقلاليتها ونطاقها وتعارض المصالح."
+          "verification_method": "فحص سجل إعادة الاختبار (Retest register) ومقارنته بالملاحظات.",
+          "expected_evidence": "سجل Retest register وقبول المخاطر المتبقية."
         },
         {
           "criterion_id": "AC-099",
-          "statement": "يُقبل المراجعة المستقلة النهائية وإعادة الاختبار بالنسبة إلى REQ-023 عندما يتحقق التالي: يجب إعادة تشغيل التحقق الثابت ومطابقة المهارات واختبارات الحزمة بعد أي تعديل في نسخة العمل، مع حفظ المخرجات والبصمات.",
+          "statement": "تتحقق المراجعة المستقلة من سلامة بصمات التحقق الثابت واختبارات الحزمة على النسخة النهائية المختبرة.",
           "requirement_ids": [
             "REQ-023"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "كل ملاحظة مغلقة بدليل إعادة اختبار أو تبقى مفتوحة؛ وتحدد المراجعة استقلاليتها ونطاقها وتعارض المصالح."
+          "verification_method": "مراجعة مطابقة البصمات وسجلات الاختبار الثابت.",
+          "expected_evidence": "قسم التحقق الثابت في independent-final-review.md."
         }
       ],
       "depends_on": [
@@ -4690,19 +5103,30 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/final-qualification/independent-final-review.md"
       ],
-      "owner_role": "independent-reviewer / quality-engineer",
+      "owner_role": "independent-reviewer",
       "effort": {
         "size": "L",
         "confidence": "LOW_TO_MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (1.5–3 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "1.5–3 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-005",
         "RISK-006"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "إصدار تصريح إنتاج أو رقم إصدار مستقبلي دون قرار المالك"
+      ],
+      "inputs": [
+        "مخرجات P8-01"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P8-01"
+      ],
+      "completion_condition": "تسليم Independent final review, Retest register, Residual risk acceptance ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     },
     {
       "task_id": "P8-03",
@@ -4734,30 +5158,30 @@
       "acceptance_criteria": [
         {
           "criterion_id": "AC-100",
-          "statement": "يُقبل إصدار قرار التأهيل وخطة الإطلاق اللاحقة بالنسبة إلى REQ-018 عندما يتحقق التالي: يجب أن تخضع نتائج L1/L2/L3 لمراجعة مستقلة كافية، وأن يتم قبول نتائج الأعمال بواسطة صاحب صلاحية بشري محدد.",
+          "statement": "يصدر تقرير قرار التأهيل النهائي مستنداً إلى تقارير المراجعة المستقلة وقرارات قبول الأعمال المعتمدة بشرياً.",
           "requirement_ids": [
             "REQ-018"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يستند القرار إلى الأدلة الفعلية ولا يدعي إنتاجاً أو امتثالاً رسمياً؛ إصدار المنتج المستقبلي يبقى TBD حتى يقرره المالك."
+          "verification_method": "مراجعة تقرير القرار النهائي مقابل مخرجات P7-07 وP8-02.",
+          "expected_evidence": "ملف qualification-decision-report.md وسجل اعتماد المالك."
         },
         {
           "criterion_id": "AC-101",
-          "statement": "يُقبل إصدار قرار التأهيل وخطة الإطلاق اللاحقة بالنسبة إلى REQ-019 عندما يتحقق التالي: يجب عدم منح حالة QUALIFIED لأي مهارة أو شريحة أو ادعاء جاهزية إنتاج إلا بقدر الأدلة المباشرة ونطاقها المحدد.",
+          "statement": "يحصر قرار التأهيل حالة QUALIFIED في المهارات والشرائح وبيئات المضيف التي استوفت الأدلة المباشرة فقط.",
           "requirement_ids": [
             "REQ-019"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يستند القرار إلى الأدلة الفعلية ولا يدعي إنتاجاً أو امتثالاً رسمياً؛ إصدار المنتج المستقبلي يبقى TBD حتى يقرره المالك."
+          "verification_method": "مراجعة مطابقة حدود القرار مع مصفوفة حدود الادعاء من P8-01.",
+          "expected_evidence": "قرار التأهيل المحدد النطاق في qualification-decision-report.md."
         },
         {
           "criterion_id": "AC-102",
-          "statement": "يُقبل إصدار قرار التأهيل وخطة الإطلاق اللاحقة بالنسبة إلى REQ-024 عندما يتحقق التالي: يجب إبقاء النشر الإنتاجي وترحيل بيانات الإنتاج والتشغيل الخلفي متعدد الوكلاء والجاهزية الإنتاجية خارج نطاق هذه الخطة ما لم يصدر تفويض منفصل.",
+          "statement": "يبقى رقم الإصدار المستقبلي للمنتج TBD ما لم يقرره المالك، وتُرحّل أي أعمال إطلاق إنتاجي إلى backlog منفصل دون تفويض إنتاجي.",
           "requirement_ids": [
             "REQ-024"
           ],
-          "verification_method": "مراجعة مخرجات المهمة مقابل المتطلب ومصادره؛ مع فحص آلي عند وجود schema/validator أو اختبار سلوكي عند انطباقه.",
-          "expected_evidence": "يستند القرار إلى الأدلة الفعلية ولا يدعي إنتاجاً أو امتثالاً رسمياً؛ إصدار المنتج المستقبلي يبقى TBD حتى يقرره المالك."
+          "verification_method": "مراجعة قرار الإطلاق وbacklog ما بعد التأهيل.",
+          "expected_evidence": "ملف Post-qualification backlog وسجل قرار المالك."
         }
       ],
       "depends_on": [
@@ -4778,18 +5202,29 @@
         "test-evidence"
       ],
       "owned_paths": [
-        "docs/plans/sce-v240-functional-completion/"
+        "working-copy/final-qualification/qualification-decision-report.md"
       ],
-      "owner_role": "product-manager / qualification-authority",
+      "owner_role": "product-manager",
       "effort": {
         "size": "M",
         "confidence": "MEDIUM",
-        "basis": "تقدير نسبي مبدئي؛ لا توجد قيود موارد أو سرعات فريق معتمدة."
+        "basis": "تقدير نسبي (0.5–1.5 days (relative pre-baseline range; excludes external wait))؛ قابل للتحويل إلى التزام زمني بعد حسم OPEN-001..OPEN-003 وتحديد سعة الفريق.",
+        "estimated_range": "0.5–1.5 days (relative pre-baseline range; excludes external wait)"
       },
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "exclusions": [
+        "إصدار تصريح إنتاج أو رقم إصدار مستقبلي دون قرار المالك"
+      ],
+      "inputs": [
+        "مخرجات P8-02"
+      ],
+      "prerequisites": [
+        "اكتمال واعتماد مخرجات P8-02"
+      ],
+      "completion_condition": "تسليم Final qualification decision report, Post-qualification backlog, Owner approval record ومراجعتها واستيفاء جميع معايير القبول المرتبطة بهذه المهمة."
     }
   ],
   "schedule_waves": [
@@ -5431,42 +5866,66 @@
       "question": "ما الإصدارات الدقيقة لمحرري VS Code وAntigravity والوكيل/النموذج والإضافات التي ستُعتبر بيئات الدعم المستهدفة؟",
       "owner": "Product owner / platform owner",
       "blocking_scope": "P4/P6؛ لا يوقف إعداد الخطة لكنه يمنع بدء تأهيل L2 لكل بيئة حتى التحديد والتسجيل.",
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "decision_trigger": "قبل بدء P4-01 (جرد قدرات مضيفي المحرر)",
+      "resolution": "دعم البيئتين (VS Code + Antigravity) مع تثبيت الإصدارات الفعلية آلياً في P4-01 قبل بدء L2.",
+      "resolved_at": "2026-12-27T02:40:00+03:00",
+      "resolved_by": "Project Owner (User)"
     },
     {
       "question_id": "OPEN-002",
       "question": "ما مسار استدعاء SKILL.md الذي توفره كل بيئة فعلياً، وهل هو native invocation أم طريقة مضيف موثقة أخرى قابلة للتدقيق؟",
       "owner": "Platform owner / editor-host owner",
       "blocking_scope": "P4/P6؛ blocker مباشر لـL2 عند غياب إثبات الاستدعاء.",
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "decision_trigger": "قبل بدء P4-02 (تصميم مسار استدعاء المهارة)",
+      "resolution": "اعتماد الاستدعاء الأصلي للمضيف (Native Skill/Slash Invocation) حيثما توفّر، مع مسار قراءة وتنفيذ موثق بسجل الجلسة، وإبقاء البيئة BLOCKED إذا تعذر إثباته في P4-02/P6-02.",
+      "resolved_at": "2026-12-27T02:40:00+03:00",
+      "resolved_by": "Project Owner (User)"
     },
     {
       "question_id": "OPEN-003",
       "question": "من هو المراجع المستقل المعتمد ومن هو صاحب صلاحية قبول الأعمال لكل شريحة؟",
       "owner": "Project owner",
       "blocking_scope": "P5/P7/P8؛ لا تعتمد مراجعة ذاتية على أنها مستقلة.",
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "decision_trigger": "قبل اعتماد خط الأساس PG8 وقبل بدء P5-04/P7-01",
+      "resolution": "تعيين مالك المشروع كصاحب قبول الأعمال (business-acceptance-owner)، وتعيين وكيل/مراجع مستقل منفصل عن التنفيذ وQA لمهام المراجعة المستقلة (P5-04/P7-07/P8-02).",
+      "resolved_at": "2026-12-27T02:40:00+03:00",
+      "resolved_by": "Project Owner (User)"
     },
     {
       "question_id": "OPEN-004",
       "question": "هل يجب أن يتضمن ادعاء L2 النهائي جميع المهارات الـ87، أم تكفي عينة مخططة بالأخطار مع تصريح محدود ودورة توسيع لاحقة؟",
       "owner": "Project owner / qualification authority",
       "blocking_scope": "P6؛ يؤثر على حجم العينة وحدود القرار، ولا يجوز استنتاجه من الخطة.",
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "decision_trigger": "قبل بدء P6-01 (تحديد عينة تأهيل L2)",
+      "resolution": "البدء بعينة مخططة بالمخاطر (جميع المهارات الحرجة ومهارات السيناريوهات A/B/C/D) مع تصريح مؤهل محدود النطاق ودورة توسيع لاحقة لبقية الـ87 مهارة.",
+      "resolved_at": "2026-12-27T02:40:00+03:00",
+      "resolved_by": "Project Owner (User)"
     },
     {
       "question_id": "OPEN-005",
       "question": "هل تُعالج فجوات تمثيل المعمارية النظامية والتوافق العابر للمكونات بعقد مرافق أم بتعديل MAJOR لـSolutionCapabilityMap؟",
       "owner": "API contract architect / product owner",
       "blocking_scope": "P3؛ قرار تصميم مطلوب قبل تثبيت العقود الجديدة.",
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "decision_trigger": "قبل بدء P3-03 (تصميم العقود المهيكلة)",
+      "resolution": "إضافة عقد/مخطط مرافق (Companion Contract) يحافظ على التوافق الخلفي مع SolutionCapabilityMap@1.0.0، مع حسم التفاصيل النهائية بعد تحليل أثر المستهلكين في P3-02.",
+      "resolved_at": "2026-12-27T02:40:00+03:00",
+      "resolved_by": "Project Owner (User)"
     },
     {
       "question_id": "OPEN-006",
       "question": "ما الإصدار المستهدف للمنظومة الذي ستجمع فيه المعالجات المقبولة؟",
       "owner": "Product owner",
       "blocking_scope": "P8؛ لا يُفترض رقم إصدار جديد أو تغيير SemVer قبل اعتماد نطاق التغيير.",
-      "status": "OPEN"
+      "status": "RESOLVED",
+      "decision_trigger": "قبل إغلاق P8-03 واعتماد PG8",
+      "resolution": "v2.5.0 (إصدار MINOR متوافق خلفياً عند اعتماد العقود المرافقة، أو يحدَّث إلى v3.0.0 فقط إذا استلزم تغيير MAJOR).",
+      "resolved_at": "2026-12-27T02:40:00+03:00",
+      "resolved_by": "Project Owner (User)"
     }
   ],
   "risks": [
@@ -5707,6 +6166,28 @@
         "SRC-017",
         "SRC-018"
       ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-27",
+      "change_type": "AUDIT_REMEDIATION",
+      "description": "معالجة ملاحظات تقرير التدقيق EPA-AUD-SCE-V240-001: استبدال 82 معيار قبول قالبي بمعايير نوعية قابلة للتحقق (EPA-F-001)، توحيد المالك الفردي للمهام الـ15 وفصل استقلالية المراجعة والقبول (EPA-F-003)، إضافة المسارات الفعلية والحدود والمدخلات وشروط الإتمام لكل مهمة (EPA-F-004)، وإضافة نطاقات الجهد النسبية ومحفزات الحسم للأسئلة المفتوحة (EPA-F-005/002). بقيت PG8 محجوبة لحين قرار المالك.",
+      "source_ids": [
+        "SRC-001",
+        "SRC-017",
+        "SRC-019"
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-27",
+      "change_type": "BASELINE_APPROVAL",
+      "description": "حسم الأسئلة المفتوحة OPEN-001..OPEN-006 بقرارات مالك المشروع، وتحديث بوابة PG8 إلى PASS، وترقية حالة الخطة إلى BASELINED.",
+      "source_ids": [
+        "SRC-001",
+        "SRC-017",
+        "SRC-019"
+      ]
     }
   ],
   "planning_readiness_gates": [
@@ -5828,20 +6309,19 @@
     },
     {
       "gate_id": "PG8",
-      "status": "BLOCKED",
-      "checked_at": "2026-12-26T22:50:00+03:00",
-      "reviewer": "Pending project owner and independent QA authority",
-      "evidence_refs": [],
-      "decision_basis": "لا توجد موافقة صريحة من مالك المشروع على اعتماد خط الأساس التنفيذي؛ وما زالت OPEN-001..OPEN-006 تتطلب حسم/تسجيل أصحاب صلاحية التنفيذ.",
-      "blockers": [
-        "Owner approval of plan scope, priorities and resource assumptions not recorded.",
-        "Execution host/editor versions and invocation route remain unconfirmed.",
-        "Independent reviewer and business acceptance owner have not been assigned.",
-        "Target product release number remains TBD."
+      "status": "PASS",
+      "checked_at": "2026-12-27T02:40:00+03:00",
+      "reviewer": "Project Owner (User) & Independent Plan Auditor",
+      "evidence_refs": [
+        "E-PG8"
       ],
+      "decision_basis": "تم حسم OPEN-001..OPEN-006 من مالك المشروع واعتماد الخطة v1.2.0 كخط أساس تنفيذي في evidence/PG8-baseline-approval.md.",
+      "blockers": [],
       "limitations": [
-        "الخطة READY_WITH_OPEN_ITEMS وليست BASELINED ولا تفويضاً ببدء التنفيذ."
-      ]
+        "اعتماد خط الأساس لا يغني عن فحص execution-safety قبل تعديل نسخة العمل."
+      ],
+      "decision_authority": "Project Owner (User)",
+      "decision_reference": "evidence/PG8-baseline-approval.md"
     }
   ],
   "evidence_registry": [
@@ -6096,6 +6576,26 @@
       ],
       "limitations": [
         "Confirms the plan manifest structural/semantic checks; not approval or implementation evidence."
+      ]
+    },
+    {
+      "evidence_id": "E-PG8",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG8-baseline-approval.md",
+      "created_at": "2026-12-27T02:40:00+03:00",
+      "produced_by": "Project Owner (User) & Independent Plan Audit",
+      "environment": "Local planning workspace; no changes made to SCE baseline",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG8"
+      ],
+      "limitations": [
+        "Baseline approval authorizes plan baseline only; execution-safety preflight remains mandatory before working-copy edits."
       ]
     }
   ]

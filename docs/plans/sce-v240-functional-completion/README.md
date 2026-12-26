@@ -1,7 +1,7 @@
 # SCE v2.4.0 — Execution Plan Package
 
-**Plan:** `PLAN-SCE-V240-FUNCTIONAL-COMPLETION` · **Version:** `1.0.0`  
-**Status:** `READY_WITH_OPEN_ITEMS` — not baselined.  
+**Plan:** `PLAN-SCE-V240-FUNCTIONAL-COMPLETION` · **Version:** `1.2.0`  
+**Status:** `BASELINED` — approved for execution (subject to `execution-safety` preflight on a separate working copy).  
 **Planning skill:** `execution-plan-engineering-v3.2.0`  
 **Product baseline:** `Software Construction Ecosystem v2.4.0`  
 **Prepared:** 2026-12-26
@@ -25,8 +25,7 @@ This package translates the v2.4.0 review and the user's system-wide / per-compo
 ## Planning outcome
 
 - 8 phases; 37 tasks; 24 atomic requirements; 102 acceptance criteria; 37 sequential waves.
-- PG0–PG7 `PASS` for planning review; self-review, not independent.
-- PG8 `BLOCKED` pending explicit plan-owner approval and open host/reviewer decisions.
+- PG0–PG8 `PASS` (including owner approval in `evidence/PG8-baseline-approval.md` and independent audit `EPA-AUD-SCE-V240-001`).
 - No implementation changes were made to the original v2.4.0 archive.
 
 ## Current evidence boundary

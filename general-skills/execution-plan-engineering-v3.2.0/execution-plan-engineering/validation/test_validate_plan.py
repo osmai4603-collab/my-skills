@@ -391,6 +391,18 @@ class PlanValidatorTests(unittest.TestCase):
         self.assertTrue(any("weighted_score does not match" in error for error in errors))
         self.assertTrue(any("cannot be lower than calculated level CRITICAL" in error for error in errors))
 
+    def test_rejects_compound_owner_role(self):
+        plan = load_plan()
+        plan["tasks"][0]["owner_role"] = "independent-reviewer / quality-engineer"
+        errors, _ = PlanValidator(plan).validate()
+        self.assertTrue(any("must specify a single primary owner" in error for error in errors))
+
+    def test_rejects_boilerplate_acceptance_criteria(self):
+        plan = load_plan()
+        plan["tasks"][0]["acceptance_criteria"][0]["statement"] = "يُقبل التثبيت عندما يتحقق التالي: نص عام."
+        errors, _ = PlanValidator(plan).validate()
+        self.assertTrue(any("boilerplate template text" in error for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

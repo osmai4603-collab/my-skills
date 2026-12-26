@@ -10,6 +10,6 @@
 | PG5 | Parallelism Assessment | PASS | التنفيذ المتسلسل هو السياسة؛ لا يوجد توازي غير مراجع. |
 | PG6 | Acceptance Traceability | PASS | ربط REQ إلى Task إلى AC وطريقة التحقق والأدلة المتوقعة. |
 | PG7 | Risk & Feasibility | PASS | 8 مخاطر مقدرة وفق المصفوفة مع قيود التقدير. |
-| PG8 | Baseline Integrity | BLOCKED | اعتماد المالك وتعيين QA/BA وتحديد المضيف والموارد لم تُحسم. |
+| PG8 | Baseline Integrity | PASS | حُسمت OPEN-001..OPEN-006 وصدر اعتماد المالك الصريح للخطة v1.2.0 في `evidence/PG8-baseline-approval.md`. |
 
-**الحكم:** `READY_WITH_OPEN_ITEMS`. لا يجوز اعتماد baseline قبل انتقال PG8 إلى PASS واستيفاء PG0–PG8 كلها بالأدلة اللازمة. هذه مراجعة ذاتية للوثيقة وليست مراجعة مستقلة.
+**الحكم:** `BASELINED` (`PLAN_BASELINE_READY`). جميع البوابات `PG0–PG8` في حالة `PASS` مع أدلتها. يجب إجراء فحوصات `execution-safety` قبل أي تعديل على نسخة العمل.

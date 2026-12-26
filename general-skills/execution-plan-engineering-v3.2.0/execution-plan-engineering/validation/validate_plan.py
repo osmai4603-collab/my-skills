@@ -549,6 +549,16 @@ class PlanValidator:
                 self.error(f"conditional parallel task {tid} must list parallel_conditions")
             if not str(task.get("problem", "")).strip() or not str(task.get("objective", "")).strip():
                 self.error(f"task {tid} must define problem and objective")
+            owner_role = task.get("owner_role")
+            if isinstance(owner_role, str) and ("/" in owner_role or "," in owner_role):
+                self.error(f"task {tid} owner_role {owner_role!r} must specify a single primary owner, not compound roles")
+            if len(tasks) > 3:
+                for boundary_field in ("exclusions", "inputs", "prerequisites", "completion_condition"):
+                    if not task.get(boundary_field):
+                        self.warn(f"task {tid} is missing recommended boundary/readiness field {boundary_field}")
+                effort = task.get("effort")
+                if isinstance(effort, dict) and not effort.get("estimated_range"):
+                    self.warn(f"task {tid} effort lacks numeric/relative estimated_range")
             scope = task.get("scope")
             if not isinstance(scope, dict) or not isinstance(scope.get("included"), list) or not isinstance(scope.get("excluded"), list):
                 self.error(f"task {tid} scope must contain included and excluded arrays")
@@ -601,6 +611,9 @@ class PlanValidator:
                         self.error(f"traceability is not bidirectional: {rid} does not list acceptance criterion {aid}")
                 if not ac.get("verification_method") or not ac.get("expected_evidence"):
                     self.error(f"acceptance criterion {aid} needs verification_method and expected_evidence")
+                stmt_text = str(ac.get("statement", ""))
+                if "عندما يتحقق التالي:" in stmt_text:
+                    self.error(f"acceptance criterion {aid} uses boilerplate template text; provide a task-specific observable condition")
 
             dependencies = task.get("depends_on", [])
             if not isinstance(dependencies, list):
@@ -622,6 +635,28 @@ class PlanValidator:
                     self.error(f"task {tid} dependency {dependency_id} has invalid type")
                 if not dependency.get("reason") or not dependency.get("completion_condition"):
                     self.error(f"task {tid} dependency {dependency_id} must include reason and completion_condition")
+
+        # Cross-task quality checks: prevent identical boilerplate ACs, generic owned_paths, and untriggered open questions.
+        if len(tasks) > 3:
+            ac_pair_tasks: dict[tuple[str, str], set[str]] = defaultdict(set)
+            all_owned = set()
+            for t in tasks:
+                tid_cur = t.get("task_id", "")
+                for p in t.get("owned_paths", []):
+                    all_owned.add(p)
+                for ac in t.get("acceptance_criteria", []):
+                    if isinstance(ac, dict):
+                        pair = (str(ac.get("verification_method", "")).strip(), str(ac.get("expected_evidence", "")).strip())
+                        if pair[0] and pair[1]:
+                            ac_pair_tasks[pair].add(tid_cur)
+            for pair, tids in ac_pair_tasks.items():
+                if len(tids) >= 3:
+                    self.error(f"identical boilerplate verification_method/expected_evidence reused across {len(tids)} tasks ({', '.join(sorted(tids)[:5])}); each task AC must be specific")
+            if len(all_owned) <= 1 and len(tasks) > 3:
+                self.warn("all tasks share a single generic owned_paths entry; assign task-specific output paths before execution")
+        for oq in self.plan.get("open_questions", []):
+            if isinstance(oq, dict) and oq.get("status") == "OPEN" and not oq.get("decision_trigger"):
+                self.warn(f"open question {oq.get('question_id', '<unknown>')} lacks decision_trigger")
 
         # Parent/child requirement links must be valid and acyclic.
         parent_graph: dict[str, set[str]] = defaultdict(set)
