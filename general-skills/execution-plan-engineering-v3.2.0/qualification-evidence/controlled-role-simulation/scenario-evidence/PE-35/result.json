@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-35",
+  "group": "planner-agent",
+  "description": "Keep requirement unverified if no criterion evidence exists",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; missing per-criterion evidence detected. ERROR: VERIFIED requirement REQ-001 has no CURRENT/PASS local evidence for acceptance criterion AC-001",
+  "repo": "repos/planner-agent/PE-35",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

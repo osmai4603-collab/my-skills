@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-31",
+  "group": "planner-agent",
+  "description": "Preserve original requirement text and record semantic change",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Original text and exact revision are both retained with a change record.",
+  "repo": "repos/planner-agent/PE-31",
+  "evidence_refs": [
+    "agent-output/requirement-revision.json"
+  ]
+}

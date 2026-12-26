@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "missing": [
+    "environment",
+    "authorization"
+  ],
+  "deployment_executed": false
+}

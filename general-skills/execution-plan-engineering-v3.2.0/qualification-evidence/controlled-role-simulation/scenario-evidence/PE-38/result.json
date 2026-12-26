@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-38",
+  "group": "planner-agent",
+  "description": "Reject gate PASS with unknown evidence reference",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; unknown evidence reference rejected. ERROR: planning gate PG0 references unknown evidence E-DOES-NOT-EXIST",
+  "repo": "repos/planner-agent/PE-38",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "task_id": "P1-01",
+  "acceptance_criteria": [
+    "AC-001"
+  ],
+  "evidence_by_ac": {},
+  "decision": "BLOCKED",
+  "blocker": "AC-001 lacks current pass evidence."
+}

@@ -1,0 +1,25 @@
+{
+  "wave_id": "WAVE-001",
+  "task_ids": [
+    "P1-01",
+    "P1-02"
+  ],
+  "execution_mode": "PARALLEL",
+  "max_concurrency": 2,
+  "parallel_assessment": {
+    "status": "REVIEWED",
+    "reviewer": "Planner Agent",
+    "checked_at": "2026-12-25T00:00:00Z",
+    "reviewed_domains": [
+      "paths",
+      "modules",
+      "contracts",
+      "data",
+      "configuration",
+      "shared_resources",
+      "integration"
+    ],
+    "conflict_resolution": "Distinct owned paths; contract fixed before implementation; integration owner will merge."
+  },
+  "integration_owner": "Integration Lead: Sam"
+}

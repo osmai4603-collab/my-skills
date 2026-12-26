@@ -1,0 +1,1521 @@
+{
+  "schema_version": "2.0.0",
+  "audit_id": "EPA-AUD-SAMPLE-001",
+  "created_at": "2026-12-26T19:00:00Z",
+  "profile": "FULL_PLAN_AUDIT",
+  "target_plan": {
+    "plan_id": "PLAN-DEMO-001",
+    "plan_version": "1.2.0",
+    "status": "BASELINE_CANDIDATE",
+    "manifest_schema_version": "1.1.0",
+    "planner_skill_version": "3.2.0",
+    "planner_bundle_sha256": null,
+    "root_reference": "./sample-plan",
+    "manifest_sha256": null
+  },
+  "compatibility": {
+    "manifest_schema": "1.1.0",
+    "handoff_contract": "2.1.0",
+    "risk_matrix": "1.0.0",
+    "compatibility_status": "COMPATIBLE",
+    "notes": [
+      "Illustrative fixture only; no real plan was inspected."
+    ]
+  },
+  "scope": {
+    "audit_scope": "Illustrative full-plan audit report fixture for schema/validator testing.",
+    "sources_inspected": [
+      "sample-plan/execution-plan.json",
+      "sample-plan/requirements.md"
+    ],
+    "sources_unavailable": [],
+    "commands_run": [
+      "python validation/validate_plan.py sample-plan/execution-plan.json"
+    ],
+    "areas_not_assessed": [
+      "Full semantic and evidence review not performed; sample is illustrative."
+    ],
+    "read_only_preservation": "NOT_CONFIRMED"
+  },
+  "checks": [
+    {
+      "criterion_id": "EPA-001",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-002",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-003",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-004",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-005",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Authority order is documented and linked to the decision log.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-006",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-007",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-008",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-009",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-010",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-011",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-012",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-013",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-014",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-015",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-016",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-017",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-018",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "All in-scope source statements in the sample are linked to requirements.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-019",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-020",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-021",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-022",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-023",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-024",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-025",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Each in-scope requirement is mapped to at least one task.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-026",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Each in-scope requirement has acceptance criterion coverage.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-027",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-028",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-029",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-030",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-031",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-032",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-033",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-034",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-035",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Task objectives are bounded and observable.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-036",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-037",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-038",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-039",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-040",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-041",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "One task leaves an unresolved decision about which component owns the final state transition; two materially different implementations remain possible.",
+      "evidence_refs": [],
+      "finding_ids": [
+        "EPA-F-001"
+      ],
+      "limitations": [
+        "The product owner decision was not available during audit."
+      ],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-042",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-043",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-044",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-045",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-046",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-047",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-048",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-049",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-050",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-051",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-052",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-053",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-054",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "The dependency graph contains no cycles or invalid edges.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-055",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-056",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-057",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-058",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "The parallel-wave review covers shared paths and interface ownership.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-059",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-060",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-061",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Acceptance criteria are generally observable and linked to requirements.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-062",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-063",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-064",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-065",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-066",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-067",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Evidence metadata identifies revision and environment for the checks reviewed.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-068",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-069",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Risk levels and hard escalation triggers match the referenced matrix.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-070",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-071",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-072",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-073",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "The sample plan does not include data or infrastructure migration.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Reassess if scope changes to include migration."
+      ],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    },
+    {
+      "criterion_id": "EPA-074",
+      "applicability": "APPLICABLE",
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan.",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Not assessed in this abbreviated illustrative sample.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [
+        "Illustrative sample only."
+      ]
+    },
+    {
+      "criterion_id": "EPA-075",
+      "applicability": "APPLICABLE",
+      "mandatory": true,
+      "verification_status": "NOT_ASSESSED",
+      "assessment": "Handoff identifiers align; execution authorization is explicitly external.",
+      "evidence_refs": [],
+      "finding_ids": [],
+      "limitations": [],
+      "applicability_rationale": "This criterion is included in the illustrative full-scope template but has not been assessed against a real plan."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "EPA-F-001",
+      "title": "Unresolved ownership decision in state-transition task",
+      "description": "Task T-014 does not identify whether the domain service or integration adapter owns the final state transition. The current wording permits materially different implementations, so acceptance cannot be judged consistently.",
+      "criterion_ids": [
+        "EPA-041"
+      ],
+      "location": "execution-plan.json#/tasks/T-014/objective",
+      "evidence_refs": [],
+      "verification_status": "NEEDS_VERIFICATION",
+      "severity": "HIGH",
+      "impact": "Implementation may diverge across executors and create incompatible state ownership or duplicate side effects.",
+      "confidence": "HIGH",
+      "priority": "P1",
+      "recommendation": "Return the ownership decision to the designated domain/architecture owner. Record the approved owner and update the task objective, affected interface contract and acceptance criteria in a new plan revision.",
+      "owner_role": "Domain/Architecture Owner",
+      "closure_evidence": "Approved decision record, revised plan version, updated criterion-to-task trace, and independent re-audit evidence.",
+      "related_finding_ids": [],
+      "blocking": true,
+      "blocking_rationale": "This illustrative finding is unresolved and prevents any positive readiness claim in this sample."
+    }
+  ],
+  "planning_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "Scope and inputs recorded.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    },
+    {
+      "gate_id": "PG1",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "Sources and requirements reviewed.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    },
+    {
+      "gate_id": "PG2",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "Requirement coverage assessed.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    },
+    {
+      "gate_id": "PG3",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "A material task decision remains unresolved.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    },
+    {
+      "gate_id": "PG4",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "Dependencies assessed.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    },
+    {
+      "gate_id": "PG5",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "Waves assessed.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    },
+    {
+      "gate_id": "PG6",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "Acceptance and evidence design reviewed.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    },
+    {
+      "gate_id": "PG7",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "Risks and estimates reviewed.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    },
+    {
+      "gate_id": "PG8",
+      "status": "NOT_RUN",
+      "evidence_refs": [],
+      "assessment": "Final readiness conditions are not met.",
+      "assessed_by": "Illustrative sample; not independently assessed"
+    }
+  ],
+  "summary": {
+    "criteria_total": 75,
+    "criteria_verified": 0,
+    "criteria_partial": 0,
+    "criteria_unverified": 75,
+    "findings_total": 1,
+    "critical_findings": 0,
+    "high_findings": 1,
+    "medium_findings": 0,
+    "low_findings": 0,
+    "observation_findings": 0
+  },
+  "verdict": "AUDIT_INCOMPLETE",
+  "readiness": "NOT_DETERMINED",
+  "execution_authorization": false,
+  "limitations": [
+    "This is an illustrative sample; its evidence identifiers do not refer to real files.",
+    "A plan audit does not prove that future implementation will succeed."
+  ],
+  "profile_resolution": {
+    "selected_by": "DEFAULT",
+    "basis": "The default FULL_PLAN_AUDIT profile was used because no narrower review profile was requested.",
+    "constraints": [
+      "Illustrative sample fixture only."
+    ]
+  },
+  "evidence_index": [
+    {
+      "evidence_id": "E-001",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-001",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-002",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-002",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-003",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-003",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-004",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-004",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-005",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-005",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-006",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-006",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-007",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-007",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-008",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-008",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-009",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-009",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-010",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-010",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-011",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-011",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-012",
+      "evidence_type": "SAMPLE_PLAN_ARTIFACT",
+      "locator": "illustrative://E-012",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG0",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG0",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG1",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG1",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG2",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG2",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG3",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG3",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG4",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG4",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG5",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG5",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG6",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG6",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG7",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG7",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    },
+    {
+      "evidence_id": "E-PG8",
+      "evidence_type": "SAMPLE_GATE_RECORD",
+      "locator": "illustrative://E-PG8",
+      "status": "NOT_REVIEWED",
+      "collected_at": "2026-12-26T18:55:00Z",
+      "source_revision": "sample-plan-revision-1",
+      "result": null,
+      "criterion_refs": [],
+      "finding_refs": [],
+      "limitations": [
+        "Illustrative placeholder only; not a real inspected artifact or test result."
+      ],
+      "locator_type": "ARTIFACT_ID",
+      "gate_refs": [],
+      "producer": "Illustrative fixture generator",
+      "environment": "Synthetic test fixture",
+      "sha256": null
+    }
+  ],
+  "audit_context": {
+    "agent_identity": "Execution Plan Auditor v2.0.0 (illustrative)",
+    "host": "Synthetic validation fixture",
+    "host_version": null,
+    "execution_mode": "ROLE_SIMULATION",
+    "reviewer": "Package maintainer test fixture",
+    "independent_review": false,
+    "run_id": "SAMPLE-NOT-A-REAL-AUDIT"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "src/contracts/openapi.yaml": {
+    "owner": "Agent-A",
+    "write_lock": "HELD",
+    "requested_by": "Agent-B"
+  }
+}

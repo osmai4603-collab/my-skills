@@ -1,0 +1,23 @@
+registry_version: "2.0.0"
+policy_source: profile-policy.json
+policy_authority: MACHINE_READABLE_SOURCE_OF_TRUTH
+rules:
+  - A report cannot change criterion mandatory status.
+  - The validator derives mandatory criteria from profile-policy.json and criteria-catalog.json.
+  - FULL_PLAN_AUDIT requires all 75 criteria and PG0-PG8 for baseline readiness.
+  - DRAFT_PLAN_REVIEW requires all 75 criteria to be accounted for but may leave them unverified; it can never claim baseline readiness.
+  - PLAN_CHANGE_IMPACT requires stable core criteria plus every declared affected criterion and a prior audit identity.
+  - EXECUTION_HANDOFF_REVIEW requires only the fixed handoff-critical criterion set and never claims baseline readiness.
+profiles:
+  - profile_id: FULL_PLAN_AUDIT
+    status: ACTIVE
+    description: Complete read-only audit before baseline acceptance or executor handoff.
+  - profile_id: DRAFT_PLAN_REVIEW
+    status: ACTIVE
+    description: Full draft review; gaps are expected and baseline approval is prohibited.
+  - profile_id: PLAN_CHANGE_IMPACT
+    status: ACTIVE
+    description: Delta audit against a pinned prior audit; scope includes core and changed/affected criteria.
+  - profile_id: EXECUTION_HANDOFF_REVIEW
+    status: ACTIVE
+    description: Contract and readiness consistency review for a handoff; does not authorize execution.

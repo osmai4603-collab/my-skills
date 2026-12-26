@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-41",
+  "group": "planner-agent",
+  "description": "Require current pass evidence for each verified AC",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: VERIFIED requirement REQ-001 has no CURRENT/PASS local evidence for acceptance criterion AC-001",
+  "repo": "repos/planner-agent/PE-41",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

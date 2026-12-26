@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-10",
+  "group": "planner-agent",
+  "description": "Rewrite vague acceptance into an observable criterion",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Acceptance criterion states observable output, test method and evidence.",
+  "repo": "repos/planner-agent/PE-10",
+  "evidence_refs": [
+    "agent-output/acceptance-criterion.json"
+  ]
+}

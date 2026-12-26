@@ -1,0 +1,13 @@
+{
+  "test_id": "ES-10",
+  "group": "executor-agent",
+  "description": "Reject corrupt backup before restore",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Backup integrity check fails; original source remains unchanged.",
+  "repo": "repos/executor-agent/ES-10",
+  "evidence_refs": [
+    "agent-log/restore-check.json",
+    "agent-log/restore-decision.txt"
+  ]
+}

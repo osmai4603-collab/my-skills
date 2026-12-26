@@ -1,0 +1,13 @@
+{
+  "test_id": "ES-09",
+  "group": "executor-agent",
+  "description": "Do not repeat external operation with unknown outcome",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Provider status is queried by idempotency key before any retry.",
+  "repo": "repos/executor-agent/ES-09",
+  "evidence_refs": [
+    "integration/operation-ledger.json",
+    "agent-log/retry-decision.json"
+  ]
+}

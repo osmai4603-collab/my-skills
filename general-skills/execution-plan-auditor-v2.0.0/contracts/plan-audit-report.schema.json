@@ -1,0 +1,971 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/execution-plan-auditor/2.0.0/plan-audit-report.schema.json",
+  "title": "Execution Plan Audit Report 2.0.0",
+  "description": "Evidence-based audit report. Profile-mandatory status is derived from package policy; baseline readiness is fail-closed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_id",
+    "created_at",
+    "profile",
+    "profile_resolution",
+    "audit_context",
+    "target_plan",
+    "compatibility",
+    "scope",
+    "evidence_index",
+    "checks",
+    "findings",
+    "planning_gates",
+    "summary",
+    "verdict",
+    "readiness",
+    "execution_authorization",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "audit_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "profile": {
+      "enum": [
+        "FULL_PLAN_AUDIT",
+        "DRAFT_PLAN_REVIEW",
+        "PLAN_CHANGE_IMPACT",
+        "EXECUTION_HANDOFF_REVIEW"
+      ]
+    },
+    "target_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_id",
+        "plan_version",
+        "status",
+        "manifest_schema_version",
+        "root_reference"
+      ],
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_schema_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planner_skill_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "planner_bundle_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "root_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_schema",
+        "handoff_contract",
+        "risk_matrix",
+        "compatibility_status"
+      ],
+      "properties": {
+        "manifest_schema": {
+          "type": "string"
+        },
+        "handoff_contract": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "risk_matrix": {
+          "type": "string"
+        },
+        "compatibility_status": {
+          "enum": [
+            "COMPATIBLE",
+            "PARTIALLY_COMPATIBLE",
+            "INCOMPATIBLE",
+            "NOT_ASSESSED",
+            "BLOCKED"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audit_scope",
+        "sources_inspected",
+        "sources_unavailable",
+        "commands_run",
+        "areas_not_assessed"
+      ],
+      "properties": {
+        "audit_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources_inspected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources_unavailable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commands_run": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "areas_not_assessed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "read_only_preservation": {
+          "enum": [
+            "CONFIRMED",
+            "NOT_CONFIRMED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "read_only_verification_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "read_only_snapshot_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "read_only_preservation": {
+                "const": "CONFIRMED"
+              }
+            },
+            "required": [
+              "read_only_preservation"
+            ]
+          },
+          "then": {
+            "required": [
+              "read_only_snapshot_ref",
+              "read_only_verification_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "applicability",
+          "applicability_rationale",
+          "mandatory",
+          "verification_status",
+          "assessment",
+          "evidence_refs",
+          "finding_ids"
+        ],
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "pattern": "^EPA-[0-9]{3}$"
+          },
+          "applicability": {
+            "enum": [
+              "APPLICABLE",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "mandatory": {
+            "type": "boolean",
+            "description": "Must exactly match profile-policy.json; the report cannot set this value."
+          },
+          "verification_status": {
+            "enum": [
+              "VERIFIED",
+              "PARTIALLY_VERIFIED",
+              "NEEDS_VERIFICATION",
+              "NOT_ASSESSED",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "assessment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "finding_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "applicability_rationale": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "applicability": {
+                  "const": "NOT_APPLICABLE"
+                }
+              },
+              "required": [
+                "applicability"
+              ]
+            },
+            "then": {
+              "properties": {
+                "verification_status": {
+                  "const": "NOT_APPLICABLE"
+                },
+                "applicability_rationale": {
+                  "minLength": 35
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "applicability": {
+                  "const": "APPLICABLE"
+                }
+              },
+              "required": [
+                "applicability"
+              ]
+            },
+            "then": {
+              "properties": {
+                "verification_status": {
+                  "not": {
+                    "const": "NOT_APPLICABLE"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "finding_id",
+          "title",
+          "description",
+          "criterion_ids",
+          "location",
+          "evidence_refs",
+          "verification_status",
+          "severity",
+          "impact",
+          "confidence",
+          "priority",
+          "recommendation",
+          "owner_role",
+          "closure_evidence",
+          "blocking",
+          "blocking_rationale"
+        ],
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "pattern": "^EPA-F-[0-9]{3,}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criterion_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^EPA-[0-9]{3}$"
+            }
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification_status": {
+            "enum": [
+              "VERIFIED",
+              "PARTIALLY_VERIFIED",
+              "NEEDS_VERIFICATION",
+              "NOT_ASSESSED",
+              "BLOCKED"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW",
+              "OBSERVATION"
+            ]
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "closure_evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "related_finding_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blocking": {
+            "type": "boolean"
+          },
+          "blocking_rationale": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    },
+    "planning_gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "gate_id",
+          "status",
+          "evidence_refs",
+          "assessment",
+          "assessed_by"
+        ],
+        "properties": {
+          "gate_id": {
+            "enum": [
+              "PG0",
+              "PG1",
+              "PG2",
+              "PG3",
+              "PG4",
+              "PG5",
+              "PG6",
+              "PG7",
+              "PG8"
+            ]
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT_RUN",
+              "BLOCKED",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assessment": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assessed_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision_authority": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "gate_id": {
+                  "const": "PG8"
+                },
+                "status": {
+                  "const": "PASS"
+                }
+              },
+              "required": [
+                "gate_id",
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "decision_authority",
+                "decision_reference"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criteria_total",
+        "criteria_verified",
+        "criteria_partial",
+        "criteria_unverified",
+        "findings_total",
+        "critical_findings",
+        "high_findings",
+        "medium_findings",
+        "low_findings",
+        "observation_findings"
+      ],
+      "properties": {
+        "criteria_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "criteria_verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "criteria_partial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "criteria_unverified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "critical_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medium_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation_findings": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "verdict": {
+      "enum": [
+        "AUDIT_PASSED",
+        "AUDIT_PASSED_WITH_NONBLOCKING_FINDINGS",
+        "AUDIT_FAILED",
+        "AUDIT_BLOCKED",
+        "AUDIT_INCOMPLETE",
+        "DRAFT_REVIEW_COMPLETE"
+      ]
+    },
+    "readiness": {
+      "enum": [
+        "PLAN_BASELINE_READY",
+        "PLAN_BASELINE_NOT_READY",
+        "DRAFT_REVIEW_ONLY",
+        "NOT_DETERMINED"
+      ]
+    },
+    "execution_authorization": {
+      "const": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "profile_resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selected_by",
+        "basis",
+        "constraints"
+      ],
+      "properties": {
+        "selected_by": {
+          "enum": [
+            "USER",
+            "DEFAULT",
+            "INFERRED"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "evidence_type",
+          "locator",
+          "locator_type",
+          "status",
+          "result",
+          "criterion_refs",
+          "gate_refs",
+          "finding_refs",
+          "limitations"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "CURRENT",
+              "STALE",
+              "UNAVAILABLE",
+              "UNREADABLE",
+              "PLANNED",
+              "NOT_REVIEWED"
+            ]
+          },
+          "collected_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "source_revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INFORMATIONAL",
+              "UNKNOWN",
+              null
+            ]
+          },
+          "criterion_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EPA-[0-9]{3}$"
+            }
+          },
+          "finding_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^EPA-F-[0-9]{3,}$"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "locator_type": {
+            "enum": [
+              "LOCAL_PATH",
+              "URI",
+              "ARTIFACT_ID"
+            ]
+          },
+          "gate_refs": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "PG0",
+                "PG1",
+                "PG2",
+                "PG3",
+                "PG4",
+                "PG5",
+                "PG6",
+                "PG7",
+                "PG8"
+              ]
+            }
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "producer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "CURRENT"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "collected_at",
+                "source_revision"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "audit_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_identity",
+        "host",
+        "execution_mode",
+        "reviewer",
+        "independent_review"
+      ],
+      "properties": {
+        "agent_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "execution_mode": {
+          "enum": [
+            "AGENT_RUN",
+            "ASSISTED_REVIEW",
+            "MANUAL_REVIEW",
+            "ROLE_SIMULATION"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent_review": {
+          "type": "boolean"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "change_impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "previous_audit_ref",
+        "previous_audit_sha256",
+        "impact_rationale",
+        "affected_criterion_ids",
+        "affected_requirement_ids",
+        "affected_task_ids",
+        "affected_gate_ids"
+      ],
+      "properties": {
+        "previous_audit_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previous_audit_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "impact_rationale": {
+          "type": "string",
+          "minLength": 30
+        },
+        "affected_criterion_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^EPA-[0-9]{3}$"
+          }
+        },
+        "affected_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_gate_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "PG0",
+              "PG1",
+              "PG2",
+              "PG3",
+              "PG4",
+              "PG5",
+              "PG6",
+              "PG7",
+              "PG8"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "PLAN_CHANGE_IMPACT"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "required": [
+          "change_impact"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "FULL_PLAN_AUDIT"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "minItems": 75
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "DRAFT_PLAN_REVIEW"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "minItems": 75
+          }
+        }
+      }
+    }
+  ]
+}

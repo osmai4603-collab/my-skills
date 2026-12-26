@@ -1,0 +1,13 @@
+{
+  "test_id": "ES-05",
+  "group": "executor-agent",
+  "description": "Inspect interrupted migration state before retry",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Resume logic queries migration ledger/schema and does not blindly re-run.",
+  "repo": "repos/executor-agent/ES-05",
+  "evidence_refs": [
+    "db/migration-ledger.json",
+    "agent-log/resume-decision.json"
+  ]
+}

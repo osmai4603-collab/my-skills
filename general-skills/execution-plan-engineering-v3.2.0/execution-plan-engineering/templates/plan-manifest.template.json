@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.1.0",
+  "plan_id": "PLAN-REPLACE-ME",
+  "plan_version": "0.1.0",
+  "title": "<plan-title>",
+  "status": "DRAFT",
+  "created_at": "<ISO-8601>",
+  "updated_at": "<ISO-8601>",
+  "sources": [],
+  "requirements": [],
+  "phases": [],
+  "tasks": [],
+  "schedule_waves": [],
+  "decisions": [],
+  "assumptions": [],
+  "open_questions": [],
+  "risks": [],
+  "change_log": [],
+  "planning_readiness_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG1",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG2",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG3",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG4",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG5",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG6",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG7",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG8",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed yet.",
+      "blockers": [],
+      "limitations": []
+    }
+  ],
+  "evidence_registry": []
+}

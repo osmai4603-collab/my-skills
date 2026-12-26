@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-09",
+  "group": "planner-agent",
+  "description": "Reject requirement without an acceptance criterion",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: in-scope requirement REQ-001 has no acceptance criterion",
+  "repo": "repos/planner-agent/PE-09",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

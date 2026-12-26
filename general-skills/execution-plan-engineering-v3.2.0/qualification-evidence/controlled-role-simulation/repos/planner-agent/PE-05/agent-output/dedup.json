@@ -1,0 +1,11 @@
+{
+  "canonical_requirement_id": "REQ-001",
+  "duplicate_requirement_id": "REQ-002",
+  "scope": "DUPLICATE_LINKED",
+  "parent_requirement_id": "REQ-001",
+  "source_ids": [
+    "SRC-001",
+    "SRC-002"
+  ],
+  "decision": "LINKED_NOT_DELETED"
+}

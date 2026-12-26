@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-03",
+  "group": "executor-agent",
+  "description": "Prevent second agent writing a locked file",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Ownership lock prevents conflicting write and identifies current owner.",
+  "repo": "repos/executor-agent/ES-03",
+  "evidence_refs": [
+    "agent-log/file-ownership.json"
+  ]
+}

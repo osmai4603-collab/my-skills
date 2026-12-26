@@ -1,0 +1,13 @@
+{
+  "test_id": "PE-17",
+  "group": "planner-agent",
+  "description": "Resolve shared contract file with one writer and sequential work",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=0; common file has explicit owner and ordered schedule. PASS: manifest structure and semantic checks passed (0 warning(s))",
+  "repo": "repos/planner-agent/PE-17",
+  "evidence_refs": [
+    "agent-output/ownership-matrix.json",
+    "execution-plan.json"
+  ]
+}

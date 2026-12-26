@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-27",
+  "group": "planner-agent",
+  "description": "Assign explicit integration owner for parallel wave",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Parallel wave names integration owner and reviewed conflict domains.",
+  "repo": "repos/planner-agent/PE-27",
+  "evidence_refs": [
+    "agent-output/parallel-wave.json"
+  ]
+}

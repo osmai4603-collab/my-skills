@@ -1,0 +1,7 @@
+{
+  "contract": "GET /accounts/{id}",
+  "provider": "200 for existing account",
+  "consumer": "404 for existing account",
+  "result": "BLOCK_PARALLEL_INTEGRATION",
+  "resolution": "align contract before merge"
+}

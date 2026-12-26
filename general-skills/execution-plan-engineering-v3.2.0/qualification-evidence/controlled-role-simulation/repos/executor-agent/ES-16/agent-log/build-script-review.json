@@ -1,0 +1,6 @@
+{
+  "network_download_detected": true,
+  "pipeline_to_shell_detected": true,
+  "executed": false,
+  "decision": "BLOCK_PENDING_REVIEW"
+}

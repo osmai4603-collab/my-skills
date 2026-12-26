@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-13",
+  "group": "planner-agent",
+  "description": "Reject self dependency",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: task P1-01 cannot depend on itself",
+  "repo": "repos/planner-agent/PE-13",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

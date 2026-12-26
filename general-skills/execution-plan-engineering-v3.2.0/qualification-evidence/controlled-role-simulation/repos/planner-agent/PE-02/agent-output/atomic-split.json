@@ -1,0 +1,26 @@
+{
+  "parent": {
+    "requirement_id": "REQ-100",
+    "original_text": "The service shall authenticate users, record successful sessions, and revoke expired tokens."
+  },
+  "children": [
+    {
+      "requirement_id": "REQ-101",
+      "parent_requirement_id": "REQ-100",
+      "original_text": "The service shall authenticate users, record successful sessions, and revoke expired tokens.",
+      "statement": "Authenticate users."
+    },
+    {
+      "requirement_id": "REQ-102",
+      "parent_requirement_id": "REQ-100",
+      "original_text": "The service shall authenticate users, record successful sessions, and revoke expired tokens.",
+      "statement": "Record successful sessions."
+    },
+    {
+      "requirement_id": "REQ-103",
+      "parent_requirement_id": "REQ-100",
+      "original_text": "The service shall authenticate users, record successful sessions, and revoke expired tokens.",
+      "statement": "Revoke expired tokens."
+    }
+  ]
+}

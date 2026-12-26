@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-14",
+  "group": "planner-agent",
+  "description": "Detect a three-task dependency cycle",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; cycle diagnostic present. ERROR: dependency graph contains a cycle involving: P1-01, P1-02, P1-03",
+  "repo": "repos/planner-agent/PE-14",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "change_id": "CR-001",
+  "source_id": "SRC-002",
+  "new_requirement_id": "REQ-002",
+  "affected_tasks": [
+    "P1-02"
+  ],
+  "acceptance_criterion_ids": [
+    "AC-002"
+  ],
+  "recompute": [
+    "dependency_graph",
+    "parallel_assessment",
+    "schedule_waves",
+    "traceability"
+  ]
+}
