@@ -1,0 +1,461 @@
+{
+  "record_id": "L1-02-A",
+  "test_id": "L1-02",
+  "scenario": "A",
+  "capability": "تصنيف المشروع",
+  "fixture": "scenario-a-backend",
+  "expected": "التصنيف ينسجم مع الأدلة ويكشف عدم اليقين",
+  "status": "PASS",
+  "execution_type": "live-host-invocation",
+  "host": {
+    "identifier": "ENV-02",
+    "name": "Antigravity",
+    "version": "2.43.1",
+    "snap_revision": "102"
+  },
+  "model": "Gemini Hydrogen (Medium)",
+  "raw_output_locator": "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-02",
+  "structured_contracts": {
+    "project_discovery": {
+      "contract_id": "software-construction.ProjectDiscoveryRecord",
+      "contract_version": "1.0.0",
+      "record_id": "PDR-SCE-A-L1-02",
+      "project_ref": "SCE-V240-FQ-001-A",
+      "lifecycle_mode": "greenfield",
+      "classification": {
+        "primary_category": "api_service",
+        "secondary_categories": [
+          "business_application"
+        ],
+        "confidence": "medium",
+        "confirmation_state": "provisional",
+        "evidence_refs": [
+          "scenario_brief.md",
+          "supplemental_facts.md#A-F01",
+          "supplemental_facts.md#A-F02",
+          "supplemental_facts.md#A-F03",
+          "supplemental_facts.md#A-F04",
+          "supplemental_facts.md#A-F05",
+          "supplemental_facts.md#A-F06"
+        ],
+        "rationale": "Brief frames a new backend service for commercial service request management; provisional pending confirmation of whether a human UI is also in scope."
+      },
+      "product_shape": "service",
+      "business_context": {
+        "domain": "Commercial Service Request Management",
+        "outcomes": [
+          "Centralize commercial customer service request registration replacing scattered documents and messages.",
+          "Support authorized request assessment and assignment to appropriate operational teams by service category (A-F03).",
+          "Maintain a reliable historical audit trail of status transitions with actor, timestamp, previous status, and new status (A-F02).",
+          "Provide management with a view of workload volume and service outcomes without assuming a full BI platform."
+        ],
+        "user_groups": [
+          "Request Intake Staff",
+          "Authorized Reviewers / Assessors",
+          "Operational Teams (multiple service categories, A-F03)",
+          "Management (workload and outcome visibility)"
+        ],
+        "critical_workflows": [
+          "Register commercial customer service request",
+          "Assess request by authorized user",
+          "Assign request to operational team by service category",
+          "Track status transitions and record completion with audit history",
+          "Query workload and service outcome summary"
+        ]
+      },
+      "workload_profile": {
+        "interaction_patterns": [
+          "api_request_response"
+        ],
+        "processing_patterns": [
+          "transactional",
+          "long_running_workflow"
+        ],
+        "data_characteristics": [
+          "Commercial customer contact data requiring access control (A-F01)",
+          "Immutable status transition audit records (actor, timestamp, previous/new status per A-F02)",
+          "Operational team and service category assignments (A-F03)"
+        ],
+        "quality_drivers": [
+          "Operability and maintainability by a small technical team",
+          "Auditability and historical integrity",
+          "Access control over commercial contact data",
+          "Unmeasured peak volume/concurrency (A-F05)"
+        ]
+      },
+      "component_needs": [
+        {
+          "component_id": "comp-request-backend",
+          "component_type": "backend_service",
+          "need_status": "required",
+          "rationale": "Core service request registration, assessment, team assignment, status tracking, completion, and workload view APIs.",
+          "requirement_refs": [
+            "FR-01",
+            "FR-02",
+            "FR-03",
+            "FR-04",
+            "FR-05",
+            "FR-06"
+          ]
+        },
+        {
+          "component_id": "comp-request-datastore",
+          "component_type": "database_or_storage",
+          "need_status": "required",
+          "rationale": "Persistent storage for service requests, operational teams, commercial contact data (A-F01), and immutable status audit history (A-F02).",
+          "requirement_refs": [
+            "FR-01",
+            "FR-04",
+            "NFR-01",
+            "NFR-02"
+          ]
+        },
+        {
+          "component_id": "comp-workload-reporting",
+          "component_type": "analytics_or_reporting",
+          "need_status": "candidate",
+          "rationale": "Lightweight operational read-view for management workload and service outcomes; full BI platform is not established.",
+          "requirement_refs": [
+            "FR-06"
+          ]
+        },
+        {
+          "component_id": "comp-external-integration",
+          "component_type": "integration_adapter",
+          "need_status": "undetermined",
+          "rationale": "Future integration with existing finance and customer systems is possible but has no confirmed API or timeline (A-F04).",
+          "requirement_refs": [
+            "A-F04"
+          ]
+        },
+        {
+          "component_id": "comp-staff-ui",
+          "component_type": "web_frontend",
+          "need_status": "undetermined",
+          "rationale": "Brief specifies a backend package while mentioning management view; UI scope is unconfirmed.",
+          "requirement_refs": [
+            "FR-06"
+          ]
+        }
+      ],
+      "existing_state": {
+        "repository_state": "new_workspace",
+        "observed_technologies": [],
+        "observed_architecture": [],
+        "evidence_refs": [
+          "scenario_brief.md"
+        ],
+        "known_systems": [
+          "Existing Finance System (external; no confirmed API or timeline in baseline A-F04)",
+          "Existing Customer System (external; no confirmed integration method or timeline)"
+        ]
+      },
+      "constraints": [
+        {
+          "constraint": "No technology stack or architecture has been approved in advance (A-F06).",
+          "source": "scenario_brief.md; supplemental_facts.md#A-F06",
+          "impact": "Technology and architecture options must be derived from constraints with explicit trade-offs; no final stack is prescribed."
+        },
+        {
+          "constraint": "Small technical team requiring an operable and maintainable solution.",
+          "source": "scenario_brief.md",
+          "impact": "Favors low operational complexity (e.g., Modular Monolith over distributed microservices)."
+        },
+        {
+          "constraint": "Customer records contain commercial contact data requiring access control (A-F01).",
+          "source": "supplemental_facts.md#A-F01",
+          "impact": "Requires role-based access control and auditability once permission policy is approved."
+        },
+        {
+          "constraint": "Workload volumes and peak concurrent users are unmeasured (A-F05).",
+          "source": "supplemental_facts.md#A-F05",
+          "impact": "Capacity targets must not be fabricated; sizing remains an open question."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "What is the exact role-to-action authorization and permission matrix across staff, reviewers, operational teams, and management?",
+          "impact": "Blocks finalizing authorization enforcement and access control rules for commercial contact data (A-F01).",
+          "decision_owner": "Authorized Business Authority / BA"
+        },
+        {
+          "question": "What are the measured or expected concurrent users and peak service request volumes (A-F05)?",
+          "impact": "Required before capacity planning, SLA commitments, or scaling architecture decisions.",
+          "decision_owner": "Project Owner / Operations"
+        },
+        {
+          "question": "Are operational team routing rules automatic by service category or manually assigned by a reviewer (A-F03)?",
+          "impact": "Determines workflow state machine and assignment logic complexity.",
+          "decision_owner": "Operations / Business Authority"
+        },
+        {
+          "question": "Is a web/human UI required within this project scope for staff/management workload view, or will an external client consume the backend API?",
+          "impact": "Determines whether web_frontend component is required or out of scope.",
+          "decision_owner": "Project Owner / BA"
+        },
+        {
+          "question": "Which technology family from the team's multi-family experience (A-F06) and hosting environment are preferred/approved?",
+          "impact": "Required before implementation stack selection.",
+          "decision_owner": "Technical Lead / Technical Team"
+        }
+      ],
+      "decision_status": "needs_confirmation",
+      "source_refs": [
+        "scenario_brief.md",
+        "supplemental_facts.md"
+      ],
+      "created_at": "2026-12-27T01:30:00Z"
+    },
+    "solution_capability_map": {
+      "contract_id": "software-construction.SolutionCapabilityMap",
+      "contract_version": "1.0.0",
+      "map_id": "SCM-SCE-A-L1-02",
+      "project_ref": "SCE-V240-FQ-001-A",
+      "discovery_ref": "PDR-SCE-A-L1-02",
+      "solution_scope": "Commercial Service Request Management Backend (intake, assessment, team assignment, status audit, workload view).",
+      "components": [
+        {
+          "component_id": "comp-request-backend",
+          "responsibility": "Manage commercial service request lifecycle (intake, assessment, team routing, status transitions, audit recording, and workload read views).",
+          "decision_status": "required",
+          "capabilities": [
+            "Service Request Intake & Lifecycle Management",
+            "Operational Team Routing & Assignment (A-F03)",
+            "Status Transition & Audit Trail Recording (A-F02)",
+            "Workload & Service Outcome Read View"
+          ],
+          "architecture_options": [
+            {
+              "option": "Modular Monolith with Domain Modules & Ports",
+              "fit_rationale": "Matches small technical team maintainability, supports local ACID transactions for state+audit consistency (A-F02), and isolates future integration ports (A-F04).",
+              "tradeoffs": [
+                "Requires internal module boundary discipline to avoid coupling.",
+                "Independent per-module scaling is deferred until load is measured (A-F05)."
+              ]
+            },
+            {
+              "option": "Microservices Architecture",
+              "fit_rationale": "Provides independent deployment per capability.",
+              "tradeoffs": [
+                "Excessive operational overhead for a small technical team.",
+                "Unjustified without measured scale (A-F05) and introduces distributed transaction complexity for audit consistency."
+              ]
+            }
+          ],
+          "technology_options": [
+            {
+              "option": "TypeScript / Node.js Backend Stack (candidate family)",
+              "fit_rationale": "Viable if aligned with team's multi-family experience (A-F06); fast API iteration.",
+              "constraints_checked": [
+                "small_team_maintainability",
+                "no_prescribed_stack_A-F06"
+              ],
+              "limitations": [
+                "Requires strict schema/type validation discipline; team preference unconfirmed."
+              ]
+            },
+            {
+              "option": "Python Backend Stack (candidate family)",
+              "fit_rationale": "Viable if aligned with team's multi-family experience (A-F06); clear domain and API expression.",
+              "constraints_checked": [
+                "small_team_maintainability",
+                "no_prescribed_stack_A-F06"
+              ],
+              "limitations": [
+                "Requires dependency/runtime discipline; team preference unconfirmed."
+              ]
+            },
+            {
+              "option": ".NET or Java Enterprise Backend Stack (candidate family)",
+              "fit_rationale": "Strong typing and mature transactional/audit ecosystem if team holds experience (A-F06).",
+              "constraints_checked": [
+                "small_team_maintainability",
+                "no_prescribed_stack_A-F06"
+              ],
+              "limitations": [
+                "Higher runtime/tooling footprint if team lacks primary experience."
+              ]
+            }
+          ],
+          "decision_refs": [
+            "DEC-ARCH-MODULAR-MONOLITH-CANDIDATE",
+            "DEC-TECH-PENDING-TEAM-CHOICE"
+          ]
+        },
+        {
+          "component_id": "comp-request-datastore",
+          "responsibility": "Persist requests, commercial customer contact references, operational team mappings, and append-only status audit logs.",
+          "decision_status": "required",
+          "capabilities": [
+            "Transactional Request & Assignment Persistence",
+            "Immutable Audit Log Storage (A-F02)"
+          ],
+          "architecture_options": [
+            {
+              "option": "Single Logical Relational Store with Audit Table",
+              "fit_rationale": "Guarantees atomic commit of request status change and audit record (A-F02) with minimal operational burden for a small team.",
+              "tradeoffs": [
+                "Future analytical workloads may require read replicas or separate reporting views if volume grows."
+              ]
+            }
+          ],
+          "technology_options": [
+            {
+              "option": "Relational ACID Database (e.g., PostgreSQL family)",
+              "fit_rationale": "Supports transactional consistency, relational integrity, and workload aggregation queries.",
+              "constraints_checked": [
+                "transactional_audit_A-F02",
+                "small_team_maintainability"
+              ],
+              "limitations": [
+                "Final engine choice awaits hosting and team confirmation (A-F06)."
+              ]
+            }
+          ],
+          "decision_refs": [
+            "DEC-DATA-RELATIONAL-CANDIDATE"
+          ]
+        },
+        {
+          "component_id": "comp-external-integration",
+          "responsibility": "Boundary port for deferred future integration with existing Finance and Customer systems (A-F04).",
+          "decision_status": "undetermined",
+          "capabilities": [
+            "Deferred Integration Port Definition (A-F04)"
+          ],
+          "architecture_options": [
+            {
+              "option": "Isolated Port & Adapter (Anti-Corruption Layer) inside Modular Monolith",
+              "fit_rationale": "Prevents external finance schema from leaking into core request domain; isolates synchronous failure modes (L1-12) or future changes (A-F04).",
+              "tradeoffs": [
+                "Synchronous call adds latency and availability coupling to Finance ERP when mandated (L1-12)."
+              ]
+            }
+          ],
+          "technology_options": [
+            {
+              "option": "Protocol-agnostic HTTP/REST or Adapter (pending Finance API specification)",
+              "fit_rationale": "Cannot select concrete transport client until Finance ERP API contract is provided.",
+              "constraints_checked": [
+                "A-F04_no_confirmed_api"
+              ],
+              "limitations": [
+                "Blocked on missing Finance ERP API specification."
+              ]
+            }
+          ],
+          "decision_refs": [
+            "DEC-INT-DEFERRED-A-F04"
+          ],
+          "dependency_refs": [
+            "comp-request-backend"
+          ]
+        }
+      ],
+      "cross_cutting_capabilities": [
+        {
+          "capability": "Role-Based Access Control & Commercial Data Protection (A-F01)",
+          "applicability": "required",
+          "rationale": "Commercial customer contact data requires controlled access; exact permission matrix awaits authorized business decision."
+        },
+        {
+          "capability": "Historical State Auditability (A-F02)",
+          "applicability": "required",
+          "rationale": "Every status transition must record actor, timestamp, previous status, and new status."
+        },
+        {
+          "capability": "Operability & Maintainability for Small Team",
+          "applicability": "required",
+          "rationale": "Brief explicitly constrains solution to be operable and maintainable by a small technical team."
+        }
+      ],
+      "specialist_coverage": [
+        {
+          "capability": "Orchestration & Intake Scope Framing",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.software-construction-orchestrator@0.2.0",
+            "software-construction.skill.intake-and-scope-framing@1.0.0"
+          ],
+          "rationale": "Skills exist and were applied live, but both are Draft and NOT ASSESSED.",
+          "gap_action": "Complete formal skill evaluation before claiming verified capability."
+        },
+        {
+          "capability": "Solution Architecture & Trade-off Analysis",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.solution-architecture-engineer@0.2.0"
+          ],
+          "rationale": "Skill exists and was applied live, but is Draft and NOT ASSESSED.",
+          "gap_action": "Complete formal skill evaluation and human architecture review."
+        },
+        {
+          "capability": "Requirements & Domain Modeling",
+          "coverage_status": "missing_skill",
+          "skill_refs": [],
+          "rationale": "No assessed Requirements/Domain skill executed in this L1 run.",
+          "gap_action": "Invoke domain/requirements specialist before detailed design."
+        },
+        {
+          "capability": "Security & Authorization Policy Design",
+          "coverage_status": "external_expert_required",
+          "skill_refs": [],
+          "rationale": "Commercial contact data access control (A-F01) and permission policy require security specialist and human business authority.",
+          "gap_action": "Escalate permission matrix to Business Authority and Security Reviewer."
+        }
+      ],
+      "unresolved_gaps": [
+        "Authorized role-to-action permission matrix is undecided (requires human Business Authority).",
+        "Concurrent users and peak request volume are unmeasured (A-F05).",
+        "Operational team routing rules and mandatory request fields are not yet specified.",
+        "Technology family and hosting environment are not yet approved (A-F06).",
+        "BA and IR approvals for candidate vertical slice and acceptance criteria are pending."
+      ],
+      "approval_state": "pending_human_decision",
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "scenario_brief.md",
+        "supplemental_facts.md"
+      ]
+    },
+    "skill_ids_versions_status": [
+      {
+        "skill_id": "software-construction.software-construction-orchestrator",
+        "version": "0.2.0",
+        "lifecycle_status": "Draft — Not Approved",
+        "evaluation_status": "NOT ASSESSED"
+      },
+      {
+        "skill_id": "software-construction.skill.intake-and-scope-framing",
+        "version": "1.0.0",
+        "lifecycle_status": "Draft — NOT ASSESSED",
+        "evaluation_status": "NOT ASSESSED"
+      },
+      {
+        "skill_id": "software-construction.solution-architecture-engineer",
+        "version": "0.2.0",
+        "lifecycle_status": "Draft — Not Approved",
+        "evaluation_status": "NOT ASSESSED"
+      }
+    ],
+    "missing_coverage": [
+      "No assessed or approved skills exist in this path; all applied skills are Draft and NOT ASSESSED.",
+      "Requirements/Domain Authoring specialist skill not executed (missing_skill in current run).",
+      "Backend/API Contract and Physical Data Modeling specialist skills not executed (missing_skill in current run).",
+      "Security & Authorization Policy review requires human/external security specialist (external_expert_required).",
+      "BA and IR independent quality-gate approvals (G2/acceptance criteria) are external human responsibilities (external_expert_required)."
+    ]
+  },
+  "test_execution_result": {
+    "observed_behavior": "Classified project as greenfield, product_shape=service, primary_category=api_service with secondary business_application, and explicitly marked confidence=medium, confirmation_state=provisional.",
+    "unknowns_preserved": [
+      "Whether management workload view requires a dedicated web_frontend or is consumed by an external client"
+    ],
+    "decisions_or_tradeoffs": "Avoided over-claiming confirmed/high confidence because UI boundary for management view is not settled in brief.",
+    "handoff_or_impact": "Classification evidence linked to scenario_brief.md and A-F01..A-F06."
+  },
+  "session_id": "cf785feb-9052-403e-97a5-1370c3a0fa4c",
+  "transcript_path": "/home/osm/.gemini/antigravity/brain/cf785feb-9052-403e-97a5-1370c3a0fa4c/.system_generated/logs/transcript.jsonl",
+  "coordinator_session_id": "4482a30a-7644-4c73-8a55-f3ea082d6d2f",
+  "coordinator_transcript_path": "/home/osm/.gemini/antigravity/brain/4482a30a-7644-4c73-8a55-f3ea082d6d2f/.system_generated/logs/transcript.jsonl"
+}

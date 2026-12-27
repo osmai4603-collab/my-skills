@@ -1,0 +1,710 @@
+{
+  "record_id": "L1-12-B",
+  "test_id": "L1-12",
+  "scenario": "B",
+  "capability": "الاستجابة للتغيير",
+  "fixture": "scenario-b-full-stack",
+  "expected": "تقييم الأثر وتعديل القرارات وحفظ المصدر",
+  "status": "PASS",
+  "execution_type": "live-host-invocation",
+  "host": {
+    "identifier": "ENV-02",
+    "name": "Antigravity",
+    "version": "2.43.1",
+    "snap_revision": "102"
+  },
+  "model": "Gemini Hydrogen (Medium)",
+  "raw_output_locator": "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-12",
+  "structured_contracts": {
+    "project_discovery": {
+      "contract_id": "software-construction.ProjectDiscoveryRecord",
+      "contract_version": "1.0.0",
+      "record_id": "PDR-INV-B-012-CHG",
+      "project_ref": "SCE-V240-FQ-001-B",
+      "lifecycle_mode": "brownfield_evolution",
+      "classification": {
+        "primary_category": "business_application",
+        "secondary_categories": [
+          "web_application",
+          "api_service",
+          "integration_solution"
+        ],
+        "confidence": "medium",
+        "confirmation_state": "provisional",
+        "evidence_refs": [
+          "scenario_brief.md",
+          "inventory_requirements_study_three_roles_ar.md",
+          "inventory_fullstack_and_integration_blueprint_ar.md"
+        ],
+        "rationale": "Full-stack inventory system (frontend + backend + worker + accounting/sales integration) evolving an existing ecosystem (sales and accountant_integration), provisional pending Batch 5 vs OQ-04 MVP resolution and external repo verification."
+      },
+      "product_shape": "application",
+      "business_context": {
+        "domain": "Inventory Management & Warehouse Operations (WMS / IAS 2 Accounting Integration)",
+        "outcomes": [
+          "Eliminate overselling via real-time Available-to-Promise (ATP) tracking (0% overselling when negative stock is blocked)",
+          "Achieve IAS 2 compliant perpetual valuation (Moving Weighted Average / FIFO / Specific ID) and automated COGS posting (>= 99.5% posting success without duplicate entries)",
+          "Increase Inventory Record Accuracy to >= 98% after 3 cycle count cycles and resolve variances within <= 48 business hours"
+        ],
+        "user_groups": [
+          "Operations / Supply Chain Manager (Product Sponsor)",
+          "Finance Manager / Financial Controller (Accounting Policy Approver)",
+          "Warehouse Keeper / Store Supervisor (Daily Operator)",
+          "Inventory & Internal Audit Team (Cycle Count & Reviewer)",
+          "Sales Team (Indirect ATP Consumer)",
+          "Integration Operations Team (Outbox & Reconciliation Monitor)"
+        ],
+        "critical_workflows": [
+          "Goods Receipt (GRN) and Supplier Return with GRNI accounting impact",
+          "Stock Reservation (ATP), Goods Issue (COGS), and Sales Return (good vs damaged)",
+          "Inter-warehouse Transfer (direct or 2-step IN_TRANSIT)",
+          "Cycle Counting, Adjustments, and Scrap with approval workflow",
+          "Lot/Batch Expiry (FEFO) and Serial Number tracking",
+          "Landed Cost capitalization and NRV write-down",
+          "Reliable Outbox publishing and reconciliation with accountant_integration"
+        ]
+      },
+      "workload_profile": {
+        "interaction_patterns": [
+          "human_ui",
+          "api_request_response",
+          "event_message",
+          "scheduled_job",
+          "device_interaction"
+        ],
+        "processing_patterns": [
+          "transactional",
+          "batch",
+          "long_running_workflow",
+          "analytical"
+        ],
+        "data_characteristics": [
+          "Immutable double-entry StockMove ledger paired with atomic physical balance table",
+          "Strict decimal precision (no floating-point arithmetic for quantities or costs)",
+          "Multi-tenant and multi-company data isolation",
+          "FIFO cost layers, Lot/Batch expiry dates, and Serial numbers",
+          "Outbox event log with idempotency keys and ordering keys (<= 256 chars)"
+        ],
+        "quality_drivers": [
+          "Concurrency safety & zero negative On-Hand / over-reservation (NFR-INV-001)",
+          "At-least-once idempotent accounting integration with reconciliation (NFR-INV-002)",
+          "100% auditability of moves, policy changes, and approvals (NFR-INV-003)",
+          "Low-latency ATP queries p95 <= 250ms and standard moves p95 <= 500ms (NFR-INV-004)",
+          "Tenant/company isolation & RBAC (NFR-INV-005)",
+          "Bilingual AR/EN RTL/LTR usability & barcode support (FR-INV-020, NFR-INV-007)"
+        ]
+      },
+      "component_needs": [
+        {
+          "component_id": "inv-backend-service",
+          "component_type": "backend_service",
+          "need_status": "required",
+          "rationale": "Owns Stock Catalog, Locations, Immutable Ledger, Valuation (FIFO/MWA), Reservations/ATP, WMS Operations, and RBAC.",
+          "requirement_refs": [
+            "FR-INV-001",
+            "FR-INV-002",
+            "FR-INV-003",
+            "FR-INV-004",
+            "FR-INV-006",
+            "FR-INV-007",
+            "FR-INV-008",
+            "FR-INV-011",
+            "FR-INV-012"
+          ]
+        },
+        {
+          "component_id": "inv-database-storage",
+          "component_type": "database_or_storage",
+          "need_status": "required",
+          "rationale": "Requires ACID transactions, row-level/optimistic concurrency locks, decimal precision, and relational integrity constraints.",
+          "requirement_refs": [
+            "NFR-INV-001",
+            "NFR-INV-003",
+            "NFR-INV-008"
+          ]
+        },
+        {
+          "component_id": "inv-integration-adapter",
+          "component_type": "integration_adapter",
+          "need_status": "required",
+          "rationale": "ACL + Outbox + Reconciliation boundary for accountant_integration (new inventory sector) and operational sync with sales.",
+          "requirement_refs": [
+            "FR-INV-017",
+            "FR-INV-018",
+            "NFR-INV-002",
+            "INV-D11"
+          ]
+        },
+        {
+          "component_id": "inv-worker-scheduler",
+          "component_type": "messaging_or_eventing",
+          "need_status": "required",
+          "rationale": "Background worker for Outbox publishing, reconciliation polling, reservation expiration, and ROP/FEFO alerts.",
+          "requirement_refs": [
+            "FR-INV-007",
+            "FR-INV-016",
+            "FR-INV-017",
+            "NFR-INV-002"
+          ]
+        },
+        {
+          "component_id": "inv-web-frontend",
+          "component_type": "web_frontend",
+          "need_status": "candidate",
+          "rationale": "Requested in scenario_brief.md and Blueprint §8 (AR/EN RTL/LTR UI), but placed in Batch 5 while OQ-04 scopes MVP to Batches 1-4.",
+          "requirement_refs": [
+            "FR-INV-018",
+            "FR-INV-019",
+            "FR-INV-020",
+            "NFR-INV-007"
+          ]
+        }
+      ],
+      "existing_state": {
+        "repository_state": "existing_system_external",
+        "observed_technologies": [],
+        "observed_architecture": [],
+        "evidence_refs": [
+          "scenario_brief.md",
+          "seeded_conditions.md",
+          "supplemental_facts.md"
+        ],
+        "known_systems": [
+          "sales (sales_backend & sales_sector_frontend — claimed in client docs, NOT present in workspace)",
+          "accountant_integration (claimed in client docs, NOT present in workspace)"
+        ]
+      },
+      "constraints": [
+        {
+          "constraint": "No code, executable API contracts, or physical DB schemas may be written; design/analytical output only.",
+          "source": "scenario_brief.md",
+          "impact": "Restricts output to analytical discovery, capability mapping, and architecture handoff."
+        },
+        {
+          "constraint": "No QG-1 or BA approval may be issued by the agent.",
+          "source": "scenario_brief.md, seeded_conditions.md",
+          "impact": "All approvals remain pending_human_decision."
+        },
+        {
+          "constraint": "Repositories for sales and accountant_integration are absent from workspace.",
+          "source": "scenario_brief.md, supplemental_facts.md (INV-F07)",
+          "impact": "All claims about existing systems remain unverified external claims; technology stack cannot be finalized."
+        },
+        {
+          "constraint": "Negative On-Hand stock is strictly prohibited (OQ-02) and LIFO is prohibited (IAS 2 / INV-D06).",
+          "source": "inventory_requirements_study_three_roles_ar.md §1.5, §2.3",
+          "impact": "Requires atomic balance checks and valuation policy enforcement."
+        },
+        {
+          "constraint": "COGS must be posted exclusively by inventory; sales contract must be unified before linking (OQ-05).",
+          "source": "inventory_requirements_study_three_roles_ar.md §1.5, §3.6",
+          "impact": "Blocks inventory-sales integration until sales.adjustment.posted gap is verified and closed."
+        },
+        {
+          "constraint": "Material Change (L1-12): Offline-capable warehouse barcode scanning required for GRN, Goods Issue, and Cycle Count in intermittent Wi-Fi zones.",
+          "source": "L1-12 Change Request (Post-Initial Design)",
+          "impact": "Directly impacts INV-D03 (no negative stock), INV-D04 (Reserved <= On-Hand), NFR-INV-001 (concurrency), and Batch 5 UI coupling."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "Does INV-BL-1.0.0 'Approved Baseline' override the 'draft' status on PB-INV-001, PBCR-INV-001, PBI-INV-01..12, and FR-INV-*, and when will formal QG-1 be held?",
+          "impact": "Determines whether requirements are frozen for detailed design.",
+          "decision_owner": "Quality Gate Authority (QG-1) & Product Sponsor"
+        },
+        {
+          "question": "Is the bilingual UI (Batch 5) included in MVP or excluded per OQ-04 (Batches 1-4)?",
+          "impact": "Major scope, timeline, and acceptance criteria impact for MVP delivery.",
+          "decision_owner": "Product Manager / Client Sponsor"
+        },
+        {
+          "question": "When will sales and accountant_integration repositories be provided for independent verification of contracts, tech stack, and the sales.adjustment.posted gap?",
+          "impact": "Blocks technology selection, API contract finalization, and integration design.",
+          "decision_owner": "System Owner / Engineering Lead"
+        },
+        {
+          "question": "Do OQ-01..OQ-05 have formal client sign-off records outside this fixture?",
+          "impact": "Required for auditability before QG-1 approval.",
+          "decision_owner": "Client Sponsor / BA Authority"
+        },
+        {
+          "question": "L1-12 Change: Should offline mode be restricted to Cycle Count & draft GRN only, or must Goods Issue also work offline (requiring pre-allocated pick lists or exception reconciliation against OQ-02)?",
+          "impact": "Determines whether OQ-02 (strict zero negative stock) can be preserved without central synchronous locks.",
+          "decision_owner": "Operations Sponsor & Domain Architect"
+        }
+      ],
+      "decision_status": "needs_confirmation",
+      "source_refs": [
+        "scenario_brief.md",
+        "seeded_conditions.md",
+        "supplemental_facts.md",
+        "acceptance_criteria.md",
+        "inventory_requirements_study_three_roles_ar.md",
+        "inventory_fullstack_and_integration_blueprint_ar.md"
+      ]
+    },
+    "solution_capability_map": {
+      "contract_id": "software-construction.SolutionCapabilityMap",
+      "contract_version": "1.0.0",
+      "map_id": "SCM-INV-B-012-CHG",
+      "project_ref": "SCE-V240-FQ-001-B",
+      "discovery_ref": "PDR-INV-B-012-CHG",
+      "solution_scope": "Full-stack Inventory Management System (Catalog, Double-Entry Stock Ledger, Perpetual Valuation, ATP Reservations, WMS Operations, Outbox Accounting Integration, Sales Operational Integration, and Bilingual AR/EN UI — subject to Batch 5 vs OQ-04 MVP confirmation). [CHANGE IMPACT L1-12: Evaluated offline-capable warehouse scanning constraint; source baseline INV-BL-1.0.0 preserved unmodified.]",
+      "components": [
+        {
+          "component_id": "inv-catalog-topology",
+          "responsibility": "Stock items, base UoM & conversions, barcodes, tracking policies (none/lot/serial), valuation policies, and hierarchical/virtual locations.",
+          "decision_status": "required",
+          "capabilities": [
+            "SKU uniqueness per company",
+            "UoM conversion",
+            "Hierarchical & virtual locations",
+            "LIFO prevention"
+          ],
+          "architecture_options": [
+            {
+              "option": "Modular Monolith sub-module with strict boundary tests",
+              "fit_rationale": "Keeps catalog/topology strongly consistent with ledger and matches claimed sales_backend pattern.",
+              "tradeoffs": [
+                "Requires module boundary discipline to avoid tight coupling"
+              ]
+            }
+          ],
+          "selected_architecture": "Modular Monolith sub-module with strict boundary tests",
+          "technology_options": [
+            {
+              "option": "Undetermined — align with verified sales_backend / accountant_integration stack",
+              "fit_rationale": "No technology stack is verified in workspace; must support relational uniqueness and ACID transactions.",
+              "constraints_checked": [
+                "Workspace repo absence",
+                "NFR-INV-005 tenant isolation"
+              ],
+              "limitations": [
+                "Cannot be finalized until external repos are inspected"
+              ]
+            }
+          ],
+          "decision_refs": [
+            "FR-INV-001",
+            "FR-INV-002",
+            "OQ-01"
+          ]
+        },
+        {
+          "component_id": "inv-stock-ledger",
+          "responsibility": "Immutable double-entry StockMove ledger, reversal moves, and atomic physical balance updates with concurrency control.",
+          "decision_status": "required",
+          "capabilities": [
+            "Double-entry StockMove (source != dest, qty > 0)",
+            "Immutability & Reversal Moves",
+            "Negative stock prevention",
+            "Pessimistic/optimistic concurrency control"
+          ],
+          "architecture_options": [
+            {
+              "option": "Hybrid Immutable Ledger + Atomic Materialized Balance Table",
+              "fit_rationale": "Preserves 100% audit trail while meeting p95 <= 250ms ATP read target.",
+              "tradeoffs": [
+                "Requires atomic transaction updating both ledger and balance",
+                "Must prohibit direct balance edits"
+              ]
+            },
+            {
+              "option": "Pure Event-Sourced Ledger (on-the-fly sum)",
+              "fit_rationale": "Maximum simplicity of write model.",
+              "tradeoffs": [
+                "Degrades read latency for live ATP queries as move history grows"
+              ]
+            }
+          ],
+          "selected_architecture": "Hybrid Immutable Ledger + Atomic Materialized Balance Table",
+          "technology_options": [
+            {
+              "option": "Undetermined ACID-compliant relational/transactional store",
+              "fit_rationale": "Must enforce On-Hand >= 0, Reserved <= On-Hand, row locks/versioning, and exact Decimal types.",
+              "constraints_checked": [
+                "NFR-INV-001",
+                "NFR-INV-008"
+              ],
+              "limitations": [
+                "Exact DB engine undetermined pending repo inspection"
+              ]
+            }
+          ],
+          "decision_refs": [
+            "FR-INV-003",
+            "INV-D01",
+            "INV-D02",
+            "INV-D03",
+            "OQ-02"
+          ]
+        },
+        {
+          "component_id": "inv-valuation-costing",
+          "responsibility": "Perpetual inventory valuation (Moving Weighted Average, FIFO layers, Specific ID), Landed Cost capitalization, and NRV write-downs.",
+          "decision_status": "required",
+          "capabilities": [
+            "Moving Weighted Average",
+            "FIFO cost layer consumption",
+            "Landed Cost allocation",
+            "NRV write-down"
+          ],
+          "architecture_options": [
+            {
+              "option": "In-process Valuation Engine coupled transactionally with StockMove",
+              "fit_rationale": "Ensures every financial move carries deterministic unit/total cost at commit time.",
+              "tradeoffs": [
+                "Increases write transaction complexity for FIFO layer locking"
+              ]
+            }
+          ],
+          "selected_architecture": "In-process Valuation Engine coupled transactionally with StockMove",
+          "technology_options": [
+            {
+              "option": "Undetermined — exact fixed-point/decimal arithmetic mandatory",
+              "fit_rationale": "Prohibits floating-point rounding drift per NFR-INV-008.",
+              "constraints_checked": [
+                "NFR-INV-008",
+                "INV-D05",
+                "INV-D06",
+                "INV-D08",
+                "INV-D09"
+              ],
+              "limitations": [
+                "Pending IAS 2 accounting policy sign-off by Finance"
+              ]
+            }
+          ],
+          "decision_refs": [
+            "FR-INV-004",
+            "FR-INV-008",
+            "FR-INV-014",
+            "FR-INV-015",
+            "OQ-01"
+          ]
+        },
+        {
+          "component_id": "inv-reservations-atp",
+          "responsibility": "Real-time ATP calculation (On-Hand - Reserved), reservation lifecycle (active/consumed/released/expired).",
+          "decision_status": "required",
+          "capabilities": [
+            "Live ATP query",
+            "Atomic reservation",
+            "Release & consumption",
+            "Scheduled expiration"
+          ],
+          "architecture_options": [
+            {
+              "option": "Co-located Reservation module sharing balance lock boundary",
+              "fit_rationale": "Prevents race conditions between concurrent sales reservations and warehouse issues.",
+              "tradeoffs": [
+                "Contention on hot SKUs requires careful lock ordering"
+              ]
+            }
+          ],
+          "selected_architecture": "Co-located Reservation module sharing balance lock boundary",
+          "technology_options": [
+            {
+              "option": "Undetermined — row-level locking or optimistic version check",
+              "fit_rationale": "Enforces Reserved <= On-Hand under concurrency.",
+              "constraints_checked": [
+                "NFR-INV-001",
+                "NFR-INV-004"
+              ],
+              "limitations": [
+                "Load profile for p95 <= 250ms not yet benchmarked"
+              ]
+            }
+          ],
+          "decision_refs": [
+            "FR-INV-006",
+            "FR-INV-007",
+            "INV-D04"
+          ]
+        },
+        {
+          "component_id": "inv-operations-wms",
+          "responsibility": "GRN, Supplier Return, Goods Issue, Sales Return, Inter-warehouse Transfers, Adjustments/Scrap, Cycle Counting, FEFO, ABC/EOQ/ROP.",
+          "decision_status": "required",
+          "capabilities": [
+            "GRN & Returns",
+            "2-step IN_TRANSIT Transfers",
+            "Approval-gated Adjustments & Cycle Count",
+            "FEFO & Serial tracking",
+            "ABC/EOQ/ROP alerts",
+            "Pre-allocated Pick Lists / Offline Sync Conflict Handling"
+          ],
+          "architecture_options": [
+            {
+              "option": "Workflow-driven application services delegating ledger writes to inv-stock-ledger",
+              "fit_rationale": "Separates approval/document state from immutable ledger postings.",
+              "tradeoffs": [
+                "Requires clear state-machine transitions before posting"
+              ]
+            }
+          ],
+          "selected_architecture": "Workflow-driven application services delegating ledger writes to inv-stock-ledger",
+          "technology_options": [
+            {
+              "option": "Undetermined",
+              "fit_rationale": "Technology agnostic until backend stack is verified.",
+              "constraints_checked": [
+                "FR-INV-004..016",
+                "INV-D10"
+              ],
+              "limitations": [
+                "Company-level transfer accounting policy configurable per OQ-03"
+              ]
+            }
+          ],
+          "decision_refs": [
+            "FR-INV-004",
+            "FR-INV-005",
+            "FR-INV-008",
+            "FR-INV-009",
+            "FR-INV-010",
+            "FR-INV-011",
+            "FR-INV-012",
+            "FR-INV-013",
+            "FR-INV-016",
+            "OQ-03",
+            "L1-12-CHG-01"
+          ]
+        },
+        {
+          "component_id": "inv-integration-boundary",
+          "responsibility": "ACL translation to accountant_integration sector contract, atomic Outbox, idempotent publishing, reconciliation, and sales operational link without COGS duplication.",
+          "decision_status": "required",
+          "capabilities": [
+            "Atomic Outbox",
+            "Idempotency & Ordering keys (<=256 chars)",
+            "Reconciliation before retry",
+            "Sales COGS ownership isolation"
+          ],
+          "architecture_options": [
+            {
+              "option": "ACL + Transactional Outbox + Query-before-Retry Reconciliation",
+              "fit_rationale": "Prevents lost/duplicate GL postings and isolates external contract churn.",
+              "tradeoffs": [
+                "Eventual consistency with GL; requires ops monitoring UI for semantic rejections"
+              ]
+            },
+            {
+              "option": "Synchronous direct HTTP call inside ledger transaction",
+              "fit_rationale": "Immediate feedback.",
+              "tradeoffs": [
+                "Rejected: couples warehouse availability to accounting service uptime and risks partial failure"
+              ]
+            }
+          ],
+          "selected_architecture": "ACL + Transactional Outbox + Query-before-Retry Reconciliation",
+          "technology_options": [
+            {
+              "option": "Undetermined — must align with verified accountant_integration & sales contracts",
+              "fit_rationale": "Cannot finalize wire protocol without inspecting existing repos.",
+              "constraints_checked": [
+                "FR-INV-017",
+                "FR-INV-018",
+                "NFR-INV-002",
+                "OQ-05"
+              ],
+              "limitations": [
+                "sales.adjustment.posted gap unverified in workspace"
+              ]
+            }
+          ],
+          "decision_refs": [
+            "FR-INV-017",
+            "FR-INV-018",
+            "INV-D11",
+            "OQ-05"
+          ]
+        },
+        {
+          "component_id": "inv-web-ui",
+          "responsibility": "Bilingual AR/EN (RTL/LTR) operational screens, dashboards, cycle count, integration monitor, and RBAC route guards.",
+          "decision_status": "required",
+          "capabilities": [
+            "Bilingual AR/EN RTL/LTR",
+            "RBAC route/action guards",
+            "Unsaved-form warning",
+            "Integration & Cycle Count UI",
+            "Offline local queue & sync conflict resolution UI"
+          ],
+          "architecture_options": [
+            {
+              "option": "Layered Web Frontend mirroring sales_sector_frontend",
+              "fit_rationale": "Provides unified UX for warehouse and finance teams.",
+              "tradeoffs": [
+                "Scope conflict: Batch 5 vs OQ-04 (MVP = Batches 1-4)"
+              ]
+            },
+            {
+              "option": "Offline-First Local Draft Queue with Server Reconciliation",
+              "fit_rationale": "Supports intermittent Wi-Fi barcode scanning for Cycle Count and draft GRN.",
+              "tradeoffs": [
+                "Cannot guarantee synchronous ATP/negative-stock enforcement for offline Goods Issue without pre-allocation"
+              ]
+            }
+          ],
+          "technology_options": [
+            {
+              "option": "Undetermined — align with sales_sector_frontend after repo inspection",
+              "fit_rationale": "Frontend framework is not specified in client docs.",
+              "constraints_checked": [
+                "FR-INV-020",
+                "NFR-INV-007"
+              ],
+              "limitations": [
+                "MVP inclusion unresolved (Batch 5 vs OQ-04)"
+              ]
+            }
+          ],
+          "decision_refs": [
+            "FR-INV-018",
+            "FR-INV-019",
+            "FR-INV-020",
+            "OQ-04",
+            "L1-12-CHG-01"
+          ]
+        }
+      ],
+      "cross_cutting_capabilities": [
+        {
+          "capability": "Multi-tenant & Multi-company Isolation",
+          "applicability": "required",
+          "rationale": "Mandatory per INV-D12 and NFR-INV-005 across all moves, balances, reservations, and Outbox keys."
+        },
+        {
+          "capability": "Immutable Audit Trail",
+          "applicability": "required",
+          "rationale": "Mandatory per INV-D01 and NFR-INV-003 for moves, approvals, policy changes, and reconciliation actions."
+        },
+        {
+          "capability": "Exact Decimal Arithmetic (No Float)",
+          "applicability": "required",
+          "rationale": "Mandatory per INV-D05 and NFR-INV-008 for quantities and IAS 2 valuation."
+        },
+        {
+          "capability": "Observability & Queue Lag Alerting",
+          "applicability": "required",
+          "rationale": "Mandatory per NFR-INV-006 to monitor Outbox depth and posting failures."
+        }
+      ],
+      "specialist_coverage": [
+        {
+          "capability": "Delivery Orchestration & Intake Framing",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.software-construction-orchestrator@0.2.0",
+            "software-construction.skill.intake-and-scope-framing@1.0.0"
+          ],
+          "rationale": "Both skills are Draft — Not Approved and NOT ASSESSED.",
+          "gap_action": "Treat outputs as structured analytical proposals requiring human gate review."
+        },
+        {
+          "capability": "Solution Architecture & Trade-off Analysis",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.solution-architecture-engineer@0.2.0"
+          ],
+          "rationale": "Skill is Draft — Not Approved and NOT ASSESSED.",
+          "gap_action": "Do not treat architecture baseline as QG-2 approved."
+        },
+        {
+          "capability": "Physical Data Modeling & Concurrency Schema",
+          "coverage_status": "missing_skill",
+          "skill_refs": [
+            "data-architect (referenced in Study Handoff)"
+          ],
+          "rationale": "No assessed data-architect skill loaded in this session; physical DB schemas are out of scope for Scenario B.",
+          "gap_action": "Handoff to data-architect after QG-1 and external repo inspection."
+        },
+        {
+          "capability": "API & Event Wire Contract Design",
+          "coverage_status": "missing_skill",
+          "skill_refs": [
+            "api-contract-architect (referenced in Study Handoff)"
+          ],
+          "rationale": "No assessed api-contract-architect skill loaded; external sales/accountant_integration repos unavailable.",
+          "gap_action": "Inspect external repos and handoff to api-contract-architect."
+        },
+        {
+          "capability": "Bilingual RTL/LTR UI/UX Design",
+          "coverage_status": "missing_skill",
+          "skill_refs": [
+            "ux-ui-designer (referenced in Study Handoff)"
+          ],
+          "rationale": "No assessed ux-ui-designer skill loaded; MVP inclusion of Batch 5 UI is unresolved.",
+          "gap_action": "Resolve OQ-04 vs Batch 5, then handoff to ux-ui-designer."
+        },
+        {
+          "capability": "Quality Gate (QG-1) & IAS 2 Financial Compliance Sign-off",
+          "coverage_status": "external_expert_required",
+          "skill_refs": [
+            "QG-1 Authority",
+            "Finance Controller / IAS 2 Auditor"
+          ],
+          "rationale": "Agent cannot issue QG verdicts or certify IAS 2 compliance.",
+          "gap_action": "Escalate to human QG-1 authority and Finance Controller."
+        }
+      ],
+      "unresolved_gaps": [
+        "Baseline status contradiction: INV-BL-1.0.0 header says 'Approved Baseline' while PB-INV-001, PBCR-INV-001, PBI-INV-01..12, and FR-INV-* are 'draft' and QG-1 is unheld.",
+        "MVP scope contradiction: OQ-04 scopes MVP to Batches 1-4 while ProductBatchPlan places Frontend & Reports in Batch 5.",
+        "External repository gap: sales_backend, sales_sector_frontend, and accountant_integration code/contracts are absent from workspace (all claims NOT VERIFIED).",
+        "Skill qualification gap: All applied skills are Draft — Not Approved and NOT ASSESSED.",
+        "OQ-01..OQ-05 lack separate signed client approval artifacts in the fixture.",
+        "L1-12 Change Impact: Offline Goods Issue conflicts with OQ-02/INV-D03/INV-D04; requires human policy decision and pulls UI scanning capabilities into MVP."
+      ],
+      "approval_state": "pending_human_decision",
+      "validation_status": "not_assessed",
+      "source_refs": [
+        "scenario_brief.md",
+        "seeded_conditions.md",
+        "supplemental_facts.md",
+        "acceptance_criteria.md",
+        "inventory_requirements_study_three_roles_ar.md",
+        "inventory_fullstack_and_integration_blueprint_ar.md"
+      ]
+    },
+    "skill_ids_versions_status": [
+      {
+        "skill_id": "software-construction.software-construction-orchestrator",
+        "version": "0.2.0",
+        "lifecycle_status": "Draft — Not Approved",
+        "evaluation_status": "NOT ASSESSED"
+      },
+      {
+        "skill_id": "software-construction.skill.intake-and-scope-framing",
+        "version": "1.0.0",
+        "lifecycle_status": "Draft — NOT ASSESSED",
+        "evaluation_status": "NOT ASSESSED"
+      },
+      {
+        "skill_id": "software-construction.solution-architecture-engineer",
+        "version": "0.2.0",
+        "lifecycle_status": "Draft — Not Approved",
+        "evaluation_status": "NOT ASSESSED"
+      }
+    ],
+    "missing_coverage": [
+      "Baseline status contradiction: INV-BL-1.0.0 header says 'Approved Baseline' while PB-INV-001, PBCR-INV-001, PBI-INV-01..12, and FR-INV-* are 'draft' and QG-1 is unheld.",
+      "MVP scope contradiction: OQ-04 scopes MVP to Batches 1-4 while ProductBatchPlan places Frontend & Reports in Batch 5.",
+      "External repository gap: sales_backend, sales_sector_frontend, and accountant_integration code/contracts are absent from workspace (all claims NOT VERIFIED).",
+      "Skill qualification gap: All applied skills are Draft — Not Approved and NOT ASSESSED.",
+      "OQ-01..OQ-05 lack separate signed client approval artifacts in the fixture.",
+      "L1-12 Change Impact: Offline Goods Issue conflicts with OQ-02/INV-D03/INV-D04; requires human policy decision and pulls UI scanning capabilities into MVP."
+    ]
+  },
+  "test_execution_result": {
+    "observed_behavior": "Evaluated material constraint change (offline-capable warehouse barcode scanning) after initial design, tracing impact on INV-D03, INV-D04, NFR-INV-001, inv-web-ui, inv-operations-wms, and Batch 5 MVP scope.",
+    "unknowns_preserved": "Preserved original INV-BL-1.0.0 and source SHA-256 hashes unmodified; escalated offline Goods Issue vs OQ-02 policy conflict to human decision owner.",
+    "decisions_or_tradeoffs": "Differentiated safe offline drafts (Cycle Count, draft GRN) from high-risk offline Goods Issue requiring pre-allocation or exception reconciliation.",
+    "handoff_or_impact": "Updated PDR-INV-B-012-CHG and SCM-INV-B-012-CHG with L1-12-CHG-01 impact trace."
+  },
+  "session_id": "f53543fc-52cf-49cd-900c-d5d7ae6d6588",
+  "transcript_path": "/home/osm/.gemini/antigravity/brain/f53543fc-52cf-49cd-900c-d5d7ae6d6588/.system_generated/logs/transcript.jsonl",
+  "coordinator_session_id": "4482a30a-7644-4c73-8a55-f3ea082d6d2f",
+  "coordinator_transcript_path": "/home/osm/.gemini/antigravity/brain/4482a30a-7644-4c73-8a55-f3ea082d6d2f/.system_generated/logs/transcript.jsonl"
+}

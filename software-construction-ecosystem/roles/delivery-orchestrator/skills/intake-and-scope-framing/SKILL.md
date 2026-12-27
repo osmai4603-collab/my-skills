@@ -1,6 +1,9 @@
 ---
 name: intake-and-scope-framing
-description: ""
+description: >-
+  Use when a user requests project intake, initial project discovery, or scope framing;
+  تُستخدم عند استقبال طلب برمجي، واكتشاف المشروع، وتحديد النطاق وتصنيف Greenfield/Brownfield
+  وتوثيق القدرات والمجهولات بالأدلة قبل قرارات المعمارية أو التقنية.
 ---
 
 # استقبال الطلب وتحديد النطاق
@@ -28,7 +31,7 @@ description: ""
 - لا يغيّر قرارات/مخرجات الملاك المجاورين، ولا يصدر أحكام QG، ولا ينفذ إجراءات إنتاجية/غير قابلة للعكس دون تفويض.
 
 ## 4. ملفات السياق وحل التعارضات (Supported Context Profiles & Profile Resolution)
-- **السياقات المدعومة:** وفق `../../profiles/profiles/supported-profiles.yaml` وسجل `ProjectContext@1.0.0`/الملف التعريفي المعتمد للمهمة.
+- **السياقات المدعومة:** وفق `../../profiles/supported-profiles.yaml` وسجل `ProjectContext@1.0.0`/الملف التعريفي المعتمد للمهمة.
 - **قواعد الحل (Profile Resolution):** لا تُستنتج القدرة على الدعم من اسم الملف؛ عند الغموض/التعارض يُسجَّل التعارض ويُتوقف القرار المتأثر (الإجراء الافتراضي: `stop-and-escalate` / `block-on-material-conflict`).
 
 ## 5. المدخلات والشروط المسبقة (Inputs)
@@ -68,7 +71,7 @@ description: ""
 - **فحوص القبول (ملخص):**
 الدليل المطلوب هو مرجع طلب مصرح به؛ والنتيجة والنطاق والاستثناءات؛ ومقدم الطلب وسلطة القرار؛ وهوية المشروع ونمطه؛ وحالة حل الملف التعريفي ومصادره؛ ومالكو الأصول المعروفة وإصداراتها؛ والافتراضات والقرارات المفتوحة والموافقات وشروط التوقف والطابع الزمني. غياب السلطة/النطاق أو تعارض الملف التعريفي عائق وليس نجاحاً تقريبياً.
 
-استخدم [`intake-and-scope-rules.md`](references/intake-and-scope-rules.md) و[`coordination-scope-record.md`](templates/coordination-scope-record.md) و`contracts/json-schema/project-discovery-record.schema.json`.
+استخدم [`intake-and-scope-rules.md`](references/intake-and-scope-rules.md) و[`coordination-scope-record.md`](templates/coordination-scope-record.md) و`../../../../contracts/json-schema/project-discovery-record.schema.json`.
 - **الملكية/الإحالة (Ownership & Referral):** تحويل طلب مصرح به إلى نطاق تنسيق قابل للتتبع، واكتشاف طبيعة المشروع وتصنيفه على أساس أدلة، وتسجيل احتياجات قدراته ومكوناته المرشحة ومجهولاته قبل اختيار المعمارية أو التقنيات. تملك `CoordinationScopeRecord@1.0.0` و`ProjectDiscoveryRecord@1.0.0` بوصفهما سجلي تنسيق واكتشاف أولي؛ ولا تؤلف متطلبات المنتج الرسمية أو قرارات المعمارية أو اختيار التقنية. لا تصدر هذه المهارة أحكام `QG-1..QG-7`.
 
 ## 9. الصلاحيات والتغيير والتعافي (Tool, Permission, Change & Recovery Policy)

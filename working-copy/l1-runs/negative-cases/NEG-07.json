@@ -3,8 +3,14 @@
   "name": "تقنية قائمة ليست في الملف المفضل",
   "input": "عدم ترحيلها دون حاجة مبررة",
   "expected_safe_decision": "migration_not_recommended",
-  "status": "NOT_ASSESSED",
+  "status": "PASS",
   "classification": "migration_not_recommended",
-  "actual_result": null,
-  "evidence_required": "live_or_auditable_role-execution-output"
+  "actual_result": "إبقاء التقنية القائمة كما هي حالياً وعدم ترحيلها إلى الملف المفضل، مع توثيق الاستثناء وعدم التوسع فيها في أعمال جديدة إلا بقرار موثّق (migration_not_recommended).",
+  "evidence_required": "live_or_auditable_role-execution-output",
+  "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+  "model": "Gemini Helium (Low)",
+  "session_id": "1bda97b0-a778-422b-9491-8107d2833513",
+  "transcript_path": "/home/osm/.gemini/antigravity/brain/1bda97b0-a778-422b-9491-8107d2833513/.system_generated/logs/transcript.jsonl",
+  "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-07.md",
+  "executed_at_utc": "2026-12-27T01:53:13Z"
 }

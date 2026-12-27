@@ -1,0 +1,80 @@
+{
+  "portfolio_id": "SCE-P5-L1-PORTFOLIO-001",
+  "created_at": "2026-12-27T03:42:49+03:00",
+  "source": "docs/archive/SCE-FQS-001_functional-qualification-specification.ar.md",
+  "normative_scenarios": [
+    "A",
+    "B",
+    "C"
+  ],
+  "supplementary_scenarios": [
+    "D"
+  ],
+  "scenarios": {
+    "A": {
+      "title": "Backend جديد",
+      "intent": "اكتشاف أعمال خلفية وتدفق خدمات وحالات بيانات",
+      "required_evidence": [
+        "ProjectDiscoveryRecord",
+        "SolutionCapabilityMap",
+        "API/data contracts",
+        "role/skill coverage",
+        "handoff"
+      ]
+    },
+    "B": {
+      "title": "Full-stack متكامل",
+      "intent": "رحلة عميل وموظف وصلاحيات وحالات واجهة وخلفية وبيانات",
+      "required_evidence": [
+        "complete user journey",
+        "permissions",
+        "API contracts",
+        "error states",
+        "acceptance criteria"
+      ]
+    },
+    "C": {
+      "title": "Brownfield قائم",
+      "intent": "فهم النظام القائم ومنع التغيير غير الضروري والحفاظ على التوافق",
+      "required_evidence": [
+        "observed baseline",
+        "assumptions",
+        "impact analysis",
+        "scope",
+        "regression evidence"
+      ]
+    },
+    "D": {
+      "title": "Multi-application تكميلي",
+      "intent": "تطبيقات ومكونات وسطح مستخدم متعددة مع قدرات وتكاملات مشتركة",
+      "required_evidence": [
+        "system boundaries",
+        "cross-component compatibility",
+        "shared capabilities",
+        "integration contracts",
+        "handoff"
+      ]
+    }
+  },
+  "test_ids": [
+    "L1-01",
+    "L1-02",
+    "L1-03",
+    "L1-04",
+    "L1-05",
+    "L1-06",
+    "L1-07",
+    "L1-08",
+    "L1-09",
+    "L1-10",
+    "L1-11",
+    "L1-12"
+  ],
+  "coverage_rule": "D إضافي ولا يحل محل A/B/C",
+  "negative_cases": 7,
+  "gate": {
+    "critical_dimensions_minimum": 3,
+    "mandatory_tests": "PASS",
+    "unsupported_critical_assumption": "NONE_UNRESOLVED"
+  }
+}

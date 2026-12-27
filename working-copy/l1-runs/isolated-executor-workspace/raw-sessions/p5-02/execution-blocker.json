@@ -1,0 +1,27 @@
+{
+  "plan_id": "PLAN-SCE-V240-P5-L1-LIVE-EXECUTION",
+  "task_id": "P2-01",
+  "phase_id": "P2",
+  "wave_id": "WAVE-002",
+  "started_at": "2026-12-27T04:23:04+03:00",
+  "status": "BLOCKED",
+  "execution_context": "Copilot SDK in VS Code",
+  "selected_live_host": "Native Antigravity 2.43.1 / Gemini Hydrogen (Medium)",
+  "selected_live_host_status": "UNAVAILABLE_IN_CURRENT_SESSION",
+  "docker_image": "ubuntu:24.04",
+  "docker_verification": "working-copy/l1-runs/verify-ac003-isolation.sh",
+  "docker_verification_result": "PASS",
+  "mounted_workspace": "/workspace",
+  "mounted_source": "working-copy/l1-runs/isolated-executor-workspace/",
+  "expected_pairs": 48,
+  "live_pairs_completed": 0,
+  "raw_output_locators": [],
+  "blockers": [
+    "No verified native Antigravity per-pair invocation channel or transcript is available in this execution context.",
+    "No exact per-pair host/model version evidence is available.",
+    "No per-pair raw output evidence is available.",
+    "All 48 existing JSON records remain NOT_ASSESSED.",
+    "All 12 existing scorecards remain NOT_ASSESSED."
+  ],
+  "next_authorized_action": "Provide or invoke the approved native live execution host, then rerun P5-02 with 48 raw outputs and 12 scorecards."
+}

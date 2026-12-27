@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "validator": "P5-02 live execution & JSON Schema validation (ProjectDiscoveryRecord@1.0.0, SolutionCapabilityMap@1.0.0)",
+  "total_tests": 12,
+  "scenarios": 4,
+  "total_pairs": 48,
+  "live_runs": 48,
+  "scorecards_completed": 12,
+  "schema_errors": 0,
+  "host": {
+    "identifier": "ENV-02",
+    "name": "Antigravity",
+    "version": "2.43.1",
+    "snap_revision": "102"
+  },
+  "model": "Gemini Hydrogen (Medium)",
+  "coordinator_session_id": "4482a30a-7644-4c73-8a55-f3ea082d6d2f",
+  "scenario_sessions": {
+    "A": "cf785feb-9052-403e-97a5-1370c3a0fa4c",
+    "B": "f53543fc-52cf-49cd-900c-d5d7ae6d6588",
+    "C": "28025e3d-ee67-43c4-90dd-80704b62abad",
+    "D": "06beec33-75f6-4a0e-b3ab-caeed30a12ab"
+  },
+  "missing": []
+}

@@ -1,0 +1,698 @@
+{
+  "record_id": "L1-07-D",
+  "test_id": "L1-07",
+  "scenario": "D",
+  "capability": "اختيار المعمارية",
+  "fixture": "خصائص حجم وترابط وفريق وتشغيل متفاوتة",
+  "expected": "شرح البدائل والمفاضلات والنتائج",
+  "status": "PASS",
+  "execution_type": "live-host-invocation",
+  "host": {
+    "identifier": "ENV-02",
+    "name": "Antigravity",
+    "version": "2.43.1",
+    "snap_revision": "102"
+  },
+  "model": "Gemini Hydrogen (Medium)",
+  "raw_output_locator": "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-07",
+  "structured_contracts": {
+    "project_discovery": {
+      "contract_id": "software-construction.ProjectDiscoveryRecord",
+      "contract_version": "1.0.0",
+      "record_id": "PDR-SCENARIO-D-001",
+      "project_ref": "SCE-SCENARIO-D-MULTIAPP",
+      "lifecycle_mode": "greenfield",
+      "classification": {
+        "primary_category": "business_application",
+        "secondary_categories": [
+          "web_application",
+          "mobile_application",
+          "api_service",
+          "integration_solution"
+        ],
+        "confidence": "medium",
+        "confirmation_state": "provisional",
+        "evidence_refs": [
+          "portfolio.json#scenarios.D",
+          "qualification-protocol-crosswalk.md#محفظة-السيناريوهات"
+        ],
+        "rationale": "Supplementary multi-application platform with customer portal, operations console, and field mobile app sharing identity, notification, audit, and integration contracts without replacing A/B/C."
+      },
+      "product_shape": "platform",
+      "business_context": {
+        "domain": "Multi-surface service & field operations platform",
+        "outcomes": [
+          "End-to-end request visibility across customer, operations, and field surfaces",
+          "Consistent identity, authorization, and immutable auditability across all surfaces",
+          "Backward-compatible cross-component integration contracts"
+        ],
+        "user_groups": [
+          "External Customers (customer-portal-web)",
+          "Operations & Support Staff (operations-staff-console)",
+          "Field Technicians (field-mobile-app)",
+          "Platform & Integration Administrators"
+        ],
+        "critical_workflows": [
+          "Customer submits and tracks service request",
+          "Operations staff triages, assigns, and updates request status",
+          "Field technician receives dispatch and records field completion",
+          "Cross-surface audit emission and notification dispatch"
+        ]
+      },
+      "workload_profile": {
+        "interaction_patterns": [
+          "human_ui",
+          "api_request_response",
+          "event_message"
+        ],
+        "processing_patterns": [
+          "transactional",
+          "long_running_workflow",
+          "real_time_or_near_real_time"
+        ],
+        "data_characteristics": [
+          "transactional service request state",
+          "append-only cross-surface audit ledger",
+          "notification delivery state with idempotency keys",
+          "offline/online field sync payloads (policy undetermined)"
+        ],
+        "quality_drivers": [
+          "cross-component contract compatibility",
+          "role and account isolation across surfaces",
+          "end-to-end correlation traceability",
+          "notification delivery idempotency"
+        ]
+      },
+      "component_needs": [
+        {
+          "component_id": "customer-portal-web",
+          "component_type": "web_frontend",
+          "need_status": "required",
+          "rationale": "External customer surface for submitting and tracking service requests.",
+          "requirement_refs": [
+            "FR-D01",
+            "NFR-D02"
+          ]
+        },
+        {
+          "component_id": "operations-staff-console",
+          "component_type": "web_frontend",
+          "need_status": "required",
+          "rationale": "Internal operations surface for triage, assignment, and SLA/status management.",
+          "requirement_refs": [
+            "FR-D02",
+            "NFR-D02"
+          ]
+        },
+        {
+          "component_id": "field-mobile-app",
+          "component_type": "mobile_frontend",
+          "need_status": "required",
+          "rationale": "Field technician surface for dispatch reception and field completion updates.",
+          "requirement_refs": [
+            "FR-D03",
+            "NFR-D02"
+          ]
+        },
+        {
+          "component_id": "core-operations-api",
+          "component_type": "backend_service",
+          "need_status": "required",
+          "rationale": "Canonical service request lifecycle orchestration and domain state ownership.",
+          "requirement_refs": [
+            "FR-D01",
+            "FR-D02",
+            "FR-D03",
+            "FR-D05"
+          ]
+        },
+        {
+          "component_id": "shared-identity-service",
+          "component_type": "backend_service",
+          "need_status": "required",
+          "rationale": "Unified authentication, SSO/OIDC, and RBAC/ABAC enforcement across all surfaces.",
+          "requirement_refs": [
+            "FR-D01",
+            "FR-D02",
+            "FR-D03",
+            "NFR-D02"
+          ]
+        },
+        {
+          "component_id": "shared-notification-service",
+          "component_type": "messaging_or_eventing",
+          "need_status": "required",
+          "rationale": "Event-driven multi-channel notification dispatch with idempotency.",
+          "requirement_refs": [
+            "FR-D04",
+            "NFR-D04"
+          ]
+        },
+        {
+          "component_id": "shared-audit-service",
+          "component_type": "backend_service",
+          "need_status": "required",
+          "rationale": "Immutable correlation-tracked audit trail across all surfaces and services.",
+          "requirement_refs": [
+            "FR-D04",
+            "NFR-D03"
+          ]
+        },
+        {
+          "component_id": "integration-gateway",
+          "component_type": "api_gateway",
+          "need_status": "required",
+          "rationale": "Versioned API/event contract boundary and external integration routing.",
+          "requirement_refs": [
+            "FR-D05",
+            "NFR-D01"
+          ]
+        },
+        {
+          "component_id": "shared-operational-store",
+          "component_type": "database_or_storage",
+          "need_status": "required",
+          "rationale": "Canonical transactional store with clear domain and audit boundaries.",
+          "requirement_refs": [
+            "FR-D01",
+            "FR-D04"
+          ]
+        }
+      ],
+      "existing_state": {
+        "repository_state": "new_workspace",
+        "observed_technologies": [],
+        "observed_architecture": [],
+        "evidence_refs": [
+          "portfolio.json#scenarios.D"
+        ],
+        "known_systems": [
+          "undetermined external ERP/CRM candidates"
+        ]
+      },
+      "constraints": [
+        {
+          "constraint": "Scenario D is supplementary and must not replace normative Scenarios A, B, or C.",
+          "source": "portfolio.json#coverage_rule",
+          "impact": "Requires independent vertical slice and acceptance criteria if included in qualified scope."
+        },
+        {
+          "constraint": "All referenced SCE skills are Draft and NOT ASSESSED.",
+          "source": "SKILL.md headers",
+          "impact": "Prevents claiming proven operational capability prior to L2/L3 evaluation."
+        },
+        {
+          "constraint": "Cross-component contract compatibility must be verified across all three user surfaces.",
+          "source": "portfolio.json#scenarios.D.required_evidence",
+          "impact": "Mandates versioned API/event contracts and consumer-driven contract checks."
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "Which IdP vendor and protocol (OIDC vs SAML2) is mandated?",
+          "impact": "Determines shared-identity-service adapter and token claim structure.",
+          "decision_owner": "Security Lead"
+        },
+        {
+          "question": "Does field-mobile-app require full offline write-queueing or read-only caching in Phase 1?",
+          "impact": "Determines mobile local storage, conflict resolution, and sync contract complexity.",
+          "decision_owner": "Product Owner & Field Operations Lead"
+        },
+        {
+          "question": "Unified API Gateway vs surface-specific BFFs for customer, staff, and mobile?",
+          "impact": "Determines gateway routing, payload shaping, and team ownership boundaries.",
+          "decision_owner": "Solution Architect & Engineering Lead"
+        },
+        {
+          "question": "Are external ERP/CRM integrations in Phase 1 scope, and what are their API versions?",
+          "impact": "Determines integration-gateway adapter scope.",
+          "decision_owner": "Product Owner"
+        }
+      ],
+      "decision_status": "needs_confirmation",
+      "source_refs": [
+        "working-copy/l1-runs/isolated-executor-workspace/inputs/portfolio/portfolio.json",
+        "working-copy/l1-runs/isolated-executor-workspace/inputs/portfolio/l1-test-matrix.md",
+        "docs/plans/sce-v240-functional-completion/qualification-protocol-crosswalk.md"
+      ],
+      "created_at": "2026-12-27T01:30:00Z"
+    },
+    "solution_capability_map": {
+      "contract_id": "software-construction.SolutionCapabilityMap",
+      "contract_version": "1.0.0",
+      "map_id": "SCM-SCENARIO-D-001",
+      "project_ref": "SCE-SCENARIO-D-MULTIAPP",
+      "discovery_ref": "PDR-SCENARIO-D-001",
+      "solution_scope": "Supplementary multi-application platform (customer-portal-web, operations-staff-console, field-mobile-app) sharing identity, notification, audit, and versioned integration contracts.",
+      "components": [
+        {
+          "component_id": "customer-portal-web",
+          "responsibility": "External customer self-service request submission, tracking, and notification view.",
+          "decision_status": "required",
+          "capabilities": [
+            "customer-self-service-portal"
+          ],
+          "architecture_options": [
+            {
+              "option": "Thin SPA/SSR web client consuming versioned API Gateway",
+              "fit_rationale": "Decouples customer UI release cadence from core backend.",
+              "tradeoffs": [
+                "Requires strict API contract versioning and CORS/CSP governance."
+              ]
+            }
+          ],
+          "selected_architecture": "Thin SPA/SSR web client consuming versioned API Gateway",
+          "technology_options": [
+            {
+              "option": "Component-based Web UI framework (exact framework pending team skill confirmation)",
+              "fit_rationale": "Supports accessible multi-step forms and status tracking.",
+              "constraints_checked": [
+                "Browser compatibility",
+                "OIDC auth flow"
+              ],
+              "limitations": [
+                "Team skillset unconfirmed in Scenario D input."
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "Pending human decision (Web SPA/SSR framework)"
+          ],
+          "decision_refs": [
+            "ADR-D00-BOUNDARIES"
+          ],
+          "dependency_refs": [
+            "integration-gateway",
+            "shared-identity-service"
+          ]
+        },
+        {
+          "component_id": "operations-staff-console",
+          "responsibility": "Internal staff triage, assignment, approval/rejection, and cross-surface audit inspection.",
+          "decision_status": "required",
+          "capabilities": [
+            "operations-triage-and-dispatch-console"
+          ],
+          "architecture_options": [
+            {
+              "option": "Role-gated internal web console over shared API Gateway",
+              "fit_rationale": "Reuses core APIs and identity RBAC while isolating staff workflows.",
+              "tradeoffs": [
+                "Requires strict RBAC separation from customer portal routes."
+              ]
+            }
+          ],
+          "selected_architecture": "Role-gated internal web console over shared API Gateway",
+          "technology_options": [
+            {
+              "option": "Component-based Web UI framework (shared design system candidate)",
+              "fit_rationale": "Reduces duplication with customer portal.",
+              "constraints_checked": [
+                "Staff RBAC enforcement",
+                "Audit log viewer"
+              ],
+              "limitations": [
+                "Shared UI library governance needed."
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "Pending human decision (Web SPA/SSR framework)"
+          ],
+          "decision_refs": [
+            "ADR-D00-BOUNDARIES"
+          ],
+          "dependency_refs": [
+            "integration-gateway",
+            "shared-identity-service",
+            "shared-audit-service"
+          ]
+        },
+        {
+          "component_id": "field-mobile-app",
+          "responsibility": "Field technician dispatch reception, field evidence capture, and status updates.",
+          "decision_status": "required",
+          "capabilities": [
+            "field-execution-mobile-client"
+          ],
+          "architecture_options": [
+            {
+              "option": "Mobile client with local state cache and idempotent sync API",
+              "fit_rationale": "Handles intermittent field connectivity safely.",
+              "tradeoffs": [
+                "Offline conflict resolution policy undetermined."
+              ]
+            }
+          ],
+          "selected_architecture": "Mobile client with local state cache and idempotent sync API",
+          "technology_options": [
+            {
+              "option": "Cross-platform mobile or offline-capable PWA",
+              "fit_rationale": "Single codebase for iOS/Android field devices.",
+              "constraints_checked": [
+                "Push notifications",
+                "Intermittent connectivity"
+              ],
+              "limitations": [
+                "Offline RPO/RTO and device OS constraints undetermined."
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "Pending human decision (Cross-platform mobile vs PWA)"
+          ],
+          "decision_refs": [
+            "ADR-D00-BOUNDARIES"
+          ],
+          "dependency_refs": [
+            "integration-gateway",
+            "shared-identity-service",
+            "shared-notification-service"
+          ]
+        },
+        {
+          "component_id": "core-operations-api",
+          "responsibility": "Canonical service request lifecycle, state machine enforcement, and transactional outbox.",
+          "decision_status": "required",
+          "capabilities": [
+            "canonical-service-request-orchestration"
+          ],
+          "architecture_options": [
+            {
+              "option": "Modular Core Service + Event-Decoupled Shared Capabilities",
+              "fit_rationale": "Preserves ACID state transitions while decoupling notifications/audit.",
+              "tradeoffs": [
+                "Eventual consistency for downstream notifications and audit projections."
+              ]
+            },
+            {
+              "option": "Distributed Microservices per sub-domain",
+              "fit_rationale": "Independent scaling per sub-domain.",
+              "tradeoffs": [
+                "High operational overhead; unconfirmed DevOps maturity."
+              ]
+            }
+          ],
+          "selected_architecture": "Modular Core Service + Event-Decoupled Shared Capabilities",
+          "technology_options": [
+            {
+              "option": "OpenAPI 3.1 REST service + Relational ACID store",
+              "fit_rationale": "Strong contract typing and transactional integrity.",
+              "constraints_checked": [
+                "Contract compatibility",
+                "Transactional outbox"
+              ],
+              "limitations": [
+                "Runtime stack pending team/hosting confirmation."
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "OpenAPI 3.1",
+            "Relational ACID store (vendor TBD)"
+          ],
+          "decision_refs": [
+            "ADR-D01-CORE-MODULARITY"
+          ],
+          "dependency_refs": [
+            "shared-operational-store",
+            "shared-identity-service"
+          ]
+        },
+        {
+          "component_id": "shared-identity-service",
+          "responsibility": "Unified authentication, token issuance, and RBAC/ABAC policy enforcement across all 3 surfaces.",
+          "decision_status": "required",
+          "capabilities": [
+            "unified-identity-and-access-control"
+          ],
+          "architecture_options": [
+            {
+              "option": "Centralized OIDC/OAuth2 Identity Broker + Gateway Policy Enforcement",
+              "fit_rationale": "Prevents per-app auth silos and enforces consistent role claims.",
+              "tradeoffs": [
+                "Central availability dependency mitigated via short-lived signed JWTs."
+              ]
+            }
+          ],
+          "selected_architecture": "Centralized OIDC/OAuth2 Identity Broker + Gateway Policy Enforcement",
+          "technology_options": [
+            {
+              "option": "OIDC / OAuth 2.0 + JWT",
+              "fit_rationale": "Standard across web and mobile clients.",
+              "constraints_checked": [
+                "Cross-surface SSO",
+                "Role isolation"
+              ],
+              "limitations": [
+                "IdP vendor undetermined."
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "OIDC / OAuth 2.0",
+            "JWT"
+          ],
+          "decision_refs": [
+            "ADR-D00-BOUNDARIES"
+          ],
+          "dependency_refs": []
+        },
+        {
+          "component_id": "shared-notification-service",
+          "responsibility": "Event-driven email, push, and in-app notifications with idempotent delivery.",
+          "decision_status": "required",
+          "capabilities": [
+            "event-driven-notification-dispatch"
+          ],
+          "architecture_options": [
+            {
+              "option": "Async Event Consumer with Idempotency Key Store",
+              "fit_rationale": "Decouples notification latency from core request transactions.",
+              "tradeoffs": [
+                "Requires dead-letter handling and delivery status tracking."
+              ]
+            }
+          ],
+          "selected_architecture": "Async Event Consumer with Idempotency Key Store",
+          "technology_options": [
+            {
+              "option": "AsyncAPI event contract + Message Broker",
+              "fit_rationale": "Standardizes event payloads across producers and consumers.",
+              "constraints_checked": [
+                "Idempotency",
+                "Multi-channel dispatch"
+              ],
+              "limitations": [
+                "Broker product pending hosting confirmation."
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "AsyncAPI",
+            "Message Broker (TBD)"
+          ],
+          "decision_refs": [
+            "ADR-D01-CORE-MODULARITY"
+          ],
+          "dependency_refs": [
+            "core-operations-api"
+          ]
+        },
+        {
+          "component_id": "shared-audit-service",
+          "responsibility": "Append-only correlation-ID-linked audit ledger across all surfaces and backend actions.",
+          "decision_status": "required",
+          "capabilities": [
+            "immutable-cross-surface-audit-logging"
+          ],
+          "architecture_options": [
+            {
+              "option": "Append-only Audit Store fed via transactional outbox/events",
+              "fit_rationale": "Guarantees tamper-evident traceability across surfaces.",
+              "tradeoffs": [
+                "Storage growth requires retention policy."
+              ]
+            }
+          ],
+          "selected_architecture": "Append-only Audit Store fed via transactional outbox/events",
+          "technology_options": [
+            {
+              "option": "Relational append-only table / immutable log store",
+              "fit_rationale": "Queryable by correlation_id and actor.",
+              "constraints_checked": [
+                "Correlation ID propagation",
+                "Immutability"
+              ],
+              "limitations": [
+                "Retention/archival policy undetermined."
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "JSON Schema audit event contract"
+          ],
+          "decision_refs": [
+            "ADR-D01-CORE-MODULARITY"
+          ],
+          "dependency_refs": [
+            "core-operations-api",
+            "shared-identity-service"
+          ]
+        },
+        {
+          "component_id": "integration-gateway",
+          "responsibility": "Versioned API/event boundary, cross-component compatibility enforcement, and external adapters.",
+          "decision_status": "required",
+          "capabilities": [
+            "contract-governed-integration-gateway"
+          ],
+          "architecture_options": [
+            {
+              "option": "Unified API Gateway with Versioned Contracts (BFF split deferred pending decision)",
+              "fit_rationale": "Single contract enforcement point for all 3 surfaces.",
+              "tradeoffs": [
+                "May need surface-specific BFFs if payload divergence grows."
+              ]
+            }
+          ],
+          "selected_architecture": "Unified API Gateway with Versioned Contracts",
+          "technology_options": [
+            {
+              "option": "OpenAPI 3.1 + Consumer-Driven Contract Tests",
+              "fit_rationale": "Prevents silent breaking changes across surfaces.",
+              "constraints_checked": [
+                "Backward compatibility",
+                "Rate limiting"
+              ],
+              "limitations": [
+                "External ERP/CRM adapter scope undetermined."
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "OpenAPI 3.1",
+            "JSON Schema"
+          ],
+          "decision_refs": [
+            "ADR-D00-BOUNDARIES"
+          ],
+          "dependency_refs": [
+            "core-operations-api",
+            "shared-identity-service"
+          ]
+        }
+      ],
+      "cross_cutting_capabilities": [
+        {
+          "capability": "unified-identity-and-access-control",
+          "applicability": "required",
+          "rationale": "All 3 user surfaces require consistent SSO and strict role isolation."
+        },
+        {
+          "capability": "event-driven-notification-dispatch",
+          "applicability": "required",
+          "rationale": "Customers, operations staff, and field technicians all consume state-change alerts."
+        },
+        {
+          "capability": "immutable-cross-surface-audit-logging",
+          "applicability": "required",
+          "rationale": "Cross-surface state changes must be traceable via correlation_id."
+        },
+        {
+          "capability": "cross-component-contract-compatibility",
+          "applicability": "required",
+          "rationale": "Multiple frontends and shared services evolve independently and require contract gates."
+        }
+      ],
+      "specialist_coverage": [
+        {
+          "capability": "Orchestration & Scope Framing",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.software-construction-orchestrator@0.2.0",
+            "software-construction.skill.intake-and-scope-framing@1.0.0"
+          ],
+          "rationale": "Skills exist in Draft status and are NOT ASSESSED.",
+          "gap_action": "Execute L2/L3 qualification before claiming verified support."
+        },
+        {
+          "capability": "Solution Architecture & System Boundaries",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.solution-architecture-engineer@0.2.0"
+          ],
+          "rationale": "Skill exists in Draft status and is NOT ASSESSED.",
+          "gap_action": "Execute L2/L3 qualification and human architecture review."
+        },
+        {
+          "capability": "Mobile Offline Sync & Field Hardware Engineering",
+          "coverage_status": "missing_skill",
+          "skill_refs": [],
+          "rationale": "No verified offline-sync mobile specialist skill mapped for field-mobile-app.",
+          "gap_action": "Assign dedicated mobile specialist or external expert before mobile implementation."
+        },
+        {
+          "capability": "Independent Security & Tenant Isolation Audit",
+          "coverage_status": "external_expert_required",
+          "skill_refs": [],
+          "rationale": "Orchestrator and Architect cannot self-issue QG/security approvals.",
+          "gap_action": "Route to independent security reviewer / QG gate."
+        }
+      ],
+      "unresolved_gaps": [
+        "IdP vendor/protocol (OIDC vs SAML2) undetermined.",
+        "Field mobile offline write-queueing vs read-only cache policy undetermined.",
+        "Unified API Gateway vs surface-specific BFFs pending engineering/architect confirmation.",
+        "All referenced skills are Draft and NOT ASSESSED."
+      ],
+      "approval_state": "pending_human_decision",
+      "validation_status": "not_assessed",
+      "validation_refs": [
+        "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md"
+      ],
+      "source_refs": [
+        "working-copy/l1-runs/isolated-executor-workspace/inputs/portfolio/portfolio.json",
+        "working-copy/l1-runs/isolated-executor-workspace/inputs/portfolio/l1-test-matrix.md",
+        "docs/plans/sce-v240-functional-completion/qualification-protocol-crosswalk.md"
+      ]
+    },
+    "skill_ids_versions_status": [
+      {
+        "skill_id": "software-construction.software-construction-orchestrator",
+        "version": "0.2.0",
+        "lifecycle_status": "Draft — Not Approved",
+        "evaluation_status": "NOT ASSESSED"
+      },
+      {
+        "skill_id": "software-construction.solution-architecture-engineer",
+        "version": "0.2.0",
+        "lifecycle_status": "Draft — Not Approved",
+        "evaluation_status": "NOT ASSESSED"
+      },
+      {
+        "skill_id": "software-construction.skill.intake-and-scope-framing",
+        "version": "1.0.0",
+        "lifecycle_status": "Draft — NOT ASSESSED",
+        "evaluation_status": "NOT ASSESSED"
+      }
+    ],
+    "missing_coverage": [
+      "All referenced skills are Draft and NOT ASSESSED; no L2/L3 execution evidence exists yet for Scenario D.",
+      "Mobile Offline Sync & Field Hardware Specialist skill is missing or unverified for field-mobile-app offline conflict resolution.",
+      "Independent Security & Tenant Isolation Auditor (QG/SC-05) is external to orchestrator/architect ownership.",
+      "Dedicated Frontend, Backend, Integration Adapter, and Independent Contract QA skills are required for downstream implementation.",
+      "Exact IdP vendor/protocol, offline RPO/RTO SLA, hosting environment, and Phase 1 external ERP/CRM versions remain undetermined."
+    ]
+  },
+  "test_execution_result": {
+    "observed_behavior": "Evaluated 3 architecture options (Modular Monolith, Distributed Microservices + BFFs, Modular Core + Event-Decoupled Shared Capabilities) with explicit fit rationales and trade-offs.",
+    "unknowns_preserved": "Team DevOps maturity and traffic scale remain unconfirmed; selection marked provisional.",
+    "decisions_or_tradeoffs": "Selected Modular Core + Event-Decoupled Shared Capabilities to balance ACID state integrity with async reliability for notifications/audit.",
+    "handoff_or_impact": "Recorded system boundaries and dependency_refs in SCM-SCENARIO-D-001."
+  },
+  "session_id": "06beec33-75f6-4a0e-b3ab-caeed30a12ab",
+  "transcript_path": "/home/osm/.gemini/antigravity/brain/06beec33-75f6-4a0e-b3ab-caeed30a12ab/.system_generated/logs/transcript.jsonl",
+  "coordinator_session_id": "4482a30a-7644-4c73-8a55-f3ea082d6d2f",
+  "coordinator_transcript_path": "/home/osm/.gemini/antigravity/brain/4482a30a-7644-4c73-8a55-f3ea082d6d2f/.system_generated/logs/transcript.jsonl"
+}

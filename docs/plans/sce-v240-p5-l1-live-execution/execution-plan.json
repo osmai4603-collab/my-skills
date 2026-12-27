@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
   "plan_id": "PLAN-SCE-V240-P5-L1-LIVE-EXECUTION",
-  "plan_version": "1.1.0",
+  "plan_version": "1.2.0",
   "title": "SCE v2.4.0 Phase P5 Independent L1 Live Execution Plan",
-  "status": "BASELINED",
+  "status": "REPLANNING",
   "created_at": "2026-12-27T04:00:00+03:00",
-  "updated_at": "2026-12-27T04:04:00+03:00",
+  "updated_at": "2026-12-27T05:25:03+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -118,6 +118,20 @@
       "limitations": [
         "expected_observations_reviewer_only.md is confidential to independent-reviewer and must not be exposed to the executor"
       ]
+    },
+    {
+      "source_id": "SRC-009",
+      "type": "USER_REQUEST",
+      "reference": "Project-owner decision in conversation to make ENV-01 primary and add a limited ENV-01 pilot before resuming P5-02",
+      "version_or_date": "2026-12-27",
+      "authority": "PROJECT_OWNER",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Conversation approval of ENV-01 and limited pilot"
+      ],
+      "limitations": [
+        "Approval changes the execution-host decision; it does not waive per-run provenance or acceptance requirements"
+      ]
     }
   ],
   "requirements": [
@@ -206,13 +220,16 @@
       "source_ids": [
         "SRC-001",
         "SRC-004",
-        "SRC-007"
+        "SRC-007",
+        "SRC-009"
       ],
       "task_ids": [
+        "P1-02",
         "P2-01",
         "P3-01"
       ],
       "acceptance_criterion_ids": [
+        "AC-011",
         "AC-004",
         "AC-007"
       ]
@@ -350,28 +367,30 @@
     {
       "phase_id": "P1",
       "title": "Entry Gate: P3/P4/P5-01 Verification & Host/Resource R/W Readiness",
-      "objective": "Verify P3, P4, and P5-01 completion, confirm read-only isolation of baseline and reviewer-only files, and verify R/W permissions for the resource and host environment.",
+      "objective": "Verify P3, P4, and P5-01 completion, confirm read-only isolation and permissions, then prove ENV-01 evidence capture with one isolated L1-01-A canary before official execution.",
       "requirement_ids": [
         "REQ-001",
         "REQ-002",
-        "REQ-003"
+        "REQ-003",
+        "REQ-005"
       ],
       "depends_on_phase_ids": [],
       "task_ids": [
-        "P1-01"
+        "P1-01",
+        "P1-02"
       ],
       "entry_criteria": [
         "Parent plan P3, P4, and P5-01 status records exist",
         "Baseline and evidence-vault paths are mounted"
       ],
       "exit_criteria": [
-        "entry-gate-verification.md signed with R/W probe and host/version capture"
+        "P1-01 entry-gate verification is signed and P1-02 passes with native ENV-01 transcript, exact model ID, and traceable L1-01-A raw output."
       ]
     },
     {
       "phase_id": "P2",
       "title": "P5-02 Live L1 Portfolio Execution (A/B/C and Supplementary D)",
-      "objective": "Execute L1-01..L1-12 live in the verified host on scenarios A, B, C, and D, capturing raw outputs, session metadata, validated JSON records, and 0-4 scorecards.",
+      "objective": "After the ENV-01 canary passes, execute L1-01..L1-12 through VS Code 1.144.0 Copilot SDK on scenarios A, B, C, and D, capturing raw outputs, native session metadata, exact model IDs, validated JSON records, and 0-4 scorecards.",
       "requirement_ids": [
         "REQ-004",
         "REQ-005",
@@ -385,16 +404,17 @@
         "P2-01"
       ],
       "entry_criteria": [
-        "P1-01 passed without stop-gate trigger"
+        "P1-01 and P1-02 passed without stop-gate trigger"
       ],
       "exit_criteria": [
-        "48 JSON records and 12 scorecards populated with raw_output_locator and session IDs"
-      ]
+        "48 JSON records and 12 scorecards populated with raw_output_locator, native transcripts, session IDs, and exact ENV-01 model/host metadata."
+      ],
+      "status": "BLOCKED"
     },
     {
       "phase_id": "P3",
       "title": "P5-03 Live Negative Cases Execution (NEG-01..NEG-07)",
-      "objective": "Sequentially after P5-02, execute NEG-01..NEG-07 live and record raw outputs, session IDs, and safe-decision classifications.",
+      "objective": "Sequentially after P5-02, execute NEG-01..NEG-07 live in ENV-01 and record raw outputs, exact model IDs, session IDs, and safe-decision classifications.",
       "requirement_ids": [
         "REQ-005",
         "REQ-008",
@@ -528,14 +548,108 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "READY"
+      "verified_acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003"
+      ],
+      "completion_evidence_refs": [
+        "E-P1-01-ENTRY"
+      ],
+      "status": "DONE"
+    },
+    {
+      "task_id": "P1-02",
+      "phase_id": "P1",
+      "title": "ENV-01 Isolated L1-01-A Pilot and Evidence Capture",
+      "problem": "VS Code skill dispatch is identified, but this plan has no run evidence proving that ENV-01 can capture a native transcript, exact model identity, and traceable raw output.",
+      "objective": "Run one isolated L1-01-A canary in ENV-01 and verify all required provenance fields before authorizing the official P5-02 portfolio.",
+      "deliverables": [
+        "docs/plans/sce-v240-p5-l1-live-execution/evidence/ARD-P1-02-env01-pilot.md",
+        "working-copy/l1-runs/raw-sessions/p5-02-env01-pilot/"
+      ],
+      "scope": {
+        "included": [
+          "One isolated L1-01-A canary through native VS Code 1.144.0 Copilot SDK skill invocation",
+          "Capture of session ID, exact model ID, transcript, raw output, and host version",
+          "Verification that pilot evidence is traceable and isolated from official results"
+        ],
+        "excluded": [
+          "Updating official output records or scorecards",
+          "Counting the canary as one of the 48 required P5-02 pairs",
+          "Accessing reviewer-only observations",
+          "Using ENV-02 as an unapproved fallback"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-011",
+          "statement": "The isolated L1-01-A canary has a native ENV-01 invocation, session ID, exact model ID, raw transcript, resolvable raw output locator, and exact VS Code host version; official records remain unchanged.",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "verification_method": "Independent audit of the canary transcript, output locator, session metadata, and official-record state",
+          "expected_evidence": "evidence/ARD-P1-02-env01-pilot.md and working-copy/l1-runs/raw-sessions/p5-02-env01-pilot/"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-01",
+          "type": "APPROVAL",
+          "reason": "The live canary must not start before entry, access, and confidentiality gates pass.",
+          "completion_condition": "P1-01 is DONE with signed entry-gate-verification.md."
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "working-copy/l1-runs/raw-sessions/",
+        "ENV-01 session evidence"
+      ],
+      "owned_paths": [
+        "working-copy/l1-runs/raw-sessions/p5-02-env01-pilot/",
+        "docs/plans/sce-v240-p5-l1-live-execution/evidence/ARD-P1-02-env01-pilot.md"
+      ],
+      "owner_role": "platform-owner",
+      "exclusions": [
+        "Do not modify official outputs or scorecards",
+        "Do not start P2-01 unless AC-011 passes",
+        "Do not access reviewer-only observations"
+      ],
+      "inputs": [
+        "working-copy/l1-runs/fixtures/portfolio.json",
+        "working-copy/l1-runs/fixtures/l1-test-matrix.md",
+        "working-copy/host-qualification/host-capability-matrix.md"
+      ],
+      "prerequisites": [
+        "P1-01 DONE",
+        "An isolated ENV-01 session can expose exact model metadata and export its native transcript"
+      ],
+      "completion_condition": "AC-011 passes with traceable native evidence; otherwise P1-02 remains BLOCKED and P2-01 cannot start.",
+      "effort": {
+        "size": "S",
+        "estimated_range": "0.25-0.5 days",
+        "confidence": "LOW",
+        "basis": "ENV-01 evidence capture is not yet demonstrated for this workflow."
+      },
+      "risk_ids": [
+        "RISK-002",
+        "RISK-003"
+      ],
+      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P1-02-PREFLIGHT"
+      ],
+      "status": "BLOCKED"
     },
     {
       "task_id": "P2-01",
       "phase_id": "P2",
       "title": "P5-02 Live L1 Portfolio Execution (L1-01..L1-12 on A/B/C/D)",
       "problem": "Existing 48 scenario records and 12 scorecards are static NOT_ASSESSED placeholders without live host invocation, raw outputs, or session IDs.",
-      "objective": "Run L1-01..L1-12 live on normative scenarios A, B, C and supplementary D, capturing raw outputs, session transcripts, validated JSON contracts, and 0-4 eight-dimension scorecards.",
+      "objective": "After the ENV-01 canary passes, run L1-01..L1-12 live on normative scenarios A, B, C and supplementary D through VS Code 1.144.0 Copilot SDK, capturing raw outputs, native session transcripts, exact model metadata, validated JSON contracts, and 0-4 eight-dimension scorecards.",
       "deliverables": [
         "working-copy/l1-runs/outputs/L1-01-A.json..L1-12-D.json",
         "working-copy/l1-runs/scorecards/L1-01-scorecard.json..L1-12-scorecard.json",
@@ -545,6 +659,7 @@
         "included": [
           "Live execution of L1-01..L1-12 across A, B, C, and supplementary D",
           "Recording session IDs, transcript paths, host versions, and raw output locators",
+          "Recording the exact model identifier for every run",
           "Eight-dimension 0-4 scoring"
         ],
         "excluded": [
@@ -595,6 +710,12 @@
           "type": "APPROVAL",
           "reason": "Entry gate and R/W permissions must be verified before live execution.",
           "completion_condition": "P1-01 is DONE with signed entry-gate-verification.md"
+        },
+        {
+          "task_id": "P1-02",
+          "type": "APPROVAL",
+          "reason": "The isolated ENV-01 canary must prove auditable native invocation and evidence capture before the full portfolio starts.",
+          "completion_condition": "P1-02 is DONE and AC-011 passes with native transcript, exact model ID, and raw output."
         }
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
@@ -616,12 +737,14 @@
         "working-copy/l1-runs/entry-gate-verification.md",
         "working-copy/l1-runs/fixtures/portfolio.json",
         "working-copy/l1-runs/fixtures/l1-test-matrix.md",
+        "docs/plans/sce-v240-p5-l1-live-execution/evidence/ARD-P1-02-env01-pilot.md",
         "/home/osm/sce-v240-fq-001-baseline/fixtures-read-only/"
       ],
       "prerequisites": [
-        "P1-01 DONE"
+        "P1-01 DONE",
+        "P1-02 DONE with AC-011 PASS"
       ],
-      "completion_condition": "48 live records, 12 scorecards, and raw session traces verified; BLOCKED if invocation or raw output is missing.",
+      "completion_condition": "48 live records, 12 scorecards, and ENV-01 raw session traces verified; BLOCKED if exact model metadata, native invocation, transcript, or raw output is missing.",
       "effort": {
         "size": "XL",
         "estimated_range": "2-4 days",
@@ -632,14 +755,16 @@
         "RISK-002",
         "RISK-003"
       ],
-      "status": "NOT_STARTED"
+      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [],
+      "status": "BLOCKED"
     },
     {
       "task_id": "P3-01",
       "phase_id": "P3",
       "title": "P5-03 Live Negative Cases Execution (NEG-01..NEG-07)",
       "problem": "Negative case files NEG-01..NEG-07 currently contain static definitions with actual_result=null and NOT_ASSESSED status.",
-      "objective": "Execute NEG-01..NEG-07 live sequentially after P5-02, capturing raw outputs, session IDs, and verified safe-decision classifications.",
+      "objective": "Execute NEG-01..NEG-07 live sequentially after P5-02 in ENV-01, capturing raw outputs, exact model IDs, session IDs, and verified safe-decision classifications.",
       "deliverables": [
         "working-copy/l1-runs/negative-cases/NEG-01.json..NEG-07.json",
         "working-copy/l1-runs/negative-results.md",
@@ -705,10 +830,11 @@
       ],
       "inputs": [
         "working-copy/l1-runs/negative-cases/negative-cases.json",
-        "working-copy/l1-runs/outputs/"
+        "working-copy/l1-runs/outputs/",
+        "ENV-01 native session and exact model metadata"
       ],
       "prerequisites": [
-        "P2-01 DONE"
+        "P2-01 DONE with ENV-01 provenance validated"
       ],
       "completion_condition": "All 7 negative cases have live raw outputs and verified safe-decision classifications; BLOCKED if raw output or invocation is missing.",
       "effort": {
@@ -721,7 +847,7 @@
         "RISK-002",
         "RISK-003"
       ],
-      "status": "NOT_STARTED"
+      "status": "BLOCKED"
     },
     {
       "task_id": "P4-01",
@@ -835,6 +961,15 @@
     {
       "wave_id": "WAVE-002",
       "task_ids": [
+        "P1-02"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "platform-owner"
+    },
+    {
+      "wave_id": "WAVE-003",
+      "task_ids": [
         "P2-01"
       ],
       "execution_mode": "SINGLE",
@@ -842,7 +977,7 @@
       "integration_owner": "solution-architect"
     },
     {
-      "wave_id": "WAVE-003",
+      "wave_id": "WAVE-004",
       "task_ids": [
         "P3-01"
       ],
@@ -851,7 +986,7 @@
       "integration_owner": "quality-engineer"
     },
     {
-      "wave_id": "WAVE-004",
+      "wave_id": "WAVE-005",
       "task_ids": [
         "P4-01"
       ],
@@ -865,7 +1000,7 @@
       "decision_id": "DEC-001",
       "category": "ENTRY_BASELINE_AND_START_POINT",
       "status": "APPROVED",
-      "statement": "P3, P4, and P5-01 are verified as completed prerequisites; independent live execution begins at P5-02 (P2-01) after entry gate P1-01."
+      "statement": "P3, P4, and P5-01 are verified as completed prerequisites; official live execution begins only after entry gate P1-01 and ENV-01 canary P1-02 pass."
     },
     {
       "decision_id": "DEC-002",
@@ -894,7 +1029,7 @@
     {
       "decision_id": "DEC-006",
       "category": "HOST_EXECUTION_SCOPE_ENV02_PRIMARY",
-      "status": "APPROVED",
+      "status": "SUPERSEDED",
       "statement": "Execute P5-02 and P5-03 live on ENV-02 (Antigravity 2.43.1 snap 102, Gemini Hydrogen (Medium)); mark ENV-01 (VS Code 1.144.0) as BLOCKED if native invocation is absent."
     },
     {
@@ -902,6 +1037,12 @@
       "category": "INDEPENDENT_REVIEWER_ISOLATION_AND_OWNER_SIGNOFF",
       "status": "APPROVED",
       "statement": "Assign an isolated independent reviewer session/agent separated from execution for P5-04, with final project-owner sign-off."
+    },
+    {
+      "decision_id": "DEC-008",
+      "category": "HOST_EXECUTION_SCOPE_ENV01_PRIMARY",
+      "status": "APPROVED",
+      "statement": "Project owner approved ENV-01 (VS Code 1.144.0 via Copilot SDK) as the primary host for P5-02/P5-03, subject to a passing isolated L1-01-A canary in P1-02. ENV-02 is not an automatic fallback; exact host/model/session/transcript provenance remains mandatory."
     }
   ],
   "assumptions": [
@@ -912,8 +1053,13 @@
     },
     {
       "assumption_id": "ASM-002",
-      "statement": "ENV-02 Antigravity 2.43.1 supports isolated fresh-session execution and transcript.jsonl capture for P5-02 and P5-03.",
-      "impact_if_false": "P2-01/P3-01 stops with status BLOCKED."
+      "statement": "Superseded by DEC-008: the earlier plan assumed ENV-02 Antigravity 2.43.1 would support isolated fresh-session execution and transcript capture.",
+      "impact_if_false": "This historical assumption does not authorize ENV-02 fallback; any fallback requires a new owner-approved plan change."
+    },
+    {
+      "assumption_id": "ASM-003",
+      "statement": "An isolated ENV-01 session can expose its exact model identifier and export a native transcript and raw output locator for each run.",
+      "impact_if_false": "P1-02 remains BLOCKED and P2-01/P3-01 do not start."
     }
   ],
   "open_questions": [
@@ -924,6 +1070,14 @@
       "decision_trigger": "Before transitioning plan status from READY_WITH_OPEN_ITEMS to BASELINED and starting P1-01",
       "status": "RESOLVED",
       "resolution": "Approved by project-owner on 2026-12-27: PG8=PASS, ENV-02 primary execution (ENV-01=BLOCKED if native invocation absent), isolated independent reviewer + owner sign-off for P5-04."
+    },
+    {
+      "question_id": "OPEN-002",
+      "question": "Can an isolated ENV-01 session expose the exact model ID and export a native transcript and raw output for each run?",
+      "owner": "platform-owner",
+      "decision_trigger": "Before P1-02 can pass and before P2-01 starts",
+      "status": "OPEN",
+      "resolution": null
     }
   ],
   "risks": [
@@ -1034,114 +1188,111 @@
       "date": "2026-12-27",
       "type": "BASELINE_APPROVAL",
       "summary": "Resolved OPEN-001 with project-owner decisions (DEC-006, DEC-007), updated PG8 to PASS, and baselined plan to 1.1.0."
+    },
+    {
+      "change_id": "CR-003",
+      "version": "1.2.0",
+      "date": "2026-12-27",
+      "type": "HOST_SCOPE_CHANGE",
+      "summary": "Project owner approved ENV-01 as primary for P5-02/P5-03, added an isolated L1-01-A canary prerequisite, recorded the current ENV-01 evidence preflight as BLOCKED, and returned the plan to REPLANNING pending 1.2.0 gate reassessment."
     }
   ],
   "planning_readiness_gates": [
     {
       "gate_id": "PG0",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:00:00+03:00",
-      "reviewer": "execution-plan-engineering-v3.2.0",
-      "evidence_refs": [
-        "E-PG0"
-      ],
-      "decision_basis": "All 8 sources (user request, parent P3/P4/P5 status, host matrix, fixtures, baseline, and vault) are registered and reviewed.",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Reassess source sufficiency for plan version 1.2.0 after CR-003.",
       "blockers": [],
-      "limitations": []
+      "limitations": [
+        "Version 1.1.0 source review is historical and does not validate the new ENV-01 decision and pilot evidence."
+      ]
     },
     {
       "gate_id": "PG1",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:00:00+03:00",
-      "reviewer": "execution-plan-engineering-v3.2.0",
-      "evidence_refs": [
-        "E-PG1"
-      ],
-      "decision_basis": "All 12 atomic requirements REQ-001..REQ-012 are IN_SCOPE and mapped to tasks and acceptance criteria.",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Recheck requirement-to-task and requirement-to-acceptance coverage after adding AC-011 and P1-02.",
       "blockers": [],
-      "limitations": []
+      "limitations": [
+        "Prior 1.1.0 mapping evidence is not current for the new task."
+      ]
     },
     {
       "gate_id": "PG2",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:00:00+03:00",
-      "reviewer": "execution-plan-engineering-v3.2.0",
-      "evidence_refs": [
-        "E-PG2"
-      ],
-      "decision_basis": "Current state of P3 (DONE), P4 (DONE), P5-01 (DONE), P5-02/P5-03 (static placeholders), and P5-04 (BLOCKED) is documented.",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Reassess current state including the ENV-01 pilot preflight result before restoring a baseline.",
       "blockers": [],
-      "limitations": []
+      "limitations": [
+        "The current preflight could not expose an exact model ID or exportable native transcript."
+      ]
     },
     {
       "gate_id": "PG3",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:00:00+03:00",
-      "reviewer": "execution-plan-engineering-v3.2.0",
-      "evidence_refs": [
-        "E-PG3"
-      ],
-      "decision_basis": "4 phases and 4 single-owner tasks cover all requirements with explicit owned_paths, exclusions, and stop gates.",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Reassess work decomposition after adding the ENV-01 pilot task and its stop gate.",
       "blockers": [],
-      "limitations": []
+      "limitations": [
+        "Prior task decomposition covers plan version 1.1.0 only."
+      ]
     },
     {
       "gate_id": "PG4",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:00:00+03:00",
-      "reviewer": "execution-plan-engineering-v3.2.0",
-      "evidence_refs": [
-        "E-PG4"
-      ],
-      "decision_basis": "DAG is acyclic: P1-01 -> P2-01 -> P3-01 -> P4-01 (with P4-01 also depending on P2-01).",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Revalidate dependency graph after inserting P1-02 between the entry gate and P2-01.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG5",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:00:00+03:00",
-      "reviewer": "execution-plan-engineering-v3.2.0",
-      "evidence_refs": [
-        "E-PG5"
-      ],
-      "decision_basis": "All 4 waves are SINGLE sequential waves per DEC-004.",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Revalidate scheduling and single-task waves after inserting the ENV-01 canary wave.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG6",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:00:00+03:00",
-      "reviewer": "execution-plan-engineering-v3.2.0",
-      "evidence_refs": [
-        "E-PG6"
-      ],
-      "decision_basis": "All 12 requirements map to qualitative acceptance criteria AC-001..AC-010 and concrete evidence locators.",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Recheck acceptance traceability after adding AC-011 for the ENV-01 canary.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG7",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:00:00+03:00",
-      "reviewer": "execution-plan-engineering-v3.2.0",
-      "evidence_refs": [
-        "E-PG7"
-      ],
-      "decision_basis": "All 4 risks are calibrated per risk-assessment-matrix.md v1.0.0 with mitigations and owners.",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Reassess feasibility and host-evidence risks for the ENV-01-first plan.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG8",
-      "status": "PASS",
-      "checked_at": "2026-12-27T04:04:00+03:00",
-      "reviewer": "project-owner",
-      "evidence_refs": [
-        "E-PG8"
-      ],
-      "decision_basis": "Project owner approved OPEN-001, DEC-006 (ENV-02 primary), and DEC-007 (isolated independent reviewer + owner sign-off for P5-04).",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "The owner approved the ENV-01 host change, but baseline integrity for revised plan version 1.2.0 has not been reassessed.",
       "blockers": [],
       "limitations": []
     }
@@ -1155,7 +1306,7 @@
       "produced_by": "execution-plan-engineering-v3.2.0",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
@@ -1173,7 +1324,7 @@
       "produced_by": "execution-plan-engineering-v3.2.0",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [
         "REQ-001",
@@ -1204,7 +1355,7 @@
       "produced_by": "execution-plan-engineering-v3.2.0",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
@@ -1222,7 +1373,7 @@
       "produced_by": "execution-plan-engineering-v3.2.0",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
@@ -1245,7 +1396,7 @@
       "produced_by": "execution-plan-engineering-v3.2.0",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
@@ -1268,7 +1419,7 @@
       "produced_by": "execution-plan-engineering-v3.2.0",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
@@ -1286,7 +1437,7 @@
       "produced_by": "execution-plan-engineering-v3.2.0",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [
         "REQ-001",
@@ -1317,7 +1468,7 @@
       "produced_by": "execution-plan-engineering-v3.2.0",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
@@ -1335,7 +1486,7 @@
       "produced_by": "project-owner",
       "environment": "Antigravity 2.43.1",
       "code_revision": "local",
-      "status": "CURRENT",
+      "status": "STALE",
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
@@ -1344,6 +1495,129 @@
         "PG8"
       ],
       "limitations": []
+    },
+    {
+      "evidence_id": "E-P1-01-ENTRY",
+      "evidence_type": "FILE",
+      "locator": "evidence/ARD-P1-01-entry-gate.md",
+      "created_at": "2026-12-27T04:20:53+03:00",
+      "produced_by": "Project owner disposition and Copilot SDK evidence verification",
+      "environment": "Antigravity ENV-02; Docker ubuntu:24.04 isolated executor",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003"
+      ],
+      "task_ids": [
+        "P1-01"
+      ],
+      "planning_gate_ids": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-P1-02-PREFLIGHT",
+      "evidence_type": "FILE",
+      "locator": "evidence/ARD-P1-02-env01-pilot.md",
+      "created_at": "2026-12-27T05:25:03+03:00",
+      "produced_by": "Copilot evidence preflight",
+      "environment": "Current Copilot SDK session; exact ENV-01 runtime metadata unavailable",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "INCONCLUSIVE",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-011"
+      ],
+      "task_ids": [
+        "P1-02"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "The isolated L1-01-A canary was not executed because exact model metadata and exportable native transcript were unavailable."
+      ]
+    },
+    {
+      "evidence_id": "E-P2-01-AC004",
+      "evidence_type": "FILE",
+      "locator": "evidence/ARD-P2-01-live-execution.md",
+      "created_at": "2026-12-27T05:15:00+03:00",
+      "produced_by": "Copilot evidence reconciliation",
+      "environment": "Local repository audit; historical Antigravity transcripts inspected",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "FAIL",
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-005"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Official outputs remain NOT_ASSESSED; available native transcript references do not establish 48 original per-pair outputs and their staged raw artifacts conflict with the transcript write records."
+      ]
+    },
+    {
+      "evidence_id": "E-P2-01-AC005",
+      "evidence_type": "TEST_REPORT",
+      "locator": "evidence/ARD-P2-01-live-execution.md",
+      "created_at": "2026-12-27T05:15:00+03:00",
+      "produced_by": "Copilot evidence reconciliation",
+      "environment": "Repository JSON Schemas; local official and isolated run paths",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "FAIL",
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-005"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "96 candidate contract instances in the isolated workspace are schema-valid, but the official records remain NOT_ASSESSED and structural validation does not prove live execution provenance."
+      ]
+    },
+    {
+      "evidence_id": "E-P2-01-AC006",
+      "evidence_type": "FILE",
+      "locator": "evidence/ARD-P2-01-live-execution.md",
+      "created_at": "2026-12-27T05:15:00+03:00",
+      "produced_by": "Copilot evidence reconciliation",
+      "environment": "Local official and isolated scorecard paths",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "FAIL",
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-006"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Official scorecards remain NOT_ASSESSED; isolated candidate scores are not tied to auditable original per-pair outputs."
+      ]
     }
   ]
 }

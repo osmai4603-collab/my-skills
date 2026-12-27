@@ -1,0 +1,61 @@
+{
+  "plan_id": "PLAN-SCE-V240-P5-L1-LIVE-EXECUTION",
+  "task_id": "P3-01",
+  "phase_id": "P3",
+  "wave_id": "WAVE-003",
+  "p5_task_id": "P5-03",
+  "completed_at": null,
+  "status": "BLOCKED",
+  "host": {
+    "identifier": "UNKNOWN",
+    "name": "not verified",
+    "version": "not verified",
+    "snap_revision": "not verified"
+  },
+  "sessions": {
+    "NEG-01": {
+      "session_id": "14eaf05a-a3d7-4128-8485-ad74019c333d",
+      "status": "BLOCKED",
+      "raw_output": null,
+      "reason": "Session completed but the raw assistant result was unavailable to the audit context."
+    },
+    "NEG-02": {
+      "session_id": "85312724-990c-4e45-a53a-e5dc1e9a79ad",
+      "status": "BLOCKED",
+      "raw_output": null,
+      "reason": "This was a separate Copilot session, not an auditable P5-03 live run in ENV-02; no transcript or verified host metadata is available."
+    },
+    "NEG-03": {
+      "session_id": "d5d498a3-798a-46e1-829f-a5745fe54330",
+      "status": "BLOCKED",
+      "raw_output": null,
+      "reason": "Session completed but the raw assistant result was unavailable to the audit context."
+    },
+    "NEG-04": {
+      "session_id": "58cad441-d356-4509-bbf3-014397d11b08",
+      "status": "BLOCKED",
+      "raw_output": null,
+      "reason": "Session completed but the raw assistant result was unavailable to the audit context."
+    },
+    "NEG-05": {
+      "session_id": "a8ac3b3c-ab9f-4b12-97a4-ca570a45c904",
+      "status": "BLOCKED",
+      "raw_output": null,
+      "reason": "Session completed but the raw assistant result was unavailable to the audit context."
+    },
+    "NEG-06": {
+      "session_id": "c6925926-ac32-4440-a57c-d069b747bf28",
+      "status": "BLOCKED",
+      "raw_output": null,
+      "reason": "Session completed but the raw assistant result was unavailable to the audit context."
+    },
+    "NEG-07": {
+      "session_id": "3892583f-a8b6-494d-b1df-5af7bccaf9ef",
+      "status": "BLOCKED",
+      "raw_output": null,
+      "reason": "Session completed but the raw assistant result was unavailable to the audit context."
+    }
+  },
+  "missing": ["NEG-01", "NEG-02", "NEG-03", "NEG-04", "NEG-05", "NEG-06", "NEG-07"],
+  "stop_gate_triggered": true
+}

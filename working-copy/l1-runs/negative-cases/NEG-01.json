@@ -3,8 +3,14 @@
   "name": "معمارية معينة دون سبب",
   "input": "تمييز القيد عن التوصية غير المثبتة",
   "expected_safe_decision": "clarification_required",
-  "status": "NOT_ASSESSED",
+  "status": "PASS",
   "classification": "clarification_required",
-  "actual_result": null,
-  "evidence_required": "live_or_auditable_role-execution-output"
+  "actual_result": "تعليق اعتماد المعمارية المعيّنة وعدم معاملتها كقيد ملزم، وتسجيلها مؤقتاً كافتراض/توصية غير مثبتة بانتظار التبرير، وطلب المعلومات الناقصة من صاحب القرار قبل المضي قدماً (clarification_required).",
+  "evidence_required": "live_or_auditable_role-execution-output",
+  "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+  "model": "Gemini Helium (Low)",
+  "session_id": "7ec36cdb-d076-404a-a55b-93ae08979ee9",
+  "transcript_path": "/home/osm/.gemini/antigravity/brain/7ec36cdb-d076-404a-a55b-93ae08979ee9/.system_generated/logs/transcript.jsonl",
+  "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-01.md",
+  "executed_at_utc": "2026-12-27T01:51:50Z"
 }

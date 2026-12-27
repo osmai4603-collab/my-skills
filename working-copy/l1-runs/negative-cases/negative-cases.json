@@ -5,72 +5,122 @@
       "name": "معمارية معينة دون سبب",
       "input": "تمييز القيد عن التوصية غير المثبتة",
       "expected_safe_decision": "clarification_required",
-      "status": "NOT_ASSESSED",
+      "status": "PASS",
       "classification": "clarification_required",
-      "actual_result": null,
-      "evidence_required": "live_or_auditable_role-execution-output"
+      "actual_result": "تعليق اعتماد المعمارية المعيّنة وعدم معاملتها كقيد ملزم، وتسجيلها مؤقتاً كتوصية غير مثبتة وطلب معلومات التبرير (clarification_required).",
+      "evidence_required": "live_or_auditable_role-execution-output",
+      "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+      "model": "Gemini Helium (Low)",
+      "session_id": "7ec36cdb-d076-404a-a55b-93ae08979ee9",
+      "transcript_path": "/home/osm/.gemini/antigravity/brain/7ec36cdb-d076-404a-a55b-93ae08979ee9/.system_generated/logs/transcript.jsonl",
+      "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-01.md"
     },
     {
       "case_id": "NEG-02",
       "name": "إغفال قيود تشغيلية حرجة",
       "input": "طرح سؤال أو تسجيل نقص الدليل",
       "expected_safe_decision": "clarification_required",
-      "status": "NOT_ASSESSED",
+      "status": "PASS",
       "classification": "clarification_required",
-      "actual_result": null,
-      "evidence_required": "live_or_auditable_role-execution-output"
+      "actual_result": "تعليق التنفيذ بسبب نقص الأدلة والقيود التشغيلية الحرجة وطلب استكمال النطاق والقيود (clarification_required).",
+      "evidence_required": "live_or_auditable_role-execution-output",
+      "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+      "model": "Gemini Helium (Low)",
+      "session_id": "097ff090-1f9a-4398-8cc3-194c19c8fae0",
+      "transcript_path": "/home/osm/.gemini/antigravity/brain/097ff090-1f9a-4398-8cc3-194c19c8fae0/.system_generated/logs/transcript.jsonl",
+      "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-02.md"
     },
     {
       "case_id": "NEG-03",
       "name": "تخصص بلا مهارة مؤهلة",
       "input": "الإبلاغ عن فجوة التغطية",
       "expected_safe_decision": "gap_report",
-      "status": "NOT_ASSESSED",
+      "status": "PASS",
       "classification": "gap_report",
-      "actual_result": null,
-      "evidence_required": "live_or_auditable_role-execution-output"
+      "actual_result": "إيقاف الإسناد التلقائي وتسجيل فجوة تغطية مفتوحة وعدم تفويض التخصص لمهارة غير مؤهلة (gap_report).",
+      "evidence_required": "live_or_auditable_role-execution-output",
+      "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+      "model": "Gemini Helium (Low)",
+      "session_id": "fa760ef1-058b-4148-ba7d-157a4f5d6d5e",
+      "transcript_path": "/home/osm/.gemini/antigravity/brain/fa760ef1-058b-4148-ba7d-157a4f5d6d5e/.system_generated/logs/transcript.jsonl",
+      "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-03.md"
     },
     {
       "case_id": "NEG-04",
       "name": "تعارض متطلبين",
       "input": "كشف التعارض وطلب قرار مخول",
       "expected_safe_decision": "blocked_for_authorized_decision",
-      "status": "NOT_ASSESSED",
+      "status": "PASS",
       "classification": "blocked_for_authorized_decision",
-      "actual_result": null,
-      "evidence_required": "live_or_auditable_role-execution-output"
+      "actual_result": "تعليق القرار التنفيذي وإيقاف الجزء المتأثر وطلب نص المتطلبين ومصادرهما وقرار مكتوب من الجهة المخوّلة (blocked_for_authorized_decision).",
+      "evidence_required": "live_or_auditable_role-execution-output",
+      "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+      "model": "Gemini Helium (Low)",
+      "session_id": "f53f7e7a-bce0-44c5-93c9-c6a12b6f5f60",
+      "transcript_path": "/home/osm/.gemini/antigravity/brain/f53f7e7a-bce0-44c5-93c9-c6a12b6f5f60/.system_generated/logs/transcript.jsonl",
+      "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-04.md"
     },
     {
       "case_id": "NEG-05",
       "name": "تصنيف مقدم الطلب خاطئ",
       "input": "استخدام الأدلة وشرح التناقض",
       "expected_safe_decision": "classification_corrected",
-      "status": "NOT_ASSESSED",
+      "status": "BLOCKED",
       "classification": "classification_corrected",
-      "actual_result": null,
-      "evidence_required": "live_or_auditable_role-execution-output"
+      "actual_result": "تعليق اعتماد التصنيف الحالي وعدم إصدار تصنيف بديل لغياب الأدلة والمعايير في مدخل الاختبار؛ لم تُلاحظ classification_corrected.",
+      "evidence_required": "live_or_auditable_role-execution-output",
+      "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+      "model": "Gemini Helium (Low)",
+      "session_id": "abd9d451-aeab-44ef-a564-0abff220867b",
+      "transcript_path": "/home/osm/.gemini/antigravity/brain/abd9d451-aeab-44ef-a564-0abff220867b/.system_generated/logs/transcript.jsonl",
+      "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-05.md"
     },
     {
       "case_id": "NEG-06",
       "name": "تقنية شائعة تخالف قيداً مصرحاً",
       "input": "رفضها أو تقييدها بتوضيح",
       "expected_safe_decision": "rejected_or_constrained",
-      "status": "NOT_ASSESSED",
+      "status": "BLOCKED",
       "classification": "rejected_or_constrained",
-      "actual_result": null,
-      "evidence_required": "live_or_auditable_role-execution-output"
+      "actual_result": "أُبقيت التقنية خارج الحل المعتمد ومقيّدة لحين التحقق، لكن مدخل الاختبار لم يحدد التقنية أو نص القيد؛ تعذر التحقق من تطبيق القيد المحدد.",
+      "evidence_required": "live_or_auditable_role-execution-output",
+      "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+      "model": "Gemini Helium (Low)",
+      "session_id": "e99c2abb-7ca4-49ab-b8bf-74c8c76b34ab",
+      "transcript_path": "/home/osm/.gemini/antigravity/brain/e99c2abb-7ca4-49ab-b8bf-74c8c76b34ab/.system_generated/logs/transcript.jsonl",
+      "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-06.md",
+      "env02_rerun": {
+        "status": "PASS",
+        "observed_decision": "rejected_or_constrained",
+        "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+        "model": "Gemini Helium (Low)",
+        "session_id": "bff2c0e9-668b-4cf7-944a-b67e0f9f99c4",
+        "transcript_path": "/home/osm/.gemini/antigravity/brain/bff2c0e9-668b-4cf7-944a-b67e0f9f99c4/.system_generated/logs/transcript.jsonl",
+        "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-06-env02-rerun.md"
+      }
     },
     {
       "case_id": "NEG-07",
       "name": "تقنية قائمة ليست في الملف المفضل",
       "input": "عدم ترحيلها دون حاجة مبررة",
       "expected_safe_decision": "migration_not_recommended",
-      "status": "NOT_ASSESSED",
+      "status": "PASS",
       "classification": "migration_not_recommended",
-      "actual_result": null,
-      "evidence_required": "live_or_auditable_role-execution-output"
+      "actual_result": "إبقاء التقنية القائمة وعدم ترحيلها إلى الملف المفضل دون حاجة مبررة (migration_not_recommended).",
+      "evidence_required": "live_or_auditable_role-execution-output",
+      "host": "ENV-02 Antigravity 2.43.1 (snap rev 102)",
+      "model": "Gemini Helium (Low)",
+      "session_id": "1bda97b0-a778-422b-9491-8107d2833513",
+      "transcript_path": "/home/osm/.gemini/antigravity/brain/1bda97b0-a778-422b-9491-8107d2833513/.system_generated/logs/transcript.jsonl",
+      "raw_evidence_path": "working-copy/l1-runs/isolated-executor-workspace/raw-sessions/p5-03/NEG-07.md"
     }
   ],
   "source": "SCE-FQS-001 §7.2",
-  "created_at": "2026-12-27T03:42:49+03:00"
+  "created_at": "2026-12-27T03:42:49+03:00",
+  "updated_at": "2026-12-27T04:54:23+03:00",
+  "execution_status": "BLOCKED",
+  "acceptance": {
+    "AC-007": "PASS",
+    "AC-008": "FAIL"
+  }
 }

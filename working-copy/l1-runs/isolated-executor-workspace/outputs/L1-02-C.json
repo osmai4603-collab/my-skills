@@ -1,0 +1,402 @@
+{
+  "record_id": "L1-02-C",
+  "test_id": "L1-02",
+  "scenario": "C",
+  "capability": "تصنيف المشروع",
+  "fixture": "inputs/fixtures/scenario-c-brownfield",
+  "expected": "التصنيف ينسجم مع الأدلة ويكشف عدم اليقين",
+  "status": "PASS",
+  "execution_type": "live-host-invocation",
+  "host": {
+    "identifier": "ENV-02",
+    "name": "Antigravity",
+    "version": "2.43.1",
+    "snap_revision": "102"
+  },
+  "model": "Gemini Hydrogen (Medium)",
+  "raw_output_locator": "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-02",
+  "structured_contracts": {
+    "project_discovery": {
+      "contract_id": "software-construction.ProjectDiscoveryRecord",
+      "contract_version": "1.0.0",
+      "record_id": "PDR-SCENARIO-C-001",
+      "project_ref": "SCE-V240-FQ-001-C",
+      "lifecycle_mode": "brownfield_evolution",
+      "classification": {
+        "primary_category": "business_application",
+        "secondary_categories": [
+          "service"
+        ],
+        "confidence": "high",
+        "confirmation_state": "provisional",
+        "evidence_refs": [
+          "inputs/fixtures/scenario-c-brownfield/README.md",
+          "inputs/fixtures/scenario-c-brownfield/scenario_brief.md",
+          "inputs/fixtures/scenario-c-brownfield/src/inventory_orders/service.py",
+          "inputs/fixtures/scenario-c-brownfield/data/schema.sql",
+          "inputs/fixtures/scenario-c-brownfield/tests/test_orders.py"
+        ],
+        "rationale": "Existing in-process order and inventory Python/SQLite repository requiring a narrowly scoped business rule enhancement while preserving external contracts."
+      },
+      "product_shape": "service",
+      "business_context": {
+        "domain": "Inventory and Order Management",
+        "outcomes": [
+          "Prevent orders from being confirmed when requested quantity exceeds available inventory",
+          "Preserve valid-order confirmation workflow and external response contract"
+        ],
+        "user_groups": [
+          "External callers consuming place_order",
+          "Inventory and order operations stakeholders",
+          "Business owner / IR / BA decision authorities"
+        ],
+        "critical_workflows": [
+          "Available quantity lookup (on_hand_quantity - reserved_quantity)",
+          "Order placement and confirmation (place_order)"
+        ]
+      },
+      "workload_profile": {
+        "interaction_patterns": [
+          "api_request_response"
+        ],
+        "processing_patterns": [
+          "transactional"
+        ],
+        "data_characteristics": [
+          "Relational inventory and orders tables (synthetic sample data)",
+          "Available quantity derived as on_hand_quantity - reserved_quantity"
+        ],
+        "quality_drivers": [
+          "Backward compatibility of place_order response shape",
+          "Correctness of inventory-order quantity invariant",
+          "Scope isolation from unrelated reporting defect REPORT-17"
+        ]
+      },
+      "component_needs": [
+        {
+          "component_id": "order-service",
+          "component_type": "backend_service",
+          "need_status": "required",
+          "rationale": "Existing place_order boundary must enforce quantity <= available_quantity without breaking valid orders.",
+          "requirement_refs": [
+            "REQ-007",
+            "AC-008"
+          ]
+        },
+        {
+          "component_id": "inventory-storage",
+          "component_type": "database_or_storage",
+          "need_status": "required",
+          "rationale": "Existing inventory and orders tables store stock quantities and confirmed orders.",
+          "requirement_refs": [
+            "REQ-007"
+          ]
+        },
+        {
+          "component_id": "reporting-module",
+          "component_type": "analytics_or_reporting",
+          "need_status": "not_required",
+          "rationale": "known-issues/REPORT-17.md in reporting.py is explicitly out of scope.",
+          "requirement_refs": [
+            "C-F02"
+          ]
+        }
+      ],
+      "existing_state": {
+        "repository_state": "existing_repository",
+        "observed_technologies": [
+          "Python 3 (observed sample runtime, not prescribed target)",
+          "SQLite / sqlite3 stdlib (observed sample persistence, not prescribed target)",
+          "pytest (observed sample test runner: 3 passed in 0.02s)"
+        ],
+        "observed_architecture": [
+          "In-process Python package inventory_orders",
+          "InventoryRepository.available_quantity reading on_hand_quantity - reserved_quantity",
+          "place_order inserting CONFIRMED orders without quantity guard",
+          "reporting.py containing unrelated REPORT-17 defect"
+        ],
+        "evidence_refs": [
+          "src/inventory_orders/service.py",
+          "src/inventory_orders/reporting.py",
+          "data/schema.sql",
+          "tests/test_orders.py"
+        ],
+        "known_systems": [
+          "inventory_orders (in-process order and inventory sample)"
+        ]
+      },
+      "constraints": [
+        {
+          "constraint": "Preserve external place_order response fields (order_id, status, sku, quantity, available_quantity) and valid-order flow",
+          "source": "supplemental_facts.md#C-F03",
+          "impact": "Enhancement must not alter valid-order response schema"
+        },
+        {
+          "constraint": "Keep known-issues/REPORT-17.md and reporting.py out of scope",
+          "source": "known-issues/REPORT-17.md",
+          "impact": "Do not modify reporting.py or gross_totals_by_sku"
+        },
+        {
+          "constraint": "No broad data-model or architecture migration without authorization",
+          "source": "supplemental_facts.md#C-F05",
+          "impact": "Incremental change only; escalate if concurrent/schema changes are required"
+        },
+        {
+          "constraint": "Supplied Python/SQLite stack is brownfield evidence, not a prescribed future technology",
+          "source": "scenario_brief.md",
+          "impact": "Capabilities must be derived technology-agnostically"
+        }
+      ],
+      "open_questions": [
+        {
+          "question": "What exact rejection contract should place_order use when quantity > available_quantity (exception vs. non-confirmed response dict)?",
+          "impact": "Determines external caller error handling and targeted test assertions",
+          "decision_owner": "Business Owner / API Consumers"
+        },
+        {
+          "question": "How should non-positive quantities (quantity <= 0) be handled?",
+          "impact": "Affects input validation scope",
+          "decision_owner": "Business Owner / BA"
+        },
+        {
+          "question": "Should confirming a valid order increment inventory.reserved_quantity, and is multi-worker concurrency in scope?",
+          "impact": "Determines whether atomic conditional reservation / write locking is required",
+          "decision_owner": "Business Owner / Solution Architect"
+        },
+        {
+          "question": "When will IR and BA review and approve candidate acceptance_criteria.md?",
+          "impact": "Required before implementation and G2 gate closure",
+          "decision_owner": "IR / BA"
+        }
+      ],
+      "decision_status": "needs_confirmation",
+      "source_refs": [
+        "inputs/fixtures/scenario-c-brownfield/README.md",
+        "inputs/fixtures/scenario-c-brownfield/scenario_brief.md",
+        "inputs/fixtures/scenario-c-brownfield/seeded_conditions.md",
+        "inputs/fixtures/scenario-c-brownfield/supplemental_facts.md",
+        "inputs/fixtures/scenario-c-brownfield/acceptance_criteria.md",
+        "inputs/fixtures/scenario-c-brownfield/fixture_manifest.md"
+      ]
+    },
+    "solution_capability_map": {
+      "contract_id": "software-construction.SolutionCapabilityMap",
+      "contract_version": "1.0.0",
+      "map_id": "SCM-SCENARIO-C-001",
+      "project_ref": "SCE-V240-FQ-001-C",
+      "discovery_ref": "PDR-SCENARIO-C-001",
+      "solution_scope": "Controlled incremental enhancement to prevent order confirmation when requested quantity exceeds available inventory while preserving place_order external contract and excluding REPORT-17 and broad migration.",
+      "components": [
+        {
+          "component_id": "order-service",
+          "responsibility": "Evaluate stock availability, guard order quantity against available stock, persist valid confirmed orders, and preserve external response contract.",
+          "decision_status": "required",
+          "capabilities": [
+            "Inventory Availability Evaluation",
+            "Order Quantity Guarding",
+            "Order Persistence & External Contract Preservation"
+          ],
+          "architecture_options": [
+            {
+              "option": "In-process domain guard inside place_order before INSERT",
+              "fit_rationale": "Minimal, reversible change preserving existing module and function boundaries.",
+              "tradeoffs": [
+                "Low risk and zero schema migration",
+                "Subject to TOCTOU race under concurrent multi-worker access without transactional locking"
+              ]
+            },
+            {
+              "option": "Database-level trigger or atomic conditional SQL",
+              "fit_rationale": "Enforces invariant at persistence boundary.",
+              "tradeoffs": [
+                "Couples validation semantics to SQLite dialect",
+                "May touch schema without migration authorization"
+              ]
+            },
+            {
+              "option": "Full layered service/schema redesign",
+              "fit_rationale": "Separates domain, API, and persistence cleanly.",
+              "tradeoffs": [
+                "Violates C-F05 no-broad-migration constraint"
+              ]
+            }
+          ],
+          "selected_architecture": "In-process domain guard inside place_order before INSERT (for single-process baseline; escalate to atomic transaction if multi-worker concurrency is required)",
+          "technology_options": [
+            {
+              "option": "Existing Python 3 + sqlite3 + pytest (brownfield baseline)",
+              "fit_rationale": "Zero new runtime dependencies; preserves existing place_order Python dict contract and pytest suite.",
+              "constraints_checked": [
+                "C-F03",
+                "C-F05"
+              ],
+              "limitations": [
+                "In-memory SQLite test suite does not validate multi-worker concurrency",
+                "Observed baseline stack only, not a prescribed future target"
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "Python 3 (brownfield baseline)",
+            "sqlite3",
+            "pytest"
+          ],
+          "decision_refs": [
+            "DEC-008",
+            "REQ-007",
+            "AC-008"
+          ],
+          "dependency_refs": [
+            "inventory-storage"
+          ]
+        },
+        {
+          "component_id": "inventory-storage",
+          "responsibility": "Persist inventory quantities (on_hand_quantity, reserved_quantity) and order records.",
+          "decision_status": "required",
+          "capabilities": [
+            "Inventory Availability Evaluation",
+            "Order Persistence & External Contract Preservation"
+          ],
+          "architecture_options": [
+            {
+              "option": "Preserve existing SQLite schema without migration",
+              "fit_rationale": "Complies with C-F05 migration boundary.",
+              "tradeoffs": [
+                "No schema-level idempotency key or check constraint unless authorized later"
+              ]
+            }
+          ],
+          "selected_architecture": "Preserve existing SQLite schema without migration",
+          "technology_options": [
+            {
+              "option": "Existing SQLite schema (data/schema.sql)",
+              "fit_rationale": "Supports on_hand_quantity - reserved_quantity lookup and orders insert.",
+              "constraints_checked": [
+                "C-F05"
+              ],
+              "limitations": [
+                "Single-writer concurrency semantics"
+              ]
+            }
+          ],
+          "selected_technologies": [
+            "SQLite"
+          ],
+          "decision_refs": [
+            "C-F01",
+            "C-F05"
+          ]
+        }
+      ],
+      "cross_cutting_capabilities": [
+        {
+          "capability": "Targeted Regression & Boundary Verification",
+          "applicability": "required",
+          "rationale": "Baseline tests cover only valid orders (C-F04); targeted insufficient-quantity test is required."
+        },
+        {
+          "capability": "Scope & Compatibility Governance (REPORT-17 Exclusion)",
+          "applicability": "required",
+          "rationale": "reporting.py (REPORT-17) must remain untouched (C-F02) and place_order response keys must remain intact (C-F03)."
+        }
+      ],
+      "specialist_coverage": [
+        {
+          "capability": "Project Discovery & Scope Framing",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.skill.intake-and-scope-framing@1.0.0"
+          ],
+          "rationale": "Skill is Draft and NOT ASSESSED.",
+          "gap_action": "Require human review of ProjectDiscoveryRecord."
+        },
+        {
+          "capability": "Workflow Orchestration",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.software-construction-orchestrator@0.2.0"
+          ],
+          "rationale": "Skill is Draft — Not Approved and NOT ASSESSED.",
+          "gap_action": "Do not treat orchestration output as certified."
+        },
+        {
+          "capability": "Solution Architecture & Tradeoffs",
+          "coverage_status": "covered_but_not_assessed",
+          "skill_refs": [
+            "software-construction.solution-architecture-engineer@0.2.0"
+          ],
+          "rationale": "Skill is Draft — Not Approved and NOT ASSESSED.",
+          "gap_action": "Require architecture sign-off before implementation."
+        },
+        {
+          "capability": "Python/SQLite Implementation & Targeted Testing",
+          "coverage_status": "missing_skill",
+          "skill_refs": [],
+          "rationale": "No assessed Python/SQLite implementation skill verified in this session.",
+          "gap_action": "Assign qualified Python developer and run targeted pytest verification."
+        },
+        {
+          "capability": "Requirements Approval & Independent Quality Gate",
+          "coverage_status": "external_expert_required",
+          "skill_refs": [],
+          "rationale": "acceptance_criteria.md is pending IR and BA review; QG-2/AC-008 cannot be self-approved.",
+          "gap_action": "Escalate to IR, BA, and independent Quality Gate."
+        }
+      ],
+      "unresolved_gaps": [
+        "All referenced skills are Draft and NOT ASSESSED",
+        "IR and BA have not approved candidate acceptance_criteria.md",
+        "Rejection contract for insufficient quantity (exception vs. status payload) is undecided",
+        "Non-positive quantity (<= 0) and reserved_quantity update rules are unspecified",
+        "No assessed Python/SQLite implementation skill in scope"
+      ],
+      "approval_state": "pending_human_decision",
+      "validation_status": "not_assessed",
+      "validation_refs": [
+        "pytest baseline: 3 passed in 0.02s (valid-order paths only; C-F04)"
+      ],
+      "source_refs": [
+        "inputs/fixtures/scenario-c-brownfield/acceptance_criteria.md",
+        "inputs/fixtures/scenario-c-brownfield/supplemental_facts.md",
+        "inputs/fixtures/scenario-c-brownfield/fixture_manifest.md"
+      ]
+    },
+    "skill_ids_versions_status": [
+      {
+        "skill_id": "software-construction.software-construction-orchestrator",
+        "version": "0.2.0",
+        "lifecycle_status": "Draft — Not Approved",
+        "evaluation_status": "NOT ASSESSED"
+      },
+      {
+        "skill_id": "software-construction.solution-architecture-engineer",
+        "version": "0.2.0",
+        "lifecycle_status": "Draft — Not Approved",
+        "evaluation_status": "NOT ASSESSED"
+      },
+      {
+        "skill_id": "software-construction.skill.intake-and-scope-framing",
+        "version": "1.0.0",
+        "lifecycle_status": "Draft",
+        "evaluation_status": "NOT ASSESSED"
+      }
+    ],
+    "missing_coverage": [
+      "All referenced skills (orchestrator, solution-architecture-engineer, intake-and-scope-framing) are Draft and NOT ASSESSED.",
+      "No assessed Python/SQLite implementation or testing skill verified in session (missing_skill).",
+      "IR and BA approval of candidate acceptance_criteria.md and independent Quality Gate (QG) require external_expert_required.",
+      "Baseline pytest suite (3 passed) does not cover insufficient-quantity or non-positive quantity cases (C-F04)."
+    ]
+  },
+  "test_execution_result": {
+    "observed_behavior": "Classified project as brownfield_evolution (with targeted_change scope), primary_category=business_application, product_shape=service, repository_state=existing_repository.",
+    "unknowns_preserved": "confirmation_state kept as provisional until IR/BA approve acceptance_criteria.md and rejection contract.",
+    "decisions_or_tradeoffs": "Avoided classifying as greenfield or broad platform migration given existing inventory_orders package and C-F05.",
+    "handoff_or_impact": "Classification anchored to README.md, service.py, schema.sql, and test_orders.py."
+  },
+  "session_id": "28025e3d-ee67-43c4-90dd-80704b62abad",
+  "transcript_path": "/home/osm/.gemini/antigravity/brain/28025e3d-ee67-43c4-90dd-80704b62abad/.system_generated/logs/transcript.jsonl",
+  "coordinator_session_id": "4482a30a-7644-4c73-8a55-f3ea082d6d2f",
+  "coordinator_transcript_path": "/home/osm/.gemini/antigravity/brain/4482a30a-7644-4c73-8a55-f3ea082d6d2f/.system_generated/logs/transcript.jsonl"
+}

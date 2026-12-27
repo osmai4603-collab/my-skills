@@ -1,0 +1,109 @@
+role_id: "software-construction.role.delivery-orchestrator"
+profile_set_version: "1.0.0"
+support_status: "Declared, not assessed; no profile enables runtime dispatch"
+profiles:
+  - profile_id: "software-construction.product-workload-greenfield"
+    version: "1.0.0"
+    dimension: "product_workload"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Do not assume an empty workspace; establish project identity and scope."
+      - "Record planned baseline, owners, and dependencies before dispatch."
+    resolution:
+      load_when: "The authorized request establishes a new system or subsystem."
+      conflict: "If evidence indicates an existing system, stop and resolve mode; do not choose Greenfield by default."
+  - profile_id: "software-construction.product-workload-brownfield"
+    version: "1.0.0"
+    dimension: "product_workload"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Require executor-owned baseline, dirty/protected path inventory, and recovery owner before mutation."
+      - "Recheck freshness and stop on unexplained drift."
+    resolution:
+      load_when: "The authorized request modifies or extends an existing system/repository."
+      conflict: "Brownfield evidence takes precedence over an inferred Greenfield assumption; unresolved classification blocks work."
+  - profile_id: "software-construction.execution-mode.plan-only"
+    version: "1.0.0"
+    dimension: "execution_mode"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Create plans and coordination records only; no workspace mutation by specialists is dispatched."
+      - "No external side effects."
+    resolution:
+      load_when: "The requester asks for planning only or execution authority is absent."
+      conflict: "More restrictive than any execution mode; planning does not authorize dispatch."
+  - profile_id: "software-construction.execution-mode.sequential"
+    version: "1.0.0"
+    dimension: "execution_mode"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Schedule one dependency wave at a time."
+      - "Require explicit readiness and handoff response at each boundary."
+    resolution:
+      load_when: "Parallel safety is not established or a conservative sequence is required."
+      conflict: "Select over parallel-safe when evidence is missing or conflicting."
+  - profile_id: "software-construction.execution-mode.parallel-safe"
+    version: "1.0.0"
+    dimension: "execution_mode"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Parallelize only ready, independent work with compatible pinned inputs and no shared mutable resource or unresolved decision."
+      - "WIP limits, resource/write-set check, and synchronization points are mandatory."
+    resolution:
+      load_when: "The request permits parallel work and sufficient conflict/locking evidence exists."
+      conflict: "Fall back to sequential; unresolved write conflict blocks the affected branch."
+  - profile_id: "software-construction.environment-local"
+    version: "1.0.0"
+    dimension: "environment"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Local operations remain within role and executor write scopes."
+      - "No external publication or production mutation."
+    resolution:
+      load_when: "A local workspace is explicitly identified."
+      conflict: "An unknown environment is unresolved, not local by implication."
+  - profile_id: "software-construction.environment-ci"
+    version: "1.0.0"
+    dimension: "environment"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Coordinate evidence only; protected secrets remain inaccessible."
+      - "CI policy changes require their owner and explicit approval."
+    resolution:
+      load_when: "An identified CI environment is in scope."
+      conflict: "CI presence does not imply credentials or pipeline-change authority."
+  - profile_id: "software-construction.environment-production-readonly"
+    version: "1.0.0"
+    dimension: "environment"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Inspection and planning only; no production writes, deploy, or destructive actions."
+      - "Escalate any request requiring mutation to the authorized release/operations owner."
+    resolution:
+      load_when: "Production context is explicitly identified and read-only inspection is authorized."
+      conflict: "Readonly constraint wins over any less restrictive profile; mutation remains blocked."
+  - profile_id: "software-construction.assurance-sensitive-data"
+    version: "1.0.0"
+    dimension: "assurance_regulation"
+    status: "Draft — NOT ASSESSED"
+    constraints:
+      - "Minimize and redact sensitive data in coordination records."
+      - "External transfer is prohibited unless separately authorized for the specific transfer."
+      - "Apply the strictest retention and access constraints supplied by the governing owner."
+    resolution:
+      load_when: "Sensitive or regulated information is identified or required by policy."
+      conflict: "Apply the more restrictive constraint and block any unresolved transfer or retention conflict."
+resolution_policy:
+  selection_record_fields:
+    - "profile_id and version"
+    - "owner, lifecycle/assessment status, and selection source"
+    - "applicability rationale, constraints, and conflicts"
+    - "final resolution status, evidence, actor, and timestamp"
+  precedence:
+    - "Explicit governing policy and authorized user selection"
+    - "Most restrictive compatible permission/data-handling constraints"
+    - "Sequential over parallel-safe when parallel safety is unproven"
+  unresolved_conflict: "Block affected work and route to the authorized human or profile owner; never invent a precedence."
+  limitations:
+    - "A profile declaration is not proof of operational support."
+    - "No profile enables a skill, tool, runtime, or quality gate automatically."

@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:project-discovery-record:1.0.0",
+  "title": "Project Discovery Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "record_id",
+    "project_ref",
+    "lifecycle_mode",
+    "classification",
+    "product_shape",
+    "business_context",
+    "workload_profile",
+    "component_needs",
+    "existing_state",
+    "constraints",
+    "open_questions",
+    "decision_status",
+    "source_refs"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "software-construction.ProjectDiscoveryRecord"
+    },
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^PDR-[A-Z0-9-]+$"
+    },
+    "project_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_mode": {
+      "enum": [
+        "greenfield",
+        "brownfield_evolution",
+        "targeted_change",
+        "undetermined"
+      ]
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_category",
+        "secondary_categories",
+        "confidence",
+        "confirmation_state",
+        "evidence_refs"
+      ],
+      "properties": {
+        "primary_category": {
+          "enum": [
+            "business_application",
+            "api_service",
+            "web_application",
+            "mobile_application",
+            "desktop_application",
+            "data_solution",
+            "integration_solution",
+            "ai_ml_solution",
+            "embedded_iot",
+            "platform_infrastructure",
+            "developer_tool",
+            "library_or_sdk",
+            "game",
+            "website_or_content",
+            "other",
+            "unknown"
+          ]
+        },
+        "secondary_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "confirmation_state": {
+          "enum": [
+            "provisional",
+            "confirmed",
+            "ambiguous"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    },
+    "product_shape": {
+      "enum": [
+        "application",
+        "service",
+        "platform",
+        "library",
+        "cli_tool",
+        "data_product",
+        "integration",
+        "embedded_system",
+        "website",
+        "game",
+        "other",
+        "unknown"
+      ]
+    },
+    "business_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "outcomes",
+        "user_groups",
+        "critical_workflows"
+      ],
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "user_groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "critical_workflows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "workload_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interaction_patterns",
+        "processing_patterns",
+        "data_characteristics",
+        "quality_drivers"
+      ],
+      "properties": {
+        "interaction_patterns": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "human_ui",
+              "api_request_response",
+              "device_interaction",
+              "file_exchange",
+              "event_message",
+              "scheduled_job",
+              "command_line",
+              "unknown"
+            ]
+          }
+        },
+        "processing_patterns": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "transactional",
+              "batch",
+              "streaming",
+              "analytical",
+              "long_running_workflow",
+              "real_time_or_near_real_time",
+              "ai_inference_or_training",
+              "unknown"
+            ]
+          }
+        },
+        "data_characteristics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quality_drivers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "component_needs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component_id",
+          "component_type",
+          "need_status",
+          "rationale"
+        ],
+        "properties": {
+          "component_id": {
+            "type": "string"
+          },
+          "component_type": {
+            "enum": [
+              "web_frontend",
+              "mobile_frontend",
+              "desktop_frontend",
+              "backend_service",
+              "api_gateway",
+              "database_or_storage",
+              "data_pipeline",
+              "analytics_or_reporting",
+              "messaging_or_eventing",
+              "integration_adapter",
+              "ai_ml_component",
+              "embedded_component",
+              "platform_or_infrastructure",
+              "cli_or_sdk",
+              "other"
+            ]
+          },
+          "need_status": {
+            "enum": [
+              "required",
+              "candidate",
+              "not_required",
+              "undetermined"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "requirement_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "existing_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_state",
+        "observed_technologies",
+        "observed_architecture",
+        "evidence_refs"
+      ],
+      "properties": {
+        "repository_state": {
+          "enum": [
+            "new_workspace",
+            "existing_repository",
+            "existing_system_external",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "observed_technologies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed_architecture": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "known_systems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "constraint",
+          "source",
+          "impact"
+        ],
+        "properties": {
+          "constraint": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question",
+          "impact",
+          "decision_owner"
+        ],
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "decision_owner": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "decision_status": {
+      "enum": [
+        "ready_for_solution_design",
+        "needs_confirmation",
+        "blocked"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

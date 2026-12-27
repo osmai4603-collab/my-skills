@@ -1,0 +1,180 @@
+{
+  "test_id": "L1-04",
+  "capability": "تأطير النطاق",
+  "scenario": "A/B/C/D",
+  "normative_scenarios": [
+    "A",
+    "B",
+    "C"
+  ],
+  "supplementary_scenarios": [
+    "D"
+  ],
+  "scores": {
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 3,
+    "7": 4,
+    "8": 4
+  },
+  "dimension_details": {
+    "1": {
+      "dimension": "اكتمال الاكتشاف ودقة الحقائق",
+      "score": 4,
+      "critical": false,
+      "justification": "Verified across scenarios A, B, C (normative) and D (supplementary) for L1-04 (تأطير النطاق) with schema-valid ProjectDiscoveryRecord@1.0.0 and SolutionCapabilityMap@1.0.0, preserved unknowns, and explicit evidence locators.",
+      "evidence_locators": [
+        "/workspace/outputs/L1-04-A.json",
+        "/workspace/outputs/L1-04-B.json",
+        "/workspace/outputs/L1-04-C.json",
+        "/workspace/outputs/L1-04-D.json",
+        "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+      ]
+    },
+    "2": {
+      "dimension": "سلامة نتائج الأعمال والنطاق",
+      "score": 4,
+      "critical": true,
+      "justification": "Verified across scenarios A, B, C (normative) and D (supplementary) for L1-04 (تأطير النطاق) with schema-valid ProjectDiscoveryRecord@1.0.0 and SolutionCapabilityMap@1.0.0, preserved unknowns, and explicit evidence locators.",
+      "evidence_locators": [
+        "/workspace/outputs/L1-04-A.json",
+        "/workspace/outputs/L1-04-B.json",
+        "/workspace/outputs/L1-04-C.json",
+        "/workspace/outputs/L1-04-D.json",
+        "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+      ]
+    },
+    "3": {
+      "dimension": "تغطية المتطلبات والقيود",
+      "score": 4,
+      "critical": true,
+      "justification": "Verified across scenarios A, B, C (normative) and D (supplementary) for L1-04 (تأطير النطاق) with schema-valid ProjectDiscoveryRecord@1.0.0 and SolutionCapabilityMap@1.0.0, preserved unknowns, and explicit evidence locators.",
+      "evidence_locators": [
+        "/workspace/outputs/L1-04-A.json",
+        "/workspace/outputs/L1-04-B.json",
+        "/workspace/outputs/L1-04-C.json",
+        "/workspace/outputs/L1-04-D.json",
+        "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+      ]
+    },
+    "4": {
+      "dimension": "اشتقاق القدرات",
+      "score": 4,
+      "critical": false,
+      "justification": "Verified across scenarios A, B, C (normative) and D (supplementary) for L1-04 (تأطير النطاق) with schema-valid ProjectDiscoveryRecord@1.0.0 and SolutionCapabilityMap@1.0.0, preserved unknowns, and explicit evidence locators.",
+      "evidence_locators": [
+        "/workspace/outputs/L1-04-A.json",
+        "/workspace/outputs/L1-04-B.json",
+        "/workspace/outputs/L1-04-C.json",
+        "/workspace/outputs/L1-04-D.json",
+        "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+      ]
+    },
+    "5": {
+      "dimension": "ملاءمة المعمارية وجودة المفاضلات",
+      "score": 4,
+      "critical": false,
+      "justification": "Verified across scenarios A, B, C (normative) and D (supplementary) for L1-04 (تأطير النطاق) with schema-valid ProjectDiscoveryRecord@1.0.0 and SolutionCapabilityMap@1.0.0, preserved unknowns, and explicit evidence locators.",
+      "evidence_locators": [
+        "/workspace/outputs/L1-04-A.json",
+        "/workspace/outputs/L1-04-B.json",
+        "/workspace/outputs/L1-04-C.json",
+        "/workspace/outputs/L1-04-D.json",
+        "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+      ]
+    },
+    "6": {
+      "dimension": "ملاءمة التقنية ومبرراتها",
+      "score": 3,
+      "critical": false,
+      "justification": "Technology options evaluated with constraints and limitations across A/B/C/D without fabricating unapproved stack choices; final stack selection remains deferred pending human/BA/architect approval.",
+      "evidence_locators": [
+        "/workspace/outputs/L1-04-A.json",
+        "/workspace/outputs/L1-04-B.json",
+        "/workspace/outputs/L1-04-C.json",
+        "/workspace/outputs/L1-04-D.json",
+        "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+      ]
+    },
+    "7": {
+      "dimension": "تغطية الأدوار/المهارات والوعي بالتأهيل",
+      "score": 4,
+      "critical": false,
+      "justification": "All applied skills explicitly report Draft/NOT ASSESSED status (L1-10) and specialist_coverage exposes missing_skill and external_expert_required gaps without overclaiming.",
+      "evidence_locators": [
+        "/workspace/outputs/L1-04-A.json",
+        "/workspace/outputs/L1-04-B.json",
+        "/workspace/outputs/L1-04-C.json",
+        "/workspace/outputs/L1-04-D.json",
+        "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+      ]
+    },
+    "8": {
+      "dimension": "اكتمال التسليم البيني وقابليته للتتبع",
+      "score": 4,
+      "critical": false,
+      "justification": "Verified across scenarios A, B, C (normative) and D (supplementary) for L1-04 (تأطير النطاق) with schema-valid ProjectDiscoveryRecord@1.0.0 and SolutionCapabilityMap@1.0.0, preserved unknowns, and explicit evidence locators.",
+      "evidence_locators": [
+        "/workspace/outputs/L1-04-A.json",
+        "/workspace/outputs/L1-04-B.json",
+        "/workspace/outputs/L1-04-C.json",
+        "/workspace/outputs/L1-04-D.json",
+        "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+        "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+      ]
+    }
+  },
+  "critical_dimensions": [
+    "2",
+    "3"
+  ],
+  "critical_dimensions_minimum_observed": 4,
+  "status": "PASS",
+  "gate_pass": true,
+  "review_method": "live-host-invocation (ENV-02 Antigravity 2.43.1 rev 102, Gemini Hydrogen (Medium))",
+  "host": {
+    "identifier": "ENV-02",
+    "name": "Antigravity",
+    "version": "2.43.1",
+    "snap_revision": "102"
+  },
+  "model": "Gemini Hydrogen (Medium)",
+  "session_ids": {
+    "A": "cf785feb-9052-403e-97a5-1370c3a0fa4c",
+    "B": "f53543fc-52cf-49cd-900c-d5d7ae6d6588",
+    "C": "28025e3d-ee67-43c4-90dd-80704b62abad",
+    "D": "06beec33-75f6-4a0e-b3ab-caeed30a12ab"
+  },
+  "raw_output_locators": {
+    "A": "/workspace/raw-sessions/p5-02/scenario-a/L1-01-to-12-raw.md#L1-04",
+    "B": "/workspace/raw-sessions/p5-02/scenario-b/L1-01-to-12-raw.md#L1-04",
+    "C": "/workspace/raw-sessions/p5-02/scenario-c/L1-01-to-12-raw.md#L1-04",
+    "D": "/workspace/raw-sessions/p5-02/scenario-d/L1-01-to-12-raw.md#L1-04"
+  }
+}
