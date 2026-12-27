@@ -1,6 +1,9 @@
 # فهرس الخطط التنفيذية
 
-لا توجد خطط تنفيذية نشطة حالياً.
+## الخطط النشطة
+
+- [حزمة الاكتمال الوظيفي SCE v2.4.0](sce-v240-functional-completion/README.md) (`PLAN-SCE-V240-FUNCTIONAL-COMPLETION` · `1.2.0` · `BASELINED`)
+- [خطة التنفيذ الحي المستقلة للمرحلة P5 (L1)](sce-v240-p5-l1-live-execution/README.md) (`PLAN-SCE-V240-P5-L1-LIVE-EXECUTION` · `1.1.0` · `BASELINED`، مرتبطة بالخطة الأم عبر `CR-001`)
 
 ## الخطط المؤرشفة
 

@@ -6331,6 +6331,18 @@
         "SRC-017",
         "SRC-019"
       ]
+    },
+    {
+      "change_id": "CR-001",
+      "version": "1.2.0",
+      "date": "2026-12-27",
+      "change_type": "LINKED_EXECUTION_PLAN",
+      "description": "ربط تنفيذ المرحلة P5 (بدءاً من P5-02 بعد اكتمال P5-01، ثم P5-03 بالتسلسل، ثم موجة مستقلة لـP5-04) بالخطة المستقلة PLAN-SCE-V240-P5-L1-LIVE-EXECUTION (docs/plans/sce-v240-p5-l1-live-execution/)؛ تبقى حالة P5 غير محولة إلى DONE قبل توفر الأدلة الحية وتوقيع المراجع المستقل.",
+      "linked_plan_id": "PLAN-SCE-V240-P5-L1-LIVE-EXECUTION",
+      "linked_plan_path": "docs/plans/sce-v240-p5-l1-live-execution/execution-plan.json",
+      "source_ids": [
+        "SRC-001"
+      ]
     }
   ],
   "planning_readiness_gates": [

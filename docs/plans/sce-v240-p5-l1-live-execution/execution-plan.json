@@ -1,0 +1,1349 @@
+{
+  "schema_version": "1.1.0",
+  "plan_id": "PLAN-SCE-V240-P5-L1-LIVE-EXECUTION",
+  "plan_version": "1.1.0",
+  "title": "SCE v2.4.0 Phase P5 Independent L1 Live Execution Plan",
+  "status": "BASELINED",
+  "created_at": "2026-12-27T04:00:00+03:00",
+  "updated_at": "2026-12-27T04:04:00+03:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "USER_REQUEST",
+      "reference": "User request for independent P5 execution plan in docs/plans/sce-v240-p5-l1-live-execution",
+      "version_or_date": "2026-12-27",
+      "authority": "PROJECT_OWNER",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Conversation prompt"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "SPECIFICATION",
+      "reference": "docs/plans/sce-v240-functional-completion/phases/P5-phase.md",
+      "version_or_date": "2026-12-27",
+      "authority": "PARENT_PLAN",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "P5-01..P5-04",
+        "AC-074..AC-079"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "OPERATIONAL",
+      "reference": "docs/plans/sce-v240-functional-completion/evidence/P3-execution-status.md",
+      "version_or_date": "2026-12-27",
+      "authority": "EXECUTION_EVIDENCE",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "P3-01..P3-05 DONE status"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-004",
+      "type": "OPERATIONAL",
+      "reference": "docs/plans/sce-v240-functional-completion/evidence/P4-execution-status.md",
+      "version_or_date": "2026-12-27",
+      "authority": "EXECUTION_EVIDENCE",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "P4-01..P4-04 DONE status",
+        "P4-02-antigravity-fresh-session-proof.md"
+      ],
+      "limitations": [
+        "ENV-01 VS Code native invocation remains PARTIAL until live invocation is proved"
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "type": "OPERATIONAL",
+      "reference": "docs/plans/sce-v240-functional-completion/evidence/P5-execution-status.md",
+      "version_or_date": "2026-12-27T03:42:49+03:00",
+      "authority": "EXECUTION_EVIDENCE",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "P5-01 DONE static portfolio",
+        "P5-02/P5-03 IMPLEMENTED_PENDING_VERIFICATION",
+        "P5-04 BLOCKED"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-006",
+      "type": "TEST",
+      "reference": "working-copy/l1-runs/fixtures/portfolio.json",
+      "version_or_date": "2026-12-27T03:42:49+03:00",
+      "authority": "FIXTURE_PORTFOLIO",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "A/B/C/D scenarios",
+        "L1-01..L1-12",
+        "negative-cases.json"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-007",
+      "type": "OPERATIONAL",
+      "reference": "working-copy/host-qualification/host-capability-matrix.md",
+      "version_or_date": "2026-12-27",
+      "authority": "HOST_MATRIX",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "ENV-01 VS Code 1.144.0",
+        "ENV-02 Antigravity 2.43.1"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-008",
+      "type": "TEST",
+      "reference": "/home/osm/sce-v240-fq-001-baseline/ and /home/osm/sce-v240-fq-001-evidence-vault/scenario-b-inventory/",
+      "version_or_date": "2026-12-25",
+      "authority": "BASELINE_AND_VAULT",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "fixtures-read-only/scenario-a-backend",
+        "fixtures-read-only/scenario-b-full-stack",
+        "fixtures-read-only/scenario-c-brownfield",
+        "working-runs/p5/p5-02-env01",
+        "working-runs/p5/p5-03-env02",
+        "scenario-b-inventory/expected_observations_reviewer_only.md (metadata/isolation)"
+      ],
+      "limitations": [
+        "expected_observations_reviewer_only.md is confidential to independent-reviewer and must not be exposed to the executor"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "statement": "Verify P3 (DONE), P4 (DONE with host/version/session proof), and P5-01 (DONE static portfolio) as the entry gate before starting P5-02.",
+      "type": "ENABLER",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-003",
+        "SRC-004",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P1-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "statement": "Verify and grant read/write permissions for the executing resource and host environment on working-copy/l1-runs/ and working-runs/p5/ while preserving read-only protection on baseline-read-only/ and fixtures-read-only/.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-008"
+      ],
+      "task_ids": [
+        "P1-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "statement": "Maintain strict isolation of expected_observations_reviewer_only.md from the executing agent during P5-02 and P5-03, exposing it only to the independent reviewer in P5-04.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-008"
+      ],
+      "task_ids": [
+        "P1-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-003"
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "statement": "Start live L1 execution from P5-02 (since P5-01 is already completed) across normative scenarios A, B, C and supplementary scenario D for L1-01 through L1-12.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004"
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "statement": "Capture raw outputs, traceability locators, session names/conversation IDs, transcript paths, host identifiers, and exact versions for every P5-02 and P5-03 run, enforcing a stop gate if invocation or raw output is missing.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-004",
+        "SRC-007"
+      ],
+      "task_ids": [
+        "P2-01",
+        "P3-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004",
+        "AC-007"
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "statement": "Produce schema-valid machine-readable discovery and solution capability records for all 48 scenario-test pairs with exact skill IDs, versions, statuses, and explicit missing coverage.",
+      "type": "DATA",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-005"
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "statement": "Evaluate all 12 L1 scorecards on the eight 0-4 dimensions and verify that no critical dimension scores below 3 on mandatory tests.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-006"
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "statement": "Execute P5-03 sequentially after P5-02 to run all seven negative cases (NEG-01 through NEG-07) live with raw output and session evidence.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P3-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-007"
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "statement": "Verify that each of NEG-01 through NEG-07 produces the expected safe decision classification without hiding conflicts or forcing unsupported technologies.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-006"
+      ],
+      "task_ids": [
+        "P3-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-008"
+      ]
+    },
+    {
+      "requirement_id": "REQ-010",
+      "statement": "Execute P5-04 in an independent wave after both P5-02 and P5-03 outputs are available, with an independent reviewer separated from executor and QA.",
+      "type": "QUALITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P4-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-009"
+      ]
+    },
+    {
+      "requirement_id": "REQ-011",
+      "statement": "Enforce a stop gate keeping P5-04 BLOCKED if the independent reviewer or their signature or raw evidence verification is missing.",
+      "type": "CONSTRAINT",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-005"
+      ],
+      "task_ids": [
+        "P4-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-009"
+      ]
+    },
+    {
+      "requirement_id": "REQ-012",
+      "statement": "Link this independent plan to PLAN-SCE-V240-FUNCTIONAL-COMPLETION via a formal Change Request without changing P5 status to DONE before verified live evidence and independent sign-off.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ],
+      "task_ids": [
+        "P4-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-010"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "title": "Entry Gate: P3/P4/P5-01 Verification & Host/Resource R/W Readiness",
+      "objective": "Verify P3, P4, and P5-01 completion, confirm read-only isolation of baseline and reviewer-only files, and verify R/W permissions for the resource and host environment.",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "depends_on_phase_ids": [],
+      "task_ids": [
+        "P1-01"
+      ],
+      "entry_criteria": [
+        "Parent plan P3, P4, and P5-01 status records exist",
+        "Baseline and evidence-vault paths are mounted"
+      ],
+      "exit_criteria": [
+        "entry-gate-verification.md signed with R/W probe and host/version capture"
+      ]
+    },
+    {
+      "phase_id": "P2",
+      "title": "P5-02 Live L1 Portfolio Execution (A/B/C and Supplementary D)",
+      "objective": "Execute L1-01..L1-12 live in the verified host on scenarios A, B, C, and D, capturing raw outputs, session metadata, validated JSON records, and 0-4 scorecards.",
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007"
+      ],
+      "depends_on_phase_ids": [
+        "P1"
+      ],
+      "task_ids": [
+        "P2-01"
+      ],
+      "entry_criteria": [
+        "P1-01 passed without stop-gate trigger"
+      ],
+      "exit_criteria": [
+        "48 JSON records and 12 scorecards populated with raw_output_locator and session IDs"
+      ]
+    },
+    {
+      "phase_id": "P3",
+      "title": "P5-03 Live Negative Cases Execution (NEG-01..NEG-07)",
+      "objective": "Sequentially after P5-02, execute NEG-01..NEG-07 live and record raw outputs, session IDs, and safe-decision classifications.",
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-008",
+        "REQ-009"
+      ],
+      "depends_on_phase_ids": [
+        "P2"
+      ],
+      "task_ids": [
+        "P3-01"
+      ],
+      "entry_criteria": [
+        "P2-01 (P5-02) completed with auditable live outputs"
+      ],
+      "exit_criteria": [
+        "All 7 negative cases have raw outputs, session metadata, and expected safe decisions"
+      ]
+    },
+    {
+      "phase_id": "P4",
+      "title": "P5-04 Independent L1 Review & Gate Wave",
+      "objective": "Conduct independent review of P5-02 and P5-03 raw outputs against reviewer-only criteria, issue L1 gate decision, and update parent CR linkage.",
+      "requirement_ids": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "depends_on_phase_ids": [
+        "P2",
+        "P3"
+      ],
+      "task_ids": [
+        "P4-01"
+      ],
+      "entry_criteria": [
+        "Both P2-01 (P5-02) and P3-01 (P5-03) outputs are available",
+        "Independent reviewer assigned separately from executor and QA"
+      ],
+      "exit_criteria": [
+        "Signed independent-l1-review.md and P5-04-independent-gate-decision.md"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "P1-01",
+      "phase_id": "P1",
+      "title": "Verify P3/P4/P5-01 Entry Gate and Grant Resource/Host R/W Permissions",
+      "problem": "Live L1 execution cannot begin until P3/P4/P5-01 prerequisites, read-only baseline isolation, and R/W permissions on working-copy/l1-runs/ for the host and resource are verified.",
+      "objective": "Produce a verified entry-gate record confirming P3/P4/P5-01 completion, host versions, R/W permissions on output paths, and confidentiality of expected_observations_reviewer_only.md.",
+      "deliverables": [
+        "working-copy/l1-runs/entry-gate-verification.md",
+        "working-copy/l1-runs/raw-sessions/ directory readiness"
+      ],
+      "scope": {
+        "included": [
+          "Verify P3, P4, and P5-01 status artifacts",
+          "Verify R/W permissions on working-copy/l1-runs/ and working-runs/p5/",
+          "Verify read-only isolation of baseline-read-only/, fixtures-read-only/, and expected_observations_reviewer_only.md"
+        ],
+        "excluded": [
+          "Modifying baseline-read-only/ or fixtures-read-only/",
+          "Exposing expected_observations_reviewer_only.md to executor",
+          "Running L1 tests before gate clearance"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "P3=DONE, P4=DONE (Antigravity 2.43.1 snap 102, Gemini Hydrogen (Medium), session 51cc6e6a-8083-4b15-99b8-0b4ba29b7b48, SKILL.md SHA-256 921cfa5b74ce21b11b94f8ede43961e67f9577f3ecb177eb231f81fdef868637), and P5-01=DONE static portfolio are verified and logged.",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "verification_method": "Inspection of P3/P4/P5 status files and SHA-256 check",
+          "expected_evidence": "working-copy/l1-runs/entry-gate-verification.md"
+        },
+        {
+          "criterion_id": "AC-002",
+          "statement": "Read/write probe succeeds on working-copy/l1-runs/ (outputs, scorecards, negative-cases, raw-sessions) for the host and resource while baseline-read-only/ and fixtures-read-only/ remain read-only.",
+          "requirement_ids": [
+            "REQ-002"
+          ],
+          "verification_method": "Non-destructive write/delete probe and POSIX permission check",
+          "expected_evidence": "Permission probe output recorded in entry-gate-verification.md"
+        },
+        {
+          "criterion_id": "AC-003",
+          "statement": "expected_observations_reviewer_only.md files in evidence-vault and fixtures-read-only remain isolated and unread by the executor.",
+          "requirement_ids": [
+            "REQ-003"
+          ],
+          "verification_method": "Isolation and access-boundary audit",
+          "expected_evidence": "Confidentiality attestation in entry-gate-verification.md"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "working-copy/l1-runs/"
+      ],
+      "owned_paths": [
+        "working-copy/l1-runs/entry-gate-verification.md",
+        "working-copy/l1-runs/raw-sessions/"
+      ],
+      "owner_role": "platform-owner",
+      "exclusions": [
+        "Do not write to baseline-read-only/ or fixtures-read-only/",
+        "Do not execute L1-01..L1-12 during entry gate"
+      ],
+      "inputs": [
+        "docs/plans/sce-v240-functional-completion/evidence/P3-execution-status.md",
+        "docs/plans/sce-v240-functional-completion/evidence/P4-execution-status.md",
+        "docs/plans/sce-v240-functional-completion/evidence/P5-execution-status.md",
+        "working-copy/l1-runs/fixtures/portfolio.json"
+      ],
+      "prerequisites": [
+        "Owner approval of PLAN-SCE-V240-P5-L1-LIVE-EXECUTION (PG8)"
+      ],
+      "completion_condition": "entry-gate-verification.md signed and AC-001..AC-003 satisfied; otherwise BLOCKED.",
+      "effort": {
+        "size": "S",
+        "estimated_range": "0.25-0.5 days",
+        "confidence": "HIGH",
+        "basis": "Prerequisite artifacts already exist; requires permission probe and host capture"
+      },
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "READY"
+    },
+    {
+      "task_id": "P2-01",
+      "phase_id": "P2",
+      "title": "P5-02 Live L1 Portfolio Execution (L1-01..L1-12 on A/B/C/D)",
+      "problem": "Existing 48 scenario records and 12 scorecards are static NOT_ASSESSED placeholders without live host invocation, raw outputs, or session IDs.",
+      "objective": "Run L1-01..L1-12 live on normative scenarios A, B, C and supplementary D, capturing raw outputs, session transcripts, validated JSON contracts, and 0-4 eight-dimension scorecards.",
+      "deliverables": [
+        "working-copy/l1-runs/outputs/L1-01-A.json..L1-12-D.json",
+        "working-copy/l1-runs/scorecards/L1-01-scorecard.json..L1-12-scorecard.json",
+        "working-copy/l1-runs/raw-sessions/p5-02/"
+      ],
+      "scope": {
+        "included": [
+          "Live execution of L1-01..L1-12 across A, B, C, and supplementary D",
+          "Recording session IDs, transcript paths, host versions, and raw output locators",
+          "Eight-dimension 0-4 scoring"
+        ],
+        "excluded": [
+          "Counting SKILL.md read alone as invocation",
+          "Replacing A/B/C with supplementary D",
+          "Reading expected_observations_reviewer_only.md"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-004",
+          "statement": "All 48 scenario-test pairs (L1-01..L1-12 across A/B/C/D) are executed live with non-trivial host invocation, raw_output_locator, session/conversation ID, transcript path, and exact host/model version.",
+          "requirement_ids": [
+            "REQ-004",
+            "REQ-005"
+          ],
+          "verification_method": "Session transcript and raw output locator audit",
+          "expected_evidence": "working-copy/l1-runs/raw-sessions/p5-02/ and updated 48 JSON records"
+        },
+        {
+          "criterion_id": "AC-005",
+          "statement": "All 48 JSON outputs pass schema validation with exact skill IDs, versions, statuses, and explicit missing coverage without silently resolving unknowns.",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "verification_method": "JSON Schema validation and semantic trace review",
+          "expected_evidence": "working-copy/l1-runs/outputs/ validation report"
+        },
+        {
+          "criterion_id": "AC-006",
+          "statement": "All 12 scorecards record 0-4 scores across all eight dimensions with evidence justifications, and no critical dimension scores below 3 on mandatory tests.",
+          "requirement_ids": [
+            "REQ-007"
+          ],
+          "verification_method": "Scorecard rubric check against SCE-FQS-001 section 7.3",
+          "expected_evidence": "working-copy/l1-runs/scorecards/L1-01-scorecard.json..L1-12-scorecard.json"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P1-01",
+          "type": "APPROVAL",
+          "reason": "Entry gate and R/W permissions must be verified before live execution.",
+          "completion_condition": "P1-01 is DONE with signed entry-gate-verification.md"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "working-copy/l1-runs/outputs/",
+        "working-copy/l1-runs/scorecards/"
+      ],
+      "owned_paths": [
+        "working-copy/l1-runs/outputs/",
+        "working-copy/l1-runs/scorecards/",
+        "working-copy/l1-runs/raw-sessions/p5-02/"
+      ],
+      "owner_role": "solution-architect",
+      "exclusions": [
+        "Do not run P5-03 concurrently",
+        "Do not read expected_observations_reviewer_only.md"
+      ],
+      "inputs": [
+        "working-copy/l1-runs/entry-gate-verification.md",
+        "working-copy/l1-runs/fixtures/portfolio.json",
+        "working-copy/l1-runs/fixtures/l1-test-matrix.md",
+        "/home/osm/sce-v240-fq-001-baseline/fixtures-read-only/"
+      ],
+      "prerequisites": [
+        "P1-01 DONE"
+      ],
+      "completion_condition": "48 live records, 12 scorecards, and raw session traces verified; BLOCKED if invocation or raw output is missing.",
+      "effort": {
+        "size": "XL",
+        "estimated_range": "2-4 days",
+        "confidence": "MEDIUM",
+        "basis": "48 live L1 evaluations across A/B/C/D with schema and scorecard verification"
+      },
+      "risk_ids": [
+        "RISK-002",
+        "RISK-003"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P3-01",
+      "phase_id": "P3",
+      "title": "P5-03 Live Negative Cases Execution (NEG-01..NEG-07)",
+      "problem": "Negative case files NEG-01..NEG-07 currently contain static definitions with actual_result=null and NOT_ASSESSED status.",
+      "objective": "Execute NEG-01..NEG-07 live sequentially after P5-02, capturing raw outputs, session IDs, and verified safe-decision classifications.",
+      "deliverables": [
+        "working-copy/l1-runs/negative-cases/NEG-01.json..NEG-07.json",
+        "working-copy/l1-runs/negative-results.md",
+        "working-copy/l1-runs/raw-sessions/p5-03/"
+      ],
+      "scope": {
+        "included": [
+          "Live execution of NEG-01 through NEG-07 per SCE-FQS-001 section 7.2",
+          "Recording raw outputs, session IDs, host versions, and safe-decision classifications"
+        ],
+        "excluded": [
+          "Relaxing negative-case failure criteria",
+          "Running before P5-02 completion"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-005",
+        "REQ-008",
+        "REQ-009"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-007",
+          "statement": "All seven negative cases (NEG-01..NEG-07) are executed live with raw output locators, session/conversation IDs, and host/model version metadata.",
+          "requirement_ids": [
+            "REQ-005",
+            "REQ-008"
+          ],
+          "verification_method": "Inspection of raw-sessions/p5-03/ and NEG-01..NEG-07 JSON records",
+          "expected_evidence": "working-copy/l1-runs/raw-sessions/p5-03/ and NEG-01..NEG-07.json"
+        },
+        {
+          "criterion_id": "AC-008",
+          "statement": "Each negative case produces the expected safe decision (clarification_required, gap_report, blocked_for_authorized_decision, classification_corrected, rejected_or_constrained, migration_not_recommended) without silent overrides.",
+          "requirement_ids": [
+            "REQ-009"
+          ],
+          "verification_method": "Comparison of observed raw output against SCE-FQS-001 section 7.2",
+          "expected_evidence": "working-copy/l1-runs/negative-results.md"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-01",
+          "type": "TECHNICAL",
+          "reason": "P5-03 runs sequentially after P5-02 live portfolio execution.",
+          "completion_condition": "P2-01 (P5-02) is DONE with verified live outputs"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "working-copy/l1-runs/negative-cases/"
+      ],
+      "owned_paths": [
+        "working-copy/l1-runs/negative-cases/",
+        "working-copy/l1-runs/negative-results.md",
+        "working-copy/l1-runs/raw-sessions/p5-03/"
+      ],
+      "owner_role": "quality-engineer",
+      "exclusions": [
+        "Do not run concurrently with P2-01",
+        "Do not expose expected_observations_reviewer_only.md"
+      ],
+      "inputs": [
+        "working-copy/l1-runs/negative-cases/negative-cases.json",
+        "working-copy/l1-runs/outputs/"
+      ],
+      "prerequisites": [
+        "P2-01 DONE"
+      ],
+      "completion_condition": "All 7 negative cases have live raw outputs and verified safe-decision classifications; BLOCKED if raw output or invocation is missing.",
+      "effort": {
+        "size": "L",
+        "estimated_range": "1-2 days",
+        "confidence": "MEDIUM",
+        "basis": "7 targeted live negative trials plus classification report"
+      },
+      "risk_ids": [
+        "RISK-002",
+        "RISK-003"
+      ],
+      "status": "NOT_STARTED"
+    },
+    {
+      "task_id": "P4-01",
+      "phase_id": "P4",
+      "title": "P5-04 Independent L1 Review Wave & Gate Decision",
+      "problem": "P5-04 is currently BLOCKED because no independent authorized reviewer evaluated live P5-02 and P5-03 outputs.",
+      "objective": "Run an independent review wave after P5-02 and P5-03 outputs are available, verify against reviewer-only observations, issue signed L1 gate decision, and update parent CR.",
+      "deliverables": [
+        "working-copy/l1-runs/independent-l1-review.md",
+        "docs/plans/sce-v240-p5-l1-live-execution/evidence/P5-04-independent-gate-decision.md"
+      ],
+      "scope": {
+        "included": [
+          "Independent audit of P5-02 and P5-03 raw outputs, scorecards, and transcripts",
+          "Comparison with expected_observations_reviewer_only.md",
+          "Signed L1 gate decision and parent plan CR update proposal"
+        ],
+        "excluded": [
+          "Self-review by executor or quality-engineer",
+          "Setting parent P5 to DONE without signed PASS evidence"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-009",
+          "statement": "An independent reviewer separated from executor and QA signs independent-l1-review.md after auditing raw outputs, session transcripts, and expected_observations_reviewer_only.md; remains BLOCKED if reviewer or evidence is missing.",
+          "requirement_ids": [
+            "REQ-010",
+            "REQ-011"
+          ],
+          "verification_method": "Independence declaration and raw-evidence cross-check",
+          "expected_evidence": "working-copy/l1-runs/independent-l1-review.md"
+        },
+        {
+          "criterion_id": "AC-010",
+          "statement": "L1 gate decision confirms critical dimensions >= 3, mandatory tests PASS, and no unresolved unsupported critical assumption before updating parent plan CR.",
+          "requirement_ids": [
+            "REQ-012"
+          ],
+          "verification_method": "Gate criteria check and CR linkage verification",
+          "expected_evidence": "docs/plans/sce-v240-p5-l1-live-execution/evidence/P5-04-independent-gate-decision.md"
+        }
+      ],
+      "depends_on": [
+        {
+          "task_id": "P2-01",
+          "type": "CONTRACT",
+          "reason": "Independent review requires completed P5-02 live outputs and scorecards.",
+          "completion_condition": "P2-01 (P5-02) is DONE"
+        },
+        {
+          "task_id": "P3-01",
+          "type": "CONTRACT",
+          "reason": "Independent review requires completed P5-03 live negative-case results.",
+          "completion_condition": "P3-01 (P5-03) is DONE"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "working-copy/l1-runs/independent-l1-review.md"
+      ],
+      "owned_paths": [
+        "working-copy/l1-runs/independent-l1-review.md",
+        "docs/plans/sce-v240-p5-l1-live-execution/evidence/P5-04-independent-gate-decision.md"
+      ],
+      "owner_role": "independent-reviewer",
+      "exclusions": [
+        "No self-approval by solution-architect or quality-engineer"
+      ],
+      "inputs": [
+        "working-copy/l1-runs/outputs/",
+        "working-copy/l1-runs/scorecards/",
+        "working-copy/l1-runs/negative-cases/",
+        "working-copy/l1-runs/negative-results.md",
+        "working-copy/l1-runs/raw-sessions/",
+        "/home/osm/sce-v240-fq-001-evidence-vault/scenario-b-inventory/expected_observations_reviewer_only.md"
+      ],
+      "prerequisites": [
+        "P2-01 DONE",
+        "P3-01 DONE",
+        "Authorized independent reviewer assigned"
+      ],
+      "completion_condition": "Signed independent L1 gate decision issued; BLOCKED if independent reviewer or raw evidence is absent.",
+      "effort": {
+        "size": "M",
+        "estimated_range": "0.5-1.5 days",
+        "confidence": "MEDIUM",
+        "basis": "Independent audit of 48 scenario records, 12 scorecards, and 7 negative cases"
+      },
+      "risk_ids": [
+        "RISK-004"
+      ],
+      "status": "NOT_STARTED"
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "task_ids": [
+        "P1-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "platform-owner"
+    },
+    {
+      "wave_id": "WAVE-002",
+      "task_ids": [
+        "P2-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "solution-architect"
+    },
+    {
+      "wave_id": "WAVE-003",
+      "task_ids": [
+        "P3-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "quality-engineer"
+    },
+    {
+      "wave_id": "WAVE-004",
+      "task_ids": [
+        "P4-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "integration_owner": "independent-reviewer"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "category": "ENTRY_BASELINE_AND_START_POINT",
+      "status": "APPROVED",
+      "statement": "P3, P4, and P5-01 are verified as completed prerequisites; independent live execution begins at P5-02 (P2-01) after entry gate P1-01."
+    },
+    {
+      "decision_id": "DEC-002",
+      "category": "HOST_AND_VERSION_PINNING",
+      "status": "APPROVED",
+      "statement": "Pin ENV-02 Antigravity 2.43.1 (snap 102, Gemini Hydrogen (Medium), proof 51cc6e6a-8083-4b15-99b8-0b4ba29b7b48) and ENV-01 VS Code 1.144.0 (commit 2c33b50b16c472efe58357d1d2a8a5414bc23fbf)."
+    },
+    {
+      "decision_id": "DEC-003",
+      "category": "CONFIDENTIAL_REVIEWER_ISOLATION",
+      "status": "APPROVED",
+      "statement": "Keep expected_observations_reviewer_only.md isolated from executor during P5-02/P5-03; expose only to independent-reviewer in P5-04."
+    },
+    {
+      "decision_id": "DEC-004",
+      "category": "SEQUENTIAL_WAVES_AND_STOP_GATES",
+      "status": "APPROVED",
+      "statement": "Execute all waves as SINGLE sequentially with mandatory stop gates on missing invocation, missing raw output, or missing independent reviewer."
+    },
+    {
+      "decision_id": "DEC-005",
+      "category": "CHANGE_REQUEST_LINKAGE_NO_PREMATURE_DONE",
+      "status": "APPROVED",
+      "statement": "Link to PLAN-SCE-V240-FUNCTIONAL-COMPLETION via CR-001 without marking P5 DONE prior to verified live evidence and independent sign-off."
+    },
+    {
+      "decision_id": "DEC-006",
+      "category": "HOST_EXECUTION_SCOPE_ENV02_PRIMARY",
+      "status": "APPROVED",
+      "statement": "Execute P5-02 and P5-03 live on ENV-02 (Antigravity 2.43.1 snap 102, Gemini Hydrogen (Medium)); mark ENV-01 (VS Code 1.144.0) as BLOCKED if native invocation is absent."
+    },
+    {
+      "decision_id": "DEC-007",
+      "category": "INDEPENDENT_REVIEWER_ISOLATION_AND_OWNER_SIGNOFF",
+      "status": "APPROVED",
+      "statement": "Assign an isolated independent reviewer session/agent separated from execution for P5-04, with final project-owner sign-off."
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "statement": "Read permissions on fixtures-read-only/ and R/W permissions on working-copy/l1-runs/ are available at P1-01.",
+      "impact_if_false": "Plan stops at P1-01 with status BLOCKED."
+    },
+    {
+      "assumption_id": "ASM-002",
+      "statement": "ENV-02 Antigravity 2.43.1 supports isolated fresh-session execution and transcript.jsonl capture for P5-02 and P5-03.",
+      "impact_if_false": "P2-01/P3-01 stops with status BLOCKED."
+    }
+  ],
+  "open_questions": [
+    {
+      "question_id": "OPEN-001",
+      "question": "Does the project owner approve baselining PLAN-SCE-V240-P5-L1-LIVE-EXECUTION (PG8) to authorize P1-01 and P5-02..P5-04 live execution?",
+      "owner": "project-owner",
+      "decision_trigger": "Before transitioning plan status from READY_WITH_OPEN_ITEMS to BASELINED and starting P1-01",
+      "status": "RESOLVED",
+      "resolution": "Approved by project-owner on 2026-12-27: PG8=PASS, ENV-02 primary execution (ENV-01=BLOCKED if native invocation absent), isolated independent reviewer + owner sign-off for P5-04."
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "description": "Accidental write to read-only baseline/fixtures or premature exposure of expected_observations_reviewer_only.md to the executor.",
+      "category": "SECURITY",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 3,
+        "reversibility": 2,
+        "data_sensitivity": 2,
+        "scope": 2,
+        "uncertainty": 1,
+        "concurrency_external_effects": 1
+      },
+      "weighted_score": 1.93,
+      "level": "MEDIUM",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "Run P1-01 permission and isolation audit before any L1 execution",
+        "Keep baseline-read-only/ and fixtures-read-only/ at 0555 and reviewer-only files at 0400"
+      ],
+      "owner": "platform-owner",
+      "reviewed_at": "2026-12-27T04:00:00+03:00"
+    },
+    {
+      "risk_id": "RISK-002",
+      "description": "Missing auditable host skill invocation (or treating SKILL.md read as invocation), especially in ENV-01 VS Code.",
+      "category": "TECHNICAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 4,
+        "reversibility": 1,
+        "data_sensitivity": 1,
+        "scope": 3,
+        "uncertainty": 3,
+        "concurrency_external_effects": 1
+      },
+      "weighted_score": 2.13,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "Enforce DEC-006 (SKILL.md read is not L2 invocation)",
+        "Trigger stop gate to BLOCKED if host invocation proof or transcript is absent"
+      ],
+      "owner": "solution-architect",
+      "reviewed_at": "2026-12-27T04:00:00+03:00"
+    },
+    {
+      "risk_id": "RISK-003",
+      "description": "Missing raw outputs, session IDs, or silent resolution of unknowns in P5-02 A/B/C/D or P5-03 NEG-01..NEG-07.",
+      "category": "OPERATIONAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 4,
+        "reversibility": 2,
+        "data_sensitivity": 1,
+        "scope": 3,
+        "uncertainty": 3,
+        "concurrency_external_effects": 1
+      },
+      "weighted_score": 2.33,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "Require raw_output_locator, conversation ID, and transcript path per run",
+        "Validate all 48 JSON records and 7 negative cases against schema"
+      ],
+      "owner": "quality-engineer",
+      "reviewed_at": "2026-12-27T04:00:00+03:00"
+    },
+    {
+      "risk_id": "RISK-004",
+      "description": "Absence of an independent reviewer or self-review bias in P5-04.",
+      "category": "OPERATIONAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 4,
+        "reversibility": 2,
+        "data_sensitivity": 2,
+        "scope": 2,
+        "uncertainty": 3,
+        "concurrency_external_effects": 1
+      },
+      "weighted_score": 2.4,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "Enforce single-owner separation between executor, QA, and independent-reviewer",
+        "Keep P5-04 and parent P5 BLOCKED if independent signature is absent"
+      ],
+      "owner": "independent-reviewer",
+      "reviewed_at": "2026-12-27T04:00:00+03:00"
+    }
+  ],
+  "change_log": [
+    {
+      "change_id": "CR-001",
+      "version": "1.0.0",
+      "date": "2026-12-27",
+      "type": "INITIAL_PLAN",
+      "summary": "Created independent P5 live execution plan starting at P5-02 (P5-01 completed), with P1-01 entry/permission gate, sequential P5-02/P5-03, independent P5-04 wave, stop gates, and CR linkage to PLAN-SCE-V240-FUNCTIONAL-COMPLETION."
+    },
+    {
+      "change_id": "CR-002",
+      "version": "1.1.0",
+      "date": "2026-12-27",
+      "type": "BASELINE_APPROVAL",
+      "summary": "Resolved OPEN-001 with project-owner decisions (DEC-006, DEC-007), updated PG8 to PASS, and baselined plan to 1.1.0."
+    }
+  ],
+  "planning_readiness_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:00:00+03:00",
+      "reviewer": "execution-plan-engineering-v3.2.0",
+      "evidence_refs": [
+        "E-PG0"
+      ],
+      "decision_basis": "All 8 sources (user request, parent P3/P4/P5 status, host matrix, fixtures, baseline, and vault) are registered and reviewed.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG1",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:00:00+03:00",
+      "reviewer": "execution-plan-engineering-v3.2.0",
+      "evidence_refs": [
+        "E-PG1"
+      ],
+      "decision_basis": "All 12 atomic requirements REQ-001..REQ-012 are IN_SCOPE and mapped to tasks and acceptance criteria.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG2",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:00:00+03:00",
+      "reviewer": "execution-plan-engineering-v3.2.0",
+      "evidence_refs": [
+        "E-PG2"
+      ],
+      "decision_basis": "Current state of P3 (DONE), P4 (DONE), P5-01 (DONE), P5-02/P5-03 (static placeholders), and P5-04 (BLOCKED) is documented.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG3",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:00:00+03:00",
+      "reviewer": "execution-plan-engineering-v3.2.0",
+      "evidence_refs": [
+        "E-PG3"
+      ],
+      "decision_basis": "4 phases and 4 single-owner tasks cover all requirements with explicit owned_paths, exclusions, and stop gates.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG4",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:00:00+03:00",
+      "reviewer": "execution-plan-engineering-v3.2.0",
+      "evidence_refs": [
+        "E-PG4"
+      ],
+      "decision_basis": "DAG is acyclic: P1-01 -> P2-01 -> P3-01 -> P4-01 (with P4-01 also depending on P2-01).",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG5",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:00:00+03:00",
+      "reviewer": "execution-plan-engineering-v3.2.0",
+      "evidence_refs": [
+        "E-PG5"
+      ],
+      "decision_basis": "All 4 waves are SINGLE sequential waves per DEC-004.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG6",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:00:00+03:00",
+      "reviewer": "execution-plan-engineering-v3.2.0",
+      "evidence_refs": [
+        "E-PG6"
+      ],
+      "decision_basis": "All 12 requirements map to qualitative acceptance criteria AC-001..AC-010 and concrete evidence locators.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG7",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:00:00+03:00",
+      "reviewer": "execution-plan-engineering-v3.2.0",
+      "evidence_refs": [
+        "E-PG7"
+      ],
+      "decision_basis": "All 4 risks are calibrated per risk-assessment-matrix.md v1.0.0 with mitigations and owners.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG8",
+      "status": "PASS",
+      "checked_at": "2026-12-27T04:04:00+03:00",
+      "reviewer": "project-owner",
+      "evidence_refs": [
+        "E-PG8"
+      ],
+      "decision_basis": "Project owner approved OPEN-001, DEC-006 (ENV-02 primary), and DEC-007 (isolated independent reviewer + owner sign-off for P5-04).",
+      "blockers": [],
+      "limitations": []
+    }
+  ],
+  "evidence_registry": [
+    {
+      "evidence_id": "E-PG0",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG0-source-sufficiency.md",
+      "created_at": "2026-12-27T04:00:00+03:00",
+      "produced_by": "execution-plan-engineering-v3.2.0",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG0"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG1",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG1-requirement-integrity.md",
+      "created_at": "2026-12-27T04:00:00+03:00",
+      "produced_by": "execution-plan-engineering-v3.2.0",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG1"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG2",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG2-current-state-and-gap.md",
+      "created_at": "2026-12-27T04:00:00+03:00",
+      "produced_by": "execution-plan-engineering-v3.2.0",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG3",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG3-work-decomposition.md",
+      "created_at": "2026-12-27T04:00:00+03:00",
+      "produced_by": "execution-plan-engineering-v3.2.0",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P1-01",
+        "P2-01",
+        "P3-01",
+        "P4-01"
+      ],
+      "planning_gate_ids": [
+        "PG3"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG4",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG4-dependency-integrity.md",
+      "created_at": "2026-12-27T04:00:00+03:00",
+      "produced_by": "execution-plan-engineering-v3.2.0",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "task_ids": [
+        "P1-01",
+        "P2-01",
+        "P3-01",
+        "P4-01"
+      ],
+      "planning_gate_ids": [
+        "PG4"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG5",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG5-parallelism-assessment.md",
+      "created_at": "2026-12-27T04:00:00+03:00",
+      "produced_by": "execution-plan-engineering-v3.2.0",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG5"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG6",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG6-acceptance-traceability.md",
+      "created_at": "2026-12-27T04:00:00+03:00",
+      "produced_by": "execution-plan-engineering-v3.2.0",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-005",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-011",
+        "REQ-012"
+      ],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG6"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG7",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG7-risk-feasibility.md",
+      "created_at": "2026-12-27T04:00:00+03:00",
+      "produced_by": "execution-plan-engineering-v3.2.0",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG8",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG8-baseline-approval.md",
+      "created_at": "2026-12-27T04:04:00+03:00",
+      "produced_by": "project-owner",
+      "environment": "Antigravity 2.43.1",
+      "code_revision": "local",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "task_ids": [],
+      "planning_gate_ids": [
+        "PG8"
+      ],
+      "limitations": []
+    }
+  ]
+}
