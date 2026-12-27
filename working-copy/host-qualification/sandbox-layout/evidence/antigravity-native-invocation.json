@@ -1,0 +1,11 @@
+{
+  "session_id": "fee73b6a-c939-4826-8956-36ebc21e0eb4",
+  "host": "antigravity",
+  "host_version": "2.43.1",
+  "skill_id": "execution-plan-engineering",
+  "skill_path": "/home/osm/my-skills/general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/SKILL.md",
+  "invocation_status": "BLOCKED",
+  "application_status": "BLOCKED",
+  "verification_status": "PASS",
+  "evidence_sha256": "669ad95d1d271106861518e90f4391491bedfc122a55bd00c631221d59752e64"
+}

@@ -1,0 +1,24 @@
+{
+  "conversation_id": "51cc6e6a-8083-4b15-99b8-0b4ba29b7b48",
+  "host": "antigravity",
+  "host_version": "2.43.1 (snap rev 102)",
+  "model": "Gemini Hydrogen (Medium)",
+  "skill_id": "execution-plan-engineering",
+  "skill_version": "3.2.0",
+  "skill_path": "/home/osm/my-skills/.agents/skills/execution-plan-engineering/SKILL.md",
+  "source_skill_path": "/home/osm/my-skills/general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/SKILL.md",
+  "discovered_in_session_skills": true,
+  "invocation_mechanism": "Antigravity native <skills> discovery + read_file instruction loading + validation script execution",
+  "application_status": "PASS",
+  "verification_status": "PASS",
+  "skill_sha256": "921cfa5b74ce21b11b94f8ede43961e67f9577f3ecb177eb231f81fdef868637",
+  "commands_verified": [
+    "python3 general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/validation/validate_plan.py --require-baseline --evidence-root docs/plans/sce-v240-functional-completion docs/plans/sce-v240-functional-completion/execution-plan.json",
+    "python3 general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/validation/validate_bundle.py docs/plans/sce-v240-functional-completion",
+    "pytest -q general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/validation/"
+  ],
+  "raw_evidence_paths": [
+    "/home/osm/my-skills/.agents/skills/execution-plan-engineering/SKILL.md",
+    "/home/osm/.gemini/antigravity/brain/51cc6e6a-8083-4b15-99b8-0b4ba29b7b48/.system_generated/logs/transcript.jsonl"
+  ]
+}

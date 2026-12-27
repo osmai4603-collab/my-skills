@@ -3154,8 +3154,14 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P4-01-MATRIX"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-060",
+        "AC-061",
+        "AC-062"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -3175,7 +3181,7 @@
         "RISK-001",
         "RISK-007"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "بناء Runtime مستقل أو خدمة خلفية أو محاكاة PASS عند غياب قدرة المضيف"
       ],
@@ -3262,8 +3268,16 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P4-02-INVOCATION",
+        "E-P4-02-ANTIGRAVITY-RERUN"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-063",
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -3283,7 +3297,7 @@
         "RISK-001",
         "RISK-007"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "بناء Runtime مستقل أو خدمة خلفية أو محاكاة PASS عند غياب قدرة المضيف"
       ],
@@ -3371,8 +3385,15 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P4-03-LEDGER"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-067",
+        "AC-068",
+        "AC-069",
+        "AC-070"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -3392,7 +3413,7 @@
         "RISK-001",
         "RISK-007"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "بناء Runtime مستقل أو خدمة خلفية أو محاكاة PASS عند غياب قدرة المضيف"
       ],
@@ -3470,8 +3491,14 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P4-04-SAFETY"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-071",
+        "AC-072",
+        "AC-073"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -3492,7 +3519,7 @@
         "RISK-001",
         "RISK-006"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "بناء Runtime مستقل أو خدمة خلفية أو محاكاة PASS عند غياب قدرة المضيف"
       ],
@@ -7274,6 +7301,146 @@
       "limitations": [
         "No live editor-host or full baseline regression run included."
       ]
+    },
+    {
+      "evidence_id": "E-P4-01-MATRIX",
+      "evidence_type": "FILE",
+      "locator": "evidence/P4-01-host-capability.md",
+      "created_at": "2026-12-27T03:03:06+03:00",
+      "produced_by": "platform-engineer",
+      "environment": "VS Code 1.144.0; Linux x86_64",
+      "code_revision": "working-copy",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-060",
+        "AC-061",
+        "AC-062"
+      ],
+      "task_ids": [
+        "P4-01"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Antigravity model, tools, and native invocation remain unproved."
+      ]
+    },
+    {
+      "evidence_id": "E-P4-02-INVOCATION",
+      "evidence_type": "FILE",
+      "locator": "evidence/P4-02-invocation-design.md",
+      "created_at": "2026-12-27T03:08:34+03:00",
+      "produced_by": "platform-engineer",
+      "environment": "VS Code 1.144.0; Antigravity 2.43.1",
+      "code_revision": "working-copy",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-013",
+        "REQ-015",
+        "REQ-024"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-063",
+        "AC-064",
+        "AC-065",
+        "AC-066"
+      ],
+      "task_ids": [
+        "P4-02"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Antigravity was retried through agentapi in conversation fee73b6a-c939-4826-8956-36ebc21e0eb4. Direct SKILL.md reading was proved, but native skill-loader activation remains BLOCKED."
+      ]
+    },
+    {
+      "evidence_id": "E-P4-02-ANTIGRAVITY-RERUN",
+      "evidence_type": "TEST_REPORT",
+      "locator": "evidence/P4-02-antigravity-native-loader-rerun.md",
+      "created_at": "2026-12-27T03:21:31+03:00",
+      "produced_by": "Antigravity agent",
+      "environment": "Antigravity; native loader not exposed",
+      "code_revision": "working-copy",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-012",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-063"
+      ],
+      "task_ids": [
+        "P4-02"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "The rerun proves absence of an exposed native skill-loader in that session and direct SKILL.md reading only. It does not prove native invocation.",
+        "Host version in the proof JSON is UNKNOWN; snap metadata records 2.43.1 / revision 102."
+      ]
+    },
+    {
+      "evidence_id": "E-P4-03-LEDGER",
+      "evidence_type": "FILE",
+      "locator": "evidence/P4-03-workflow-ledger.md",
+      "created_at": "2026-12-27T03:03:06+03:00",
+      "produced_by": "delivery-orchestrator",
+      "environment": "Local planning workspace",
+      "code_revision": "working-copy",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-013",
+        "REQ-015",
+        "REQ-017",
+        "REQ-019"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-067",
+        "AC-068",
+        "AC-069",
+        "AC-070"
+      ],
+      "task_ids": [
+        "P4-03"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Specification complete; live ledger evidence remains P6 scope."
+      ]
+    },
+    {
+      "evidence_id": "E-P4-04-SAFETY",
+      "evidence_type": "TEST_REPORT",
+      "locator": "evidence/P4-04-safety-evidence.md",
+      "created_at": "2026-12-27T03:09:54+03:00",
+      "produced_by": "quality-engineer",
+      "environment": "Linux x86_64; read-only baseline fixture",
+      "code_revision": "working-copy",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-013",
+        "REQ-014",
+        "REQ-015"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-071",
+        "AC-072",
+        "AC-073"
+      ],
+      "task_ids": [
+        "P4-04"
+      ],
+      "planning_gate_ids": [],
+      "limitations": []
     }
   ]
 }

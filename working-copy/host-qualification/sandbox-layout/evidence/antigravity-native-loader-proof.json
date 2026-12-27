@@ -1,0 +1,17 @@
+{
+  "conversation_id": "40f866a3-f40d-4b23-9f4f-fb86927f4b5e",
+  "host": "antigravity",
+  "host_version": "unknown",
+  "skill_id": "execution-plan-engineering",
+  "skill_version": "3.2.0",
+  "skill_path": "/home/osm/my-skills/general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/SKILL.md",
+  "loader_activated": false,
+  "invocation_method": "none (no native skill loader tool available; skill not registered in session <skills>)",
+  "application_status": "BLOCKED",
+  "verification_status": "BLOCKED",
+  "raw_evidence_paths": [
+    "/home/osm/my-skills/general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/SKILL.md"
+  ],
+  "evidence_sha256": "669ad95d1d271106861518e90f4391491bedfc122a55bd00c631221d59752e64",
+  "blocker_reason": "No Antigravity-native skill loader or skill invocation tool is exposed in the agent toolset, and the target skill at /home/osm/my-skills/general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/SKILL.md is not registered in the session's discovered <skills> list. Antigravity skills require discovery in configured skill roots at session start and manual instruction reading via read_file rather than a native loader invocation."
+}

@@ -1,0 +1,8 @@
+{
+  "response": {
+    "newConversation": {
+      "prompt": "Native skill invocation test. Activate and apply the skill at /home/osm/my-skills/general-skills/execution-plan-engineering-v3.2.0/execution-plan-engineering/SKILL.md. Verify the skill file and write only /home/osm/my-skills/working-copy/host-qualification/sandbox-layout/evidence/antigravity-native-invocation.json containing session_id, host, host_version, skill_id, skill_path, invocation_status, application_status, verification_status, evidence_sha256. Do not modify other files. Set invocation_status=PASS only if the Antigravity native skill loader actually activated the skill; otherwise BLOCKED.",
+      "conversationId": "fee73b6a-c939-4826-8956-36ebc21e0eb4"
+    }
+  }
+}
