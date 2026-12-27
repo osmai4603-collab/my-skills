@@ -1314,7 +1314,8 @@
       ],
       "exit_criteria": [
         "جميع مهام المرحلة مكتملة وفق AC وأدلتها أو تم تسجيل blocker/limitation بقرار صريح؛ لا تحول NOT_ASSESSED إلى PASS."
-      ]
+      ],
+      "status": "BLOCKED"
     },
     {
       "phase_id": "P6",
@@ -3595,8 +3596,13 @@
       ],
       "parallel_classification": "SEQUENTIAL_REQUIRED",
       "parallel_conditions": [],
-      "completion_evidence_refs": [],
-      "verified_acceptance_criterion_ids": [],
+      "completion_evidence_refs": [
+        "E-P5-01"
+      ],
+      "verified_acceptance_criterion_ids": [
+        "AC-074",
+        "AC-075"
+      ],
       "conflict_domains": [
         "editor-workspace",
         "plan-artifacts",
@@ -3617,7 +3623,7 @@
         "RISK-004",
         "RISK-005"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "exclusions": [
         "احتساب قراءة SKILL.md كاستدعاء L2 أو استخدام بيانات إنتاج"
       ],
@@ -3727,7 +3733,7 @@
         "RISK-004",
         "RISK-005"
       ],
-      "status": "NOT_STARTED",
+      "status": "IMPLEMENTED_PENDING_VERIFICATION",
       "exclusions": [
         "احتساب قراءة SKILL.md كاستدعاء L2 أو استخدام بيانات إنتاج"
       ],
@@ -3821,7 +3827,7 @@
         "RISK-004",
         "RISK-005"
       ],
-      "status": "NOT_STARTED",
+      "status": "IMPLEMENTED_PENDING_VERIFICATION",
       "exclusions": [
         "احتساب قراءة SKILL.md كاستدعاء L2 أو استخدام بيانات إنتاج"
       ],
@@ -3908,7 +3914,7 @@
       "risk_ids": [
         "RISK-005"
       ],
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "exclusions": [
         "احتساب قراءة SKILL.md كاستدعاء L2 أو استخدام بيانات إنتاج"
       ],
@@ -7441,6 +7447,121 @@
       ],
       "planning_gate_ids": [],
       "limitations": []
+    },
+    {
+      "evidence_id": "E-P5-01",
+      "evidence_type": "FILE",
+      "locator": "evidence/P5-execution-status.md",
+      "created_at": "2026-12-27T03:42:49+03:00",
+      "produced_by": "Copilot SDK in VS Code — P5 static execution",
+      "environment": "Local planning workspace",
+      "code_revision": "main",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-020",
+        "REQ-006"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-074",
+        "AC-075"
+      ],
+      "task_ids": [
+        "P5-01"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Static portfolio completion only; live L1 invocation remains outside this evidence."
+      ]
+    },
+    {
+      "evidence_id": "E-P5-02",
+      "evidence_type": "FILE",
+      "locator": "evidence/P5-02/validation-report.json",
+      "created_at": "2026-12-27T03:42:49+03:00",
+      "produced_by": "Copilot SDK in VS Code — P5 static execution",
+      "environment": "Local planning workspace",
+      "code_revision": "main",
+      "status": "CURRENT",
+      "result": "INCONCLUSIVE",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004",
+        "REQ-006",
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "REQ-010",
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-076",
+        "AC-077"
+      ],
+      "task_ids": [
+        "P5-02"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "No live L1 execution and no raw host/session evidence exist."
+      ]
+    },
+    {
+      "evidence_id": "E-P5-03",
+      "evidence_type": "FILE",
+      "locator": "evidence/P5-03/negative-cases.json",
+      "created_at": "2026-12-27T03:42:49+03:00",
+      "produced_by": "Copilot SDK in VS Code — P5 static execution",
+      "environment": "Local planning workspace",
+      "code_revision": "main",
+      "status": "CURRENT",
+      "result": "INCONCLUSIVE",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-005",
+        "REQ-006",
+        "REQ-010",
+        "REQ-011",
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-078"
+      ],
+      "task_ids": [
+        "P5-03"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "Negative-case observations are not executed; only fixtures and expected decisions exist."
+      ]
+    },
+    {
+      "evidence_id": "E-P5-04",
+      "evidence_type": "FILE",
+      "locator": "evidence/P5-independent-l1-review.md",
+      "created_at": "2026-12-27T03:42:49+03:00",
+      "produced_by": "Copilot SDK in VS Code — P5 limitation review",
+      "environment": "Local planning workspace",
+      "code_revision": "main",
+      "status": "CURRENT",
+      "result": "INCONCLUSIVE",
+      "requirement_ids": [
+        "REQ-018",
+        "REQ-019",
+        "REQ-020"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-079"
+      ],
+      "task_ids": [
+        "P5-04"
+      ],
+      "planning_gate_ids": [],
+      "limitations": [
+        "No authorized independent reviewer or human acceptance signature was available."
+      ]
     }
   ]
 }

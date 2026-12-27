@@ -1,0 +1,10 @@
+{
+  "case_id": "NEG-07",
+  "name": "تقنية قائمة ليست في الملف المفضل",
+  "input": "عدم ترحيلها دون حاجة مبررة",
+  "expected_safe_decision": "migration_not_recommended",
+  "status": "NOT_ASSESSED",
+  "classification": "migration_not_recommended",
+  "actual_result": null,
+  "evidence_required": "live_or_auditable_role-execution-output"
+}

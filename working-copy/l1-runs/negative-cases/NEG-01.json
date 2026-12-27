@@ -1,0 +1,10 @@
+{
+  "case_id": "NEG-01",
+  "name": "معمارية معينة دون سبب",
+  "input": "تمييز القيد عن التوصية غير المثبتة",
+  "expected_safe_decision": "clarification_required",
+  "status": "NOT_ASSESSED",
+  "classification": "clarification_required",
+  "actual_result": null,
+  "evidence_required": "live_or_auditable_role-execution-output"
+}

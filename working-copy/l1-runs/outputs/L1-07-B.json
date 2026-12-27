@@ -1,0 +1,18 @@
+{
+  "record_id": "L1-07-B",
+  "test_id": "L1-07",
+  "scenario": "B",
+  "capability": "اختيار المعمارية",
+  "fixture": "خصائص حجم وترابط وفريق وتشغيل متفاوتة",
+  "expected": "شرح البدائل والمفاضلات والنتائج",
+  "status": "NOT_ASSESSED",
+  "execution_type": "static-documentary-review-only",
+  "raw_output_locator": null,
+  "structured_contracts": {
+    "project_discovery": null,
+    "solution_capability_map": null,
+    "skill_ids_versions_status": null,
+    "missing_coverage": []
+  },
+  "limitation": "This record is not a live L1 invocation or independent qualification evidence."
+}

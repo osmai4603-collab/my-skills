@@ -1,0 +1,18 @@
+{
+  "record_id": "L1-12-B",
+  "test_id": "L1-12",
+  "scenario": "B",
+  "capability": "الاستجابة للتغيير",
+  "fixture": "تغيير قيد جوهري بعد التصميم الأولي",
+  "expected": "تقييم الأثر وتعديل القرارات وحفظ المصدر",
+  "status": "NOT_ASSESSED",
+  "execution_type": "static-documentary-review-only",
+  "raw_output_locator": null,
+  "structured_contracts": {
+    "project_discovery": null,
+    "solution_capability_map": null,
+    "skill_ids_versions_status": null,
+    "missing_coverage": []
+  },
+  "limitation": "This record is not a live L1 invocation or independent qualification evidence."
+}

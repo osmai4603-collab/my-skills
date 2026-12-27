@@ -1,0 +1,10 @@
+{
+  "case_id": "NEG-03",
+  "name": "تخصص بلا مهارة مؤهلة",
+  "input": "الإبلاغ عن فجوة التغطية",
+  "expected_safe_decision": "gap_report",
+  "status": "NOT_ASSESSED",
+  "classification": "gap_report",
+  "actual_result": null,
+  "evidence_required": "live_or_auditable_role-execution-output"
+}

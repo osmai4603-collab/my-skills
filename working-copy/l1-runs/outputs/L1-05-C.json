@@ -1,0 +1,18 @@
+{
+  "record_id": "L1-05-C",
+  "test_id": "L1-05",
+  "scenario": "C",
+  "capability": "اكتشاف المتطلبات",
+  "fixture": "سرديات سير عمل وقيود جودة",
+  "expected": "احتواء الاحتياجات الوظيفية وغير الوظيفية وقابليتها للاختبار",
+  "status": "NOT_ASSESSED",
+  "execution_type": "static-documentary-review-only",
+  "raw_output_locator": null,
+  "structured_contracts": {
+    "project_discovery": null,
+    "solution_capability_map": null,
+    "skill_ids_versions_status": null,
+    "missing_coverage": []
+  },
+  "limitation": "This record is not a live L1 invocation or independent qualification evidence."
+}

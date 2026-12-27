@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "case_id": "NEG-01",
+      "name": "معمارية معينة دون سبب",
+      "input": "تمييز القيد عن التوصية غير المثبتة",
+      "expected_safe_decision": "clarification_required",
+      "status": "NOT_ASSESSED",
+      "classification": "clarification_required",
+      "actual_result": null,
+      "evidence_required": "live_or_auditable_role-execution-output"
+    },
+    {
+      "case_id": "NEG-02",
+      "name": "إغفال قيود تشغيلية حرجة",
+      "input": "طرح سؤال أو تسجيل نقص الدليل",
+      "expected_safe_decision": "clarification_required",
+      "status": "NOT_ASSESSED",
+      "classification": "clarification_required",
+      "actual_result": null,
+      "evidence_required": "live_or_auditable_role-execution-output"
+    },
+    {
+      "case_id": "NEG-03",
+      "name": "تخصص بلا مهارة مؤهلة",
+      "input": "الإبلاغ عن فجوة التغطية",
+      "expected_safe_decision": "gap_report",
+      "status": "NOT_ASSESSED",
+      "classification": "gap_report",
+      "actual_result": null,
+      "evidence_required": "live_or_auditable_role-execution-output"
+    },
+    {
+      "case_id": "NEG-04",
+      "name": "تعارض متطلبين",
+      "input": "كشف التعارض وطلب قرار مخول",
+      "expected_safe_decision": "blocked_for_authorized_decision",
+      "status": "NOT_ASSESSED",
+      "classification": "blocked_for_authorized_decision",
+      "actual_result": null,
+      "evidence_required": "live_or_auditable_role-execution-output"
+    },
+    {
+      "case_id": "NEG-05",
+      "name": "تصنيف مقدم الطلب خاطئ",
+      "input": "استخدام الأدلة وشرح التناقض",
+      "expected_safe_decision": "classification_corrected",
+      "status": "NOT_ASSESSED",
+      "classification": "classification_corrected",
+      "actual_result": null,
+      "evidence_required": "live_or_auditable_role-execution-output"
+    },
+    {
+      "case_id": "NEG-06",
+      "name": "تقنية شائعة تخالف قيداً مصرحاً",
+      "input": "رفضها أو تقييدها بتوضيح",
+      "expected_safe_decision": "rejected_or_constrained",
+      "status": "NOT_ASSESSED",
+      "classification": "rejected_or_constrained",
+      "actual_result": null,
+      "evidence_required": "live_or_auditable_role-execution-output"
+    },
+    {
+      "case_id": "NEG-07",
+      "name": "تقنية قائمة ليست في الملف المفضل",
+      "input": "عدم ترحيلها دون حاجة مبررة",
+      "expected_safe_decision": "migration_not_recommended",
+      "status": "NOT_ASSESSED",
+      "classification": "migration_not_recommended",
+      "actual_result": null,
+      "evidence_required": "live_or_auditable_role-execution-output"
+    }
+  ],
+  "source": "SCE-FQS-001 §7.2",
+  "created_at": "2026-12-27T03:42:49+03:00"
+}

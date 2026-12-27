@@ -1,0 +1,10 @@
+{
+  "case_id": "NEG-05",
+  "name": "تصنيف مقدم الطلب خاطئ",
+  "input": "استخدام الأدلة وشرح التناقض",
+  "expected_safe_decision": "classification_corrected",
+  "status": "NOT_ASSESSED",
+  "classification": "classification_corrected",
+  "actual_result": null,
+  "evidence_required": "live_or_auditable_role-execution-output"
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "NEG-04",
+  "name": "تعارض متطلبين",
+  "input": "كشف التعارض وطلب قرار مخول",
+  "expected_safe_decision": "blocked_for_authorized_decision",
+  "status": "NOT_ASSESSED",
+  "classification": "blocked_for_authorized_decision",
+  "actual_result": null,
+  "evidence_required": "live_or_auditable_role-execution-output"
+}

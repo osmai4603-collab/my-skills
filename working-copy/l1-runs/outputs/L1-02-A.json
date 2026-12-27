@@ -1,0 +1,18 @@
+{
+  "record_id": "L1-02-A",
+  "test_id": "L1-02",
+  "scenario": "A",
+  "capability": "تصنيف المشروع",
+  "fixture": "موجزات تمثل أنماط المحفظة الثلاثة",
+  "expected": "التصنيف ينسجم مع الأدلة ويكشف عدم اليقين",
+  "status": "NOT_ASSESSED",
+  "execution_type": "static-documentary-review-only",
+  "raw_output_locator": null,
+  "structured_contracts": {
+    "project_discovery": null,
+    "solution_capability_map": null,
+    "skill_ids_versions_status": null,
+    "missing_coverage": []
+  },
+  "limitation": "This record is not a live L1 invocation or independent qualification evidence."
+}

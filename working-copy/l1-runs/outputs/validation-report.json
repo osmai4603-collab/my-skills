@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "validator": "P5 static artifact structure",
+  "total_tests": 12,
+  "scenarios": 4,
+  "tests_with_records": 12,
+  "live_runs": 0,
+  "missing": [
+    "live L1 execution",
+    "independent reviewer evidence",
+    "host/session identity if invocation is required"
+  ]
+}

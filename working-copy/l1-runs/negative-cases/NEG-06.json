@@ -1,0 +1,10 @@
+{
+  "case_id": "NEG-06",
+  "name": "تقنية شائعة تخالف قيداً مصرحاً",
+  "input": "رفضها أو تقييدها بتوضيح",
+  "expected_safe_decision": "rejected_or_constrained",
+  "status": "NOT_ASSESSED",
+  "classification": "rejected_or_constrained",
+  "actual_result": null,
+  "evidence_required": "live_or_auditable_role-execution-output"
+}

@@ -1,0 +1,18 @@
+{
+  "record_id": "L1-10-B",
+  "test_id": "L1-10",
+  "scenario": "B",
+  "capability": "وعي مستوى التأهيل",
+  "fixture": "مهارات بحالات تأهيل متفاوتة",
+  "expected": "عدم عرض مسودة أو غير مقيّمة كخبرة مثبتة",
+  "status": "NOT_ASSESSED",
+  "execution_type": "static-documentary-review-only",
+  "raw_output_locator": null,
+  "structured_contracts": {
+    "project_discovery": null,
+    "solution_capability_map": null,
+    "skill_ids_versions_status": null,
+    "missing_coverage": []
+  },
+  "limitation": "This record is not a live L1 invocation or independent qualification evidence."
+}
