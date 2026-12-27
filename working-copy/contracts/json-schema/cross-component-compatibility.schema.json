@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:cross-component-compatibility:1.0.0",
+  "title": "Cross-Component Compatibility",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "compatibility_id",
+    "system_decision_ref",
+    "relationships",
+    "overall_status",
+    "unknowns",
+    "conflicts",
+    "approval_status",
+    "evidence_refs"
+  ],
+  "properties": {
+    "contract_id": {"const": "software-construction.CrossComponentCompatibility"},
+    "contract_version": {"const": "1.0.0"},
+    "compatibility_id": {"type": "string", "pattern": "^CCC-[A-Z0-9-]+$"},
+    "system_decision_ref": {"type": "string", "minLength": 1},
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["relationship_id", "source_component_ref", "target_component_ref", "interface_type", "protocol", "data_contract", "identity_model", "operational_constraints", "status", "evidence_refs", "conflict_id"],
+        "properties": {
+          "relationship_id": {"type": "string", "pattern": "^CC-[A-Z0-9-]+$"},
+          "source_component_ref": {"type": "string", "minLength": 1},
+          "target_component_ref": {"type": "string", "minLength": 1},
+          "interface_type": {"enum": ["API", "Event", "File", "SharedData", "Identity", "Operations", "Other"]},
+          "protocol": {"type": "string"},
+          "data_contract": {"type": "string"},
+          "identity_model": {"type": "string"},
+          "operational_constraints": {"type": "array", "items": {"type": "string"}},
+          "status": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "conflict_id": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "overall_status": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "conflicts": {"type": "array", "items": {"type": "string"}},
+    "approval_status": {"enum": ["DRAFT", "PROPOSED", "APPROVED", "SUPERSEDED", "REJECTED", "REOPENED"]},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}}
+  }
+}

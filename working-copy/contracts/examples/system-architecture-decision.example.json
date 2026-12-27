@@ -1,0 +1,21 @@
+{
+  "contract_id": "software-construction.SystemArchitectureDecision",
+  "contract_version": "1.0.0",
+  "decision_id": "SAD-CASHFLOW-ERP",
+  "project_ref": "CASHFLOW-ERP",
+  "discovery_ref": "PDR-CASHFLOW-ERP",
+  "solution_scope": "Sales-to-invoice bounded slice",
+  "quality_drivers": ["data integrity", "traceability", "availability"],
+  "constraints": ["Preserve existing financial records"],
+  "alternatives": [
+    {"option": "Modular monolith", "rationale": "Fits the bounded existing system", "tradeoffs": ["Requires module boundary discipline"]},
+    {"option": "Service split", "rationale": "Candidate only if independent scaling is evidenced", "tradeoffs": ["Higher operations complexity"]}
+  ],
+  "selected_option": "UNDECIDED",
+  "rationale": "Evidence is insufficient for independent deployment or scaling.",
+  "unknowns": ["Mobile client scope"],
+  "conflicts": [],
+  "approval_status": "PROPOSED",
+  "component_refs": ["backend", "client"],
+  "evidence_refs": ["PDR-CASHFLOW-ERP", "repository:go.mod"]
+}

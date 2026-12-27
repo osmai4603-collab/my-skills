@@ -1,0 +1,20 @@
+{
+  "contract_id": "software-construction.ComponentArchitectureDecision",
+  "contract_version": "1.0.0",
+  "decision_id": "CAD-BACKEND",
+  "component_id": "backend",
+  "system_decision_ref": "SAD-CASHFLOW-ERP",
+  "level": "COMPONENT",
+  "scope": "Sales and invoice use cases",
+  "criteria": ["fit existing stack", "data integrity", "bounded change"],
+  "alternatives": [
+    {"option": "Existing Go service modules", "fit_rationale": "Low migration risk", "tradeoffs": ["Requires explicit module boundaries"]},
+    {"option": "Independent service", "fit_rationale": "Only justified with independent deployment evidence", "tradeoffs": ["New operational cost"]}
+  ],
+  "selected_option": "UNDECIDED",
+  "rationale": "No independent deployment requirement is confirmed.",
+  "unknowns": ["Expected component throughput"],
+  "conflicts": [],
+  "approval_status": "PROPOSED",
+  "evidence_refs": ["SAD-CASHFLOW-ERP", "repository:go.mod"]
+}

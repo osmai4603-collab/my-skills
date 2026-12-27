@@ -1,0 +1,21 @@
+{
+  "contract_id": "software-construction.TechnologyDecisionRecord",
+  "contract_version": "1.0.0",
+  "decision_id": "TDR-GO-BACKEND",
+  "component_ref": "backend",
+  "architecture_decision_ref": "CAD-BACKEND",
+  "technology": "Go",
+  "version": "UNKNOWN",
+  "status": "observed",
+  "observed": true,
+  "recommended": false,
+  "support": {"lifecycle": "UNKNOWN", "support_owner": "platform owner"},
+  "license": {"classification": "UNKNOWN", "constraints": ["Verify dependency licenses"]},
+  "cost": {"basis": "UNKNOWN", "estimate": "Not assessed"},
+  "security": {"status": "UNKNOWN", "known_issues": ["Dependency audit not run"]},
+  "constraints_checked": ["existing repository compatibility"],
+  "unknowns": ["Go toolchain version", "support lifecycle"],
+  "conflicts": [],
+  "approval_status": "PROPOSED",
+  "evidence_refs": ["repository:go.mod"]
+}

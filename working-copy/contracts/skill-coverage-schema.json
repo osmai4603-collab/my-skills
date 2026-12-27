@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:skill-coverage-registry:1.0.0",
+  "title": "Skill Coverage Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "registry_id",
+    "source_inventory",
+    "skills",
+    "overall_status"
+  ],
+  "properties": {
+    "contract_id": {"const": "software-construction.SkillCoverageRegistry"},
+    "contract_version": {"const": "1.0.0"},
+    "registry_id": {"type": "string", "pattern": "^SCR-[A-Z0-9-]+$"},
+    "source_inventory": {"type": "string", "minLength": 1},
+    "skills": {
+      "type": "array",
+      "minItems": 87,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "skill_id",
+          "skill_version",
+          "owner_role",
+          "skill_md_path",
+          "registration_status",
+          "qualification_status",
+          "qualification_evidence_refs",
+          "coverage_status",
+          "missing_skill",
+          "external_expert_required",
+          "external_tool",
+          "criticality",
+          "risk_ids",
+          "dependency_skill_ids",
+          "l2_sample_candidate",
+          "operational_impact"
+        ],
+        "properties": {
+          "skill_id": {"type": "string", "minLength": 1},
+          "skill_version": {"type": ["string", "null"], "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+          "owner_role": {"type": ["string", "null"], "minLength": 1},
+          "skill_md_path": {"type": "string", "minLength": 1},
+          "registration_status": {"enum": ["registered", "unknown"]},
+          "qualification_status": {"enum": ["QUALIFIED", "NOT_ASSESSED", "FAILED"]},
+          "qualification_evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "coverage_status": {"enum": ["covered_by_assessed_skill", "covered_but_not_assessed", "partially_covered", "missing_skill", "external_expert_required", "not_applicable"]},
+          "missing_skill": {"type": "boolean"},
+          "external_expert_required": {"type": "boolean"},
+          "external_tool": {"type": ["string", "null"]},
+          "criticality": {"enum": ["high", "medium", "low"]},
+          "risk_ids": {"type": "array", "items": {"type": "string"}},
+          "dependency_skill_ids": {"type": "array", "items": {"type": "string"}},
+          "l2_sample_candidate": {"type": "boolean"},
+          "operational_impact": {"type": "string", "minLength": 1}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"qualification_status": {"const": "QUALIFIED"}}},
+            "then": {
+              "properties": {
+                "qualification_evidence_refs": {"type": "array", "minItems": 1}
+              }
+            }
+          }
+        ]
+      }
+    },
+    "overall_status": {"enum": ["QUALIFIED", "NOT_ASSESSED", "BLOCKED"]}
+  }
+}

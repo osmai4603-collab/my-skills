@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:software-construction:contracts:component-architecture-decision:1.0.0",
+  "title": "Component Architecture Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "contract_version",
+    "decision_id",
+    "component_id",
+    "system_decision_ref",
+    "level",
+    "scope",
+    "criteria",
+    "alternatives",
+    "selected_option",
+    "rationale",
+    "unknowns",
+    "conflicts",
+    "approval_status",
+    "evidence_refs"
+  ],
+  "properties": {
+    "contract_id": {"const": "software-construction.ComponentArchitectureDecision"},
+    "contract_version": {"const": "1.0.0"},
+    "decision_id": {"type": "string", "pattern": "^CAD-[A-Z0-9-]+$"},
+    "component_id": {"type": "string", "minLength": 1},
+    "system_decision_ref": {"type": "string", "minLength": 1},
+    "level": {"enum": ["SYSTEM", "CONTAINER", "COMPONENT", "MODULE", "UNKNOWN"]},
+    "scope": {"type": "string", "minLength": 1},
+    "criteria": {"type": "array", "items": {"type": "string"}},
+    "alternatives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["option", "fit_rationale", "tradeoffs"],
+        "properties": {
+          "option": {"type": "string", "minLength": 1},
+          "fit_rationale": {"type": "string", "minLength": 1},
+          "tradeoffs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "selected_option": {"type": "string"},
+    "rationale": {"type": "string", "minLength": 1},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "conflicts": {"type": "array", "items": {"type": "string"}},
+    "approval_status": {
+      "enum": ["DRAFT", "PROPOSED", "APPROVED", "SUPERSEDED", "REJECTED", "REOPENED"]
+    },
+    "evidence_refs": {"type": "array", "items": {"type": "string"}}
+  }
+}

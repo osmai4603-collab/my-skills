@@ -1,0 +1,26 @@
+{
+  "contract_id": "software-construction.CrossComponentCompatibility",
+  "contract_version": "1.0.0",
+  "compatibility_id": "CCC-CASHFLOW-ERP",
+  "system_decision_ref": "SAD-CASHFLOW-ERP",
+  "relationships": [
+    {
+      "relationship_id": "CC-BACKEND-DATABASE",
+      "source_component_ref": "backend",
+      "target_component_ref": "database",
+      "interface_type": "SharedData",
+      "protocol": "PostgreSQL driver",
+      "data_contract": "UNKNOWN",
+      "identity_model": "database role",
+      "operational_constraints": ["transaction consistency", "backup/recovery"],
+      "status": "UNKNOWN",
+      "evidence_refs": ["PDR-CASHFLOW-ERP"],
+      "conflict_id": null
+    }
+  ],
+  "overall_status": "UNKNOWN",
+  "unknowns": ["Database schema ownership and migration evidence"],
+  "conflicts": [],
+  "approval_status": "PROPOSED",
+  "evidence_refs": ["PDR-CASHFLOW-ERP"]
+}
