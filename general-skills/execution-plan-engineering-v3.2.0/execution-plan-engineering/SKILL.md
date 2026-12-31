@@ -389,9 +389,10 @@ handoff_schema_version: "2.1.0"
 
 قبل اعتماد الخطة، نفّذ جميع بوابات جاهزية التخطيط في القسم 12، وسجّلها في `planning_readiness_gates` واربط أدلتها بسجل `evidence_registry`. ثم:
 
-1. أنشئ مجلد الخطة المستقل `<project-root>/docs/plans/<plan-slug>/` مع فهرس إلزامي `README.md`، وبيان منظم إلزامي `execution-plan.json`، وملفات المراحل داخل `phases/P<n>-<slug>.md`، وملفي `decisions.md` و`change-log.md`. يمكن إضافة `execution-plan.md` كملخص تنفيذي شامل؛ ولا يحل محل `README.md` أو البيان المنظم.
+1. أنشئ مجلد الخطة المستقل `<project-root>/docs/plans/<plan-slug>/` بالاستعانة بقوالب `templates/plan-bundle/` مع فهرس إلزامي `README.md`، وبيان منظم إلزامي `execution-plan.json`، وملفات المراحل داخل `phases/P<n>-<slug>.md`، وملفي `decisions.md` و`change-log.md`. يمكن إضافة `execution-plan.md` كملخص تنفيذي شامل؛ ولا يحل محل `README.md` أو البيان المنظم.
 2. ثبّت المتطلب `jsonschema>=4.18,<5` من `execution-plan-engineering/requirements.txt`.
-3. شغّل `validation/validate_plan.py` على البيان المنظم، مع `--require-baseline` عند اختبار جاهزية الاعتماد. يفحص المدقق Draft 2020-12 ثم الفحوصات الدلالية، ومراجع الأدلة الفعلية، والبوابات، والمخاطر، وDAG والجدولة.
+3. شغّل `validation/validate_plan.py` على البيان المنظم، مع `--require-baseline` عند اختبار جاهزية الاعتماد. يفحص المدقق Draft 2020-12 ثم الفحوصات الدلالية، ومراجع الأدلة الفعلية وتجزئتها `sha256`، والبوابات، والمخاطر (الكامنة والمتبقية)، وتداخل `owned_paths` في الموجات المتوازية، وDAG والجدولة.
+4. شغّل `validation/assess_plan_quality.py` لحساب مؤشرات الجودة والمسار الحرج، و`validation/validate_markdown_sync.py` للتحقق من تطابق ملفات Markdown مع `execution-plan.json`، و`validation/validate_contracts.py` عند استخدام العقود المستقلة (`WorkPackage` / `Execution` / `Verification` / `VerificationRecord` / `ADR`) في `templates/contracts/`.
 4. راجع نتائج المدقق يدويًا؛ اجتياز المدقق لا يثبت صحة المتطلبات أو جودة التقسيم وحده.
 5. اعرض ملخصًا واضحًا للمستخدم يتضمن النطاق والمراحل والمهام والتبعيات والموجات والمتطلبات غير المحسومة والمخاطر
    والافتراضات.

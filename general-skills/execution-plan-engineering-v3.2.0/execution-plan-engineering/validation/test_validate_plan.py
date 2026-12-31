@@ -77,6 +77,7 @@ class PlanValidatorTests(unittest.TestCase):
         add_second_task(plan)
         plan["tasks"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
         plan["tasks"][1]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["tasks"][1]["owned_paths"] = ["src/second/"]
         plan["tasks"][1]["depends_on"] = []
         plan["schedule_waves"] = [
             {
@@ -123,6 +124,7 @@ class PlanValidatorTests(unittest.TestCase):
         add_second_task(plan)
         plan["tasks"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
         plan["tasks"][1]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["tasks"][1]["owned_paths"] = ["src/second/"]
         plan["tasks"][1]["depends_on"] = []
         plan["schedule_waves"] = [{
             "wave_id": "WAVE-001",
@@ -402,6 +404,77 @@ class PlanValidatorTests(unittest.TestCase):
         plan["tasks"][0]["acceptance_criteria"][0]["statement"] = "يُقبل التثبيت عندما يتحقق التالي: نص عام."
         errors, _ = PlanValidator(plan).validate()
         self.assertTrue(any("boilerplate template text" in error for error in errors))
+
+    def test_parallel_wave_rejects_overlapping_owned_paths(self):
+        plan = load_plan()
+        req2 = copy.deepcopy(plan["requirements"][0])
+        req2.update({"requirement_id": "REQ-002", "task_ids": ["P1-02"], "acceptance_criterion_ids": ["AC-002"]})
+        plan["requirements"].append(req2)
+        t2 = copy.deepcopy(plan["tasks"][0])
+        t2.update({
+            "task_id": "P1-02", "requirement_ids": ["REQ-002"], "owned_paths": ["src/demo/sub/"],
+            "parallel_classification": "PARALLEL_CANDIDATE",
+            "acceptance_criteria": [{
+                "criterion_id": "AC-002", "statement": "Second task produces verified output.",
+                "requirement_ids": ["REQ-002"], "verification_method": "Integration test",
+                "expected_evidence": "Integration test log"
+            }]
+        })
+        plan["tasks"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["tasks"].append(t2)
+        plan["phases"][0]["task_ids"].append("P1-02")
+        plan["phases"][0]["requirement_ids"].append("REQ-002")
+        plan["schedule_waves"] = [{
+            "wave_id": "WAVE-001", "task_ids": ["P1-01", "P1-02"], "execution_mode": "PARALLEL",
+            "max_concurrency": 2, "integration_owner": "Lead",
+            "parallel_assessment": {
+                "status": "REVIEWED", "reviewer": "Lead", "checked_at": "2026-12-18T00:00:00Z",
+                "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+                "conflict_resolution": "Attempted parallel"
+            }
+        }]
+        errors, _ = PlanValidator(plan).validate()
+        self.assertTrue(any("overlapping owned_paths" in error for error in errors))
+
+    def test_empty_evidence_file_and_sha256_mismatch_are_rejected(self):
+        import hashlib, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ev = root / "proof.md"
+            ev.write_text("   \n", encoding="utf-8")
+            plan = load_plan()
+            plan["evidence_registry"][0]["locator"] = "proof.md"
+            validator = PlanValidator(plan, require_baseline=True)
+            validator.validate()
+            validator.validate_evidence_files(validator.validate_evidence_registry(), root)
+            self.assertTrue(any("artifact is empty" in e for e in validator.errors))
+
+            ev.write_text("real output", encoding="utf-8")
+            plan["evidence_registry"][0]["sha256"] = hashlib.sha256(b"other").hexdigest()
+            validator2 = PlanValidator(plan, require_baseline=True)
+            validator2.validate()
+            validator2.validate_evidence_files(validator2.validate_evidence_registry(), root)
+            self.assertTrue(any("sha256 mismatch" in e for e in validator2.errors))
+
+    def test_schemaless_empty_decision_object_is_rejected(self):
+        plan = load_plan()
+        plan["decisions"] = [{}]
+        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
+        self.assertTrue(any("JSON Schema violation" in e for e in errors))
+
+    def test_residual_risk_cannot_drop_without_completed_mitigation(self):
+        plan = load_plan()
+        plan["risks"] = [{
+            "risk_id": "RISK-001", "description": "Data migration risk", "category": "DATA",
+            "assessment_status": "ASSESSED",
+            "factors": {"impact": 4, "reversibility": 3, "data_sensitivity": 3, "scope": 2, "uncertainty": 2, "concurrency_external_effects": 2},
+            "weighted_score": 2.8, "level": "HIGH", "hard_escalation_triggers": [],
+            "mitigations": ["Backup first"], "owner": "DBA", "reviewed_at": "2026-12-18T00:00:00Z", "limitations": [],
+            "mitigation_actions": [{"action": "Verify backup", "owner": "DBA", "status": "PLANNED"}],
+            "residual_assessment": {"weighted_score": 1.5, "level": "LOW"}
+        }]
+        errors, _ = PlanValidator(plan).validate()
+        self.assertTrue(any("cannot lower residual_assessment" in e for e in errors))
 
 
 if __name__ == "__main__":

@@ -27,6 +27,11 @@
 | `execution-plan-engineering/validation/validate_plan.py` | تحقق JSON Schema، والتتبع، والبوابات، والأدلة، والمخاطر، وDAG والجدولة |
 | `execution-plan-engineering/validation/validate_handoff.py` | تحقق عقد التسليم ومطابقته للخطة المرجعية ومراجعة مراجع أدلته |
 | `execution-plan-engineering/validation/validate_bundle.py` | تحقق الاتساق بين المهارتين والعقود والإصدارات والملفات |
+| `execution-plan-engineering/validation/assess_plan_quality.py` | حساب مؤشرات جودة الخطة والمسار الحرج |
+| `execution-plan-engineering/validation/validate_contracts.py` | تحقق العقود المستقلة (`WorkPackage`/`Execution`/`Verification`/`VerificationRecord`/`ADR`) |
+| `execution-plan-engineering/validation/validate_markdown_sync.py` | تحقق تطابق ملفات Markdown المقسّمة مع `execution-plan.json` |
+| `execution-plan-engineering/templates/contracts/` | مخططات العقود المستقلة وقرارات المعمارية ADR |
+| `execution-plan-engineering/templates/plan-bundle/` | قوالب المجلد المقسّم (`README`, `phase`, `decisions`, `change-log`) |
 | `execution-plan-engineering/validation/migrate_manifest.py` | ترحيل بيان 1.0.0 إلى 1.1.0 دون اعتماد تلقائي |
 | `execution-plan-engineering/validation/test_*.py` | اختبارات الوحدة والـSchema والتكامل |
 | `execution-plan-engineering/validation/skill-validation-suite.md` | تعريف سيناريوهات التأهيل السلوكي الـ70 |

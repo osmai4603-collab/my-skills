@@ -292,6 +292,24 @@ class HandoffValidatorTests(unittest.TestCase):
         errors, _ = self.validate(handoff)
         self.assertTrue(any("JSON Schema violation" in error for error in errors))
 
+    def test_high_risk_rejects_self_review_by_executor(self):
+        handoff = copy.deepcopy(self.handoff)
+        handoff["risk"] = {
+            "assessment_status": "ASSESSED", "score": 2.8, "level": "HIGH",
+            "factors": {"impact": 4, "reversibility": 4, "data_sensitivity": 2, "scope": 2, "uncertainty": 2, "concurrency_external_effects": 2},
+            "hard_escalation_triggers": [], "mitigations": ["Review"], "owner": "Risk owner", "reviewed_at": "2026-12-18T00:00:00Z", "limitations": []
+        }
+        handoff["gate_results"][6]["status"] = "PASS"
+        handoff["gate_results"][6]["evidence_refs"] = ["E-G0"]
+        handoff["independent_review"] = {
+            "required": True, "decision_basis": "Mandatory",
+            "reviewer": "Fixture Agent", "result": "PASS", "findings": [], "evidence_refs": ["E-G0"]
+        }
+        handoff["risk_controls"]["recovery_owner"] = "Ops"
+        handoff["risk_controls"]["recovery_plan_evidence_ref"] = "E-G0"
+        errors, _ = self.validate(handoff)
+        self.assertTrue(any("cannot be the same as implementation executor" in e for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

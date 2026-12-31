@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/work-package-1.0.0.schema.json",
+  "title": "WorkPackage Contract 1.0.0",
+  "description": "Defines the scope, requirements, inputs, deliverables, and testable acceptance criteria of a single unit of work, independent of execution and verification mechanics.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "work_package_id",
+    "plan_id",
+    "plan_version",
+    "phase_id",
+    "title",
+    "work_purpose",
+    "problem",
+    "objective",
+    "scope",
+    "requirement_ids",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "work_package_id": { "type": "string", "pattern": "^P[0-9]+-[0-9]{2,}$" },
+    "contract_revision": { "type": "integer", "minimum": 1 },
+    "plan_id": { "type": "string", "pattern": "^PLAN-[A-Z0-9_-]+$" },
+    "plan_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "phase_id": { "type": "string", "pattern": "^P[0-9]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "work_purpose": { "enum": ["DELIVERY", "ENABLER"] },
+    "enabler_rationale": { "type": ["string", "null"] },
+    "problem": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1 },
+    "inputs": { "type": "array", "items": { "type": "string" } },
+    "deliverables": { "type": "array", "items": { "type": "string" } },
+    "scope": {
+      "type": "object",
+      "required": ["included", "excluded"],
+      "properties": {
+        "included": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "excluded": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^REQ-[0-9]{3,}$" },
+      "minItems": 1
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["criterion_id", "statement", "requirement_ids", "verification_method", "expected_evidence", "testability"],
+        "properties": {
+          "criterion_id": { "type": "string", "pattern": "^AC-[0-9]{3,}$" },
+          "statement": { "type": "string", "minLength": 10 },
+          "requirement_ids": { "type": "array", "items": { "type": "string", "pattern": "^REQ-[0-9]{3,}$" }, "minItems": 1 },
+          "verification_method": { "type": "string", "minLength": 3 },
+          "expected_evidence": { "type": "string", "minLength": 3 },
+          "testability": {
+            "type": "object",
+            "required": ["classification", "observable_condition", "pass_condition"],
+            "properties": {
+              "classification": { "enum": ["AUTOMATED_TEST", "STATIC_INSPECTION", "CONTRACT_CHECK", "BENCHMARK", "MANUAL_REVIEW"] },
+              "observable_condition": { "type": "string", "minLength": 5 },
+              "pass_condition": { "type": "string", "minLength": 5 },
+              "quantitative_target": {
+                "type": ["object", "null"],
+                "required": ["metric", "operator", "target", "unit"],
+                "properties": {
+                  "metric": { "type": "string", "minLength": 1 },
+                  "operator": { "enum": ["<", "<=", "==", ">=", ">", "between"] },
+                  "target": { "type": ["number", "string"] },
+                  "unit": { "type": "string", "minLength": 1 },
+                  "context": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "duration_estimate": {
+      "type": ["object", "null"],
+      "required": ["min", "likely", "max", "unit", "confidence"],
+      "properties": {
+        "min": { "type": "number", "minimum": 0 },
+        "likely": { "type": "number", "minimum": 0 },
+        "max": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["MINUTES", "HOURS", "DAYS"] },
+        "confidence": { "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "basis": { "type": "string" }
+      }
+    },
+    "risk_ids": { "type": "array", "items": { "type": "string" } }
+  }
+}

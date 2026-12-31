@@ -13,6 +13,7 @@ a requirement is substantively correct or whether actual parallel execution is s
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -328,6 +329,15 @@ class PlanValidator:
                     self.error(f"baseline blocked: risk {rid} is UNASSESSED")
                 else:
                     self.warn(f"risk {rid} is UNASSESSED and must be reassessed before baseline")
+            residual = risk.get("residual_assessment")
+            if isinstance(residual, dict) and residual.get("level") in RISK_LEVEL_ORDER and risk.get("level") in RISK_LEVEL_ORDER:
+                if RISK_LEVEL_ORDER[residual["level"]] < RISK_LEVEL_ORDER[risk["level"]]:
+                    completed_mitigations = [
+                        m for m in risk.get("mitigation_actions", [])
+                        if isinstance(m, dict) and m.get("status") == "COMPLETED"
+                    ]
+                    if not completed_mitigations:
+                        self.error(f"risk {rid} cannot lower residual_assessment below inherent level without at least one COMPLETED mitigation_action")
 
     def validate_evidence_files(self, evidence_by_id: dict[str, dict[str, Any]], evidence_root: Path) -> None:
         root = evidence_root.resolve()
@@ -359,6 +369,40 @@ class PlanValidator:
                 continue
             if not resolved.is_file():
                 self.error(f"evidence {evidence_id} artifact is not a file: {locator}")
+                continue
+            if item.get("result") == "PASS":
+                try:
+                    raw_bytes = resolved.read_bytes()
+                except OSError as exc:
+                    self.error(f"evidence {evidence_id} artifact cannot be read: {locator}: {exc}")
+                    continue
+                if len(raw_bytes) == 0 or not raw_bytes.decode("utf-8", errors="ignore").strip():
+                    self.error(f"evidence {evidence_id} artifact is empty; CURRENT/PASS evidence must contain substantive output: {locator}")
+                    continue
+                declared_sha = item.get("sha256")
+                if isinstance(declared_sha, str) and declared_sha:
+                    actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+                    if actual_sha != declared_sha:
+                        self.error(f"evidence {evidence_id} sha256 mismatch (expected {declared_sha}, got {actual_sha})")
+                        continue
+            for covered in item.get("covered_files", []):
+                if not isinstance(covered, dict):
+                    continue
+                cpath = covered.get("path", "")
+                csha = covered.get("sha256", "")
+                if not cpath or not csha:
+                    continue
+                ccand = Path(cpath)
+                if ccand.is_absolute() or ".." in cpath.split("/") or "\\" in cpath:
+                    self.error(f"evidence {evidence_id} covered_files path must be relative: {cpath}")
+                    continue
+                try:
+                    cresolved = (root / ccand).resolve(strict=True)
+                    if cresolved.is_relative_to(root) and cresolved.is_file():
+                        if hashlib.sha256(cresolved.read_bytes()).hexdigest() != csha:
+                            self.error(f"evidence {evidence_id} is STALE: covered file {cpath} hash changed")
+                except OSError:
+                    self.error(f"evidence {evidence_id} is STALE: covered file {cpath} is missing")
 
     def validate(self) -> tuple[list[str], list[str]]:
         self.validate_top_level()
@@ -765,10 +809,14 @@ class PlanValidator:
                 continue
             if mode not in {"SINGLE", "PARALLEL"}:
                 self.error(f"wave {wid} has invalid execution_mode")
-            if mode == "SINGLE" and len(members) != 1:
-                self.error(f"wave {wid} in SINGLE mode must contain exactly one task")
+                if mode == "SINGLE" and len(members) != 1:
+                    self.error(f"wave {wid} in SINGLE mode must contain exactly one task")
+            if mode == "SINGLE" and wave.get("max_concurrency") not in (None, 1):
+                self.error(f"wave {wid} in SINGLE mode cannot set max_concurrency={wave.get('max_concurrency')}")
             if mode == "PARALLEL" and len(members) < 2:
                 self.error(f"wave {wid} in PARALLEL mode must contain at least two tasks")
+            if mode == "PARALLEL" and wave.get("max_concurrency") is not None and wave.get("max_concurrency") < 2:
+                self.error(f"wave {wid} in PARALLEL mode must have max_concurrency >= 2")
             if mode == "PARALLEL":
                 assessment = wave.get("parallel_assessment")
                 if not isinstance(assessment, dict) or assessment.get("status") != "REVIEWED":
@@ -796,6 +844,20 @@ class PlanValidator:
                     self.error(f"task {tid} is not classified as a parallel candidate but appears in parallel wave {wid}")
                 if mode == "PARALLEL" and task.get("parallel_classification") == "PARALLEL_CONDITIONAL" and not task.get("parallel_conditions"):
                     self.error(f"conditional parallel task {tid} must list explicit parallel_conditions")
+            if mode == "PARALLEL":
+                wave_owned: list[tuple[str, str]] = []
+                for tid in members:
+                    t_obj = next((t for t in tasks if t.get("task_id") == tid), {})
+                    for opath in t_obj.get("owned_paths", []):
+                        norm = opath.strip().rstrip("/")
+                        if norm:
+                            wave_owned.append((tid, norm))
+                for i in range(len(wave_owned)):
+                    t1, p1 = wave_owned[i]
+                    for j in range(i + 1, len(wave_owned)):
+                        t2, p2 = wave_owned[j]
+                        if t1 != t2 and (p1 == p2 or p1.startswith(p2 + "/") or p2.startswith(p1 + "/")):
+                            self.error(f"parallel wave {wid} has overlapping owned_paths between {t1} ({p1}) and {t2} ({p2})")
 
         for task in tasks:
             tid = task.get("task_id")

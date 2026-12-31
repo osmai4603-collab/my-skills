@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -147,6 +148,32 @@ def validate_handoff(
                     ok, reason = _safe_artifact(artifact_ref, evidence_root)
                     if not ok:
                         errors.append(f"evidence {evidence_id}: {reason}")
+                    elif evidence.get("result") == "PASS":
+                        resolved_file = (evidence_root.resolve() / Path(artifact_ref)).resolve()
+                        raw_bytes = resolved_file.read_bytes()
+                        if len(raw_bytes) == 0 or not raw_bytes.decode("utf-8", errors="ignore").strip():
+                            errors.append(f"evidence {evidence_id}: CURRENT/PASS artifact cannot be empty: {artifact_ref}")
+                        declared_sha = evidence.get("sha256")
+                        if isinstance(declared_sha, str) and declared_sha:
+                            actual_sha = hashlib.sha256(raw_bytes).hexdigest()
+                            if actual_sha != declared_sha:
+                                errors.append(f"evidence {evidence_id}: sha256 mismatch (expected {declared_sha}, got {actual_sha})")
+                    for covered in evidence.get("covered_files", []):
+                        if not isinstance(covered, dict):
+                            continue
+                        cpath, csha = covered.get("path", ""), covered.get("sha256", "")
+                        if cpath and csha:
+                            ccand = Path(cpath)
+                            if ccand.is_absolute() or ".." in cpath.split("/") or "\\" in cpath:
+                                errors.append(f"evidence {evidence_id}: covered_files path must be relative: {cpath}")
+                            else:
+                                try:
+                                    cresolved = (evidence_root.resolve() / ccand).resolve(strict=True)
+                                    if cresolved.is_relative_to(evidence_root.resolve()) and cresolved.is_file():
+                                        if hashlib.sha256(cresolved.read_bytes()).hexdigest() != csha:
+                                            errors.append(f"evidence {evidence_id} is STALE: covered file {cpath} hash changed")
+                                except OSError:
+                                    errors.append(f"evidence {evidence_id} is STALE: covered file {cpath} is missing")
             elif evidence.get("acceptance_criterion_id") is not None:
                 errors.append(f"acceptance evidence {evidence_id} must use a verifiable FILE artifact")
 
@@ -221,6 +248,15 @@ def validate_handoff(
             errors.append("required independent review must PASS before READY_FOR_REVIEW")
         if (review.get("required") or risk_level in {"HIGH", "CRITICAL"}) and not review.get("reviewer"):
             errors.append("required independent review must name its reviewer")
+        if (review.get("required") or risk_level in {"HIGH", "CRITICAL"}) and review.get("reviewer"):
+            reviewer_norm = str(review.get("reviewer")).strip().lower()
+            impl_executors = {
+                str(gate_by_id.get(gid, {}).get("executor") or "").strip().lower()
+                for gid in ("G4", "G5")
+                if gate_by_id.get(gid, {}).get("executor")
+            }
+            if reviewer_norm in impl_executors:
+                errors.append(f"independent review reviewer {review.get('reviewer')!r} cannot be the same as implementation executor")
         if review.get("required") or risk_level in {"HIGH", "CRITICAL"}:
             review_refs = review.get("evidence_refs", [])
             if not review_refs:

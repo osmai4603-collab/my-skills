@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/architecture-decision-record-1.0.0.schema.json",
+  "title": "Architecture Decision Record (ADR) 1.0.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "adr_id",
+    "title",
+    "status",
+    "context",
+    "decision_drivers",
+    "options",
+    "selected_option",
+    "consequences",
+    "reversibility"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "adr_id": { "type": "string", "pattern": "^ADR-[0-9]{3,}$" },
+    "title": { "type": "string", "minLength": 5 },
+    "status": { "enum": ["PROPOSED", "APPROVED", "SUPERSEDED", "REJECTED"] },
+    "context": { "type": "string", "minLength": 10 },
+    "decision_drivers": { "type": "array", "items": { "type": "string", "minLength": 3 }, "minItems": 1 },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["option_id", "summary", "pros", "cons"],
+        "properties": {
+          "option_id": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 5 },
+          "pros": { "type": "array", "items": { "type": "string" } },
+          "cons": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "selected_option": { "type": "string", "minLength": 1 },
+    "consequences": {
+      "type": "object",
+      "required": ["security_impact", "operational_impact"],
+      "properties": {
+        "security_impact": { "type": "string", "minLength": 3 },
+        "operational_impact": { "type": "string", "minLength": 3 }
+      }
+    },
+    "reversibility": { "enum": ["EASY", "MODERATE", "HARD", "IRREVERSIBLE"] },
+    "approved_by": { "type": ["string", "null"] },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } }
+  }
+}
