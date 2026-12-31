@@ -26,7 +26,12 @@ SCHEMA_MAP = {
 }
 
 
-def validate_contract(kind: str, data: dict[str, Any], root: Path = ROOT) -> list[str]:
+def validate_contract(
+    kind: str,
+    data: dict[str, Any],
+    root: Path = ROOT,
+    expected_contract_revision: int | None = None,
+) -> list[str]:
     if Draft202012Validator is None or FormatChecker is None:
         return ["jsonschema>=4.18,<5 is required"]
     schema_path = (root / "execution-plan-engineering" / "templates" / "contracts" / SCHEMA_MAP[kind].name)
@@ -41,12 +46,22 @@ def validate_contract(kind: str, data: dict[str, Any], root: Path = ROOT) -> lis
         return errors
 
     if kind == "work-package":
+        if data.get("contract_lifecycle_state") == "SUPERSEDED":
+            errors.append("cannot execute or hand off a SUPERSEDED work-package contract")
+        if expected_contract_revision is not None and data.get("contract_revision") != expected_contract_revision:
+            errors.append(
+                f"stale or mismatched contract_revision: got {data.get('contract_revision')!r}, expected {expected_contract_revision!r}"
+            )
         if data.get("work_purpose") == "ENABLER" and not str(data.get("enabler_rationale") or "").strip():
             errors.append("ENABLER WorkPackage requires a non-empty enabler_rationale")
         dur = data.get("duration_estimate")
         if isinstance(dur, dict) and not (dur["min"] <= dur["likely"] <= dur["max"]):
             errors.append("duration_estimate must satisfy min <= likely <= max")
     elif kind == "execution":
+        if expected_contract_revision is not None and data.get("work_package_contract_revision") not in (None, expected_contract_revision):
+            errors.append(
+                f"stale work_package_contract_revision: got {data.get('work_package_contract_revision')!r}, expected {expected_contract_revision!r}"
+            )
         allowed_ids = {a["action_id"] for a in data.get("allowed_actions", [])}
         prohibited = set(data.get("prohibited_actions", []))
         overlap = allowed_ids & prohibited
@@ -60,6 +75,29 @@ def validate_contract(kind: str, data: dict[str, Any], root: Path = ROOT) -> lis
         executor = str(data.get("executor", "")).strip().lower()
         if verifier == executor:
             errors.append("verification-record verifier cannot be identical to executor")
+        allowed_evidence_by_testability = {
+            "AUTOMATED_TEST": {"AUTOMATED_TEST_REPORT"},
+            "CONTRACT_CHECK": {"CONTRACT_TEST_REPORT", "AUTOMATED_TEST_REPORT"},
+            "BENCHMARK": {"BENCHMARK_REPORT"},
+            "STATIC_INSPECTION": {"STATIC_ANALYSIS_REPORT", "AUTOMATED_TEST_REPORT"},
+            "MANUAL_REVIEW": {"MANUAL_REVIEW_NOTE", "STATIC_ANALYSIS_REPORT", "AUTOMATED_TEST_REPORT", "CONTRACT_TEST_REPORT", "BENCHMARK_REPORT"},
+        }
+        for cr in data.get("criterion_results", []):
+            suff = cr.get("evidence_sufficiency")
+            if isinstance(suff, dict):
+                req_t = suff.get("required_testability")
+                ev_t = suff.get("evidence_type")
+                if req_t in allowed_evidence_by_testability and ev_t not in allowed_evidence_by_testability[req_t]:
+                    errors.append(
+                        f"criterion {cr.get('criterion_id')}: evidence_type {ev_t!r} is insufficient for required_testability {req_t!r}"
+                    )
+                if cr.get("verdict") == "PASS":
+                    if (suff.get("failed_assertions") or 0) > 0:
+                        errors.append(f"criterion {cr.get('criterion_id')}: verdict=PASS contradicts failed_assertions={suff.get('failed_assertions')}")
+                    if (suff.get("skipped_assertions") or 0) > 0:
+                        errors.append(f"criterion {cr.get('criterion_id')}: verdict=PASS cannot accept skipped_assertions={suff.get('skipped_assertions')}")
+                    if suff.get("uncovered_gaps"):
+                        errors.append(f"criterion {cr.get('criterion_id')}: verdict=PASS cannot leave uncovered_gaps: {suff.get('uncovered_gaps')}")
         if data.get("overall_verdict") == "PASS":
             if any(cr.get("verdict") != "PASS" or not cr.get("evidence_refs") for cr in data.get("criterion_results", [])):
                 errors.append("overall_verdict=PASS requires every criterion_result to be PASS with evidence_refs")
@@ -77,13 +115,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("kind", choices=sorted(SCHEMA_MAP))
     parser.add_argument("contract_file", type=Path)
+    parser.add_argument("--expected-revision", type=int, default=None, help="expected contract_revision")
     args = parser.parse_args()
     try:
         data = json.loads(args.contract_file.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         print(f"ERROR: cannot load {args.contract_file}: {exc}", file=sys.stderr)
         return 2
-    errors = validate_contract(args.kind, data)
+    errors = validate_contract(args.kind, data, expected_contract_revision=args.expected_revision)
     for err in errors:
         print(f"ERROR: {err}")
     if errors:

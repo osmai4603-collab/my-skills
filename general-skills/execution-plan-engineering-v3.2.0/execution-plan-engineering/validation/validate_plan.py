@@ -929,7 +929,79 @@ class PlanValidator:
                 if task.get("status") not in {"DONE", "CANCELLED"}:
                     self.error(f"completed plan contains unfinished task {task.get('task_id')}")
 
+        self._validate_source_section_coverage(sources, req_ids)
+        self._validate_gaps(task_ids, req_ids)
+        self._validate_resource_capacity(waves, tasks)
+
         return self.errors, self.warnings
+
+    def _validate_source_section_coverage(self, sources: list[dict[str, Any]], req_ids: set[str]) -> None:
+        """FIX-005: Verify source section coverage manifests when present."""
+        for src in sources:
+            cov = src.get("section_coverage")
+            if not isinstance(cov, list):
+                continue
+            sid = src.get("source_id", "<unknown>")
+            for sec in cov:
+                if not isinstance(sec, dict):
+                    continue
+                sec_id = sec.get("section_id", "<unknown>")
+                disp = sec.get("disposition")
+                if disp == "MAPPED":
+                    rids = sec.get("requirement_ids") or []
+                    if not rids:
+                        self.error(f"source {sid} section {sec_id} is MAPPED but lists no requirement_ids")
+                    for rid in rids:
+                        if rid not in req_ids:
+                            self.error(f"source {sid} section {sec_id} references unknown requirement {rid}")
+                elif disp in {"INFORMATIONAL_ONLY", "OUT_OF_SCOPE", "DUPLICATE"}:
+                    if not str(sec.get("rationale") or "").strip():
+                        self.error(f"source {sid} section {sec_id} with disposition {disp} requires a rationale")
+
+    def _validate_gaps(self, task_ids: set[str], req_ids: set[str]) -> None:
+        """FIX-006: Audit gap coverage and symmetric overlapping_gaps links."""
+        gaps = self.plan.get("gaps")
+        if not isinstance(gaps, list):
+            return
+        gap_map = {g.get("gap_id"): g for g in gaps if isinstance(g, dict) and g.get("gap_id")}
+        for gid, g in gap_map.items():
+            sev = g.get("severity")
+            status = g.get("status")
+            res_wps = g.get("resolution_work_packages") or []
+            for rid in g.get("related_requirements") or []:
+                if rid not in req_ids:
+                    self.error(f"gap {gid} references unknown requirement {rid}")
+            for tid in res_wps:
+                if tid not in task_ids:
+                    self.error(f"gap {gid} references unknown resolution work package {tid}")
+            if sev in {"CRITICAL", "BLOCKING"} and status != "DEFERRED_APPROVED" and not res_wps:
+                self.error(f"{sev} gap {gid} must have resolution_work_packages or DEFERRED_APPROVED status")
+            if status == "DEFERRED_APPROVED" and not str(g.get("deferral_rationale") or "").strip():
+                self.error(f"gap {gid} with DEFERRED_APPROVED status requires deferral_rationale")
+            for ogid in g.get("overlapping_gaps") or []:
+                if ogid not in gap_map:
+                    self.error(f"gap {gid} references unknown overlapping gap {ogid}")
+                elif gid not in (gap_map[ogid].get("overlapping_gaps") or []):
+                    self.error(f"overlapping_gaps link between {gid} and {ogid} is not symmetric")
+
+    def _validate_resource_capacity(self, waves: list[dict[str, Any]], tasks: list[dict[str, Any]]) -> None:
+        """FIX-007: Detect owner over-allocation across parallel/multi-task schedule waves."""
+        cap = self.plan.get("resource_capacity")
+        if not isinstance(cap, dict):
+            return
+        task_by_id = {self._wp_id(t): t for t in tasks if self._wp_id(t)}
+        for wave in waves:
+            wid = wave.get("wave_id", "<unknown>")
+            owner_counts: dict[str, int] = defaultdict(int)
+            for tid in self._wp_list(wave):
+                t = task_by_id.get(tid, {})
+                owner = t.get("owner") or t.get("responsible_role")
+                if isinstance(owner, str) and owner in cap:
+                    owner_counts[owner] += 1
+            for owner, count in owner_counts.items():
+                max_conc = (cap[owner] or {}).get("max_concurrent_tasks")
+                if isinstance(max_conc, int) and count > max_conc:
+                    self.error(f"wave {wid} over-allocates {owner}: {count} concurrent tasks exceed max_concurrent_tasks={max_conc}")
 
 
 def main() -> int:

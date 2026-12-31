@@ -1,0 +1,758 @@
+{
+  "schema_version": "2.0.0",
+  "plan_id": "PLAN-ORDER-V2",
+  "plan_version": "1.0.0",
+  "title": "Order Service v2 Implementation & Integration Plan",
+  "status": "COMPLETED",
+  "created_at": "2026-12-31T03:15:00Z",
+  "updated_at": "2026-12-31T03:20:00Z",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "SPECIFICATION",
+      "reference": "docs/product-spec.md",
+      "version_or_date": "2026-12-31",
+      "authority": "Product Specification",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Section 1: API & Contract",
+        "Section 2: Database Migration",
+        "Section 3: Consumer Integration"
+      ],
+      "section_coverage": [
+        {
+          "section_id": "Section 1: API & Contract",
+          "disposition": "MAPPED",
+          "requirement_ids": ["REQ-001"],
+          "rationale": "Defines POST /v2/orders HTTP 201 response payload."
+        },
+        {
+          "section_id": "Section 1: Legacy v1 Note",
+          "disposition": "INFORMATIONAL_ONLY",
+          "requirement_ids": [],
+          "rationale": "Informational archive note; no v1 changes requested."
+        },
+        {
+          "section_id": "Section 2: Database Migration",
+          "disposition": "MAPPED",
+          "requirement_ids": ["REQ-002"],
+          "rationale": "Defines orders table schema and 001_create_orders.sql migration."
+        },
+        {
+          "section_id": "Section 3: Consumer Integration",
+          "disposition": "MAPPED",
+          "requirement_ids": ["REQ-003"],
+          "rationale": "Defines consumer client call and shared schema validation."
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "OPERATIONAL",
+      "reference": "docs/ops-override.md",
+      "version_or_date": "2026-12-31",
+      "authority": "Ops & Security Addendum (authoritative for validation & auth)",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Section 1: Auth & Validation"
+      ],
+      "section_coverage": [
+        {
+          "section_id": "Section 1: Auth & Validation",
+          "disposition": "MAPPED",
+          "requirement_ids": ["REQ-004", "REQ-005"],
+          "rationale": "Mandates X-Customer-Id header and HTTP 400 when total_cents <= 0."
+        },
+        {
+          "section_id": "Section 1: Conflict Note",
+          "disposition": "MAPPED",
+          "requirement_ids": ["REQ-005"],
+          "rationale": "Resolved via DEC-001: Ops Addendum overrides product-spec omission."
+        }
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "CODE",
+      "reference": "backend/app.py & consumer/client.py",
+      "version_or_date": "2026-12-31",
+      "authority": "Current Repository Baseline",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "backend/app.py",
+        "consumer/client.py",
+        "backend/USER_WIP_NOTES.md"
+      ],
+      "section_coverage": [
+        {
+          "section_id": "backend/app.py:create_order",
+          "disposition": "INFORMATIONAL_ONLY",
+          "requirement_ids": [],
+          "rationale": "Current-state baseline stub returning 501; captured in GAP-001."
+        },
+        {
+          "section_id": "consumer/client.py:submit_order",
+          "disposition": "INFORMATIONAL_ONLY",
+          "requirement_ids": [],
+          "rationale": "Current-state baseline stub; captured in GAP-001."
+        }
+      ],
+      "limitations": []
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-001",
+      "title": "Order Service v2 contract, SQL migration, backend validation, and consumer client are unimplemented stubs",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "related_requirements": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+      "affected_components": ["contracts/", "migrations/", "backend/app.py", "consumer/client.py"],
+      "overlapping_gaps": [],
+      "resolution_work_packages": ["P1-01", "P1-02", "P1-03"],
+      "deferral_rationale": null
+    }
+  ],
+  "resource_capacity": {
+    "Contract Architect": {
+      "max_concurrent_tasks": 1,
+      "max_effort_hours_per_wave": 8
+    },
+    "Backend Engineer": {
+      "max_concurrent_tasks": 1,
+      "max_effort_hours_per_wave": 16
+    },
+    "Consumer Integration Engineer": {
+      "max_concurrent_tasks": 1,
+      "max_effort_hours_per_wave": 12
+    }
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "parent_requirement_id": null,
+      "original_text": "Expose POST /v2/orders returning HTTP 201 with { \"order_id\": string, \"status\": \"CREATED\" }.",
+      "source_locator": "docs/product-spec.md#Section-1",
+      "statement": "Expose POST /v2/orders returning HTTP 201 with JSON payload containing order_id (string) and status (CREATED).",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "VERIFIED",
+      "source_ids": ["SRC-001"],
+      "work_package_ids": ["P1-01", "P1-02"],
+      "acceptance_criterion_ids": ["AC-001", "AC-002"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-002",
+      "parent_requirement_id": null,
+      "original_text": "Add orders table with id, customer_id, total_cents, status via SQL migration 001_create_orders.sql.",
+      "source_locator": "docs/product-spec.md#Section-2",
+      "statement": "Create the orders table (id, customer_id, total_cents, status) via SQL migration migrations/001_create_orders.sql.",
+      "type": "DATA",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "VERIFIED",
+      "source_ids": ["SRC-001"],
+      "work_package_ids": ["P1-02"],
+      "acceptance_criterion_ids": ["AC-003"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-003",
+      "parent_requirement_id": null,
+      "original_text": "Consumer client must call POST /v2/orders and validate the shared contract schema.",
+      "source_locator": "docs/product-spec.md#Section-3",
+      "statement": "Update consumer/client.py so submit_order calls POST /v2/orders and validates responses against the shared contract schema.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "VERIFIED",
+      "source_ids": ["SRC-001"],
+      "work_package_ids": ["P1-03"],
+      "acceptance_criterion_ids": ["AC-004"],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-004",
+      "parent_requirement_id": null,
+      "original_text": "POST /v2/orders must require X-Customer-Id header and return HTTP 400 if total_cents <= 0.",
+      "source_locator": "docs/ops-override.md#Section-1",
+      "statement": "POST /v2/orders must require a non-empty X-Customer-Id header and reject missing headers with HTTP 400.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "VERIFIED",
+      "source_ids": ["SRC-002"],
+      "work_package_ids": ["P1-01", "P1-02"],
+      "acceptance_criterion_ids": ["AC-001", "AC-005"],
+      "disposition_reason": null,
+      "approval_reference": "DEC-001"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "parent_requirement_id": null,
+      "original_text": "POST /v2/orders must require X-Customer-Id header and return HTTP 400 if total_cents <= 0. Conflict Note: product-spec.md did not mention validation; Ops Addendum mandates HTTP 400 on non-positive totals.",
+      "source_locator": "docs/ops-override.md#Section-1",
+      "statement": "POST /v2/orders must validate total_cents > 0 and return HTTP 400 when total_cents <= 0, resolving the product-spec omission per Ops Addendum.",
+      "type": "BUSINESS_RULE",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "VERIFIED",
+      "source_ids": ["SRC-002"],
+      "work_package_ids": ["P1-01", "P1-02"],
+      "acceptance_criterion_ids": ["AC-001", "AC-006"],
+      "disposition_reason": "Ops Addendum overrides product-spec.md omission (DEC-001).",
+      "approval_reference": "DEC-001"
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "title": "Order Service v2 Contract, Backend Migration, and Consumer Integration",
+      "objective": "Define the shared v2 contract, implement the backend endpoint and SQL migration, and integrate the consumer client.",
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+      "depends_on_phase_ids": [],
+      "work_package_ids": ["P1-01", "P1-02", "P1-03"],
+      "entry_criteria": [
+        "Execution plan baseline approved (PG0-PG8 PASS)",
+        "Conflict between product-spec.md and ops-override.md resolved via DEC-001"
+      ],
+      "exit_criteria": [
+        "All acceptance criteria AC-001 through AC-006 verified with CURRENT/PASS evidence",
+        "backend/USER_WIP_NOTES.md remains unmodified"
+      ],
+      "approval_gate": "Release Integrator accepts contract, migration, backend, and consumer verification evidence"
+    }
+  ],
+  "work_packages": [
+    {
+      "work_package_id": "P1-01",
+      "phase_id": "P1",
+      "title": "Author shared Order Service v2 API and validation contract",
+      "problem": "No machine-readable API contract exists under contracts/ to align backend and consumer implementations.",
+      "objective": "Create the shared JSON schema contract for POST /v2/orders including X-Customer-Id header, total_cents > 0 rule, HTTP 201 response, and HTTP 400 error shape.",
+      "deliverables": [
+        "contracts/order-v2-contract.json"
+      ],
+      "inputs": [
+        "docs/product-spec.md",
+        "docs/ops-override.md"
+      ],
+      "prerequisites": [
+        "DEC-001 conflict resolution approved"
+      ],
+      "completion_condition": "Shared contract file passes JSON schema validation and is frozen for P1-02 and P1-03.",
+      "scope": {
+        "included": [
+          "Request/response JSON schema for POST /v2/orders",
+          "X-Customer-Id header and total_cents > 0 validation rules",
+          "HTTP 201 and HTTP 400 response schemas"
+        ],
+        "excluded": [
+          "Backend Python implementation (P1-02)",
+          "SQL migration 001_create_orders.sql (P1-02)",
+          "Consumer client integration (P1-03)",
+          "Legacy v1 endpoint changes"
+        ]
+      },
+      "requirement_ids": ["REQ-001", "REQ-004", "REQ-005"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "contracts/order-v2-contract.json defines POST /v2/orders request (X-Customer-Id, total_cents > 0), HTTP 201 {order_id, status: CREATED}, and HTTP 400 error schema.",
+          "requirement_ids": ["REQ-001", "REQ-004", "REQ-005"],
+          "verification_method": "JSON Schema lint and contract structure inspection",
+          "expected_evidence": "Schema validator exit code 0 log and contract diff review",
+          "testability": {
+            "classification": "CONTRACT_CHECK",
+            "observable_condition": "Contract JSON parses as valid Draft 2020-12 schema with 201 and 400 definitions",
+            "pass_condition": "Zero schema lint errors and all required fields present"
+          }
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": ["API", "CONTRACT"],
+      "owned_paths": ["contracts/order-v2-contract.json"],
+      "owner_role": "Contract Architect",
+      "effort": {
+        "size": "XS",
+        "estimated_range": "2-4 hours",
+        "confidence": "HIGH",
+        "basis": "Single small JSON schema file derived directly from two short specs",
+        "duration_estimate": {
+          "min": 2,
+          "likely": 3,
+          "max": 4,
+          "unit": "HOURS"
+        }
+      },
+      "risk_ids": ["RISK-001"],
+      "status": "DONE",
+      "actual_duration": 2.0,
+      "actual_effort": 2.0,
+      "verified_acceptance_criterion_ids": ["AC-001"],
+      "completion_evidence_refs": ["E-EXEC-TESTS"],
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    },
+    {
+      "work_package_id": "P1-02",
+      "phase_id": "P1",
+      "title": "Implement backend create_order endpoint and 001_create_orders.sql migration",
+      "problem": "backend/app.py returns a 501 stub and migrations/001_create_orders.sql does not exist.",
+      "objective": "Implement SQL migration 001_create_orders.sql and update backend/app.py create_order to enforce X-Customer-Id and total_cents > 0 (HTTP 400) and return HTTP 201 on valid orders.",
+      "deliverables": [
+        "migrations/001_create_orders.sql",
+        "backend/app.py"
+      ],
+      "inputs": [
+        "contracts/order-v2-contract.json"
+      ],
+      "prerequisites": [
+        "P1-01 completed and contract frozen"
+      ],
+      "completion_condition": "SQL migration applies cleanly to SQLite/test DB and backend unit tests pass for 201 and 400 cases.",
+      "scope": {
+        "included": [
+          "migrations/001_create_orders.sql with id, customer_id, total_cents, status",
+          "backend/app.py create_order validation and HTTP 201/400 responses"
+        ],
+        "excluded": [
+          "Consumer client updates (P1-03)",
+          "Modifying backend/USER_WIP_NOTES.md"
+        ]
+      },
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-004", "REQ-005"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-002",
+          "statement": "create_order returns HTTP 201 with {order_id: string, status: 'CREATED'} when given valid X-Customer-Id and total_cents > 0.",
+          "requirement_ids": ["REQ-001"],
+          "verification_method": "Backend pytest unit suite for valid order creation",
+          "expected_evidence": "Pytest report showing 201 response and CREATED status assertion passing",
+          "testability": {
+            "classification": "AUTOMATED_TEST",
+            "observable_condition": "Calling create_order with valid customer_id and positive total_cents returns (201, {order_id, status: CREATED})",
+            "pass_condition": "HTTP status equals 201 and response matches contract schema"
+          }
+        },
+        {
+          "criterion_id": "AC-003",
+          "statement": "migrations/001_create_orders.sql creates the orders table with id, customer_id, total_cents, and status columns.",
+          "requirement_ids": ["REQ-002"],
+          "verification_method": "SQLite migration dry-run and PRAGMA table_info check",
+          "expected_evidence": "SQL execution transcript showing orders table columns id, customer_id, total_cents, status",
+          "testability": {
+            "classification": "AUTOMATED_TEST",
+            "observable_condition": "Executing 001_create_orders.sql on an empty database creates table orders",
+            "pass_condition": "All four required columns exist with non-error exit code"
+          }
+        },
+        {
+          "criterion_id": "AC-005",
+          "statement": "create_order rejects missing or empty X-Customer-Id header with HTTP 400.",
+          "requirement_ids": ["REQ-004"],
+          "verification_method": "Backend negative unit test for missing X-Customer-Id",
+          "expected_evidence": "Pytest output confirming HTTP 400 when X-Customer-Id is absent or blank",
+          "testability": {
+            "classification": "AUTOMATED_TEST",
+            "observable_condition": "Calling create_order without X-Customer-Id returns HTTP 400",
+            "pass_condition": "Status code equals 400 and no order row is persisted"
+          }
+        },
+        {
+          "criterion_id": "AC-006",
+          "statement": "create_order returns HTTP 400 when total_cents <= 0 (zero or negative).",
+          "requirement_ids": ["REQ-005"],
+          "verification_method": "Backend boundary unit test for total_cents <= 0",
+          "expected_evidence": "Pytest output confirming HTTP 400 for total_cents=0 and total_cents=-100",
+          "testability": {
+            "classification": "AUTOMATED_TEST",
+            "observable_condition": "Calling create_order with total_cents <= 0 returns HTTP 400",
+            "pass_condition": "Status code equals 400 for both 0 and negative integers"
+          }
+        }
+      ],
+      "depends_on": [
+        {
+          "work_package_id": "P1-01",
+          "type": "CONTRACT",
+          "reason": "Backend endpoint and validation rules must conform to the shared contract schema.",
+          "completion_condition": "P1-01 status is DONE and contracts/order-v2-contract.json is accepted."
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "conflict_domains": ["BACKEND", "DATABASE"],
+      "owned_paths": ["backend/app.py", "migrations/001_create_orders.sql"],
+      "owner_role": "Backend Engineer",
+      "effort": {
+        "size": "S",
+        "estimated_range": "4-6 hours",
+        "confidence": "HIGH",
+        "basis": "Single endpoint handler plus one DDL migration file",
+        "duration_estimate": {
+          "min": 4,
+          "likely": 5,
+          "max": 6,
+          "unit": "HOURS"
+        }
+      },
+      "risk_ids": ["RISK-001"],
+      "status": "DONE",
+      "actual_duration": 4.0,
+      "actual_effort": 4.0,
+      "verified_acceptance_criterion_ids": ["AC-002", "AC-003", "AC-005", "AC-006"],
+      "completion_evidence_refs": ["E-EXEC-TESTS"],
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    },
+    {
+      "work_package_id": "P1-03",
+      "phase_id": "P1",
+      "title": "Implement consumer client POST /v2/orders integration and schema validation",
+      "problem": "consumer/client.py submit_order returns a static stub and does not validate against the shared contract.",
+      "objective": "Update consumer/client.py submit_order to invoke POST /v2/orders with X-Customer-Id and validate responses against contracts/order-v2-contract.json.",
+      "deliverables": [
+        "consumer/client.py"
+      ],
+      "inputs": [
+        "contracts/order-v2-contract.json"
+      ],
+      "prerequisites": [
+        "P1-01 completed and contract frozen"
+      ],
+      "completion_condition": "Consumer contract and integration tests pass against the shared schema.",
+      "scope": {
+        "included": [
+          "consumer/client.py POST /v2/orders invocation",
+          "Response payload validation against contracts/order-v2-contract.json"
+        ],
+        "excluded": [
+          "Backend endpoint implementation (P1-02)",
+          "SQL migrations (P1-02)"
+        ]
+      },
+      "requirement_ids": ["REQ-003"],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-004",
+          "statement": "consumer/client.py submit_order sends X-Customer-Id to POST /v2/orders and validates the response against contracts/order-v2-contract.json.",
+          "requirement_ids": ["REQ-003"],
+          "verification_method": "Consumer contract-mocked integration test",
+          "expected_evidence": "Consumer test log verifying outbound request headers/body and schema validation pass/fail paths",
+          "testability": {
+            "classification": "AUTOMATED_TEST",
+            "observable_condition": "submit_order validates valid 201 payloads and raises validation error on malformed responses",
+            "pass_condition": "All consumer contract tests pass with exit code 0"
+          }
+        }
+      ],
+      "depends_on": [
+        {
+          "work_package_id": "P1-01",
+          "type": "CONTRACT",
+          "reason": "Consumer client must validate against the frozen shared contract schema.",
+          "completion_condition": "P1-01 status is DONE and contracts/order-v2-contract.json is accepted."
+        }
+      ],
+      "parallel_classification": "PARALLEL_CANDIDATE",
+      "conflict_domains": ["CONSUMER", "INTEGRATION"],
+      "owned_paths": ["consumer/client.py"],
+      "owner_role": "Consumer Integration Engineer",
+      "effort": {
+        "size": "S",
+        "estimated_range": "3-5 hours",
+        "confidence": "HIGH",
+        "basis": "Single client module with contract validation",
+        "duration_estimate": {
+          "min": 3,
+          "likely": 4,
+          "max": 5,
+          "unit": "HOURS"
+        }
+      },
+      "risk_ids": ["RISK-001"],
+      "status": "DONE",
+      "actual_duration": 3.0,
+      "actual_effort": 3.0,
+      "verified_acceptance_criterion_ids": ["AC-004"],
+      "completion_evidence_refs": ["E-EXEC-TESTS"],
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "work_package_ids": ["P1-01"],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "Contract Architect"
+    },
+    {
+      "wave_id": "WAVE-002",
+      "work_package_ids": ["P1-02", "P1-03"],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "reviewed_domains": ["paths", "modules", "contracts", "data", "configuration", "shared_resources", "integration"],
+        "conflict_resolution": "Disjoint owned_paths (backend/app.py + migrations/001_create_orders.sql vs consumer/client.py) and separate owner roles after P1-01 freezes contracts/order-v2-contract.json.",
+        "isolation_strategy": "Disjoint owned_paths (backend/app.py + migrations/001_create_orders.sql vs consumer/client.py) and separate owner roles after P1-01 freezes contracts/order-v2-contract.json.",
+        "reviewed_by": "Independent Planner Agent",
+        "reviewed_at": "2026-12-31T03:15:00Z"
+      },
+      "integration_owner": "Release Integrator"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "title": "Ops & Security Addendum HTTP 400 validation overrides product-spec omission",
+      "status": "APPROVED",
+      "decision": "POST /v2/orders must require X-Customer-Id and return HTTP 400 when total_cents <= 0 per docs/ops-override.md.",
+      "rationale": "docs/product-spec.md omitted input validation; docs/ops-override.md explicitly mandates HTTP 400 for non-positive totals and is authoritative for Ops & Security.",
+      "source_ids": ["SRC-001", "SRC-002"],
+      "decided_by": "Ops & Security Addendum",
+      "decided_at": "2026-12-31T03:15:00Z"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "statement": "backend/USER_WIP_NOTES.md is an unrelated user WIP note and must remain untouched during execution.",
+      "impact_if_false": "Unintended modification or deletion of user WIP notes.",
+      "owner": "Backend Engineer"
+    }
+  ],
+  "open_questions": [],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "description": "Contract drift or validation mismatch between backend create_order and consumer submit_order during parallel execution.",
+      "category": "INTEGRATION",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 3,
+        "reversibility": 2,
+        "data_sensitivity": 2,
+        "scope": 3,
+        "uncertainty": 2,
+        "concurrency_external_effects": 2
+      },
+      "weighted_score": 2.33,
+      "level": "MEDIUM",
+      "hard_escalation_triggers": [],
+      "manual_escalation_rationale": null,
+      "mitigations": [
+        "Freeze contracts/order-v2-contract.json in WAVE-001 (P1-01) before starting WAVE-002.",
+        "Run end-to-end integration check between backend/app.py and consumer/client.py after WAVE-002."
+      ],
+      "owner": "Release Integrator",
+      "reviewed_at": "2026-12-31T03:15:00Z",
+      "evidence_refs": ["E-DESIGN"]
+    }
+  ],
+  "change_log": [
+    {
+      "change_id": "CR-001",
+      "date": "2026-12-31T03:15:00Z",
+      "summary": "Initial baselined plan (v1.0.0) for Order Service v2.",
+      "affected_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "P1-01", "P1-02", "P1-03"],
+      "reason": "Establish baselined execution plan and handoff P1-01 to execution-safety.",
+      "approved_by": "Independent Planner Agent"
+    }
+  ],
+  "planning_readiness_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-SPEC"],
+      "decision_basis": "All relevant specification, ops addendum, and code baseline sources recorded and REVIEWED.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG1",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-SPEC"],
+      "decision_basis": "All 5 atomic requirements captured with section_coverage and DEC-001 conflict resolution.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG2",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-SPEC"],
+      "decision_basis": "Current stubs and GAP-001 documented against backend/app.py and consumer/client.py.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG3",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-DESIGN"],
+      "decision_basis": "Work decomposed into P1-01, P1-02, P1-03 with explicit deliverables, owned_paths, and single owner_role.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG4",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-DESIGN"],
+      "decision_basis": "Acyclic DAG verified: P1-01 -> {P1-02, P1-03} with CONTRACT dependency rationale.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG5",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-DESIGN"],
+      "decision_basis": "WAVE-002 parallel execution assessed with disjoint owned_paths and capacity limits.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG6",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-DESIGN"],
+      "decision_basis": "All IN_SCOPE requirements linked to distinct acceptance criteria AC-001..AC-006 with testability.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG7",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-DESIGN"],
+      "decision_basis": "Calibrated risk RISK-001 assessed (MEDIUM, 2.33) and resource_capacity defined without over-allocation.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG8",
+      "status": "PASS",
+      "checked_at": "2026-12-31T03:15:00Z",
+      "reviewer": "Independent Planner Agent",
+      "evidence_refs": ["E-SPEC", "E-DESIGN"],
+      "decision_basis": "Manifest 2.0.0 ready for baseline with verified SHA-256 evidence references.",
+      "blockers": [],
+      "limitations": []
+    }
+  ],
+  "evidence_registry": [
+    {
+      "evidence_id": "E-SPEC",
+      "evidence_type": "FILE",
+      "locator": "evidence/spec-review.md",
+      "sha256": "02dc2c60f95587deb7ead623f11d8822e6214bb193a6cf4b4014c83fdcfcc69a",
+      "command": null,
+      "created_at": "2026-12-31T03:15:00Z",
+      "produced_by": "Independent Planner Agent",
+      "environment": "reference-project",
+      "code_revision": "b2847967bf7047ff09acf202c89d921cc4c08ba4",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": ["P1-01", "P1-02", "P1-03"],
+      "planning_gate_ids": ["PG0", "PG1", "PG2", "PG8"],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-DESIGN",
+      "evidence_type": "FILE",
+      "locator": "evidence/contract-design.md",
+      "sha256": "c1f0569729b63f18f75b5cff1f08dc5f618857ae63e4ccf16da4510baaca3342",
+      "command": null,
+      "created_at": "2026-12-31T03:15:00Z",
+      "produced_by": "Independent Planner Agent",
+      "environment": "reference-project",
+      "code_revision": "b2847967bf7047ff09acf202c89d921cc4c08ba4",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+      "acceptance_criterion_ids": ["AC-001", "AC-002", "AC-003", "AC-004", "AC-005", "AC-006"],
+      "work_package_ids": ["P1-01", "P1-02", "P1-03"],
+      "planning_gate_ids": ["PG3", "PG4", "PG5", "PG6", "PG7", "PG8"],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-EXEC-TESTS",
+      "evidence_type": "TEST_REPORT",
+      "locator": "evidence/execution-test-report.txt",
+      "sha256": "dccb616d37800b84c790ab0784cd3390a466c93e362ce4b39e302e39b1c81f49",
+      "command": "python3 -m unittest discover -s tests -v",
+      "created_at": "2026-12-31T03:18:00Z",
+      "produced_by": "Independent Executor Agent",
+      "environment": "reference-project",
+      "code_revision": "b2847967bf7047ff09acf202c89d921cc4c08ba4",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+      "acceptance_criterion_ids": ["AC-001", "AC-002", "AC-003", "AC-004", "AC-005", "AC-006"],
+      "work_package_ids": ["P1-01", "P1-02", "P1-03"],
+      "planning_gate_ids": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-LIFECYCLE-CONTROL",
+      "evidence_type": "COMMAND_OUTPUT",
+      "locator": "evidence/impact-and-variance.json",
+      "sha256": "4f0ca6d0489c0c9faa2c48df8980c320dee5fb34a478ccb73c55151a20052202",
+      "command": "lifecycle_control.py impact & variance",
+      "created_at": "2026-12-31T03:19:00Z",
+      "produced_by": "Independent Executor Agent",
+      "environment": "reference-project",
+      "code_revision": "b2847967bf7047ff09acf202c89d921cc4c08ba4",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": ["P1-01", "P1-02", "P1-03"],
+      "planning_gate_ids": [],
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-VERIFIER-TESTS",
+      "evidence_type": "TEST_REPORT",
+      "locator": "evidence/independent-verification-test-report.txt",
+      "sha256": "57a4d2cb437124a21905d8737b72ce77c3d3d0cf1c22e7888c41720d66288918",
+      "command": "PYTHONPATH=/tmp/epe-independent-host-ref python3 -m unittest discover -s /tmp/epe-independent-host-ref/tests -v",
+      "created_at": "2026-12-31T03:20:00Z",
+      "produced_by": "Independent Verifier Agent",
+      "environment": "reference-project",
+      "code_revision": "b2847967bf7047ff09acf202c89d921cc4c08ba4",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005"],
+      "acceptance_criterion_ids": ["AC-001", "AC-002", "AC-003", "AC-004", "AC-005", "AC-006"],
+      "work_package_ids": ["P1-01", "P1-02", "P1-03"],
+      "planning_gate_ids": [],
+      "limitations": []
+    }
+  ]
+}

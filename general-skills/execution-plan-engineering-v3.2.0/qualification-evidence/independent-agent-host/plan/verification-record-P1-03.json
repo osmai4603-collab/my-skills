@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "VREC-003",
+  "work_package_id": "P1-03",
+  "execution_record_ref": "execution-record.json",
+  "verification_contract_ref": "VER-P1-03",
+  "verifier": "Independent Verifier Agent",
+  "executor": "Independent Executor Agent",
+  "verified_at": "2026-12-31T03:22:00Z",
+  "criterion_results": [
+    {
+      "criterion_id": "AC-004",
+      "verdict": "PASS",
+      "evidence_refs": [
+        "E-EXEC-TESTS"
+      ],
+      "evidence_sufficiency": {
+        "required_testability": "AUTOMATED_TEST",
+        "evidence_type": "AUTOMATED_TEST_REPORT",
+        "covered_conditions": [
+          "Consumer submit_order calls create_order and validates response schema"
+        ],
+        "uncovered_gaps": [],
+        "observed_result": "test_ac004_consumer_submit_order_and_contract_validation passed",
+        "failed_assertions": 0,
+        "skipped_assertions": 0
+      }
+    }
+  ],
+  "overall_verdict": "PASS",
+  "completion_decision": {
+    "decision": "ACCEPTED",
+    "decided_by": "Plan Owner",
+    "decided_at": "2026-12-31T03:22:00Z",
+    "rationale": "Independent verification confirmed all criteria for P1-03 with zero uncovered gaps."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "impact": {
+    "changed_requirements": [
+      "REQ-001"
+    ],
+    "seed_work_packages": [
+      "P1-01",
+      "P1-02"
+    ],
+    "impacted_work_packages": [
+      "P1-01",
+      "P1-02",
+      "P1-03"
+    ],
+    "impacted_acceptance_criteria": [
+      "AC-001",
+      "AC-002",
+      "AC-003",
+      "AC-004",
+      "AC-005",
+      "AC-006"
+    ],
+    "impacted_evidence_ids": [
+      "E-DESIGN",
+      "E-EXEC-TESTS",
+      "E-SPEC"
+    ],
+    "replanning_required": true
+  },
+  "variance": {
+    "completion_ratio": 1.0,
+    "work_packages": {
+      "total": 3,
+      "done": 3,
+      "in_progress": 0
+    },
+    "effort": {
+      "baseline": 12.0,
+      "actual": 9.0,
+      "variance": -3.0
+    },
+    "schedule": {
+      "baseline_duration": 12.0,
+      "actual_duration": 9.0,
+      "variance": -3.0
+    },
+    "scope_creep": {
+      "added_requirements": [],
+      "removed_requirements": [],
+      "has_scope_drift": false
+    }
+  }
+}

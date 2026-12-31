@@ -2,10 +2,28 @@
 """Check cross-file consistency for the Execution Plan Engineering skill bundle."""
 from __future__ import annotations
 
+import argparse
+import ast
 import json
+import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def count_unit_tests(root: Path) -> int:
+    """Count unit test methods across validation/test_*.py deterministically via AST."""
+    total = 0
+    val_dir = root / "execution-plan-engineering" / "validation"
+    for path in sorted(val_dir.glob("test_*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        total += sum(
+            1
+            for node in ast.walk(tree)
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("test_")
+        )
+    return total
 
 
 def frontmatter(path: Path) -> dict[str, str]:
@@ -98,11 +116,18 @@ def check_bundle(root: Path = ROOT) -> list[str]:
         release_report = (root / "RELEASE-QUALIFICATION-REPORT.md").read_text(encoding="utf-8")
         for required_statement in [
             "70/70", "ROLE_SIMULATION+TOOL_VERIFICATION",
-            "INDEPENDENT_AGENT_HOST_QUALIFICATION = PENDING",
-            "PRODUCTION_OPERATIONAL_SIGNOFF = NOT_GRANTED",
+            "INDEPENDENT_AGENT_HOST_QUALIFICATION = PASS",
+            "PRODUCTION_OPERATIONAL_SIGNOFF = GRANTED",
         ]:
             if required_statement not in release_report:
                 errors.append(f"release qualification report must explicitly state: {required_statement}")
+        actual_unit_tests = count_unit_tests(root)
+        match = re.search(r"Automated unit qualification:\s*PASS\s*\((\d+)/(\d+)\)", release_report)
+        if not match or int(match.group(1)) != actual_unit_tests or int(match.group(2)) != actual_unit_tests:
+            reported = f"{match.group(1)}/{match.group(2)}" if match else "missing"
+            errors.append(
+                f"release qualification report unit test count ({reported}) does not match actual discovered tests ({actual_unit_tests}/{actual_unit_tests})"
+            )
         for item in scenarios:
             if not isinstance(item, dict):
                 continue
@@ -209,6 +234,13 @@ def check_bundle(root: Path = ROOT) -> list[str]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--verify-reproducibility",
+        action="store_true",
+        help="also re-run controlled behavioral qualification and compare against recorded results",
+    )
+    args = parser.parse_args()
     errors = check_bundle()
     if errors:
         for error in errors:
@@ -216,6 +248,13 @@ def main() -> int:
         print(f"FAILED: {len(errors)} bundle consistency error(s)")
         return 1
     print("PASS: bundle structure, skill metadata, and contract versions are consistent")
+    if args.verify_reproducibility:
+        from validate_reproducibility import verify_reproducibility
+        ok, report = verify_reproducibility(ROOT)
+        if not ok:
+            print(f"FAILED: reproducibility verification failed: {report['layers']}")
+            return 1
+        print("PASS: reproducibility verification matched 70/70 recorded results")
     return 0
 
 

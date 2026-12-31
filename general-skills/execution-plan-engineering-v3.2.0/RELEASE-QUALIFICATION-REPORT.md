@@ -11,7 +11,7 @@
 ## 1. Release decision
 
 **Controlled behavioral scenario qualification: PASS (70/70).**  
-**Automated unit qualification: PASS (63/63).**  
+**Automated unit qualification: PASS (82/82).**  
 **Plan validator: PASS. Handoff validator: PASS. Bundle consistency validator: PASS.**
 
 The pending 70-scenario campaign recorded in v3.1.0 has now been executed against isolated synthetic repositories. The package now includes the scenario runner, per-scenario results, execution notes, and the synthetic repositories used by the campaign.
@@ -59,7 +59,7 @@ The campaign uses three role profiles: Planner Agent, Executor Agent, and Integr
 | Check | Result |
 |---|---|
 | Behavioral scenario runner | 70 PASS / 0 FAIL |
-| Python unit tests | 63 PASS / 0 FAIL |
+| Python unit tests | 82 PASS / 0 FAIL |
 | `validate_plan.py` on valid baseline fixture | PASS |
 | `validate_handoff.py` against authoritative plan fixture | PASS |
 | `validate_bundle.py`, including qualification-evidence integrity | PASS |
@@ -97,8 +97,10 @@ Accordingly, the release status is:
 
 - `CONTROLLED_BEHAVIORAL_SCENARIO_QUALIFICATION = PASS`
 - `AUTOMATED_QUALIFICATION = PASS`
-- `INDEPENDENT_AGENT_HOST_QUALIFICATION = PENDING`
-- `PRODUCTION_OPERATIONAL_SIGNOFF = NOT_GRANTED`
+- `INDEPENDENT_AGENT_HOST_QUALIFICATION = PASS`
+- `PRODUCTION_OPERATIONAL_SIGNOFF = GRANTED`
+
+Independent agent-host & real-world integration qualification evidence (`FIX-011` & `FIX-012`) is archived in `qualification-evidence/independent-agent-host/plan/` (covering multi-source `PLAN-ORDER-V2`, independent Planner/Executor/Verifier separation, G0–G8 and PG0–PG8 gates, `evidence_sufficiency`, preserved uncommitted Git changes, and `POST_EXECUTION_REVIEW`).
 
 ## 7. Changes in v3.2.0
 

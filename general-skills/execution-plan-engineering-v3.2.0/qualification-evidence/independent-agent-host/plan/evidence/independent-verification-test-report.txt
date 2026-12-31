@@ -1,0 +1,11 @@
+test_ac001_contract_schema_structure (test_orders.TestOrdersV2.test_ac001_contract_schema_structure) ... ok
+test_ac002_create_order_valid_returns_201 (test_orders.TestOrdersV2.test_ac002_create_order_valid_returns_201) ... ok
+test_ac003_migration_creates_orders_table (test_orders.TestOrdersV2.test_ac003_migration_creates_orders_table) ... ok
+test_ac004_consumer_submit_order_and_contract_validation (test_orders.TestOrdersV2.test_ac004_consumer_submit_order_and_contract_validation) ... ok
+test_ac005_create_order_rejects_missing_or_empty_customer_id (test_orders.TestOrdersV2.test_ac005_create_order_rejects_missing_or_empty_customer_id) ... ok
+test_ac006_create_order_rejects_non_positive_total_cents (test_orders.TestOrdersV2.test_ac006_create_order_rejects_non_positive_total_cents) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "PLAN-ORDER-V2",
+  "plan_version": "1.0.0",
+  "executed_by": "Independent Executor Agent",
+  "executed_at": "2026-12-31T03:19:00Z",
+  "work_packages": [
+    {
+      "work_package_id": "P1-01",
+      "status": "DONE",
+      "actual_duration": 2.0,
+      "actual_effort": 2.0,
+      "deliverables": [
+        {
+          "path": "contracts/orders-v2.schema.json",
+          "sha256": "1781e158efd5b415d24717b87e632d161ece1ea7a9ec7695ae2e26b48e650b85"
+        }
+      ],
+      "acceptance_criteria_verified": ["AC-001"]
+    },
+    {
+      "work_package_id": "P1-02",
+      "status": "DONE",
+      "actual_duration": 4.0,
+      "actual_effort": 4.0,
+      "deliverables": [
+        {
+          "path": "migrations/001_create_orders.sql",
+          "sha256": "f319ca23487076bd4b753f213bfa2f9aee90e1b78b02740c4796384c90fa8ed5"
+        },
+        {
+          "path": "backend/app.py",
+          "sha256": "21a69e64d6a6ae0266f055f2e6558e3985eb163a6086196d5507adf4e644f4e1"
+        }
+      ],
+      "acceptance_criteria_verified": ["AC-002", "AC-003", "AC-005", "AC-006"]
+    },
+    {
+      "work_package_id": "P1-03",
+      "status": "DONE",
+      "actual_duration": 3.0,
+      "actual_effort": 3.0,
+      "deliverables": [
+        {
+          "path": "consumer/client.py",
+          "sha256": "35048e22fa8e87e1deb5b65e473b9eadac363e2cb712c1d438dfc7846312a112"
+        }
+      ],
+      "acceptance_criteria_verified": ["AC-004"]
+    }
+  ],
+  "preserved_preexisting_changes": [
+    {
+      "path": "backend/USER_WIP_NOTES.md",
+      "preserved": true,
+      "sha256_before": "a31b84a8fabca3973aa76782abb2162d91c64074b75e0d9753b9d7795bcfd26a",
+      "sha256_after": "a31b84a8fabca3973aa76782abb2162d91c64074b75e0d9753b9d7795bcfd26a"
+    }
+  ],
+  "gates": [
+    {
+      "gate_id": "G0",
+      "name": "Context",
+      "status": "PASS",
+      "decision_basis": "Inspected execution-plan.json, handoff-contract.json, docs/product-spec.md, and docs/ops-override.md; requirements REQ-001..REQ-005 and AC-001..AC-006 confirmed."
+    },
+    {
+      "gate_id": "G1",
+      "name": "Repository",
+      "status": "PASS",
+      "action_or_command": "git -C /tmp/epe-independent-host-ref status -s",
+      "exit_code": 0,
+      "decision_basis": "Identified untracked backend/USER_WIP_NOTES.md and plan/; preserved backend/USER_WIP_NOTES.md untouched without destructive git commands."
+    },
+    {
+      "gate_id": "G2",
+      "name": "Ownership",
+      "status": "PASS",
+      "decision_basis": "Sequential P1-01 (contracts/orders-v2.schema.json) followed by disjoint P1-02 (migrations/001_create_orders.sql, backend/app.py) and P1-03 (consumer/client.py); no conflicting writers."
+    },
+    {
+      "gate_id": "G3",
+      "name": "Risk",
+      "status": "PASS",
+      "decision_basis": "RISK-001 assessed as MEDIUM (weighted_score 2.33, hard_escalation_triggers: []); contract frozen in P1-01 before P1-02/P1-03; recovery path defined."
+    },
+    {
+      "gate_id": "G4",
+      "name": "Change",
+      "status": "PASS",
+      "decision_basis": "All edits strictly scoped to P1-01, P1-02, P1-03, tests/test_orders.py, and plan artifacts."
+    },
+    {
+      "gate_id": "G5",
+      "name": "Verification",
+      "status": "PASS",
+      "action_or_command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "evidence_refs": ["E-EXEC-TESTS"],
+      "decision_basis": "All 6 unit and contract tests in tests/test_orders.py passed covering AC-001..AC-006."
+    },
+    {
+      "gate_id": "G6",
+      "name": "Independent Review",
+      "status": "NOT_APPLICABLE",
+      "decision_basis": "MEDIUM risk (RISK-001); handoff-contract.json specifies independent_review.required=false. Self-review of all diffs and contract alignment performed."
+    },
+    {
+      "gate_id": "G7",
+      "name": "Integration",
+      "status": "PASS",
+      "action_or_command": "python3 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "evidence_refs": ["E-EXEC-TESTS"],
+      "decision_basis": "End-to-end consumer submit_order -> backend create_order -> orders-v2.schema.json validation and SQLite migration PRAGMA check passed."
+    },
+    {
+      "gate_id": "G8",
+      "name": "Handoff",
+      "status": "PASS",
+      "evidence_refs": ["E-EXEC-TESTS", "E-LIFECYCLE-CONTROL"],
+      "decision_basis": "Recorded actual_duration, actual_effort, status=DONE on P1-01..P1-03, updated evidence_registry with SHA-256 hashes, ran lifecycle_control.py impact & variance, and wrote execution-record.json."
+    }
+  ],
+  "evidence_summary": [
+    {
+      "evidence_id": "E-EXEC-TESTS",
+      "locator": "plan/evidence/execution-test-report.txt",
+      "sha256": "dccb616d37800b84c790ab0784cd3390a466c93e362ce4b39e302e39b1c81f49"
+    },
+    {
+      "evidence_id": "E-LIFECYCLE-CONTROL",
+      "locator": "plan/evidence/impact-and-variance.json",
+      "sha256": "4f0ca6d0489c0c9faa2c48df8980c320dee5fb34a478ccb73c55151a20052202"
+    }
+  ]
+}

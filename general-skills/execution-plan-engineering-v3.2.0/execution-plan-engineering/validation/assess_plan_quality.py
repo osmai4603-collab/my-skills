@@ -102,6 +102,40 @@ def assess_plan_quality(plan: dict[str, Any]) -> dict[str, Any]:
     unresolved_count = sum(1 for r in reqs if r.get("scope") == "UNRESOLVED") + sum(1 for q in open_qs if q.get("status") == "OPEN")
     partial_sources = sum(1 for s in sources if s.get("review_status") != "REVIEWED")
 
+    # FIX-005: Source section coverage & non-functional coverage
+    sources_with_sections = [s for s in sources if isinstance(s.get("section_coverage"), list)]
+    mapped_sections = sum(len(s.get("section_coverage", [])) for s in sources_with_sections)
+    nfr_count = sum(
+        1 for r in in_scope
+        if r.get("type") in {"NON_FUNCTIONAL", "SECURITY", "PERFORMANCE", "RELIABILITY", "COMPLIANCE"}
+    )
+
+    # FIX-007: Resource capacity checks per wave
+    cap = plan.get("resource_capacity") or {}
+    task_map = {t.get("work_package_id"): t for t in tasks if t.get("work_package_id")}
+    over_allocated: list[str] = []
+    if isinstance(cap, dict) and cap:
+        for w in waves:
+            counts: dict[str, int] = defaultdict(int)
+            for tid in w.get("work_package_ids", []):
+                t = task_map.get(tid, {})
+                owner = t.get("owner") or t.get("responsible_role")
+                if isinstance(owner, str) and owner in cap:
+                    counts[owner] += 1
+            for owner, cnt in counts.items():
+                mx = (cap[owner] or {}).get("max_concurrent_tasks")
+                if isinstance(mx, int) and cnt > mx:
+                    over_allocated.append(f"{w.get('wave_id')}:{owner}({cnt}>{mx})")
+
+    # FIX-013: AC specificity & composite quality score
+    vague_terms = ("works properly", "as expected", "good quality", "fast enough", "tbd")
+    specific_acs = sum(
+        1 for ac in all_acs
+        if isinstance(ac.get("statement"), str)
+        and len(ac["statement"].strip()) >= 12
+        and not any(v in ac["statement"].lower() for v in vague_terms)
+    )
+
     def ratio(num: int, den: int) -> float | None:
         return round(num / den, 4) if den > 0 else None
 
@@ -114,8 +148,24 @@ def assess_plan_quality(plan: dict[str, Any]) -> dict[str, Any]:
         "parallel_wave_completeness": {"complete": reviewed_parallel, "total": len(parallel_waves), "ratio": ratio(reviewed_parallel, len(parallel_waves))},
         "risk_completeness": {"assessed": assessed_risks, "mitigated": mitigated_risks, "total": len(risks), "ratio": ratio(assessed_risks, len(risks))},
         "decision_transparency": {"unresolved_items": unresolved_count, "unreviewed_sources": partial_sources},
+        "source_section_coverage": {"sources_with_manifest": len(sources_with_sections), "total_sources": len(sources), "mapped_sections": mapped_sections},
+        "non_functional_requirements": nfr_count,
+        "capacity_checks": {"over_allocated": over_allocated, "has_over_allocation": bool(over_allocated)},
+        "ac_specificity": {"specific": specific_acs, "total": len(all_acs), "ratio": ratio(specific_acs, len(all_acs))},
         "critical_path": _compute_critical_path(tasks),
     }
+
+    score_parts = [
+        ratio(req_with_tasks, len(in_scope)) or 0.0,
+        ratio(req_with_acs, len(in_scope)) or 0.0,
+        ratio(justified_tasks, len(tasks)) or 0.0,
+        ratio(scheduled_tasks, len(tasks)) or 0.0,
+        ratio(specific_acs, len(all_acs)) or 0.0,
+    ]
+    overall_score = round((sum(score_parts) / len(score_parts)) * 100, 1)
+    if over_allocated:
+        overall_score = max(0.0, round(overall_score - 10.0, 1))
+    metrics["overall_quality_score"] = overall_score
 
     blockers: list[str] = []
     if len(in_scope) > 0 and req_with_tasks < len(in_scope):
@@ -126,6 +176,8 @@ def assess_plan_quality(plan: dict[str, Any]) -> dict[str, Any]:
         blockers.append(f"{unresolved_count} unresolved requirement(s) or open question(s) remain.")
     if partial_sources > 0:
         blockers.append(f"{partial_sources} source(s) are not fully REVIEWED.")
+    if over_allocated:
+        blockers.append(f"Resource capacity over-allocated: {', '.join(over_allocated)}.")
 
     return {
         "plan_id": plan.get("plan_id"),

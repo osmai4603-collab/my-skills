@@ -63,6 +63,34 @@
         "$ref": "#/$defs/source"
       }
     },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gap_id", "severity", "status"],
+        "properties": {
+          "gap_id": { "type": "string", "pattern": "^GAP-[0-9]{3,}$" },
+          "title": { "type": "string" },
+          "severity": { "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL", "BLOCKING"] },
+          "status": { "enum": ["OPEN", "ADDRESSED", "DEFERRED_APPROVED", "CLOSED"] },
+          "related_requirements": { "type": "array", "items": { "type": "string" } },
+          "affected_components": { "type": "array", "items": { "type": "string" } },
+          "overlapping_gaps": { "type": "array", "items": { "type": "string" } },
+          "resolution_work_packages": { "type": "array", "items": { "type": "string" } },
+          "deferral_rationale": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "resource_capacity": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "max_concurrent_tasks": { "type": "integer", "minimum": 1 },
+          "max_effort_hours_per_wave": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
     "requirements": {
       "type": "array",
       "items": {
@@ -185,6 +213,19 @@
           "type": "array",
           "items": {
             "type": "string"
+          }
+        },
+        "section_coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["section_id", "disposition"],
+            "properties": {
+              "section_id": { "type": "string", "minLength": 1 },
+              "disposition": { "enum": ["MAPPED", "INFORMATIONAL_ONLY", "OUT_OF_SCOPE", "DUPLICATE"] },
+              "requirement_ids": { "type": "array", "items": { "type": "string" } },
+              "rationale": { "type": ["string", "null"] }
+            }
           }
         },
         "limitations": {
@@ -561,6 +602,19 @@
             },
             "confidence": {
               "type": "string"
+            },
+            "uncertainty_level": {
+              "enum": ["LOW", "MEDIUM", "HIGH"]
+            },
+            "lead_time": {
+              "type": ["object", "null"],
+              "required": ["min", "likely", "max", "unit"],
+              "properties": {
+                "min": { "type": "number", "minimum": 0 },
+                "likely": { "type": "number", "minimum": 0 },
+                "max": { "type": "number", "minimum": 0 },
+                "unit": { "enum": ["MINUTES", "HOURS", "DAYS"] }
+              }
             },
             "basis": {
               "type": "string"

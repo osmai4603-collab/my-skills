@@ -1,0 +1,212 @@
+{
+  "schema_version": "2.2.0",
+  "handoff_status": "INCOMPLETE",
+  "implementation_status": "NOT_STARTED",
+  "plan_id": "PLAN-ORDER-V2",
+  "plan_version": "1.0.0",
+  "work_package_id": "P1-01",
+  "phase_id": "P1",
+  "requirement_ids": [
+    "REQ-001",
+    "REQ-004",
+    "REQ-005"
+  ],
+  "acceptance_criterion_ids": [
+    "AC-001"
+  ],
+  "wave_id": "WAVE-001",
+  "scope": {
+    "included": [
+      "Request/response JSON schema for POST /v2/orders",
+      "X-Customer-Id header and total_cents > 0 validation rules",
+      "HTTP 201 and HTTP 400 response schemas"
+    ],
+    "excluded": [
+      "Backend Python implementation (P1-02)",
+      "SQL migration 001_create_orders.sql (P1-02)",
+      "Consumer client integration (P1-03)",
+      "Legacy v1 endpoint changes"
+    ]
+  },
+  "dependencies_satisfied": true,
+  "parallelism": {
+    "planning_classification": "SEQUENTIAL_REQUIRED",
+    "actual_execution_gate": "NOT_APPLICABLE",
+    "ownership": [],
+    "concurrent_work_package_ids": [],
+    "constraints": [
+      "Must complete and freeze contracts/order-v2-contract.json before WAVE-002 (P1-02, P1-03) begins."
+    ],
+    "actual_execution_gate_basis": "WAVE-001 executes P1-01 singly before WAVE-002; no concurrent execution is proposed.",
+    "actual_execution_evidence_refs": []
+  },
+  "changed_files": [],
+  "preserved_preexisting_changes": [
+    "backend/USER_WIP_NOTES.md"
+  ],
+  "gate_results": [
+    {
+      "gate_id": "G0",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G1",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G2",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G3",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G4",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G5",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G6",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G7",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G8",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet; awaiting execution-safety.",
+      "limitations": []
+    }
+  ],
+  "risk": {
+    "assessment_status": "ASSESSED",
+    "score": 2.33,
+    "level": "MEDIUM",
+    "factors": {
+      "impact": 3,
+      "reversibility": 2,
+      "data_sensitivity": 2,
+      "scope": 3,
+      "uncertainty": 2,
+      "concurrency_external_effects": 2
+    },
+    "mitigations": [
+      "Freeze contracts/order-v2-contract.json in WAVE-001 (P1-01) before starting WAVE-002.",
+      "Run end-to-end integration check between backend/app.py and consumer/client.py after WAVE-002."
+    ],
+    "limitations": [],
+    "hard_escalation_triggers": [],
+    "manual_escalation_rationale": null,
+    "owner": "Release Integrator",
+    "reviewed_at": "2026-12-31T03:15:00Z"
+  },
+  "evidence": [],
+  "tests": [],
+  "independent_review": {
+    "required": false,
+    "decision_basis": "MEDIUM risk contract definition; verified via JSON Schema lint (AC-001) before WAVE-002.",
+    "reviewer": null,
+    "result": "NOT_APPLICABLE",
+    "findings": [],
+    "evidence_refs": []
+  },
+  "integration": {
+    "pre_merge": [],
+    "post_merge": []
+  },
+  "blockers": [],
+  "known_risks": [
+    "RISK-001"
+  ],
+  "next_step": "execution-safety runs preflight (G0-G2), authors contracts/order-v2-contract.json for P1-01, and verifies AC-001.",
+  "commit": {
+    "id": null,
+    "reason_if_unavailable": "Not started; handoff from planning to execution-safety."
+  },
+  "risk_controls": {
+    "recovery_approach": "Remove or revert contracts/order-v2-contract.json while preserving backend/USER_WIP_NOTES.md.",
+    "recovery_owner": "Contract Architect",
+    "recovery_plan_evidence_ref": null,
+    "recovery_plan_verified": false,
+    "execution_window": null,
+    "stop_criteria": [
+      "Any modification outside contracts/order-v2-contract.json during P1-01"
+    ],
+    "post_action_verification": "JSON Schema validation on contracts/order-v2-contract.json",
+    "authorization": {
+      "required": false,
+      "authorized_by": null,
+      "authorized_at": null,
+      "approval_reference": null,
+      "approved_scope": null,
+      "authorization_evidence_ref": null
+    }
+  }
+}

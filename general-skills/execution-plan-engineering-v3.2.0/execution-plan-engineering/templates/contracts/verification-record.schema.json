@@ -36,7 +36,20 @@
           "criterion_id": { "type": "string", "pattern": "^AC-[0-9]{3,}$" },
           "verdict": { "enum": ["PASS", "FAIL", "INCONCLUSIVE", "NOT_RUN"] },
           "evidence_refs": { "type": "array", "items": { "type": "string" } },
-          "notes": { "type": "string" }
+          "notes": { "type": "string" },
+          "evidence_sufficiency": {
+            "type": ["object", "null"],
+            "required": ["required_testability", "evidence_type", "observed_result"],
+            "properties": {
+              "required_testability": { "enum": ["AUTOMATED_TEST", "STATIC_INSPECTION", "CONTRACT_CHECK", "BENCHMARK", "MANUAL_REVIEW"] },
+              "evidence_type": { "enum": ["AUTOMATED_TEST_REPORT", "STATIC_ANALYSIS_REPORT", "CONTRACT_TEST_REPORT", "BENCHMARK_REPORT", "MANUAL_REVIEW_NOTE"] },
+              "covered_conditions": { "type": "array", "items": { "type": "string" } },
+              "uncovered_gaps": { "type": "array", "items": { "type": "string" } },
+              "observed_result": { "type": "string", "minLength": 1 },
+              "failed_assertions": { "type": "integer", "minimum": 0 },
+              "skipped_assertions": { "type": "integer", "minimum": 0 }
+            }
+          }
         }
       }
     },
