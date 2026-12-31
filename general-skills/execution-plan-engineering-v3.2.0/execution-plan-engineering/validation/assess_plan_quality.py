@@ -11,7 +11,7 @@ from typing import Any
 
 
 def _compute_critical_path(tasks: list[dict[str, Any]]) -> dict[str, Any]:
-    task_map = {t["task_id"]: t for t in tasks if isinstance(t, dict) and t.get("status") != "CANCELLED" and t.get("task_id")}
+    task_map = {t["work_package_id"]: t for t in tasks if isinstance(t, dict) and t.get("status") != "CANCELLED" and t.get("work_package_id")}
     durations: dict[str, float] = {}
     for tid, t in task_map.items():
         dur = (t.get("effort") or {}).get("duration_estimate")
@@ -25,7 +25,7 @@ def _compute_critical_path(tasks: list[dict[str, Any]]) -> dict[str, Any]:
     preds: dict[str, list[str]] = defaultdict(list)
     for tid, t in task_map.items():
         for dep in t.get("depends_on", []):
-            pid = dep.get("task_id") if isinstance(dep, dict) else None
+            pid = dep.get("work_package_id") if isinstance(dep, dict) else None
             if pid in task_map:
                 graph[pid].append(tid)
                 preds[tid].append(pid)
@@ -73,18 +73,18 @@ def _compute_critical_path(tasks: list[dict[str, Any]]) -> dict[str, Any]:
 def assess_plan_quality(plan: dict[str, Any]) -> dict[str, Any]:
     reqs = [r for r in plan.get("requirements", []) if isinstance(r, dict)]
     in_scope = [r for r in reqs if r.get("scope") == "IN_SCOPE"]
-    tasks = [t for t in plan.get("tasks", []) if isinstance(t, dict) and t.get("status") != "CANCELLED"]
+    tasks = [t for t in plan.get("work_packages", []) if isinstance(t, dict) and t.get("status") != "CANCELLED"]
     waves = [w for w in plan.get("schedule_waves", []) if isinstance(w, dict)]
     risks = [r for r in plan.get("risks", []) if isinstance(r, dict)]
     open_qs = [q for q in plan.get("open_questions", []) if isinstance(q, dict)]
     sources = [s for s in plan.get("sources", []) if isinstance(s, dict)]
 
-    req_with_tasks = sum(1 for r in in_scope if r.get("task_ids"))
+    req_with_tasks = sum(1 for r in in_scope if r.get("work_package_ids"))
     req_with_acs = sum(1 for r in in_scope if r.get("acceptance_criterion_ids"))
     justified_tasks = sum(1 for t in tasks if t.get("requirement_ids"))
 
-    scheduled_ids = {tid for w in waves for tid in w.get("task_ids", [])}
-    scheduled_tasks = sum(1 for t in tasks if t.get("task_id") in scheduled_ids)
+    scheduled_ids = {tid for w in waves for tid in w.get("work_package_ids", [])}
+    scheduled_tasks = sum(1 for t in tasks if t.get("work_package_id") in scheduled_ids)
 
     parallel_waves = [w for w in waves if w.get("execution_mode") == "PARALLEL"]
     reviewed_parallel = sum(

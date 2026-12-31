@@ -46,9 +46,9 @@ def check_markdown_sync(plan_dir: Path, plan: dict[str, Any] | None = None) -> l
         phase_text = matching[0].read_text(encoding="utf-8")
         if f"phases/{matching[0].name}" not in readme_text:
             errors.append(f"README.md does not link to phases/{matching[0].name}")
-        for tid in phase.get("task_ids", []):
+        for tid in phase.get("work_package_ids", []):
             if tid not in phase_text:
-                errors.append(f"phase file phases/{matching[0].name} is missing task_id {tid}")
+                errors.append(f"phase file phases/{matching[0].name} is missing work_package_id {tid}")
 
     return errors
 

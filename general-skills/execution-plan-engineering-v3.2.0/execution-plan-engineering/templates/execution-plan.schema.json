@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/execution-plan-manifest-1.1.0.schema.json",
-  "title": "Execution Plan Manifest 1.1.0",
+  "$id": "https://example.invalid/execution-plan-manifest-2.0.0.schema.json",
+  "title": "Execution Plan Manifest 2.0.0",
   "description": "Machine-readable contract for execution-plan-engineering v3.2.0. JSON Schema validates structure; validate_plan.py additionally validates semantic integrity, traceability, gates, risk calibration, evidence references, DAG, and scheduling.",
   "type": "object",
   "required": [
@@ -13,7 +13,7 @@
     "sources",
     "requirements",
     "phases",
-    "tasks",
+    "work_packages",
     "schedule_waves",
     "decisions",
     "assumptions",
@@ -25,7 +25,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.1.0"
+      "const": "2.0.0"
     },
     "plan_id": {
       "type": "string",
@@ -75,10 +75,10 @@
         "$ref": "#/$defs/phase"
       }
     },
-    "tasks": {
+    "work_packages": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/task"
+        "$ref": "#/$defs/workPackage"
       }
     },
     "schedule_waves": {
@@ -204,7 +204,7 @@
         "priority",
         "scope",
         "source_ids",
-        "task_ids",
+        "work_package_ids",
         "acceptance_criterion_ids"
       ],
       "properties": {
@@ -282,7 +282,7 @@
           },
           "minItems": 1
         },
-        "task_ids": {
+        "work_package_ids": {
           "type": "array",
           "items": {
             "type": "string"
@@ -314,7 +314,7 @@
         "phase_id",
         "title",
         "objective",
-        "task_ids",
+        "work_package_ids",
         "entry_criteria",
         "exit_criteria"
       ],
@@ -343,7 +343,7 @@
             "type": "string"
           }
         },
-        "task_ids": {
+        "work_package_ids": {
           "type": "array",
           "items": {
             "type": "string"
@@ -366,10 +366,10 @@
         }
       }
     },
-    "task": {
+    "workPackage": {
       "type": "object",
       "required": [
-        "task_id",
+        "work_package_id",
         "phase_id",
         "title",
         "problem",
@@ -382,7 +382,7 @@
         "status"
       ],
       "properties": {
-        "task_id": {
+        "work_package_id": {
           "type": "string",
           "pattern": "^P[0-9]+-[0-9]{2,}$"
         },
@@ -447,13 +447,13 @@
           "items": {
             "type": "object",
             "required": [
-              "task_id",
+              "work_package_id",
               "type",
               "reason",
               "completion_condition"
             ],
             "properties": {
-              "task_id": {
+              "work_package_id": {
                 "type": "string"
               },
               "type": {
@@ -566,36 +566,71 @@
               "type": "string"
             },
             "duration_estimate": {
-              "type": ["object", "null"],
-              "required": ["min", "likely", "max", "unit"],
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "min",
+                "likely",
+                "max",
+                "unit"
+              ],
               "properties": {
-                "min": { "type": "number", "minimum": 0 },
-                "likely": { "type": "number", "minimum": 0 },
-                "max": { "type": "number", "minimum": 0 },
-                "unit": { "enum": ["MINUTES", "HOURS", "DAYS"] }
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "likely": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "MINUTES",
+                    "HOURS",
+                    "DAYS"
+                  ]
+                }
               }
             },
             "resource_estimates": {
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["role", "quantity"],
+                "required": [
+                  "role",
+                  "quantity"
+                ],
                 "properties": {
-                  "role": { "type": "string", "minLength": 1 },
-                  "quantity": { "type": "number", "minimum": 0 },
-                  "effort_hours": { "type": ["number", "null"], "minimum": 0 },
-                  "shared_resource_pool": { "type": ["string", "null"] }
+                  "role": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "effort_hours": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "shared_resource_pool": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
                 }
               }
             }
-          }
-        },
-        "contract_refs": {
-          "type": ["object", "null"],
-          "properties": {
-            "work_package_ref": { "type": ["string", "null"] },
-            "execution_contract_ref": { "type": ["string", "null"] },
-            "verification_contract_ref": { "type": ["string", "null"] }
           }
         },
         "risk_ids": {
@@ -614,6 +649,44 @@
             "DONE",
             "CANCELLED"
           ]
+        },
+        "work_purpose": {
+          "enum": [
+            "DELIVERY",
+            "ENABLER"
+          ]
+        },
+        "enabler_rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contracts": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "work_package_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "execution_contract_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verification_contract_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       }
     },
@@ -651,21 +724,72 @@
           "minLength": 1
         },
         "testability": {
-          "type": ["object", "null"],
-          "required": ["classification", "observable_condition", "pass_condition"],
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "classification",
+            "observable_condition",
+            "pass_condition"
+          ],
           "properties": {
-            "classification": { "enum": ["AUTOMATED_TEST", "STATIC_INSPECTION", "CONTRACT_CHECK", "BENCHMARK", "MANUAL_REVIEW"] },
-            "observable_condition": { "type": "string", "minLength": 5 },
-            "pass_condition": { "type": "string", "minLength": 5 },
+            "classification": {
+              "enum": [
+                "AUTOMATED_TEST",
+                "STATIC_INSPECTION",
+                "CONTRACT_CHECK",
+                "BENCHMARK",
+                "MANUAL_REVIEW"
+              ]
+            },
+            "observable_condition": {
+              "type": "string",
+              "minLength": 5
+            },
+            "pass_condition": {
+              "type": "string",
+              "minLength": 5
+            },
             "quantitative_target": {
-              "type": ["object", "null"],
-              "required": ["metric", "operator", "target", "unit"],
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "metric",
+                "operator",
+                "target",
+                "unit"
+              ],
               "properties": {
-                "metric": { "type": "string", "minLength": 1 },
-                "operator": { "enum": ["<", "<=", "==", ">=", ">", "between"] },
-                "target": { "type": ["number", "string"] },
-                "unit": { "type": "string", "minLength": 1 },
-                "context": { "type": "string" }
+                "metric": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operator": {
+                  "enum": [
+                    "<",
+                    "<=",
+                    "==",
+                    ">=",
+                    ">",
+                    "between"
+                  ]
+                },
+                "target": {
+                  "type": [
+                    "number",
+                    "string"
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "context": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -676,7 +800,7 @@
       "type": "object",
       "required": [
         "wave_id",
-        "task_ids",
+        "work_package_ids",
         "execution_mode"
       ],
       "properties": {
@@ -684,7 +808,7 @@
           "type": "string",
           "pattern": "^WAVE-[0-9]{3,}$"
         },
-        "task_ids": {
+        "work_package_ids": {
           "type": "array",
           "items": {
             "type": "string"
@@ -854,7 +978,7 @@
         "result",
         "requirement_ids",
         "acceptance_criterion_ids",
-        "task_ids",
+        "work_package_ids",
         "planning_gate_ids",
         "limitations"
       ],
@@ -878,17 +1002,29 @@
           "minLength": 1
         },
         "sha256": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^[0-9a-f]{64}$"
         },
         "covered_files": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["path", "sha256"],
+            "required": [
+              "path",
+              "sha256"
+            ],
             "properties": {
-              "path": { "type": "string", "minLength": 1 },
-              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
             }
           }
         },
@@ -945,7 +1081,7 @@
             "type": "string"
           }
         },
-        "task_ids": {
+        "work_package_ids": {
           "type": "array",
           "items": {
             "type": "string"
@@ -1179,30 +1315,81 @@
           "description": "Required by the semantic validator when a reviewer raises the risk level above the calculated level."
         },
         "inherent_assessment": {
-          "type": ["object", "null"],
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
-            "weighted_score": { "type": "number", "minimum": 1, "maximum": 5 },
-            "level": { "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL", "UNKNOWN"] }
+            "weighted_score": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "level": {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL",
+                "UNKNOWN"
+              ]
+            }
           }
         },
         "mitigation_actions": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["action", "owner", "status"],
+            "required": [
+              "action",
+              "owner",
+              "status"
+            ],
             "properties": {
-              "action": { "type": "string", "minLength": 1 },
-              "owner": { "type": "string", "minLength": 1 },
-              "status": { "enum": ["PLANNED", "IN_PROGRESS", "COMPLETED"] },
-              "evidence_ref": { "type": ["string", "null"] }
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "PLANNED",
+                  "IN_PROGRESS",
+                  "COMPLETED"
+                ]
+              },
+              "evidence_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             }
           }
         },
         "residual_assessment": {
-          "type": ["object", "null"],
+          "type": [
+            "object",
+            "null"
+          ],
           "properties": {
-            "weighted_score": { "type": "number", "minimum": 1, "maximum": 5 },
-            "level": { "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL", "UNKNOWN"] }
+            "weighted_score": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "level": {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL",
+                "UNKNOWN"
+              ]
+            }
           }
         }
       },
@@ -1287,51 +1474,175 @@
     },
     "decision": {
       "type": "object",
-      "required": ["decision_id", "title", "status", "rationale"],
+      "required": [
+        "decision_id",
+        "title",
+        "status",
+        "rationale"
+      ],
       "properties": {
-        "decision_id": { "type": "string", "pattern": "^DEC-[0-9]{3,}$" },
-        "title": { "type": "string", "minLength": 1 },
-        "status": { "enum": ["PROPOSED", "APPROVED", "SUPERSEDED", "REJECTED"] },
-        "rationale": { "type": "string", "minLength": 1 },
-        "owner": { "type": ["string", "null"] },
-        "decided_at": { "type": ["string", "null"] },
-        "adr_ref": { "type": ["string", "null"] }
+        "decision_id": {
+          "type": "string",
+          "pattern": "^DEC-[0-9]{3,}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "APPROVED",
+            "SUPERSEDED",
+            "REJECTED"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decided_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "adr_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "assumption": {
       "type": "object",
-      "required": ["assumption_id", "statement", "impact_if_false"],
+      "required": [
+        "assumption_id",
+        "statement",
+        "impact_if_false"
+      ],
       "properties": {
-        "assumption_id": { "type": "string", "pattern": "^ASM-[0-9]{3,}$" },
-        "statement": { "type": "string", "minLength": 1 },
-        "impact_if_false": { "type": "string", "minLength": 1 },
-        "owner": { "type": ["string", "null"] },
-        "validation_plan": { "type": ["string", "null"] }
+        "assumption_id": {
+          "type": "string",
+          "pattern": "^ASM-[0-9]{3,}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact_if_false": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validation_plan": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "openQuestion": {
       "type": "object",
-      "required": ["question_id", "question", "status", "decision_trigger"],
+      "required": [
+        "question_id",
+        "question",
+        "status",
+        "decision_trigger"
+      ],
       "properties": {
-        "question_id": { "type": "string", "pattern": "^OPEN-[0-9]{3,}$" },
-        "question": { "type": "string", "minLength": 1 },
-        "status": { "enum": ["OPEN", "RESOLVED", "DEFERRED"] },
-        "decision_trigger": { "type": "string", "minLength": 1 },
-        "owner": { "type": ["string", "null"] },
-        "impact": { "type": ["string", "null"] },
-        "resolution": { "type": ["string", "null"] }
+        "question_id": {
+          "type": "string",
+          "pattern": "^OPEN-[0-9]{3,}$"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "OPEN",
+            "RESOLVED",
+            "DEFERRED"
+          ]
+        },
+        "decision_trigger": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "impact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "changeLogEntry": {
       "type": "object",
-      "required": ["change_id", "reason", "affected_ids", "approved_by"],
+      "required": [
+        "change_id",
+        "reason",
+        "affected_ids",
+        "approved_by"
+      ],
       "properties": {
-        "change_id": { "type": "string", "pattern": "^CR-[0-9]{3,}$" },
-        "reason": { "type": "string", "minLength": 1 },
-        "affected_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-        "approved_by": { "type": "string", "minLength": 1 },
-        "changed_at": { "type": ["string", "null"] },
-        "summary": { "type": ["string", "null"] }
+        "change_id": {
+          "type": "string",
+          "pattern": "^CR-[0-9]{3,}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "approved_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     }
   }

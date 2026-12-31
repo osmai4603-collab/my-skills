@@ -68,6 +68,10 @@
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },
+    "execution_steps": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
     "failure_policy": {
       "type": "object",
       "required": ["on_failure", "rollback_required"],

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "2.0.0",
   "plan_id": "PLAN-DEMO",
   "plan_version": "1.0.0",
   "title": "Minimal valid plan fixture",
@@ -34,7 +34,7 @@
       "source_ids": [
         "SRC-001"
       ],
-      "task_ids": [
+      "work_package_ids": [
         "P1-01"
       ],
       "acceptance_criterion_ids": [
@@ -53,7 +53,7 @@
         "REQ-001"
       ],
       "depends_on_phase_ids": [],
-      "task_ids": [
+      "work_package_ids": [
         "P1-01"
       ],
       "entry_criteria": [
@@ -65,9 +65,9 @@
       "approval_gate": "Phase owner accepts evidence"
     }
   ],
-  "tasks": [
+  "work_packages": [
     {
-      "task_id": "P1-01",
+      "work_package_id": "P1-01",
       "phase_id": "P1",
       "title": "Implement demo capability",
       "problem": "The capability is not present.",
@@ -113,13 +113,15 @@
         "basis": "Small isolated capability"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED"
+      "status": "NOT_STARTED",
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
     }
   ],
   "schedule_waves": [
     {
       "wave_id": "WAVE-001",
-      "task_ids": [
+      "work_package_ids": [
         "P1-01"
       ],
       "execution_mode": "SINGLE",
@@ -257,7 +259,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG0"
       ],
@@ -278,7 +280,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG1"
       ],
@@ -299,7 +301,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG2"
       ],
@@ -320,7 +322,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG3"
       ],
@@ -341,7 +343,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG4"
       ],
@@ -362,7 +364,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG5"
       ],
@@ -383,7 +385,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG6"
       ],
@@ -404,7 +406,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG7"
       ],
@@ -425,7 +427,7 @@
       "result": "PASS",
       "requirement_ids": [],
       "acceptance_criterion_ids": [],
-      "task_ids": [],
+      "work_package_ids": [],
       "planning_gate_ids": [
         "PG8"
       ],

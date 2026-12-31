@@ -80,11 +80,11 @@ def validate_handoff(
     if handoff.get("plan_version") != plan.get("plan_version"):
         errors.append("handoff plan_version does not match execution plan")
 
-    tasks = {item.get("task_id"): item for item in plan.get("tasks", []) if isinstance(item, dict)}
-    task_id = handoff.get("task_id")
+    tasks = {item.get("work_package_id"): item for item in plan.get("work_packages", []) if isinstance(item, dict)}
+    task_id = handoff.get("work_package_id")
     task = tasks.get(task_id)
     if not task:
-        errors.append(f"handoff task_id {task_id!r} does not exist in execution plan")
+        errors.append(f"handoff work_package_id {task_id!r} does not exist in execution plan")
         return errors, warnings
 
     if handoff.get("phase_id") != task.get("phase_id"):
@@ -99,7 +99,7 @@ def validate_handoff(
     if set(handoff_scope.get("included", [])) != set(task_scope.get("included", [])) or set(handoff_scope.get("excluded", [])) != set(task_scope.get("excluded", [])):
         errors.append("handoff scope does not match the task scope in execution plan")
 
-    task_waves = [wave.get("wave_id") for wave in plan.get("schedule_waves", []) if isinstance(wave, dict) and task_id in wave.get("task_ids", [])]
+    task_waves = [wave.get("wave_id") for wave in plan.get("schedule_waves", []) if isinstance(wave, dict) and task_id in wave.get("work_package_ids", [])]
     if len(task_waves) > 1:
         errors.append("execution plan assigns the task to more than one wave")
     expected_wave = task_waves[0] if task_waves else None
@@ -107,8 +107,8 @@ def validate_handoff(
         errors.append(f"handoff wave_id does not match plan (expected {expected_wave!r})")
 
     # A claim that dependencies are satisfied must be grounded in predecessor task states.
-    predecessor_ids = [dep.get("task_id") for dep in task.get("depends_on", []) if isinstance(dep, dict)]
-    predecessor_states = {item.get("task_id"): item.get("status") for item in plan.get("tasks", []) if isinstance(item, dict)}
+    predecessor_ids = [dep.get("work_package_id") for dep in task.get("depends_on", []) if isinstance(dep, dict)]
+    predecessor_states = {item.get("work_package_id"): item.get("status") for item in plan.get("work_packages", []) if isinstance(item, dict)}
     actual_dependencies_satisfied = all(predecessor_states.get(pid) in {"DONE", "CANCELLED"} for pid in predecessor_ids)
     if handoff.get("dependencies_satisfied") is True and not actual_dependencies_satisfied:
         errors.append("handoff claims dependencies_satisfied=true while one or more prerequisite tasks are not DONE/CANCELLED")
@@ -236,8 +236,8 @@ def validate_handoff(
             errors.append("READY_FOR_REVIEW cannot contain blockers")
         if handoff.get("parallelism", {}).get("actual_execution_gate") not in {"PASS", "NOT_APPLICABLE"}:
             errors.append("READY_FOR_REVIEW requires actual_execution_gate=PASS or justified NOT_APPLICABLE")
-        if handoff.get("parallelism", {}).get("concurrent_task_ids") and handoff.get("parallelism", {}).get("actual_execution_gate") != "PASS":
-            errors.append("a handoff with concurrent_task_ids requires actual_execution_gate=PASS")
+        if handoff.get("parallelism", {}).get("concurrent_work_package_ids") and handoff.get("parallelism", {}).get("actual_execution_gate") != "PASS":
+            errors.append("a handoff with concurrent_work_package_ids requires actual_execution_gate=PASS")
         review = handoff.get("independent_review", {})
         risk_level = handoff.get("risk", {}).get("level")
         if risk_level in {"HIGH", "CRITICAL"} and gate_by_id.get("G6", {}).get("status") != "PASS":

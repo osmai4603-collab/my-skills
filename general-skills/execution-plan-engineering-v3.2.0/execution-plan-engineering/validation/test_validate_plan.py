@@ -16,20 +16,20 @@ def load_plan():
 
 def add_second_task(plan):
     req = plan["requirements"][0]
-    req["task_ids"].append("P1-02")
+    req["work_package_ids"].append("P1-02")
     req["acceptance_criterion_ids"].append("AC-002")
     phase = plan["phases"][0]
-    phase["task_ids"].append("P1-02")
-    task = copy.deepcopy(plan["tasks"][0])
-    task["task_id"] = "P1-02"
+    phase["work_package_ids"].append("P1-02")
+    task = copy.deepcopy(plan["work_packages"][0])
+    task["work_package_id"] = "P1-02"
     task["title"] = "Verify demo capability"
     task["problem"] = "The delivered capability needs independent verification."
     task["objective"] = "Verify the capability against its acceptance criteria."
-    task["depends_on"] = [{"task_id": "P1-01", "type": "TECHNICAL", "reason": "Verification needs the implementation", "completion_condition": "Implementation task is complete"}]
+    task["depends_on"] = [{"work_package_id": "P1-01", "type": "TECHNICAL", "reason": "Verification needs the implementation", "completion_condition": "Implementation task is complete"}]
     task["acceptance_criteria"][0]["criterion_id"] = "AC-002"
     task["acceptance_criteria"][0]["statement"] = "The verification report records a pass."
     task["status"] = "NOT_STARTED"
-    plan["tasks"].append(task)
+    plan["work_packages"].append(task)
     return task
 
 
@@ -41,23 +41,23 @@ class PlanValidatorTests(unittest.TestCase):
 
     def test_missing_requirement_mapping_fails(self):
         plan = load_plan()
-        plan["requirements"][0]["task_ids"] = []
+        plan["requirements"][0]["work_package_ids"] = []
         errors, _ = PlanValidator(plan, require_baseline=True).validate()
         self.assertTrue(any("has no linked task" in error for error in errors))
 
     def test_unknown_dependency_fails(self):
         plan = load_plan()
-        plan["tasks"][0]["depends_on"] = [{"task_id": "P9-99", "type": "TECHNICAL", "reason": "Unknown dependency fixture", "completion_condition": "Task complete"}]
+        plan["work_packages"][0]["depends_on"] = [{"work_package_id": "P9-99", "type": "TECHNICAL", "reason": "Unknown dependency fixture", "completion_condition": "Task complete"}]
         errors, _ = PlanValidator(plan, require_baseline=True).validate()
         self.assertTrue(any("depends on unknown task" in error for error in errors))
 
     def test_dependency_cycle_fails(self):
         plan = load_plan()
         add_second_task(plan)
-        plan["tasks"][0]["depends_on"] = [{"task_id": "P1-02", "type": "TECHNICAL", "reason": "Cycle fixture", "completion_condition": "Task complete"}]
+        plan["work_packages"][0]["depends_on"] = [{"work_package_id": "P1-02", "type": "TECHNICAL", "reason": "Cycle fixture", "completion_condition": "Task complete"}]
         plan["schedule_waves"] = [
-            {"wave_id": "WAVE-001", "task_ids": ["P1-01"], "execution_mode": "SINGLE"},
-            {"wave_id": "WAVE-002", "task_ids": ["P1-02"], "execution_mode": "SINGLE"}
+            {"wave_id": "WAVE-001", "work_package_ids": ["P1-01"], "execution_mode": "SINGLE"},
+            {"wave_id": "WAVE-002", "work_package_ids": ["P1-02"], "execution_mode": "SINGLE"}
         ]
         errors, _ = PlanValidator(plan, require_baseline=True).validate()
         self.assertTrue(any("contains a cycle" in error for error in errors))
@@ -66,8 +66,8 @@ class PlanValidatorTests(unittest.TestCase):
         plan = load_plan()
         add_second_task(plan)
         plan["schedule_waves"] = [
-            {"wave_id": "WAVE-001", "task_ids": ["P1-02"], "execution_mode": "SINGLE"},
-            {"wave_id": "WAVE-002", "task_ids": ["P1-01"], "execution_mode": "SINGLE"}
+            {"wave_id": "WAVE-001", "work_package_ids": ["P1-02"], "execution_mode": "SINGLE"},
+            {"wave_id": "WAVE-002", "work_package_ids": ["P1-01"], "execution_mode": "SINGLE"}
         ]
         errors, _ = PlanValidator(plan, require_baseline=True).validate()
         self.assertTrue(any("schedule order violation" in error for error in errors))
@@ -75,14 +75,14 @@ class PlanValidatorTests(unittest.TestCase):
     def test_parallel_wave_requires_review(self):
         plan = load_plan()
         add_second_task(plan)
-        plan["tasks"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
-        plan["tasks"][1]["parallel_classification"] = "PARALLEL_CANDIDATE"
-        plan["tasks"][1]["owned_paths"] = ["src/second/"]
-        plan["tasks"][1]["depends_on"] = []
+        plan["work_packages"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["work_packages"][1]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["work_packages"][1]["owned_paths"] = ["src/second/"]
+        plan["work_packages"][1]["depends_on"] = []
         plan["schedule_waves"] = [
             {
                 "wave_id": "WAVE-001",
-                "task_ids": ["P1-01", "P1-02"],
+                "work_package_ids": ["P1-01", "P1-02"],
                 "execution_mode": "PARALLEL",
                 "parallel_assessment": {"status": "NOT_REVIEWED", "reviewed_domains": []}
             }
@@ -94,7 +94,7 @@ class PlanValidatorTests(unittest.TestCase):
         plan = load_plan()
         req = plan["requirements"][0]
         req["scope"] = "OUT_OF_SCOPE_APPROVED"
-        req["task_ids"] = []
+        req["work_package_ids"] = []
         req["acceptance_criterion_ids"] = []
         errors, _ = PlanValidator(plan, require_baseline=True).validate()
         self.assertTrue(any("needs disposition_reason and approval_reference" in error for error in errors))
@@ -114,7 +114,7 @@ class PlanValidatorTests(unittest.TestCase):
     def test_duplicate_wave_assignment_fails(self):
         plan = load_plan()
         plan["schedule_waves"].append({
-            "wave_id": "WAVE-002", "task_ids": ["P1-01"], "execution_mode": "SINGLE"
+            "wave_id": "WAVE-002", "work_package_ids": ["P1-01"], "execution_mode": "SINGLE"
         })
         errors, _ = PlanValidator(plan, require_baseline=True).validate()
         self.assertTrue(any("appears in more than one schedule wave" in error for error in errors))
@@ -122,13 +122,13 @@ class PlanValidatorTests(unittest.TestCase):
     def test_well_reviewed_parallel_wave_passes_planning_checks(self):
         plan = load_plan()
         add_second_task(plan)
-        plan["tasks"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
-        plan["tasks"][1]["parallel_classification"] = "PARALLEL_CANDIDATE"
-        plan["tasks"][1]["owned_paths"] = ["src/second/"]
-        plan["tasks"][1]["depends_on"] = []
+        plan["work_packages"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["work_packages"][1]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["work_packages"][1]["owned_paths"] = ["src/second/"]
+        plan["work_packages"][1]["depends_on"] = []
         plan["schedule_waves"] = [{
             "wave_id": "WAVE-001",
-            "task_ids": ["P1-01", "P1-02"],
+            "work_package_ids": ["P1-01", "P1-02"],
             "execution_mode": "PARALLEL",
             "max_concurrency": 2,
             "parallel_assessment": {
@@ -146,12 +146,12 @@ class PlanValidatorTests(unittest.TestCase):
     def test_conditional_parallel_task_requires_conditions(self):
         plan = load_plan()
         add_second_task(plan)
-        plan["tasks"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
-        plan["tasks"][1]["parallel_classification"] = "PARALLEL_CONDITIONAL"
-        plan["tasks"][1]["depends_on"] = []
+        plan["work_packages"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["work_packages"][1]["parallel_classification"] = "PARALLEL_CONDITIONAL"
+        plan["work_packages"][1]["depends_on"] = []
         plan["schedule_waves"] = [{
             "wave_id": "WAVE-001",
-            "task_ids": ["P1-01", "P1-02"],
+            "work_package_ids": ["P1-01", "P1-02"],
             "execution_mode": "PARALLEL",
             "parallel_assessment": {
                 "status": "REVIEWED",
@@ -165,7 +165,7 @@ class PlanValidatorTests(unittest.TestCase):
 
     def test_done_task_requires_evidence_and_verified_criteria(self):
         plan = load_plan()
-        plan["tasks"][0]["status"] = "DONE"
+        plan["work_packages"][0]["status"] = "DONE"
         errors, _ = PlanValidator(plan, require_baseline=True).validate()
         self.assertTrue(any("verified_acceptance_criterion_ids must exactly match its acceptance criteria" in error for error in errors))
         self.assertTrue(any("must include completion_evidence_refs" in error for error in errors))
@@ -205,7 +205,7 @@ class PlanValidatorTests(unittest.TestCase):
 
     def test_json_schema_requires_task_dependencies(self):
         plan = load_plan()
-        del plan["tasks"][0]["depends_on"]
+        del plan["work_packages"][0]["depends_on"]
         errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
         self.assertTrue(any("depends_on" in error for error in errors))
 
@@ -275,7 +275,7 @@ class PlanValidatorTests(unittest.TestCase):
 
     def test_done_task_requires_task_and_criterion_specific_evidence(self):
         plan = load_plan()
-        task = plan["tasks"][0]
+        task = plan["work_packages"][0]
         task["status"] = "DONE"
         task["verified_acceptance_criterion_ids"] = ["AC-001"]
         task["completion_evidence_refs"] = ["E-PG0"]
@@ -288,7 +288,7 @@ class PlanValidatorTests(unittest.TestCase):
         requirement = plan["requirements"][0]
         requirement["status"] = "VERIFIED"
         requirement["acceptance_criterion_ids"].append("AC-002")
-        task = plan["tasks"][0]
+        task = plan["work_packages"][0]
         second_criterion = copy.deepcopy(task["acceptance_criteria"][0])
         second_criterion["criterion_id"] = "AC-002"
         second_criterion["statement"] = "The second acceptance outcome is independently verified."
@@ -299,7 +299,7 @@ class PlanValidatorTests(unittest.TestCase):
             "locator": "evidence/PG0.md",
             "requirement_ids": ["REQ-001"],
             "acceptance_criterion_ids": ["AC-001"],
-            "task_ids": ["P1-01"],
+            "work_package_ids": ["P1-01"],
             "planning_gate_ids": []
         })
         plan["evidence_registry"].append(evidence)
@@ -318,6 +318,7 @@ class PlanValidatorTests(unittest.TestCase):
     def test_legacy_schema_cannot_qualify_baseline(self):
         plan = load_plan()
         plan["schema_version"] = "1.0.0"
+        plan["tasks"] = plan.pop("work_packages")
         plan.pop("planning_readiness_gates", None)
         plan.pop("evidence_registry", None)
         errors, _ = PlanValidator(plan, require_baseline=True).validate()
@@ -395,24 +396,24 @@ class PlanValidatorTests(unittest.TestCase):
 
     def test_rejects_compound_owner_role(self):
         plan = load_plan()
-        plan["tasks"][0]["owner_role"] = "independent-reviewer / quality-engineer"
+        plan["work_packages"][0]["owner_role"] = "independent-reviewer / quality-engineer"
         errors, _ = PlanValidator(plan).validate()
         self.assertTrue(any("must specify a single primary owner" in error for error in errors))
 
     def test_rejects_boilerplate_acceptance_criteria(self):
         plan = load_plan()
-        plan["tasks"][0]["acceptance_criteria"][0]["statement"] = "يُقبل التثبيت عندما يتحقق التالي: نص عام."
+        plan["work_packages"][0]["acceptance_criteria"][0]["statement"] = "يُقبل التثبيت عندما يتحقق التالي: نص عام."
         errors, _ = PlanValidator(plan).validate()
         self.assertTrue(any("boilerplate template text" in error for error in errors))
 
     def test_parallel_wave_rejects_overlapping_owned_paths(self):
         plan = load_plan()
         req2 = copy.deepcopy(plan["requirements"][0])
-        req2.update({"requirement_id": "REQ-002", "task_ids": ["P1-02"], "acceptance_criterion_ids": ["AC-002"]})
+        req2.update({"requirement_id": "REQ-002", "work_package_ids": ["P1-02"], "acceptance_criterion_ids": ["AC-002"]})
         plan["requirements"].append(req2)
-        t2 = copy.deepcopy(plan["tasks"][0])
+        t2 = copy.deepcopy(plan["work_packages"][0])
         t2.update({
-            "task_id": "P1-02", "requirement_ids": ["REQ-002"], "owned_paths": ["src/demo/sub/"],
+            "work_package_id": "P1-02", "requirement_ids": ["REQ-002"], "owned_paths": ["src/demo/sub/"],
             "parallel_classification": "PARALLEL_CANDIDATE",
             "acceptance_criteria": [{
                 "criterion_id": "AC-002", "statement": "Second task produces verified output.",
@@ -420,12 +421,12 @@ class PlanValidatorTests(unittest.TestCase):
                 "expected_evidence": "Integration test log"
             }]
         })
-        plan["tasks"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
-        plan["tasks"].append(t2)
-        plan["phases"][0]["task_ids"].append("P1-02")
+        plan["work_packages"][0]["parallel_classification"] = "PARALLEL_CANDIDATE"
+        plan["work_packages"].append(t2)
+        plan["phases"][0]["work_package_ids"].append("P1-02")
         plan["phases"][0]["requirement_ids"].append("REQ-002")
         plan["schedule_waves"] = [{
-            "wave_id": "WAVE-001", "task_ids": ["P1-01", "P1-02"], "execution_mode": "PARALLEL",
+            "wave_id": "WAVE-001", "work_package_ids": ["P1-01", "P1-02"], "execution_mode": "PARALLEL",
             "max_concurrency": 2, "integration_owner": "Lead",
             "parallel_assessment": {
                 "status": "REVIEWED", "reviewer": "Lead", "checked_at": "2026-12-18T00:00:00Z",

@@ -32,6 +32,7 @@ def check_bundle(root: Path = ROOT) -> list[str]:
         "execution-plan-engineering/templates/handoff-contract.json",
         "execution-plan-engineering/templates/handoff-contract.schema.json",
         "execution-plan-engineering/templates/legacy/execution-plan-v1.0.0.schema.json",
+        "execution-plan-engineering/templates/legacy/execution-plan-v1.1.0.schema.json",
         "execution-safety/templates/handoff-contract.json",
         "execution-plan-engineering/templates/risk-assessment-matrix.md",
         "execution-safety/templates/execution-gates.md",
@@ -128,11 +129,11 @@ def check_bundle(root: Path = ROOT) -> list[str]:
     if primary.get("version") != "3.2.0" or safety.get("version") != "3.2.0":
         errors.append("both skills must declare version 3.2.0")
 
-    handoff_version = "2.1.0"
+    handoff_version = "2.2.0"
     if primary.get("handoff_schema_version") != handoff_version or safety.get("handoff_schema_version") != handoff_version:
-        errors.append("both skills must declare handoff_schema_version 2.1.0")
-    if primary.get("plan_manifest_schema_version") != "1.1.0":
-        errors.append("primary skill must declare plan_manifest_schema_version 1.1.0")
+        errors.append("both skills must declare handoff_schema_version 2.2.0")
+    if primary.get("plan_manifest_schema_version") != "2.0.0":
+        errors.append("primary skill must declare plan_manifest_schema_version 2.0.0")
 
     try:
         handoff = json.loads((root / "execution-plan-engineering/templates/handoff-contract.json").read_text(encoding="utf-8"))
@@ -195,7 +196,7 @@ def check_bundle(root: Path = ROOT) -> list[str]:
         errors.append("primary skill must identify execution-safety as the execution-safety companion")
     if "execution-plan-engineering" not in safety_text:
         errors.append("execution-safety must hand back to execution-plan-engineering")
-    if "schema_version: \"2.1.0\"" not in safety_text:
+    if "schema_version: \"2.2.0\"" not in safety_text:
         errors.append("execution-safety handoff instructions must reference schema_version 2.1.0")
     if "validate_handoff.py" not in primary_text or "validate_handoff.py" not in safety_text:
         errors.append("both skills must require validate_handoff.py for inter-skill handoff validation")

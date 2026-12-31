@@ -27,9 +27,10 @@ except ImportError:  # pragma: no cover - exercised by dependency diagnostics
     Draft202012Validator = None  # type: ignore[assignment]
     FormatChecker = None  # type: ignore[assignment]
 
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "2.0.0"
 LEGACY_SCHEMA_VERSION = "1.0.0"
-SUPPORTED_SCHEMA_VERSIONS = {SCHEMA_VERSION, LEGACY_SCHEMA_VERSION}
+LEGACY_SCHEMA_VERSIONS = {"1.0.0", "1.1.0"}
+SUPPORTED_SCHEMA_VERSIONS = {SCHEMA_VERSION} | LEGACY_SCHEMA_VERSIONS
 READINESS_GATE_IDS = {f"PG{i}" for i in range(9)}
 EVIDENCE_STATUSES = {"CURRENT", "STALE", "INCOMPLETE"}
 EVIDENCE_RESULTS = {"PASS", "FAIL", "NOT_RUN", "INCONCLUSIVE"}
@@ -62,6 +63,7 @@ ID_PATTERNS = {
     "source_id": re.compile(r"^SRC-[0-9]{3,}$"),
     "requirement_id": re.compile(r"^REQ-[0-9]{3,}$"),
     "phase_id": re.compile(r"^P[0-9]+$"),
+    "work_package_id": re.compile(r"^P[0-9]+-[0-9]{2,}$"),
     "task_id": re.compile(r"^P[0-9]+-[0-9]{2,}$"),
     "criterion_id": re.compile(r"^AC-[0-9]{3,}$"),
     "wave_id": re.compile(r"^WAVE-[0-9]{3,}$"),
@@ -125,6 +127,8 @@ def validate_manifest_schema(plan: dict[str, Any], root: Path) -> list[str]:
     version = plan.get("schema_version")
     if version == SCHEMA_VERSION:
         schema_path = root / "execution-plan-engineering" / "templates" / "execution-plan.schema.json"
+    elif version == "1.1.0":
+        schema_path = root / "execution-plan-engineering" / "templates" / "legacy" / "execution-plan-v1.1.0.schema.json"
     elif version == LEGACY_SCHEMA_VERSION:
         schema_path = root / "execution-plan-engineering" / "templates" / "legacy" / "execution-plan-v1.0.0.schema.json"
     else:
@@ -190,9 +194,10 @@ class PlanValidator:
         return seen
 
     def validate_top_level(self) -> None:
+        wp_key = "tasks" if self.plan.get("schema_version") in LEGACY_SCHEMA_VERSIONS else "work_packages"
         required = [
             "schema_version", "plan_id", "plan_version", "title", "status",
-            "sources", "requirements", "phases", "tasks", "schedule_waves",
+            "sources", "requirements", "phases", wp_key, "schedule_waves",
             "decisions", "assumptions", "open_questions", "risks", "change_log",
         ]
         for field in required:
@@ -204,13 +209,13 @@ class PlanValidator:
             self.error(f"invalid plan status: {self.plan.get('status')!r}")
         if not isinstance(self.plan.get("plan_id"), str) or not re.match(r"^PLAN-[A-Z0-9_-]+$", self.plan.get("plan_id", "")):
             self.error("plan_id must match PLAN-<UPPERCASE_SLUG>")
-        for field in ("sources", "requirements", "phases", "tasks", "schedule_waves", "decisions", "assumptions", "open_questions", "risks", "change_log"):
+        for field in ("sources", "requirements", "phases", wp_key, "schedule_waves", "decisions", "assumptions", "open_questions", "risks", "change_log"):
             self._require_array(field)
 
     def validate_readiness_gates(self, evidence_by_id: dict[str, dict[str, Any]]) -> None:
         gates = self.plan.get("planning_readiness_gates")
         if not isinstance(gates, list):
-            if self.plan.get("schema_version") == SCHEMA_VERSION:
+            if self.plan.get("schema_version") in {SCHEMA_VERSION, "1.1.0"}:
                 self.error("planning_readiness_gates must be an array")
             elif self.require_baseline or self.plan.get("status") in {"BASELINED", "IN_PROGRESS", "COMPLETED"}:
                 self.error("legacy schema 1.0.0 cannot qualify a baseline; migrate to schema 1.1.0 and complete PG0-PG8")
@@ -250,8 +255,8 @@ class PlanValidator:
             self.error(f"planning readiness gates must contain each PG0-PG8 exactly once; missing={missing}, extra={extra}")
         baseline_requested = self.require_baseline or self.plan.get("status") in {"BASELINED", "IN_PROGRESS", "COMPLETED"}
         if baseline_requested:
-            if self.plan.get("schema_version") == LEGACY_SCHEMA_VERSION:
-                self.error("legacy schema 1.0.0 cannot qualify a baseline; migrate to schema 1.1.0 and complete PG0-PG8")
+            if self.plan.get("schema_version") in LEGACY_SCHEMA_VERSIONS:
+                self.error(f"legacy schema {self.plan.get('schema_version')} cannot qualify a baseline; migrate to schema {SCHEMA_VERSION} and complete PG0-PG8")
             else:
                 for gate_id in sorted(READINESS_GATE_IDS):
                     gate = next((item for item in gates if isinstance(item, dict) and item.get("gate_id") == gate_id), None)
@@ -261,7 +266,7 @@ class PlanValidator:
     def validate_evidence_registry(self) -> dict[str, dict[str, Any]]:
         evidence = self.plan.get("evidence_registry", [])
         if not isinstance(evidence, list):
-            if self.plan.get("schema_version") == SCHEMA_VERSION:
+            if self.plan.get("schema_version") in {SCHEMA_VERSION, "1.1.0"}:
                 self.error("evidence_registry must be an array")
             return {}
         by_id: dict[str, dict[str, Any]] = {}
@@ -404,14 +409,25 @@ class PlanValidator:
                 except OSError:
                     self.error(f"evidence {evidence_id} is STALE: covered file {cpath} is missing")
 
+    def _wp_list(self, obj: dict[str, Any], key_new: str = "work_package_ids", key_old: str = "task_ids") -> list[Any]:
+        if self.plan.get("schema_version") in LEGACY_SCHEMA_VERSIONS:
+            return obj.get(key_old, [])
+        return obj.get(key_new, [])
+
+    def _wp_id(self, obj: dict[str, Any]) -> Any:
+        if self.plan.get("schema_version") in LEGACY_SCHEMA_VERSIONS:
+            return obj.get("task_id")
+        return obj.get("work_package_id")
+
     def validate(self) -> tuple[list[str], list[str]]:
         self.validate_top_level()
-        if self.plan.get("schema_version") == LEGACY_SCHEMA_VERSION:
-            self.warn("legacy manifest schema 1.0.0 is accepted for inspection only; migrate to 1.1.0 before baseline qualification")
+        is_legacy = self.plan.get("schema_version") in LEGACY_SCHEMA_VERSIONS
+        if is_legacy:
+            self.warn(f"legacy manifest schema {self.plan.get('schema_version')} is accepted for inspection only; migrate to {SCHEMA_VERSION} before baseline qualification")
         sources = self._require_array("sources")
         requirements = self._require_array("requirements")
         phases = self._require_array("phases")
-        tasks = self._require_array("tasks")
+        tasks = self._require_array("tasks" if is_legacy else "work_packages")
         waves = self._require_array("schedule_waves")
         evidence_by_id = self.validate_evidence_registry()
         self.validate_readiness_gates(evidence_by_id)
@@ -420,7 +436,8 @@ class PlanValidator:
         source_ids = self._unique_ids(sources, "source_id", "sources")
         req_ids = self._unique_ids(requirements, "requirement_id", "requirements")
         phase_ids = self._unique_ids(phases, "phase_id", "phases")
-        task_ids = self._unique_ids(tasks, "task_id", "tasks")
+        id_field = "task_id" if is_legacy else "work_package_id"
+        task_ids = self._unique_ids(tasks, id_field, "tasks" if is_legacy else "work_packages")
         wave_ids = self._unique_ids(waves, "wave_id", "schedule_waves")
 
         criterion_owner: dict[str, str] = {}
@@ -466,7 +483,7 @@ class PlanValidator:
                 for sid in req_source_ids:
                     if sid not in source_ids:
                         self.error(f"requirement {rid} references unknown source {sid}")
-            linked_tasks = req.get("task_ids", [])
+            linked_tasks = self._wp_list(req)
             linked_acs = req.get("acceptance_criterion_ids", [])
             if not isinstance(linked_tasks, list):
                 self.error(f"requirement {rid} task_ids must be an array")
@@ -509,7 +526,7 @@ class PlanValidator:
             if req.get("scope") in {"UNRESOLVED", "DEFERRED_APPROVAL_REQUIRED"} and (self.require_baseline or self.plan.get("status") in {"BASELINED", "IN_PROGRESS", "COMPLETED"}):
                 self.error(f"plan cannot be baselined while requirement {rid} remains {req.get('scope')}")
 
-        if self.plan.get("schema_version") == SCHEMA_VERSION:
+        if self.plan.get("schema_version") in {SCHEMA_VERSION, "1.1.0"}:
             for req in requirements:
                 if req.get("scope") == "IN_SCOPE" and req.get("status") == "VERIFIED":
                     rid = req.get("requirement_id")
@@ -534,7 +551,7 @@ class PlanValidator:
             pid = phase.get("phase_id", "<missing>")
             if not str(phase.get("title", "")).strip() or not str(phase.get("objective", "")).strip():
                 self.error(f"phase {pid} must define title and objective")
-            listed = phase.get("task_ids", [])
+            listed = self._wp_list(phase)
             if not isinstance(listed, list):
                 self.error(f"phase {pid} task_ids must be an array")
                 listed = []
@@ -556,7 +573,7 @@ class PlanValidator:
 
         # Task fields, acceptance IDs, reverse traceability and dependency graph.
         for task in tasks:
-            tid = task.get("task_id", "<missing>")
+            tid = self._wp_id(task) or "<missing>"
             pid = task.get("phase_id")
             task_phase_map[tid] = pid
             if pid not in phase_ids:
@@ -571,20 +588,20 @@ class PlanValidator:
                 completion_refs = task.get("completion_evidence_refs", [])
                 if not completion_refs:
                     self.error(f"DONE task {tid} must include completion_evidence_refs")
-                elif self.plan.get("schema_version") == SCHEMA_VERSION:
+                elif self.plan.get("schema_version") in {SCHEMA_VERSION, "1.1.0"}:
                     for evidence_id in completion_refs:
                         evidence = evidence_by_id.get(evidence_id)
                         if not evidence:
                             self.error(f"DONE task {tid} references unknown completion evidence {evidence_id}")
                             continue
-                        if tid not in evidence.get("task_ids", []):
+                        if tid not in self._wp_list(evidence):
                             self.error(f"completion evidence {evidence_id} is not linked to task {tid}")
                         if evidence.get("status") != "CURRENT" or evidence.get("result") != "PASS":
                             self.error(f"DONE task {tid} evidence {evidence_id} is not CURRENT/PASS")
                         elif evidence.get("evidence_type") not in {"FILE", "COMMAND_OUTPUT", "TEST_REPORT"}:
                             self.error(f"DONE task {tid} evidence {evidence_id} must resolve to a local verifiable artifact")
                     for criterion_id in required_acs:
-                        supported = [e for eid, e in evidence_by_id.items() if eid in completion_refs and tid in e.get("task_ids", []) and criterion_id in e.get("acceptance_criterion_ids", []) and e.get("status") == "CURRENT" and e.get("result") == "PASS" and e.get("evidence_type") in {"FILE", "COMMAND_OUTPUT", "TEST_REPORT"}]
+                        supported = [e for eid, e in evidence_by_id.items() if eid in completion_refs and tid in self._wp_list(e) and criterion_id in e.get("acceptance_criterion_ids", []) and e.get("status") == "CURRENT" and e.get("result") == "PASS" and e.get("evidence_type") in {"FILE", "COMMAND_OUTPUT", "TEST_REPORT"}]
                         if not supported:
                             self.error(f"DONE task {tid} has no referenced CURRENT/PASS evidence for acceptance criterion {criterion_id}")
             if task.get("parallel_classification") not in PARALLEL_CLASSES:
@@ -620,7 +637,7 @@ class PlanValidator:
                     self.error(f"task {tid} references unknown requirement {rid}")
                 elif requirement_by_id[rid].get("scope") != "IN_SCOPE":
                     self.error(f"task {tid} may only implement IN_SCOPE requirements; {rid} is {requirement_by_id[rid].get('scope')}")
-                elif tid not in (requirement_by_id[rid].get("task_ids") or []):
+                elif tid not in (self._wp_list(requirement_by_id[rid]) or []):
                     self.error(f"traceability is not bidirectional: task {tid} links {rid}, but the requirement does not list the task")
 
             acs = task.get("acceptance_criteria", [])
@@ -667,7 +684,7 @@ class PlanValidator:
                 if not isinstance(dependency, dict):
                     self.error(f"task {tid} dependency entries must be objects with task_id/type/reason/completion_condition")
                     continue
-                dependency_id = dependency.get("task_id")
+                dependency_id = self._wp_id(dependency)
                 if dependency_id == tid:
                     self.error(f"task {tid} cannot depend on itself")
                 elif dependency_id not in task_ids:
@@ -685,7 +702,7 @@ class PlanValidator:
             ac_pair_tasks: dict[tuple[str, str], set[str]] = defaultdict(set)
             all_owned = set()
             for t in tasks:
-                tid_cur = t.get("task_id", "")
+                tid_cur = self._wp_id(t) or ""
                 for p in t.get("owned_paths", []):
                     all_owned.add(p)
                 for ac in t.get("acceptance_criteria", []):
@@ -726,12 +743,12 @@ class PlanValidator:
         if parent_visited != len(req_ids):
             self.error("requirement parent/child links contain a cycle")
 
-        if self.plan.get("schema_version") == SCHEMA_VERSION:
+        if self.plan.get("schema_version") in {SCHEMA_VERSION, "1.1.0"}:
             for evidence_id, evidence in evidence_by_id.items():
                 for rid in evidence.get("requirement_ids", []):
                     if rid not in req_ids:
                         self.error(f"evidence {evidence_id} references unknown requirement {rid}")
-                for tid in evidence.get("task_ids", []):
+                for tid in self._wp_list(evidence):
                     if tid not in task_ids:
                         self.error(f"evidence {evidence_id} references unknown task {tid}")
                 for aid in evidence.get("acceptance_criterion_ids", []):
@@ -740,17 +757,17 @@ class PlanValidator:
                 for gid in evidence.get("planning_gate_ids", []):
                     if gid not in READINESS_GATE_IDS:
                         self.error(f"evidence {evidence_id} references unknown planning gate {gid}")
-                if evidence.get("acceptance_criterion_ids") and not evidence.get("task_ids"):
+                if evidence.get("acceptance_criterion_ids") and not self._wp_list(evidence):
                     self.error(f"acceptance evidence {evidence_id} must be linked to at least one task")
                 for aid in evidence.get("acceptance_criterion_ids", []):
                     owner = criterion_owner.get(aid)
-                    if owner and owner not in evidence.get("task_ids", []):
+                    if owner and owner not in self._wp_list(evidence):
                         self.error(f"acceptance evidence {evidence_id} must link to owning task {owner} for {aid}")
 
         # Requirement -> task links must also point back from the task.
         for req in requirements:
             rid = req.get("requirement_id", "<missing>")
-            for tid in req.get("task_ids", []) if isinstance(req.get("task_ids", []), list) else []:
+            for tid in self._wp_list(req) if isinstance(self._wp_list(req), list) else []:
                 if tid in task_req_map and rid not in task_req_map[tid]:
                     self.error(f"traceability is not bidirectional: requirement {rid} lists task {tid}, but the task does not list the requirement")
             for aid in req.get("acceptance_criterion_ids", []) if isinstance(req.get("acceptance_criterion_ids", []), list) else []:
@@ -762,7 +779,7 @@ class PlanValidator:
         # Phase task lists must exactly match task.phase_id membership.
         for phase in phases:
             pid = phase.get("phase_id")
-            listed = set(phase.get("task_ids", [])) if isinstance(phase.get("task_ids", []), list) else set()
+            listed = set(self._wp_list(phase)) if isinstance(self._wp_list(phase), list) else set()
             actual = {tid for tid, task_pid in task_phase_map.items() if task_pid == pid}
             if listed != actual:
                 self.error(f"phase {pid} task_ids mismatch; listed={sorted(listed)}, actual={sorted(actual)}")
@@ -803,7 +820,7 @@ class PlanValidator:
         for index, wave in enumerate(waves):
             wid = wave.get("wave_id", f"wave-index-{index}")
             mode = wave.get("execution_mode")
-            members = wave.get("task_ids", [])
+            members = self._wp_list(wave)
             if not isinstance(members, list) or not members:
                 self.error(f"wave {wid} must contain at least one task")
                 continue
@@ -839,7 +856,7 @@ class PlanValidator:
                     self.error(f"task {tid} appears in more than one schedule wave")
                 task_to_wave[tid] = wid
                 wave_position[tid] = index
-                task = next((t for t in tasks if t.get("task_id") == tid), {})
+                task = next((t for t in tasks if self._wp_id(t) == tid), {})
                 if mode == "PARALLEL" and task.get("parallel_classification") not in {"PARALLEL_CANDIDATE", "PARALLEL_CONDITIONAL"}:
                     self.error(f"task {tid} is not classified as a parallel candidate but appears in parallel wave {wid}")
                 if mode == "PARALLEL" and task.get("parallel_classification") == "PARALLEL_CONDITIONAL" and not task.get("parallel_conditions"):
@@ -847,7 +864,7 @@ class PlanValidator:
             if mode == "PARALLEL":
                 wave_owned: list[tuple[str, str]] = []
                 for tid in members:
-                    t_obj = next((t for t in tasks if t.get("task_id") == tid), {})
+                    t_obj = next((t for t in tasks if self._wp_id(t) == tid), {})
                     for opath in t_obj.get("owned_paths", []):
                         norm = opath.strip().rstrip("/")
                         if norm:
@@ -860,24 +877,24 @@ class PlanValidator:
                             self.error(f"parallel wave {wid} has overlapping owned_paths between {t1} ({p1}) and {t2} ({p2})")
 
         for task in tasks:
-            tid = task.get("task_id")
+            tid = self._wp_id(task)
             for dependency in task.get("depends_on", []) if isinstance(task.get("depends_on", []), list) else []:
                 if not isinstance(dependency, dict):
                     continue
-                dependency_id = dependency.get("task_id")
+                dependency_id = self._wp_id(dependency)
                 if dependency_id in wave_position and tid in wave_position and wave_position[dependency_id] >= wave_position[tid]:
                     self.error(f"schedule order violation: {tid} is scheduled no later than prerequisite {dependency_id}")
 
         # A full phase gate requires all tasks in the predecessor phase to finish in earlier waves.
         for phase in phases:
             phase_id = phase.get("phase_id")
-            current_task_positions = [wave_position[tid] for tid in phase.get("task_ids", []) if tid in wave_position]
+            current_task_positions = [wave_position[tid] for tid in self._wp_list(phase) if tid in wave_position]
             if not current_task_positions:
                 continue
             earliest_current = min(current_task_positions)
             for prerequisite_phase in phase.get("depends_on_phase_ids", []) if isinstance(phase.get("depends_on_phase_ids", []), list) else []:
                 prerequisite = phase_by_id.get(prerequisite_phase, {})
-                prerequisite_positions = [wave_position[tid] for tid in prerequisite.get("task_ids", []) if tid in wave_position]
+                prerequisite_positions = [wave_position[tid] for tid in self._wp_list(prerequisite) if tid in wave_position]
                 if prerequisite_positions and max(prerequisite_positions) >= earliest_current:
                     self.error(f"phase schedule violation: {phase_id} starts before prerequisite phase {prerequisite_phase} is complete")
 
@@ -889,14 +906,14 @@ class PlanValidator:
             if not phases or not tasks:
                 self.error("a baselined plan must contain at least one phase and one task")
             for task in tasks:
-                if task.get("status") != "CANCELLED" and task.get("task_id") not in task_to_wave:
-                    self.error(f"active task {task.get('task_id')} is not assigned to exactly one schedule wave")
+                if task.get("status") != "CANCELLED" and self._wp_id(task) not in task_to_wave:
+                    self.error(f"active work package {self._wp_id(task)} is not assigned to exactly one schedule wave")
             for req in requirements:
                 if req.get("scope") == "IN_SCOPE":
-                    active_links = [tid for tid in req.get("task_ids", []) if tid in task_ids and next((t.get("status") for t in tasks if t.get("task_id") == tid), None) != "CANCELLED"]
+                    active_links = [tid for tid in self._wp_list(req) if tid in task_ids and next((t.get("status") for t in tasks if self._wp_id(t) == tid), None) != "CANCELLED"]
                     if not active_links:
                         self.error(f"in-scope requirement {req.get('requirement_id')} has no active implementation task")
-                    for tid in req.get("task_ids", []):
+                    for tid in self._wp_list(req):
                         if tid not in task_ids:
                             self.error(f"in-scope requirement {req.get('requirement_id')} has invalid task mapping {tid}")
             # A source left partially/not reviewed can invalidate completeness; warn rather than infer the missing content.

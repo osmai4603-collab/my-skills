@@ -2,7 +2,7 @@
 name: execution-safety
 description: "حماية المستودع والتنفيذ، تقييم المخاطر، بوابات التنفيذ، الأدلة، الاستعادة، التوازي والمراجعة المستقلة."
 version: "3.2.0"
-handoff_schema_version: "2.1.0"
+handoff_schema_version: "2.2.0"
 ---
 
 # مهارة سلامة التنفيذ
@@ -349,9 +349,9 @@ handoff_schema_version: "2.1.0"
 
 ## 14. عقد التسليم إلى مهارة هندسة الخطة التنفيذية
 
-عند ارتباط المهمة بخطة، أعد عقد JSON وفق `templates/handoff-contract.json` بإصدار 2.1.0، ويجب أن يطابق `handoff-contract.schema.json`. يتضمن العقد على الأقل:
+عند ارتباط المهمة بخطة، أعد عقد JSON وفق `templates/handoff-contract.json` بإصدار 2.2.0، ويجب أن يطابق `handoff-contract.schema.json`. يتضمن العقد على الأقل:
 
-- `handoff_status` و`implementation_status`، وهوية الخطة والنسخة والمهمة والمرحلة.
+- `handoff_status` و`implementation_status`، وهوية الخطة والنسخة وحزمة العمل (`work_package_id`) والمرحلة.
 - `requirement_ids` و`acceptance_criterion_ids` و`wave_id` والنطاق المشمول والمستبعد.
 - حالة الاعتماديات مع التحقق من حالة المهام السابقة في الخطة المرجعية.
 - تصنيف التوازي التخطيطي منفصلاً عن بوابة سلامة التنفيذ الفعلية، مع الملكية والمهام المتزامنة والقيود.
@@ -526,7 +526,7 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 
 ## 24. عقد التسليم الموحد (Inter-Skill Handoff Contract)
 
-العقد المرجعي الوحيد هو `templates/handoff-contract.json` بإصدار `schema_version: "2.1.0"`، ويُطابقه `handoff-contract.schema.json`. لا تنشئ نسخة YAML موازية أو أسماء حقول بديلة. عند تغيير أي حقل أو معنى، حدّث القالب والمخطط والمهارتين وREADME واختبارات التحقق في تغيير إصدار منسق.
+العقد المرجعي الوحيد هو `templates/handoff-contract.json` بإصدار `schema_version: "2.2.0"`، ويُطابقه `handoff-contract.schema.json`. لا تنشئ نسخة YAML موازية أو أسماء حقول بديلة. عند تغيير أي حقل أو معنى، حدّث القالب والمخطط والمهارتين وREADME واختبارات التحقق في تغيير إصدار منسق.
 
 يجب أن ترفض مهارة `execution-plan-engineering` التسليم عند اختلاف `plan_id` أو `plan_version` أو `task_id` أو
 `requirement_ids` أو `acceptance_criterion_ids`، أو عند غياب دليل لازم، أو عندما تكون حالة البوابة غير ناجحة.

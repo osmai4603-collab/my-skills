@@ -16,14 +16,15 @@ class ManifestMigrationTests(unittest.TestCase):
     def test_migration_adds_unassessed_gates_without_claiming_qualification(self):
         data = json.loads(FIXTURE.read_text(encoding="utf-8"))
         data["schema_version"] = "1.0.0"
+        data["tasks"] = data.pop("work_packages")
         data.pop("planning_readiness_gates", None)
         data.pop("evidence_registry", None)
         migrated = migrate(data)
-        self.assertEqual(migrated["schema_version"], "1.1.0")
+        self.assertEqual(migrated["schema_version"], "2.0.0")
         self.assertEqual(len(migrated["planning_readiness_gates"]), 9)
         self.assertTrue(all(gate["status"] == "NOT_RUN" for gate in migrated["planning_readiness_gates"]))
         self.assertEqual(migrated["evidence_registry"], [])
-        self.assertEqual(migrated["tasks"], data["tasks"])
+        self.assertEqual(migrated["work_packages"][0]["work_package_id"], "P1-01")
 
     def test_migration_preserves_legacy_risks_without_claiming_assessment(self):
         data = json.loads(FIXTURE.read_text(encoding="utf-8"))

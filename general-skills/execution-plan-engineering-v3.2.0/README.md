@@ -16,11 +16,12 @@
 | `execution-plan-engineering/SKILL.md` | المهارة الرئيسية لهندسة الخطة |
 | `execution-safety/SKILL.md` | المهارة المساندة لسلامة التنفيذ |
 | `execution-plan-engineering/templates/execution-plan.md` | قالب الخطة المقروء |
-| `execution-plan-engineering/templates/plan-manifest.template.json` | قالب بيان الخطة 1.1.0 |
-| `execution-plan-engineering/templates/execution-plan.schema.json` | JSON Schema Draft 2020-12 للبيان 1.1.0 |
-| `execution-plan-engineering/templates/legacy/execution-plan-v1.0.0.schema.json` | مخطط التوافق والفحص للبيانات القديمة فقط |
-| `execution-plan-engineering/templates/handoff-contract.json` | عقد تسليم 2.1.0 الأساسي، بما فيه ضوابط المخاطر ودليل التوازي الفعلي |
-| `execution-plan-engineering/templates/handoff-contract.schema.json` | مخطط عقد التسليم 2.1.0 |
+| `execution-plan-engineering/templates/plan-manifest.template.json` | قالب بيان الخطة 2.0.0 (`WorkPackage`-centric) |
+| `execution-plan-engineering/templates/execution-plan.schema.json` | JSON Schema Draft 2020-12 للبيان 2.0.0 |
+| `execution-plan-engineering/templates/legacy/execution-plan-v1.0.0.schema.json` | مخطط التوافق والفحص للبيانات القديمة 1.0.0 فقط |
+| `execution-plan-engineering/templates/legacy/execution-plan-v1.1.0.schema.json` | مخطط التوافق والفحص للبيانات القديمة 1.1.0 فقط |
+| `execution-plan-engineering/templates/handoff-contract.json` | عقد تسليم 2.2.0 الأساسي (`work_package_id`)، بما فيه ضوابط المخاطر ودليل التوازي الفعلي |
+| `execution-plan-engineering/templates/handoff-contract.schema.json` | مخطط عقد التسليم 2.2.0 |
 | `execution-safety/templates/handoff-contract.json` | نسخة متطابقة من عقد التسليم لاستخدام المهارة المساندة |
 | `execution-safety/templates/execution-gates.md` | سجل بوابات سلامة التنفيذ G0–G8 |
 | `execution-plan-engineering/templates/risk-assessment-matrix.md` | مصفوفة المخاطر الموحدة ومعايير التقييم والتصعيد |
@@ -59,8 +60,8 @@
 | الحزمة | `3.2.0` |
 | `execution-plan-engineering` | `3.2.0` |
 | `execution-safety` | `3.2.0` |
-| Plan Manifest Schema | `1.1.0` |
-| Inter-Skill Handoff Contract | `2.1.0` |
+| Plan Manifest Schema | `2.0.0` |
+| Inter-Skill Handoff Contract | `2.2.0` |
 | Risk Assessment Matrix | `1.0.0` |
 
 تدعم الحزمة فحص بيان 1.0.0 القديم لأغراض الاطلاع والترحيل، لكنها لا تسمح بتأهيل خط أساس باستخدامه. كل خطة جديدة يجب أن تستخدم بيان 1.1.0. عند ترحيل بيان قديم، تُنشأ بوابات PG0–PG8 بحالة `NOT_RUN` ويبدأ سجل الأدلة فارغاً؛ لا تُحوّل نتائج قديمة إلى `PASS` تلقائياً.

@@ -15,7 +15,7 @@ from validate_markdown_sync import check_markdown_sync
 class NewToolsTests(unittest.TestCase):
     def test_assess_plan_quality_computes_metrics_and_critical_path(self):
         plan = json.loads((VALIDATION_DIR / "fixtures/valid-minimal-plan.json").read_text(encoding="utf-8"))
-        plan["tasks"][0]["effort"]["duration_estimate"] = {"min": 1, "likely": 3, "max": 5, "unit": "HOURS"}
+        plan["work_packages"][0]["effort"]["duration_estimate"] = {"min": 1, "likely": 3, "max": 5, "unit": "HOURS"}
         report = assess_plan_quality(plan)
         self.assertEqual(report["metrics"]["requirement_coverage"]["ratio"], 1.0)
         self.assertTrue(report["metrics"]["critical_path"]["computable"])

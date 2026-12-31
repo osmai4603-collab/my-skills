@@ -1,21 +1,50 @@
 #!/usr/bin/env python3
-"""Migrate an execution-plan manifest from schema 1.0.0 to 1.1.0 safely."""
+"""Migrate an execution-plan manifest from schema 1.0.0 or 1.1.0 to 2.0.0 (WorkPackage-centric) safely."""
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
 from pathlib import Path
 
-from validate_plan import LEGACY_SCHEMA_VERSION, SCHEMA_VERSION, validate_manifest_schema
+from validate_plan import LEGACY_SCHEMA_VERSIONS, SCHEMA_VERSION, validate_manifest_schema
+
+
+def _upgrade_work_package(task: dict) -> dict:
+    wp = copy.deepcopy(task)
+    if "task_id" in wp:
+        wp["work_package_id"] = wp.pop("task_id")
+    wp.setdefault("work_purpose", "DELIVERY")
+    wp.setdefault("enabler_rationale", None)
+    for dep in wp.get("depends_on", []):
+        if isinstance(dep, dict) and "task_id" in dep:
+            dep["work_package_id"] = dep.pop("task_id")
+    wp.setdefault("contracts", None)
+    return wp
 
 
 def migrate(data: dict) -> dict:
-    if data.get("schema_version") != LEGACY_SCHEMA_VERSION:
-        raise ValueError(f"input schema_version must be {LEGACY_SCHEMA_VERSION}")
-    migrated = dict(data)
+    src_ver = data.get("schema_version")
+    if src_ver not in LEGACY_SCHEMA_VERSIONS:
+        raise ValueError(f"input schema_version must be one of {sorted(LEGACY_SCHEMA_VERSIONS)}")
+    migrated = copy.deepcopy(data)
     migrated["schema_version"] = SCHEMA_VERSION
+
+    # Convert tasks -> work_packages and task_ids -> work_package_ids
+    raw_tasks = migrated.pop("tasks", [])
+    migrated["work_packages"] = [_upgrade_work_package(t) for t in raw_tasks if isinstance(t, dict)]
+    for req in migrated.get("requirements", []):
+        if isinstance(req, dict) and "task_ids" in req:
+            req["work_package_ids"] = req.pop("task_ids")
+    for ph in migrated.get("phases", []):
+        if isinstance(ph, dict) and "task_ids" in ph:
+            ph["work_package_ids"] = ph.pop("task_ids")
+    for wave in migrated.get("schedule_waves", []):
+        if isinstance(wave, dict) and "task_ids" in wave:
+            wave["work_package_ids"] = wave.pop("task_ids")
+
     migrated["planning_readiness_gates"] = [
         {
             "gate_id": f"PG{i}",
@@ -56,7 +85,7 @@ def migrate(data: dict) -> dict:
             "mitigations": [],
             "owner": original.get("owner") if isinstance(original.get("owner"), str) else None,
             "reviewed_at": None,
-            "limitations": ["Migrated from schema 1.0.0; risk factors and hard escalation triggers have not been reassessed."],
+            "limitations": [f"Migrated from schema {src_ver}; risk factors and hard escalation triggers have not been reassessed."],
             "legacy_source_record": original,
         })
     migrated["risks"] = normalized_risks
@@ -65,23 +94,16 @@ def migrate(data: dict) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="source manifest using schema 1.0.0")
+    parser.add_argument("source", type=Path, help="source manifest using schema 1.0.0 or 1.1.0")
     parser.add_argument("destination", type=Path, help="new destination manifest; source is never overwritten")
     parser.add_argument("--force", action="store_true", help="allow replacing an existing destination file")
     args = parser.parse_args()
 
     try:
         data = json.loads(args.source.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        print(f"ERROR: source not found: {args.source}", file=sys.stderr)
-        return 2
-    except json.JSONDecodeError as exc:
-        print(f"ERROR: source is not valid JSON: {exc}", file=sys.stderr)
-        return 2
-    except OSError as exc:
+    except (OSError, json.JSONDecodeError) as exc:
         print(f"ERROR: cannot read source: {exc}", file=sys.stderr)
         return 2
-
     if not isinstance(data, dict):
         print("ERROR: manifest root must be a JSON object", file=sys.stderr)
         return 2
@@ -99,7 +121,6 @@ def main() -> int:
 
     try:
         migrated = migrate(data)
-        # Validate the generated structure; readiness remains NOT_RUN by design.
         schema_errors = validate_manifest_schema(migrated, bundle_root)
         if schema_errors:
             for error in schema_errors:

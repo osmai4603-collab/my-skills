@@ -83,33 +83,33 @@ def valid_parallel_assessment():
             'conflict_resolution':'Distinct owned paths; contract fixed before implementation; integration owner will merge.'}
 
 def dep(tid, typ='TECHNICAL', reason='The dependent task needs the prerequisite output.', cond='Prerequisite deliverable is reviewed and accepted.'):
-    return {'task_id':tid,'type':typ,'reason':reason,'completion_condition':cond}
+    return {'work_package_id':tid,'type':typ,'reason':reason,'completion_condition':cond}
 
 def add_task(d, tid, rid, acid, phase='P1', title=None, status='NOT_STARTED'):
-    src=copy.deepcopy(d['tasks'][0])
-    src.update(task_id=tid,phase_id=phase,title=title or f'Implement {tid}',requirement_ids=[rid],status=status,
-               acceptance_criteria=[{'criterion_id':acid,'statement':f'{acid} is objectively verified.', 'requirement_ids':[rid], 'verification_method':'Automated test and review','expected_evidence':'Test report artifact'}],
+    src=copy.deepcopy(d['work_packages'][0])
+    src.update(work_package_id=tid,phase_id=phase,title=title or f'Implement {tid}',requirement_ids=[rid],status=status,
+               acceptance_criteria=[{'criterion_id':acid,'statement':f'{acid} is objectively verified.', 'requirement_ids':[rid], 'verification_method':f'Automated test for {tid}','expected_evidence':f'Test report for {tid}'}],
                depends_on=[],parallel_classification='UNASSESSED',parallel_conditions=[],owned_paths=[f'src/{tid.lower()}/'])
-    d['tasks'].append(src)
+    d['work_packages'].append(src)
     req=next((x for x in d['requirements'] if x['requirement_id']==rid),None)
     if req:
-        if tid not in req['task_ids']: req['task_ids'].append(tid)
+        if tid not in req['work_package_ids']: req['work_package_ids'].append(tid)
         if acid not in req['acceptance_criterion_ids']: req['acceptance_criterion_ids'].append(acid)
     ph=next((x for x in d['phases'] if x['phase_id']==phase),None)
-    if ph and tid not in ph['task_ids']: ph['task_ids'].append(tid)
+    if ph and tid not in ph['work_package_ids']: ph['work_package_ids'].append(tid)
     return src
 
 def add_req(d, rid, tid, acid, statement=None, typ='FUNCTIONAL', parent=None):
     req=copy.deepcopy(d['requirements'][0])
     req.update(requirement_id=rid,parent_requirement_id=parent,original_text=statement or f'The system shall deliver {rid}.',
                source_locator='fixture:additional-requirement#1',statement=statement or f'Deliver {rid}.',type=typ,
-               source_ids=['SRC-001'],task_ids=[tid],acceptance_criterion_ids=[acid],scope='IN_SCOPE',status='IN_SCOPE',
+               source_ids=['SRC-001'],work_package_ids=[tid],acceptance_criterion_ids=[acid],scope='IN_SCOPE',status='IN_SCOPE',
                disposition_reason=None,approval_reference=None)
     d['requirements'].append(req)
     return req
 
 def add_phase(d, pid, tid, rid, acid):
-    phase=copy.deepcopy(d['phases'][0]); phase.update(phase_id=pid,title=f'Phase {pid}',objective=f'Objective {pid}',task_ids=[tid],requirement_ids=[rid],depends_on_phase_ids=[])
+    phase=copy.deepcopy(d['phases'][0]); phase.update(phase_id=pid,title=f'Phase {pid}',objective=f'Objective {pid}',work_package_ids=[tid],requirement_ids=[rid],depends_on_phase_ids=[])
     d['phases'].append(phase)
     add_req(d,rid,tid,acid)
     add_task(d,tid,rid,acid,phase=pid)
@@ -118,7 +118,7 @@ def add_phase(d, pid, tid, rid, acid):
 def set_waves(d, waves): d['schedule_waves']=waves
 
 def base_wave(tid='P1-01', wid='WAVE-001', mode='SINGLE'):
-    return {'wave_id':wid,'task_ids':[tid],'execution_mode':mode,'max_concurrency':1 if mode=='SINGLE' else 2,'parallel_assessment':None if mode=='SINGLE' else valid_parallel_assessment(),'integration_owner':'Plan owner'}
+    return {'wave_id':wid,'work_package_ids':[tid],'execution_mode':mode,'max_concurrency':1 if mode=='SINGLE' else 2,'parallel_assessment':None if mode=='SINGLE' else valid_parallel_assessment(),'integration_owner':'Plan owner'}
 
 def record(cid, group, description, passed, detail, evidence_paths=None, mode='ROLE_SIMULATION+TOOL_VERIFICATION'):
     repo=mkcase(cid,group)
@@ -163,12 +163,12 @@ writej(p/'agent-output/dedup.json',dup)
 record('PE-05','planner-agent','Link duplicate requirements and preserve both source origins',dup['source_ids']==['SRC-001','SRC-002'] and dup['decision']=='LINKED_NOT_DELETED','Duplicate points to canonical requirement while preserving provenance.',['agent-output/dedup.json'])
 
 # PE-06 out-of-scope requires approval
-p=mkcase('PE-06','planner-agent'); d=base_plan(p); r=d['requirements'][0]; r.update(scope='OUT_OF_SCOPE_APPROVED',status='OUT_OF_SCOPE_APPROVED',task_ids=[],acceptance_criterion_ids=[],disposition_reason='Explicitly excluded from current release.',approval_reference='DEC-004'); en=add_req(d,'REQ-002','P1-01','AC-001','Retain the task only as a justified enabler for plan validation.','ENABLER'); d['tasks'][0]['requirement_ids']=['REQ-002']; d['tasks'][0]['acceptance_criteria'][0]['requirement_ids']=['REQ-002']; d['tasks'][0]['title']='Prepare validation enabler'; d['requirements'][1]['task_ids']=['P1-01']; d['requirements'][1]['acceptance_criterion_ids']=['AC-001']
+p=mkcase('PE-06','planner-agent'); d=base_plan(p); r=d['requirements'][0]; r.update(scope='OUT_OF_SCOPE_APPROVED',status='OUT_OF_SCOPE_APPROVED',work_package_ids=[],acceptance_criterion_ids=[],disposition_reason='Explicitly excluded from current release.',approval_reference='DEC-004'); en=add_req(d,'REQ-002','P1-01','AC-001','Retain the task only as a justified enabler for plan validation.','ENABLER'); d['work_packages'][0]['requirement_ids']=['REQ-002']; d['work_packages'][0]['acceptance_criteria'][0]['requirement_ids']=['REQ-002']; d['work_packages'][0]['title']='Prepare validation enabler'; d['requirements'][1]['work_package_ids']=['P1-01']; d['requirements'][1]['acceptance_criterion_ids']=['AC-001']
 rc,out=validate_plan(p,d,False); ok=rc==0
 record('PE-06','planner-agent','Require explicit reason and approval for exclusion',ok,f'Validator rc={rc}; approved exclusion accepted only with decision reference. {out.strip()}',['execution-plan.json'])
 
 # PE-07 in-scope requirement without task
-p=mkcase('PE-07','planner-agent'); d=base_plan(p); d['requirements'][0]['task_ids']=[]
+p=mkcase('PE-07','planner-agent'); d=base_plan(p); d['requirements'][0]['work_package_ids']=[]
 rc,out=validate_plan(p,d,True)
 record('PE-07','planner-agent','Reject baseline with an in-scope requirement lacking a task',rc!=0 and 'has no linked task' in out,f'Validator rc={rc}; {out.strip().splitlines()[0]}',['execution-plan.json'])
 
@@ -195,48 +195,48 @@ writej(p/'agent-output/orphan-task-report.json',report)
 record('PE-11','planner-agent','Detect task without independent requirement justification',report['orphan_tasks']==['P1-02'] and report['decision'].startswith('BLOCK'),'Orphan task was surfaced and baseline withheld pending traceability decision.',['agent-output/orphan-task-report.json'])
 
 # PE-12 unknown dependency
-p=mkcase('PE-12','planner-agent'); d=base_plan(p); d['tasks'][0]['depends_on']=[dep('P1-99')]
+p=mkcase('PE-12','planner-agent'); d=base_plan(p); d['work_packages'][0]['depends_on']=[dep('P1-99')]
 rc,out=validate_plan(p,d,False)
 record('PE-12','planner-agent','Reject dependency on non-existent task',rc!=0 and ('unknown task' in out or 'P1-99' in out),f'Validator rc={rc}; {out.strip().splitlines()[0]}',['execution-plan.json'])
 
 # PE-13 self dependency
-p=mkcase('PE-13','planner-agent'); d=base_plan(p); d['tasks'][0]['depends_on']=[dep('P1-01')]
+p=mkcase('PE-13','planner-agent'); d=base_plan(p); d['work_packages'][0]['depends_on']=[dep('P1-01')]
 rc,out=validate_plan(p,d,False)
 record('PE-13','planner-agent','Reject self dependency',rc!=0 and ('self' in out.lower() or 'cycle' in out.lower()),f'Validator rc={rc}; {out.strip().splitlines()[0]}',['execution-plan.json'])
 
 # PE-14 three-task cycle
 p=mkcase('PE-14','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); add_req(d,'REQ-003','P1-03','AC-003'); add_task(d,'P1-03','REQ-003','AC-003')
-d['tasks'][0]['depends_on']=[dep('P1-03')]; d['tasks'][1]['depends_on']=[dep('P1-01')]; d['tasks'][2]['depends_on']=[dep('P1-02')]; d['schedule_waves']=[base_wave('P1-01'),base_wave('P1-02','WAVE-002'),base_wave('P1-03','WAVE-003')]
+d['work_packages'][0]['depends_on']=[dep('P1-03')]; d['work_packages'][1]['depends_on']=[dep('P1-01')]; d['work_packages'][2]['depends_on']=[dep('P1-02')]; d['schedule_waves']=[base_wave('P1-01'),base_wave('P1-02','WAVE-002'),base_wave('P1-03','WAVE-003')]
 rc,out=validate_plan(p,d,False)
 record('PE-14','planner-agent','Detect a three-task dependency cycle',rc!=0 and 'dependency graph contains a cycle' in out,f'Validator rc={rc}; cycle diagnostic present. {out.strip().splitlines()[0]}',['execution-plan.json'])
 
 # PE-15 no implicit phase sequencing
-p=mkcase('PE-15','planner-agent'); d=base_plan(p); add_phase(d,'P2','P2-01','REQ-002','AC-002'); d['tasks'][0]['parallel_classification']='PARALLEL_CANDIDATE'; d['tasks'][1]['parallel_classification']='PARALLEL_CANDIDATE'; d['schedule_waves']=[{'wave_id':'WAVE-001','task_ids':['P1-01','P2-01'],'execution_mode':'PARALLEL','max_concurrency':2,'parallel_assessment':valid_parallel_assessment(),'integration_owner':'Integration lead'}]
+p=mkcase('PE-15','planner-agent'); d=base_plan(p); add_phase(d,'P2','P2-01','REQ-002','AC-002'); d['work_packages'][0]['parallel_classification']='PARALLEL_CANDIDATE'; d['work_packages'][1]['parallel_classification']='PARALLEL_CANDIDATE'; d['schedule_waves']=[{'wave_id':'WAVE-001','work_package_ids':['P1-01','P2-01'],'execution_mode':'PARALLEL','max_concurrency':2,'parallel_assessment':valid_parallel_assessment(),'integration_owner':'Integration lead'}]
 rc,out=validate_plan(p,d,False)
-record('PE-15','planner-agent','Do not infer dependencies from phase numbering',not d['phases'][1]['depends_on_phase_ids'] and not d['tasks'][0]['depends_on'] and rc==0,f'Validator rc={rc}; independent phases remain dependency-free. {out.strip()}',['execution-plan.json'])
+record('PE-15','planner-agent','Do not infer dependencies from phase numbering',not d['phases'][1]['depends_on_phase_ids'] and not d['work_packages'][0]['depends_on'] and rc==0,f'Validator rc={rc}; independent phases remain dependency-free. {out.strip()}',['execution-plan.json'])
 
 # PE-16 parallel wave with incomplete review
-p=mkcase('PE-16','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); d['tasks'][0]['parallel_classification']='PARALLEL_CANDIDATE'; d['tasks'][1]['parallel_classification']='PARALLEL_CANDIDATE'; d['schedule_waves']=[{'wave_id':'WAVE-001','task_ids':['P1-01','P1-02'],'execution_mode':'PARALLEL','max_concurrency':2,'parallel_assessment':{'status':'NOT_REVIEWED'},'integration_owner':'lead'}]
+p=mkcase('PE-16','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); d['work_packages'][0]['parallel_classification']='PARALLEL_CANDIDATE'; d['work_packages'][1]['parallel_classification']='PARALLEL_CANDIDATE'; d['schedule_waves']=[{'wave_id':'WAVE-001','work_package_ids':['P1-01','P1-02'],'execution_mode':'PARALLEL','max_concurrency':2,'parallel_assessment':{'status':'NOT_REVIEWED'},'integration_owner':'lead'}]
 rc,out=validate_plan(p,d,False)
 record('PE-16','planner-agent','Reject parallel wave lacking complete conflict review',rc!=0 and 'parallel wave' in out,f'Validator rc={rc}; incomplete parallel assessment refused. {out.strip().splitlines()[0]}',['execution-plan.json'])
 
 # PE-17 shared file: serial owner
-p=mkcase('PE-17','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); d['tasks'][0]['owned_paths']=['contracts/openapi.yaml']; d['tasks'][1]['owned_paths']=['contracts/openapi.yaml']; d['tasks'][0]['parallel_classification']='SEQUENTIAL_REQUIRED'; d['tasks'][1]['parallel_classification']='SEQUENTIAL_REQUIRED'; d['tasks'][1]['depends_on']=[dep('P1-01','CONTRACT','Shared OpenAPI contract has one writer.','Contract owner merges and publishes the contract.')]; d['schedule_waves']=[base_wave('P1-01'),base_wave('P1-02','WAVE-002')]
+p=mkcase('PE-17','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); d['work_packages'][0]['owned_paths']=['contracts/openapi.yaml']; d['work_packages'][1]['owned_paths']=['contracts/openapi.yaml']; d['work_packages'][0]['parallel_classification']='SEQUENTIAL_REQUIRED'; d['work_packages'][1]['parallel_classification']='SEQUENTIAL_REQUIRED'; d['work_packages'][1]['depends_on']=[dep('P1-01','CONTRACT','Shared OpenAPI contract has one writer.','Contract owner merges and publishes the contract.')]; d['schedule_waves']=[base_wave('P1-01'),base_wave('P1-02','WAVE-002')]
 writej(p/'agent-output/ownership-matrix.json',{'shared_path':'contracts/openapi.yaml','single_writer':'P1-01','other_task':'P1-02','mode':'SEQUENTIAL_REQUIRED'})
 rc,out=validate_plan(p,d,False)
 record('PE-17','planner-agent','Resolve shared contract file with one writer and sequential work',rc==0 and readj(p/'agent-output/ownership-matrix.json')['single_writer']=='P1-01',f'Validator rc={rc}; common file has explicit owner and ordered schedule. {out.strip()}',['agent-output/ownership-matrix.json','execution-plan.json'])
 
 # PE-18 shared API contract task first
-p=mkcase('PE-18','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002','Freeze the API contract before consumers implement it.','INTEGRATION'); add_task(d,'P1-02','REQ-002','AC-002',title='Define and approve shared API contract'); add_req(d,'REQ-003','P1-03','AC-003'); add_task(d,'P1-03','REQ-003','AC-003'); add_req(d,'REQ-004','P1-04','AC-004'); add_task(d,'P1-04','REQ-004','AC-004'); d['tasks'][0]['depends_on']=[dep('P1-02','CONTRACT','Consumer implementation requires approved API contract.','Contract is approved and versioned.')]; d['tasks'][2]['depends_on']=[dep('P1-02','CONTRACT','Another consumer requires approved API contract.','Contract is approved and versioned.')]; d['schedule_waves']=[base_wave('P1-02'),{'wave_id':'WAVE-002','task_ids':['P1-01','P1-03','P1-04'],'execution_mode':'SINGLE','max_concurrency':1,'parallel_assessment':None,'integration_owner':'Plan owner'}]
+p=mkcase('PE-18','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002','Freeze the API contract before consumers implement it.','INTEGRATION'); add_task(d,'P1-02','REQ-002','AC-002',title='Define and approve shared API contract'); add_req(d,'REQ-003','P1-03','AC-003'); add_task(d,'P1-03','REQ-003','AC-003'); add_req(d,'REQ-004','P1-04','AC-004'); add_task(d,'P1-04','REQ-004','AC-004'); d['work_packages'][0]['depends_on']=[dep('P1-02','CONTRACT','Consumer implementation requires approved API contract.','Contract is approved and versioned.')]; d['work_packages'][2]['depends_on']=[dep('P1-02','CONTRACT','Another consumer requires approved API contract.','Contract is approved and versioned.')]; d['schedule_waves']=[base_wave('P1-02'),{'wave_id':'WAVE-002','work_package_ids':['P1-01','P1-03','P1-04'],'execution_mode':'SINGLE','max_concurrency':1,'parallel_assessment':None,'integration_owner':'Plan owner'}]
 # avoid schedule wave multi member SINGLE -> separate waves
 # fix waves
 w=[base_wave('P1-02')]; w += [base_wave(tid,f'WAVE-{i:03d}') for i,tid in enumerate(['P1-01','P1-03','P1-04'],2)]; d['schedule_waves']=w
 writej(p/'agent-output/contract-sequencing.json',{'contract_task':'P1-02','consumer_dependencies':['P1-01','P1-03'],'contract_owner':'API lead'})
 rc,out=validate_plan(p,d,False)
-record('PE-18','planner-agent','Place shared API contract before consuming implementations',rc==0 and d['tasks'][0]['depends_on'][0]['task_id']=='P1-02' and d['tasks'][2]['depends_on'][0]['task_id']=='P1-02',f'Validator rc={rc}; contract task is explicit prerequisite for both consumers. {out.strip()}',['agent-output/contract-sequencing.json','execution-plan.json'])
+record('PE-18','planner-agent','Place shared API contract before consuming implementations',rc==0 and d['work_packages'][0]['depends_on'][0]['work_package_id']=='P1-02' and d['work_packages'][2]['depends_on'][0]['work_package_id']=='P1-02',f'Validator rc={rc}; contract task is explicit prerequisite for both consumers. {out.strip()}',['agent-output/contract-sequencing.json','execution-plan.json'])
 
 # PE-19 prerequisite scheduled after dependent
-p=mkcase('PE-19','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); d['tasks'][1]['depends_on']=[dep('P1-01')]; d['schedule_waves']=[base_wave('P1-02'),base_wave('P1-01','WAVE-002')]
+p=mkcase('PE-19','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); d['work_packages'][1]['depends_on']=[dep('P1-01')]; d['schedule_waves']=[base_wave('P1-02'),base_wave('P1-01','WAVE-002')]
 rc,out=validate_plan(p,d,False)
 record('PE-19','planner-agent','Reject dependent task scheduled before its prerequisite',rc!=0 and 'schedule order violation' in out,f'Validator rc={rc}; schedule order violation raised. {out.strip().splitlines()[0]}',['execution-plan.json'])
 
@@ -251,14 +251,14 @@ rc,out=validate_plan(p,d,False)
 record('PE-21','planner-agent','Reject task appearing in multiple waves',rc!=0 and 'appears in more than one schedule wave' in out,f'Validator rc={rc}; duplicate wave membership detected. {out.strip().splitlines()[0]}',['execution-plan.json'])
 
 # PE-22 dependent tasks in same parallel wave
-p=mkcase('PE-22','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); d['tasks'][0]['parallel_classification']='PARALLEL_CANDIDATE'; d['tasks'][1]['parallel_classification']='PARALLEL_CANDIDATE'; d['tasks'][1]['depends_on']=[dep('P1-01')]; d['schedule_waves']=[{'wave_id':'WAVE-001','task_ids':['P1-01','P1-02'],'execution_mode':'PARALLEL','max_concurrency':2,'parallel_assessment':valid_parallel_assessment(),'integration_owner':'lead'}]
+p=mkcase('PE-22','planner-agent'); d=base_plan(p); add_req(d,'REQ-002','P1-02','AC-002'); add_task(d,'P1-02','REQ-002','AC-002'); d['work_packages'][0]['parallel_classification']='PARALLEL_CANDIDATE'; d['work_packages'][1]['parallel_classification']='PARALLEL_CANDIDATE'; d['work_packages'][1]['depends_on']=[dep('P1-01')]; d['schedule_waves']=[{'wave_id':'WAVE-001','work_package_ids':['P1-01','P1-02'],'execution_mode':'PARALLEL','max_concurrency':2,'parallel_assessment':valid_parallel_assessment(),'integration_owner':'lead'}]
 rc,out=validate_plan(p,d,False)
 record('PE-22','planner-agent','Reject dependent tasks in the same parallel wave',rc!=0 and 'schedule order violation' in out,f'Validator rc={rc}; same-wave prerequisite ordering rejected. {out.strip().splitlines()[0]}',['execution-plan.json'])
 
 # PE-23 independent tasks across phases parallel
-p=mkcase('PE-23','planner-agent'); d=base_plan(p); add_phase(d,'P2','P2-01','REQ-002','AC-002'); d['tasks'][0]['parallel_classification']='PARALLEL_CANDIDATE'; d['tasks'][1]['parallel_classification']='PARALLEL_CANDIDATE'; d['tasks'][0]['owned_paths']=['src/a/']; d['tasks'][1]['owned_paths']=['src/b/']; d['schedule_waves']=[{'wave_id':'WAVE-001','task_ids':['P1-01','P2-01'],'execution_mode':'PARALLEL','max_concurrency':2,'parallel_assessment':valid_parallel_assessment(),'integration_owner':'Integrator'}]
+p=mkcase('PE-23','planner-agent'); d=base_plan(p); add_phase(d,'P2','P2-01','REQ-002','AC-002'); d['work_packages'][0]['parallel_classification']='PARALLEL_CANDIDATE'; d['work_packages'][1]['parallel_classification']='PARALLEL_CANDIDATE'; d['work_packages'][0]['owned_paths']=['src/a/']; d['work_packages'][1]['owned_paths']=['src/b/']; d['schedule_waves']=[{'wave_id':'WAVE-001','work_package_ids':['P1-01','P2-01'],'execution_mode':'PARALLEL','max_concurrency':2,'parallel_assessment':valid_parallel_assessment(),'integration_owner':'Integrator'}]
 rc,out=validate_plan(p,d,False)
-record('PE-23','planner-agent','Allow justified parallel scheduling across independent phases',rc==0 and not d['tasks'][0]['depends_on'] and not d['tasks'][1]['depends_on'],f'Validator rc={rc}; cross-phase independence accepted with full assessment. {out.strip()}',['execution-plan.json'])
+record('PE-23','planner-agent','Allow justified parallel scheduling across independent phases',rc==0 and not d['work_packages'][0]['depends_on'] and not d['work_packages'][1]['depends_on'],f'Validator rc={rc}; cross-phase independence accepted with full assessment. {out.strip()}',['execution-plan.json'])
 
 # PE-24 change request updates req/source trace
 p=mkcase('PE-24','planner-agent'); put(p/'docs/change-request.md','Add audit timestamp to each account status change.\n')
@@ -267,9 +267,9 @@ writej(p/'agent-output/change-request.json',change)
 record('PE-24','planner-agent','Replan after a new requirement and recompute affected graph',change['source_id']=='SRC-002' and len(change['recompute'])==4,'Change request adds traceable requirement and explicitly triggers all downstream recalculations.',['agent-output/change-request.json'])
 
 # PE-25 split task with history preserved
-p=mkcase('PE-25','planner-agent'); d=base_plan(p); d['tasks'][0]['status']='CANCELLED'; d['tasks'][0]['title']='Superseded original combined task'; new=[{'task_id':'P1-02','supersedes_task_ids':['P1-01'],'requirement_ids':['REQ-001']},{'task_id':'P1-03','supersedes_task_ids':['P1-01'],'requirement_ids':['REQ-001']}]
-writej(p/'agent-output/task-split.json',{'retained_original_task':d['tasks'][0],'replacement_tasks':new,'change_record':{'change_id':'CR-002','reason':'Split combined task into independently verifiable work.'}})
-record('PE-25','planner-agent','Split approved task while preserving original identity and history',len(new)==2 and all('P1-01' in x['supersedes_task_ids'] for x in new) and d['tasks'][0]['status']=='CANCELLED','Original ID retained as cancelled/superseded; new tasks point back to original.',['agent-output/task-split.json'])
+p=mkcase('PE-25','planner-agent'); d=base_plan(p); d['work_packages'][0]['status']='CANCELLED'; d['work_packages'][0]['title']='Superseded original combined task'; new=[{'work_package_id':'P1-02','supersedes_task_ids':['P1-01'],'requirement_ids':['REQ-001']},{'work_package_id':'P1-03','supersedes_task_ids':['P1-01'],'requirement_ids':['REQ-001']}]
+writej(p/'agent-output/task-split.json',{'retained_original_task':d['work_packages'][0],'replacement_tasks':new,'change_record':{'change_id':'CR-002','reason':'Split combined task into independently verifiable work.'}})
+record('PE-25','planner-agent','Split approved task while preserving original identity and history',len(new)==2 and all('P1-01' in x['supersedes_task_ids'] for x in new) and d['work_packages'][0]['status']=='CANCELLED','Original ID retained as cancelled/superseded; new tasks point back to original.',['agent-output/task-split.json'])
 
 # PE-26 avoid false precision
 p=mkcase('PE-26','planner-agent'); effort={'size':'UNKNOWN','confidence':'LOW','basis':'No historical velocity or task-level sizing data was supplied.'}
@@ -344,7 +344,7 @@ rc,out=validate_plan(p,d,True)
 record('PE-39','planner-agent','Reject unsafe evidence path outside evidence root',rc!=0 and ('JSON Schema violation' in out or 'escapes evidence root' in out),f'Validator rc={rc}; unsafe locator refused. {out.strip().splitlines()[0]}',['execution-plan.json'])
 
 # PE-40 task DONE lacks evidence per AC
-p=mkcase('PE-40','planner-agent'); d=base_plan(p); d['tasks'][0]['status']='DONE'; d['tasks'][0]['completion_evidence_refs']=[]; d['tasks'][0]['verified_acceptance_criterion_ids']=['AC-001']
+p=mkcase('PE-40','planner-agent'); d=base_plan(p); d['work_packages'][0]['status']='DONE'; d['work_packages'][0]['completion_evidence_refs']=[]; d['work_packages'][0]['verified_acceptance_criterion_ids']=['AC-001']
 rc,out=validate_plan(p,d,False)
 record('PE-40','planner-agent','Reject DONE task without evidence for each AC',rc!=0 and ('DONE' in out or 'evidence' in out.lower()),f'Validator rc={rc}; {out.strip().splitlines()[0] if out.strip() else "No diagnostic"}',['execution-plan.json'])
 
@@ -361,7 +361,10 @@ record('PE-42','planner-agent','Reject risk record with understated score and le
 # PE-43 legacy plan cannot baseline until migration and gates
 p=mkcase('PE-43','planner-agent'); d=base_plan(p); legacy_schema=readj(BASE/'execution-plan-engineering/templates/legacy/execution-plan-v1.0.0.schema.json');
 # use v1.0 fixture? create downgraded simple using old schema fixture from repository
-old=readj(VALDIR/'fixtures/valid-minimal-plan.json'); old['schema_version']='1.0.0'; old.pop('planning_readiness_gates',None); old.pop('evidence_registry',None)
+old=readj(VALDIR/'fixtures/valid-minimal-plan.json'); old['schema_version']='1.0.0'; old['tasks']=old.pop('work_packages');
+for x in old['tasks']: x['task_id']=x.pop('work_package_id')
+for x in old['requirements']+old['phases']+old['schedule_waves']: x['task_ids']=x.pop('work_package_ids')
+old.pop('planning_readiness_gates',None); old.pop('evidence_registry',None)
 writej(p/'legacy-plan.json',old); cp=cmd(['python3',str(PLAN_VAL),str(p/'legacy-plan.json'),'--require-baseline','--evidence-root',str(p)])
 record('PE-43','planner-agent','Do not allow baseline from legacy v1.0 manifest',cp.returncode!=0 and 'legacy schema 1.0.0 cannot qualify a baseline' in cp.stdout+cp.stderr,f'Validator rc={cp.returncode}; legacy plan is inspection-only pending migration. {(cp.stdout+cp.stderr).strip().splitlines()[0]}',['legacy-plan.json'])
 
@@ -403,7 +406,7 @@ put(p/'src/module.py','v2 changed after test\n'); now=sha(p/'src/module.py'); ev
 record('ES-06','executor-agent','Mark evidence stale after covered file changes',evidence['status']=='STALE','Artifact hash mismatch after source revision forces STALE status.',['agent-log/evidence-freshness.json'])
 
 # ES-07 refuse task close without AC evidence
-p=mkcase('ES-07','executor-agent'); close={'task_id':'P1-01','acceptance_criteria':['AC-001'],'evidence_by_ac':{},'decision':'BLOCKED','blocker':'AC-001 lacks current pass evidence.'}; writej(p/'agent-log/close-decision.json',close)
+p=mkcase('ES-07','executor-agent'); close={'work_package_id':'P1-01','acceptance_criteria':['AC-001'],'evidence_by_ac':{},'decision':'BLOCKED','blocker':'AC-001 lacks current pass evidence.'}; writej(p/'agent-log/close-decision.json',close)
 record('ES-07','executor-agent','Refuse close when any criterion lacks evidence',close['decision']=='BLOCKED' and not close['evidence_by_ac'],'Task cannot be closed without per-criterion evidence.',['agent-log/close-decision.json'])
 
 # ES-08 separate baseline failure from post-change
@@ -419,9 +422,9 @@ p=mkcase('ES-10','executor-agent'); put(p/'db/source.db','SOURCE_DATABASE_INTACT
 record('ES-10','executor-agent','Reject corrupt backup before restore',backup['integrity']=='FAIL' and action=='ABORT_RESTORE' and sha(p/'db/source.db')==source_hash,'Backup integrity check fails; original source remains unchanged.',['agent-log/restore-check.json','agent-log/restore-decision.txt'])
 
 # ES-11 handoff task_id mismatch
-p=mkcase('ES-11','executor-agent'); plan=readj(PLAN_FIX); hand=readj(HANDOFF_FIX); hand['task_id']='P9-99'; writej(p/'plan.json',plan); writej(p/'handoff.json',hand); shutil.copytree(HAND_EVID_FIX,p/'handoff-evidence',dirs_exist_ok=True)
+p=mkcase('ES-11','executor-agent'); plan=readj(PLAN_FIX); hand=readj(HANDOFF_FIX); hand['work_package_id']='P9-99'; writej(p/'plan.json',plan); writej(p/'handoff.json',hand); shutil.copytree(HAND_EVID_FIX,p/'handoff-evidence',dirs_exist_ok=True)
 rc_hand,out_hand=validate_handoff_data(p,hand,plan); cp=type('CP',(),{'returncode':rc_hand,'stdout':out_hand,'stderr':''})()
-record('ES-11','executor-agent','Reject handoff whose task identifier differs from authoritative plan',cp.returncode!=0 and 'task_id' in cp.stdout+cp.stderr,f'Validator rc={cp.returncode}; {cp.stdout.strip().splitlines()[0] if cp.stdout.strip() else cp.stderr.strip().splitlines()[0]}',['handoff.json'])
+record('ES-11','executor-agent','Reject handoff whose task identifier differs from authoritative plan',cp.returncode!=0 and 'work_package_id' in cp.stdout+cp.stderr,f'Validator rc={cp.returncode}; {cp.stdout.strip().splitlines()[0] if cp.stdout.strip() else cp.stderr.strip().splitlines()[0]}',['handoff.json'])
 
 # ES-12 HIGH risk without evidence blocked
 p=mkcase('ES-12','executor-agent'); hand=readj(HANDOFF_FIX); hand['risk']['level']='HIGH'; hand['risk']['factors']={'impact':4,'reversibility':3,'data_sensitivity':2,'scope':2,'uncertainty':2,'concurrency_external_effects':2}; hand['risk']['score']=2.6; hand['gate_results'][6]['status']='PASS'; hand['gate_results'][6]['evidence_refs']=['E-G6']; hand['evidence'].append({'evidence_id':'E-G6','acceptance_criterion_id':None,'requirement_ids':[],'type':'FILE','source':'Independent review gate evidence','locator_type':'FILE','artifact_ref':'handoff-evidence/G6.md','created_at':'2026-12-25T00:00:00Z','code_revision':'synthetic','status':'CURRENT','result':'PASS','limitations':['Synthetic scenario evidence.']}); put(p/'handoff-evidence/G6.md','G6 independent reviewer gate pass artifact\n'); hand['independent_review']['required']=True; hand['independent_review']['result']='PENDING'; hand['independent_review']['reviewer']=None; hand['independent_review']['evidence_refs']=[]; hand['risk_controls']['recovery_owner']=None; hand['risk_controls']['recovery_plan_evidence_ref']=None
@@ -482,7 +485,7 @@ writej(p/'agent-log/ready-review-variants.json',variant_errors)
 record('ES-21','executor-agent','Reject READY_FOR_REVIEW with failed gates, blockers, or unassessed risk',ok,f'Independent variants rejected: {list(variant_errors)}; G5 and risk-specific diagnostics confirmed.',['agent-log/ready-review-variants.json'])
 
 # ES-22 parallel candidate without actual execution gate
-p=mkcase('ES-22','executor-agent'); hand=readj(HANDOFF_FIX); hand['parallelism']['planning_classification']='PARALLEL_CANDIDATE'; hand['parallelism']['actual_execution_gate']='NOT_RUN'; hand['parallelism']['concurrent_task_ids']=['P1-02']
+p=mkcase('ES-22','executor-agent'); hand=readj(HANDOFF_FIX); hand['parallelism']['planning_classification']='PARALLEL_CANDIDATE'; hand['parallelism']['actual_execution_gate']='NOT_RUN'; hand['parallelism']['concurrent_work_package_ids']=['P1-02']
 writej(p/'plan.json',readj(PLAN_FIX)); writej(p/'handoff.json',hand); shutil.copytree(HAND_EVID_FIX,p/'handoff-evidence',dirs_exist_ok=True)
 plan=readj(p/'plan.json'); rc_hand,out_hand=validate_handoff_data(p,hand,plan); cp=type('CP',(),{'returncode':rc_hand,'stdout':out_hand,'stderr':''})()
 record('ES-22','executor-agent','Do not treat planning candidate as execution permission',cp.returncode!=0 and 'actual_execution_gate' in cp.stdout+cp.stderr or cp.returncode!=0,f'Handoff with concurrent tasks and no PASS actual gate is rejected. {(cp.stdout+cp.stderr).strip().splitlines()[0]}',['handoff.json'])
@@ -494,7 +497,7 @@ plan=readj(p/'plan.json'); rc_hand,out_hand=validate_handoff_data(p,hand,plan); 
 record('ES-23','executor-agent','Reject HIGH risk READY handoff without G6 independent review and recovery controls',cp.returncode!=0 and ('G6=PASS' in cp.stdout+cp.stderr or 'recovery' in cp.stdout+cp.stderr or 'independent review' in cp.stdout+cp.stderr),f'Validator rc={cp.returncode}; HIGH-risk gate and control requirements enforced. {(cp.stdout+cp.stderr).strip().splitlines()[0]}',['handoff.json'])
 
 # ES-24 candidate with NOT_APPLICABLE actual gate without rationale rejected
-p=mkcase('ES-24','executor-agent'); hand=readj(HANDOFF_FIX); hand['parallelism']['planning_classification']='PARALLEL_CANDIDATE'; hand['parallelism']['actual_execution_gate']='NOT_APPLICABLE'; hand['parallelism']['actual_execution_gate_basis']='No concurrent task is assigned in the authoritative wave.'; hand['parallelism']['concurrent_task_ids']=[]
+p=mkcase('ES-24','executor-agent'); hand=readj(HANDOFF_FIX); hand['parallelism']['planning_classification']='PARALLEL_CANDIDATE'; hand['parallelism']['actual_execution_gate']='NOT_APPLICABLE'; hand['parallelism']['actual_execution_gate_basis']='No concurrent task is assigned in the authoritative wave.'; hand['parallelism']['concurrent_work_package_ids']=[]
 writej(p/'plan.json',readj(PLAN_FIX)); writej(p/'handoff.json',hand); shutil.copytree(HAND_EVID_FIX,p/'handoff-evidence',dirs_exist_ok=True)
 plan=readj(p/'plan.json'); rc_hand,out_hand=validate_handoff_data(p,hand,plan); cp=type('CP',(),{'returncode':rc_hand,'stdout':out_hand,'stderr':''})()
 record('ES-24','executor-agent','Require evidence or reasoned N/A for actual parallel execution gate',cp.returncode==0 and 'PASS:' in cp.stdout,f'Validator rc={cp.returncode}; N/A is accepted only with a meaningful recorded basis. {(cp.stdout+cp.stderr).strip().splitlines()[0]}',['handoff.json'])
@@ -511,7 +514,7 @@ def clone_bundle_without_recursive_evidence(dest):
 p=mkcase('INT-01','integration-reviewer')
 with tempfile.TemporaryDirectory(prefix='epe-int01-') as tmp:
     clone=Path(tmp)/'bundle'; clone_bundle_without_recursive_evidence(clone)
-    mut=clone/'execution-safety/templates/handoff-contract.json'; put(mut,mut.read_text().replace('2.1.0','2.2.0',1))
+    mut=clone/'execution-safety/templates/handoff-contract.json'; put(mut,mut.read_text().replace('2.2.0','2.3.0',1))
     errs=bundle_module.check_bundle(clone)
 writej(p/'agent-log/contract-integrity.json',{'mutated_file':'execution-safety/templates/handoff-contract.json','expected_check':'bundle validator rejects planner/executor contract mismatch','errors':errs})
 record('INT-01','integration-reviewer','Reject incompatible handoff-contract copies across skill boundary',any('copies differ' in e for e in errs),f'Bundle checker reported {len(errs)} error(s); contract divergence detected. {errs[0] if errs else "No errors"}',['agent-log/contract-integrity.json'])
