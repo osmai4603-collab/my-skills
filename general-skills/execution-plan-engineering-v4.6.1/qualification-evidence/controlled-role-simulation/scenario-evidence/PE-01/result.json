@@ -1,0 +1,13 @@
+{
+  "test_id": "PE-01",
+  "group": "planner-agent",
+  "description": "Capture all relevant sources and atomic requirements",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Two reviewed sources produced three traceable requirements.",
+  "repo": "repos/planner-agent/PE-01",
+  "evidence_refs": [
+    "agent-output/source-register.json",
+    "agent-output/requirements.json"
+  ]
+}

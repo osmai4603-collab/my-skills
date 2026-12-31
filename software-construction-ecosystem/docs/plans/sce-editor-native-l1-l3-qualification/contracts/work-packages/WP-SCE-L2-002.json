@@ -1,0 +1,123 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.2.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T05:02:00+03:00",
+  "updated_at": "2026-12-31T05:02:00+03:00",
+  "work_package_id": "WP-SCE-L2-002",
+  "title": "Execute L2 Functional Implementation Qualification Inside Editor",
+  "description": "Load target specialist skills inside the editor host, execute bounded pilot implementation within declared write scope, inspect git diff, and record ChangeSet and test outputs.",
+  "work_type": "QUALIFICATION_L2",
+  "priority": "HIGH",
+  "criticality": "HIGH",
+  "objective": "Prove that specialist skills execute inside the editor host without an external runtime, preserve existing user changes, and produce verifiable ChangeSets.",
+  "expected_outcome": "Pilot implementation artifacts, ChangeSet, test command outputs, and L2 EditorNativeFunctionalEvaluationRecord@1.0.0.",
+  "scope": {
+    "in_scope": [
+      "Editor-native execution of selected backend/frontend/data specialist skills",
+      "Workspace baseline and git diff inspection",
+      "ChangeSet and EditorWorkflowLedger@1.0.0 recording",
+      "L2 evaluation record"
+    ],
+    "out_of_scope": [
+      "Cross-component end-to-end acceptance (covered in WP-SCE-L3-003)"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-SCE-002",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [],
+  "dependency_refs": [
+    {
+      "id": "WP-SCE-L1-001",
+      "revision": 1,
+      "dependency_type": "FINISH_TO_START",
+      "reason": "L2 skill selection and write boundaries depend on L1 SolutionCapabilityMap."
+    }
+  ],
+  "required_inputs": [
+    {
+      "input_id": "IN-L2-CAPABILITY-MAP",
+      "description": "Approved OUT-L1-CAPABILITY-MAP from WP-SCE-L1-001",
+      "required": true,
+      "validation_requirements": [
+        "L1 evaluation record PASS"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "OUT-L2-CHANGESET",
+      "description": "Recorded ChangeSet and EditorWorkflowLedger",
+      "artifact_type": "CHANGE_RECORD",
+      "required": true,
+      "expected_properties": [
+        "Matches actual git diff"
+      ]
+    },
+    {
+      "output_id": "OUT-L2-EVAL-RECORD",
+      "description": "L2 EditorNativeFunctionalEvaluationRecord JSON",
+      "artifact_type": "EVALUATION_RECORD",
+      "required": true,
+      "expected_properties": [
+        "functional_level=L2_FUNCTIONAL_IMPLEMENTATION"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-002",
+      "statement": "Every declared output exists in the pilot workspace, matches the recorded ChangeSet and git diff, and preserves unrelated files.",
+      "requirement_level": "MANDATORY",
+      "applicability": "ALWAYS",
+      "requirement_refs": [
+        "REQ-SCE-002"
+      ],
+      "testability": {
+        "classification": "BINARY",
+        "observable_condition": "git diff matches ChangeSet paths and all targeted unit tests pass or report honest BLOCKED status.",
+        "pass_condition": "Independent reviewer confirms ChangeSet completeness and test output authenticity.",
+        "verification_method": "TEST"
+      }
+    }
+  ],
+  "risk_refs": [
+    "RISK-SCE-001",
+    "RISK-SCE-002"
+  ],
+  "tags": [
+    "qualification",
+    "l2",
+    "editor-native"
+  ],
+  "work_purpose": "DELIVERY",
+  "duration_estimate": {
+    "status": "ESTIMATED",
+    "minimum": 4,
+    "likely": 6,
+    "maximum": 10,
+    "unit": "HOURS",
+    "confidence": "MEDIUM",
+    "rationale": "Includes bounded implementation and diff/test verification."
+  },
+  "resource_estimates": [
+    {
+      "role": "IMPLEMENTATION_EVALUATOR",
+      "quantity": 1,
+      "effort_hours_min": 4,
+      "effort_hours_max": 10,
+      "shared_resource_group": "POOL-EVAL"
+    }
+  ],
+  "resource_assessment": {
+    "status": "ESTIMATED",
+    "rationale": "One evaluator executes inside editor host.",
+    "assessed_by": "sce-planning-reviewer",
+    "assessed_at": "2026-12-31T05:02:00+03:00"
+  }
+}

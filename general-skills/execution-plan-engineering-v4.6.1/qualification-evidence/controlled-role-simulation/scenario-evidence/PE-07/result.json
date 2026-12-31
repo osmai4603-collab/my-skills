@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-07",
+  "group": "planner-agent",
+  "description": "Reject baseline with an in-scope requirement lacking a task",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: in-scope requirement REQ-001 has no linked task",
+  "repo": "repos/planner-agent/PE-07",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-19",
+  "group": "executor-agent",
+  "description": "Reject handoff with mismatched plan phase requirement AC and wave",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; mismatched authoritative identifiers refused. ERROR: handoff plan_id does not match execution plan",
+  "repo": "repos/executor-agent/ES-19",
+  "evidence_refs": [
+    "handoff.json"
+  ]
+}

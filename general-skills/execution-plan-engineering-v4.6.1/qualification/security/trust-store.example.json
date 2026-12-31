@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "keys": [
+    {
+      "key_id": "EXAMPLE-ONLY-NOT-TRUSTED",
+      "algorithm": "Ed25519",
+      "public_key_base64": "Mh42JbYVGOi0H3GABDOggf63ioyg8LQg4xsJqHEoAZg=",
+      "trusted_for": [
+        "IDENTITY",
+        "EXECUTION_ISOLATION",
+        "CI_RUN",
+        "RELEASE_APPROVAL",
+        "QUALIFICATION_RESULT"
+      ],
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2028-01-01T00:00:00Z"
+    }
+  ]
+}

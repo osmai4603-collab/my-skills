@@ -1,0 +1,183 @@
+{
+  "schema_version": "2.1.0",
+  "handoff_status": "INCOMPLETE",
+  "implementation_status": "NOT_STARTED",
+  "plan_id": "PLAN-REPLACE-ME",
+  "plan_version": "1.0.0",
+  "task_id": "P1-01",
+  "phase_id": "P1",
+  "requirement_ids": [
+    "REQ-001"
+  ],
+  "acceptance_criterion_ids": [
+    "AC-001"
+  ],
+  "wave_id": "WAVE-001",
+  "scope": {
+    "included": [],
+    "excluded": []
+  },
+  "dependencies_satisfied": false,
+  "parallelism": {
+    "planning_classification": "UNASSESSED",
+    "actual_execution_gate": "NOT_RUN",
+    "ownership": [],
+    "concurrent_task_ids": [],
+    "constraints": [],
+    "actual_execution_gate_basis": "No concurrent execution is proposed for this task; this is a documented non-applicability.",
+    "actual_execution_evidence_refs": []
+  },
+  "changed_files": [],
+  "preserved_preexisting_changes": [],
+  "gate_results": [
+    {
+      "gate_id": "G0",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G1",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G2",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G3",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G4",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G5",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G6",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G7",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G8",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "executor": null,
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "Not run yet.",
+      "limitations": []
+    }
+  ],
+  "risk": {
+    "assessment_status": "UNASSESSED",
+    "score": null,
+    "level": "UNKNOWN",
+    "factors": {},
+    "mitigations": [],
+    "limitations": [
+      "Risk assessment has not been completed."
+    ],
+    "hard_escalation_triggers": null,
+    "manual_escalation_rationale": null
+  },
+  "evidence": [],
+  "tests": [],
+  "independent_review": {
+    "required": false,
+    "decision_basis": "Risk-based; set true when the plan or policy requires independent review.",
+    "reviewer": null,
+    "result": "NOT_APPLICABLE",
+    "findings": [],
+    "evidence_refs": []
+  },
+  "integration": {
+    "pre_merge": [],
+    "post_merge": []
+  },
+  "blockers": [],
+  "known_risks": [],
+  "next_step": "<next-safe-step>",
+  "commit": {
+    "id": null,
+    "reason_if_unavailable": "No commit created."
+  },
+  "risk_controls": {
+    "recovery_approach": "Low-risk fixture; retain scoped changes and re-run verification if needed.",
+    "recovery_owner": null,
+    "recovery_plan_evidence_ref": null,
+    "recovery_plan_verified": false,
+    "execution_window": null,
+    "stop_criteria": [],
+    "post_action_verification": null,
+    "authorization": {
+      "required": false,
+      "authorized_by": null,
+      "authorized_at": null,
+      "approval_reference": null,
+      "approved_scope": null,
+      "authorization_evidence_ref": null
+    }
+  }
+}

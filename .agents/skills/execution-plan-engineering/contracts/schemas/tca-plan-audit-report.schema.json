@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:execution-plan:tca-audit-report:1.0.0",
+  "title": "TCA Plan Audit Report 1.0.0",
+  "type": "object",
+  "properties": {
+    "record_type": {"const": "TCA_PLAN_AUDIT_REPORT"},
+    "schema_version": {"const": "1.0.0"},
+    "audit_id": {"type": "string", "minLength": 1},
+    "audit_status": {"type": "string", "enum": ["IN_PROGRESS", "COMPLETED"]},
+    "decision": {"type": "string", "enum": ["ACCEPTED", "REQUIRES_REWORK", "BLOCKED", "NOT_ASSESSED"]},
+    "plan_snapshot": {
+      "type": "object",
+      "properties": {
+        "plan_id": {"type": "string", "minLength": 1},
+        "plan_version": {"type": "string", "minLength": 1},
+        "manifest_path": {"type": "string", "minLength": 1},
+        "manifest_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      },
+      "required": ["plan_id", "plan_version", "manifest_path", "manifest_sha256"],
+      "additionalProperties": false
+    },
+    "auditor": {
+      "type": "object",
+      "properties": {
+        "skill_name": {"type": "string", "minLength": 1},
+        "skill_version": {"type": "string", "minLength": 1},
+        "agent_identity": {"type": "string", "minLength": 1},
+        "reviewer": {"type": "string", "minLength": 1},
+        "reviewed_at": {"type": "string", "format": "date-time"}
+      },
+      "required": ["skill_name", "skill_version", "agent_identity", "reviewer", "reviewed_at"],
+      "additionalProperties": false
+    },
+    "contract_coverage": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "contract_type": {"type": "string", "enum": ["WORK_PACKAGE", "EXECUTION", "VERIFICATION"]},
+          "id": {"type": "string", "minLength": 1},
+          "contract_revision": {"type": "integer", "minimum": 1},
+          "schema_version": {"type": "string", "minLength": 1},
+          "review_status": {"type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "NOT_ASSESSED"]}
+        },
+        "required": ["contract_type", "id", "contract_revision", "schema_version", "review_status"],
+        "additionalProperties": false
+      }
+    },
+    "checks": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_id": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "NOT_ASSESSED"]},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "notes": {"type": "string", "minLength": 1}
+        },
+        "required": ["check_id", "status", "evidence_refs", "notes"],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {"type": "string", "minLength": 1},
+          "severity": {"type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]},
+          "contract_ref": {"type": ["object", "null"]},
+          "description": {"type": "string", "minLength": 1},
+          "impact": {"type": "string", "minLength": 1},
+          "remediation": {"type": "string", "minLength": 1},
+          "evidence_refs": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        },
+        "required": ["finding_id", "severity", "contract_ref", "description", "impact", "remediation", "evidence_refs"],
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "critical": {"type": "integer", "minimum": 0},
+        "high": {"type": "integer", "minimum": 0},
+        "medium": {"type": "integer", "minimum": 0},
+        "low": {"type": "integer", "minimum": 0},
+        "info": {"type": "integer", "minimum": 0}
+      },
+      "required": ["critical", "high", "medium", "low", "info"],
+      "additionalProperties": false
+    },
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  },
+  "required": ["record_type", "schema_version", "audit_id", "audit_status", "decision", "plan_snapshot", "auditor", "contract_coverage", "checks", "findings", "summary", "limitations"],
+  "additionalProperties": false
+}

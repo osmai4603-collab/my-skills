@@ -1,0 +1,148 @@
+{
+  "contract_type": "VERIFICATION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-27T09:20:00+03:00",
+  "updated_at": "2026-12-27T09:20:00+03:00",
+  "verification_contract_id": "VC-API-SALES-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-API-SALES-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-001",
+      "verification_method_refs": [
+        "VM-INSPECT-SCHEMA"
+      ],
+      "required_evidence_refs": [
+        "EV-REQUEST-RESPONSE-SCHEMAS"
+      ],
+      "result_rule": "All in-scope operations have valid request and response schemas."
+    },
+    {
+      "criterion_id": "AC-002",
+      "verification_method_refs": [
+        "VM-REVIEW-ERRORS"
+      ],
+      "required_evidence_refs": [
+        "EV-ERROR-MODEL-REVIEW"
+      ],
+      "result_rule": "All documented errors conform to the defined common model."
+    },
+    {
+      "criterion_id": "AC-003",
+      "verification_method_refs": [
+        "VM-REVIEW-VERSIONING"
+      ],
+      "required_evidence_refs": [
+        "EV-VERSIONING-REVIEW"
+      ],
+      "result_rule": "Versioning and compatibility behavior is explicit and internally consistent."
+    }
+  ],
+  "verification_scope": {
+    "included_outputs": [
+      "SALES-API-CONTRACT"
+    ],
+    "excluded_items": [
+      "Backend implementation",
+      "Frontend implementation"
+    ]
+  },
+  "verification_strategy": {
+    "mode": "CRITERION_BASED",
+    "description": "Verify every mandatory acceptance criterion against the produced contract artifact."
+  },
+  "verification_methods": [
+    {
+      "method_id": "VM-INSPECT-SCHEMA",
+      "method_type": "INSPECTION",
+      "description": "Inspect operation and schema coverage."
+    },
+    {
+      "method_id": "VM-REVIEW-ERRORS",
+      "method_type": "REVIEW",
+      "description": "Review error model consistency."
+    },
+    {
+      "method_id": "VM-REVIEW-VERSIONING",
+      "method_type": "ANALYSIS",
+      "description": "Analyze versioning and compatibility rules."
+    }
+  ],
+  "verification_procedures": [
+    {
+      "procedure_id": "VP-01",
+      "description": "Validate the artifact against its schema and inspect all in-scope operations."
+    },
+    {
+      "procedure_id": "VP-02",
+      "description": "Review consistency of error definitions and versioning rules."
+    }
+  ],
+  "verification_role": "INDEPENDENT_CONTRACT_REVIEWER",
+  "independence_requirements": {
+    "level": "SEPARATE_REVIEWER",
+    "rationale": "The result is a shared API contract consumed by multiple components."
+  },
+  "evidence_requirements": [
+    {
+      "evidence_id": "EV-REQUEST-RESPONSE-SCHEMAS",
+      "evidence_type": "INSPECTION_REPORT",
+      "description": "Coverage report for request and response schemas.",
+      "criterion_ids": [
+        "AC-001"
+      ]
+    },
+    {
+      "evidence_id": "EV-ERROR-MODEL-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "description": "Review record for error consistency.",
+      "criterion_ids": [
+        "AC-002"
+      ]
+    },
+    {
+      "evidence_id": "EV-VERSIONING-REVIEW",
+      "evidence_type": "ANALYSIS_REPORT",
+      "description": "Analysis of versioning and compatibility rules.",
+      "criterion_ids": [
+        "AC-003"
+      ]
+    }
+  ],
+  "evidence_integrity": {
+    "source_must_be_identified": true,
+    "captured_at_required": true,
+    "artifact_revision_required": true
+  },
+  "traceability_requirements": {
+    "criterion_result_must_reference_evidence": true,
+    "evidence_must_reference_output": true
+  },
+  "pass_criteria": [
+    "Every mandatory criterion is PASSED",
+    "All required evidence is present and traceable"
+  ],
+  "fail_criteria": [
+    "Any mandatory criterion is FAILED"
+  ],
+  "inconclusive_criteria": [
+    "Required evidence is missing or contradictory"
+  ],
+  "defect_handling": {
+    "record_defects": true,
+    "blocking_defect_prevents_acceptance": true,
+    "reverification_after_fix": true
+  },
+  "reverification_policy": {
+    "trigger_on_output_change": true,
+    "trigger_on_criterion_change": true,
+    "impact_analysis_allowed": true
+  },
+  "approval_requirements": []
+}

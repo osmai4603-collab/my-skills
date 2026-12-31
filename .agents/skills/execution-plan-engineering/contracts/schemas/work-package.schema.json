@@ -1,0 +1,662 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:execution-plan:work-package:1.2.0",
+  "title": "WorkPackage Contract 1.2.0",
+  "description": "Normative WorkPackage Contract aligned with TCA-SPEC-001 v1.0.0.",
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "const": "WORK_PACKAGE"
+        },
+        "schema_version": {
+          "const": "1.2.0"
+        },
+        "contract_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contract_status": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "DRAFT",
+            "DEFINED",
+            "APPROVED",
+            "SUPERSEDED",
+            "RETIRED"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "work_package_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^WP-[A-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "priority": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "criticality": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "in_scope": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "out_of_scope": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "in_scope",
+            "out_of_scope"
+          ]
+        },
+        "requirement_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "revision"
+            ]
+          },
+          "minItems": 0
+        },
+        "decision_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "revision"
+            ]
+          },
+          "minItems": 0
+        },
+        "dependency_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "dependency_type": {
+                "type": "string",
+                "minLength": 0
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "revision"
+            ]
+          },
+          "minItems": 0
+        },
+        "required_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "input_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_ref": {
+                "type": "string",
+                "minLength": 0
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "validation_requirements": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "version_constraint": {
+                "type": "string",
+                "minLength": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "input_id",
+              "description",
+              "required",
+              "validation_requirements"
+            ]
+          },
+          "minItems": 0
+        },
+        "expected_outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "output_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifact_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "expected_properties": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "destination_constraint": {
+                "type": "string",
+                "minLength": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "output_id",
+              "description",
+              "artifact_type",
+              "required",
+              "expected_properties"
+            ]
+          },
+          "minItems": 1
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "criterion_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requirement_level": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "MANDATORY",
+                  "OPTIONAL"
+                ]
+              },
+              "applicability": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 0
+              },
+              "requirement_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "testability": {
+                "type": "object",
+                "properties": {
+                  "classification": {
+                    "type": "string",
+                    "enum": [
+                      "QUANTITATIVE",
+                      "BINARY",
+                      "ENUMERATED",
+                      "REVIEWABLE"
+                    ]
+                  },
+                  "observable_condition": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "pass_condition": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "verification_method": {
+                    "type": "string",
+                    "enum": [
+                      "TEST",
+                      "INSPECTION",
+                      "ANALYSIS",
+                      "DEMONSTRATION",
+                      "RECONCILIATION",
+                      "REVIEW",
+                      "OPERATIONAL_TRIAL"
+                    ]
+                  },
+                  "measurement": {
+                    "type": "object",
+                    "properties": {
+                      "metric": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "operator": {
+                        "type": "string",
+                        "enum": [
+                          "EQ",
+                          "NE",
+                          "GT",
+                          "GTE",
+                          "LT",
+                          "LTE",
+                          "BETWEEN"
+                        ]
+                      },
+                      "target": {
+                        "type": [
+                          "number",
+                          "string"
+                        ]
+                      },
+                      "upper_bound": {
+                        "type": [
+                          "number",
+                          "string"
+                        ]
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "context": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "metric",
+                      "operator",
+                      "target",
+                      "unit",
+                      "context"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "classification",
+                  "observable_condition",
+                  "pass_condition",
+                  "verification_method"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "criterion_id",
+              "statement",
+              "requirement_level",
+              "applicability",
+              "testability"
+            ]
+          },
+          "minItems": 1
+        },
+        "risk_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "effort_estimate": {
+          "type": "object",
+          "properties": {
+            "size": {
+              "type": "string",
+              "minLength": 1,
+              "enum": [
+                "XS",
+                "S",
+                "M",
+                "L",
+                "XL"
+              ]
+            },
+            "effort_range": {
+              "type": "string",
+              "minLength": 0
+            },
+            "confidence": {
+              "type": "string",
+              "minLength": 1,
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "size",
+            "confidence"
+          ]
+        },
+        "schedule_constraints": {
+          "type": "object",
+          "properties": {
+            "earliest_start": {
+              "type": "string",
+              "minLength": 0
+            },
+            "latest_finish": {
+              "type": "string",
+              "minLength": 0
+            },
+            "execution_window": {
+              "type": "string",
+              "minLength": 0
+            }
+          },
+          "additionalProperties": true
+        },
+        "approval_policy_ref": {
+          "type": "object",
+          "properties": {
+            "policy_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "policy_id",
+            "revision"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "work_purpose": {
+          "type": "string",
+          "enum": [
+            "DELIVERY",
+            "ENABLER"
+          ]
+        },
+        "enabler_rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration_estimate": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ESTIMATED",
+                "NOT_ESTIMATED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "minimum": {
+              "type": "number",
+              "minimum": 0
+            },
+            "likely": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maximum": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "HOURS",
+                "DAYS",
+                "WEEKS"
+              ]
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "status",
+            "rationale"
+          ],
+          "additionalProperties": false
+        },
+        "resource_estimates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "effort_hours_min": {
+                "type": "number",
+                "minimum": 0
+              },
+              "effort_hours_max": {
+                "type": "number",
+                "minimum": 0
+              },
+              "availability_percent": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "shared_resource_group": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "role",
+              "quantity",
+              "effort_hours_min",
+              "effort_hours_max"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "resource_assessment": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "ESTIMATED",
+                "NOT_REQUIRED",
+                "NOT_ASSESSED"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assessed_by": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assessed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "status",
+            "rationale",
+            "assessed_by",
+            "assessed_at"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "contract_type",
+        "schema_version",
+        "contract_revision",
+        "contract_status",
+        "created_at",
+        "updated_at",
+        "work_package_id",
+        "title",
+        "description",
+        "work_type",
+        "priority",
+        "criticality",
+        "objective",
+        "expected_outcome",
+        "scope",
+        "required_inputs",
+        "expected_outputs",
+        "acceptance_criteria",
+        "work_purpose",
+        "duration_estimate",
+        "resource_assessment"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

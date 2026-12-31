@@ -1,0 +1,8 @@
+{
+  "change_id": "CR-004",
+  "type": "AC_RELAXATION",
+  "approval_status": "PENDING",
+  "owner_approval_required": true,
+  "baseline_ac_unchanged": true,
+  "execution_blocked_for_affected_task": true
+}

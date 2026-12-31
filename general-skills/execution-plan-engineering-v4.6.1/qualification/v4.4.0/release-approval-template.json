@@ -1,0 +1,15 @@
+{
+  "release": "execution-plan-engineering@4.4.0",
+  "approval_status": "PENDING",
+  "package_sha256": null,
+  "qualification_report_sha256": null,
+  "decision": null,
+  "authorized_approver_identity": null,
+  "authority_reference": null,
+  "approved_at": null,
+  "signature_reference": null,
+  "conditions": [],
+  "notes": "Must be completed only by the designated release authority. Do not self-approve.",
+  "approval_attestation": null,
+  "qualification_evidence_set_sha256": null
+}

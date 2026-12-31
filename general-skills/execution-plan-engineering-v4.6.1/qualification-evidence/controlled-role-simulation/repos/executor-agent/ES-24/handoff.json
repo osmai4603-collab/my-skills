@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.1.0",
+  "handoff_status": "READY_FOR_REVIEW",
+  "implementation_status": "IMPLEMENTED",
+  "plan_id": "PLAN-DEMO",
+  "plan_version": "1.0.0",
+  "task_id": "P1-01",
+  "phase_id": "P1",
+  "requirement_ids": [
+    "REQ-001"
+  ],
+  "acceptance_criterion_ids": [
+    "AC-001"
+  ],
+  "wave_id": "WAVE-001",
+  "scope": {
+    "included": [
+      "Demo capability"
+    ],
+    "excluded": [
+      "Production rollout"
+    ]
+  },
+  "dependencies_satisfied": true,
+  "parallelism": {
+    "planning_classification": "PARALLEL_CANDIDATE",
+    "actual_execution_gate": "NOT_APPLICABLE",
+    "ownership": [],
+    "concurrent_task_ids": [],
+    "constraints": [
+      "No parallel execution was planned for this task."
+    ],
+    "actual_execution_gate_basis": "No concurrent task is assigned in the authoritative wave.",
+    "actual_execution_evidence_refs": []
+  },
+  "changed_files": [
+    "src/demo/example.txt"
+  ],
+  "preserved_preexisting_changes": [],
+  "gate_results": [
+    {
+      "gate_id": "G0",
+      "status": "PASS",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": "Synthetic validation step",
+      "exit_code": 0,
+      "evidence_refs": [
+        "E-G0"
+      ],
+      "decision_basis": "Synthetic fixture evidence supports G0.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G1",
+      "status": "PASS",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": "Synthetic validation step",
+      "exit_code": 0,
+      "evidence_refs": [
+        "E-G1"
+      ],
+      "decision_basis": "Synthetic fixture evidence supports G1.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G2",
+      "status": "PASS",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": "Synthetic validation step",
+      "exit_code": 0,
+      "evidence_refs": [
+        "E-G2"
+      ],
+      "decision_basis": "Synthetic fixture evidence supports G2.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G3",
+      "status": "PASS",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": "Synthetic validation step",
+      "exit_code": 0,
+      "evidence_refs": [
+        "E-G3"
+      ],
+      "decision_basis": "Synthetic fixture evidence supports G3.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G4",
+      "status": "PASS",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": "Synthetic validation step",
+      "exit_code": 0,
+      "evidence_refs": [
+        "E-G4"
+      ],
+      "decision_basis": "Synthetic fixture evidence supports G4.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G5",
+      "status": "PASS",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": "Synthetic validation step",
+      "exit_code": 0,
+      "evidence_refs": [
+        "E-G5"
+      ],
+      "decision_basis": "Synthetic fixture evidence supports G5.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G6",
+      "status": "NOT_APPLICABLE",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": null,
+      "exit_code": null,
+      "evidence_refs": [],
+      "decision_basis": "No independent review required under this synthetic low-risk fixture.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G7",
+      "status": "PASS",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": "Synthetic validation step",
+      "exit_code": 0,
+      "evidence_refs": [
+        "E-G7"
+      ],
+      "decision_basis": "Synthetic fixture evidence supports G7.",
+      "limitations": []
+    },
+    {
+      "gate_id": "G8",
+      "status": "PASS",
+      "checked_at": "2026-12-18T01:00:00Z",
+      "executor": "Fixture Agent",
+      "action_or_command": "Synthetic validation step",
+      "exit_code": 0,
+      "evidence_refs": [
+        "E-G8"
+      ],
+      "decision_basis": "Synthetic fixture evidence supports G8.",
+      "limitations": []
+    }
+  ],
+  "risk": {
+    "assessment_status": "ASSESSED",
+    "score": 1.0,
+    "level": "LOW",
+    "factors": {
+      "impact": 1,
+      "reversibility": 1,
+      "data_sensitivity": 1,
+      "scope": 1,
+      "uncertainty": 1,
+      "concurrency_external_effects": 1
+    },
+    "mitigations": [
+      "Maintain standard verification and preserve change evidence."
+    ],
+    "limitations": [],
+    "hard_escalation_triggers": [],
+    "manual_escalation_rationale": null,
+    "owner": "Synthetic risk owner",
+    "reviewed_at": "2026-12-18T01:00:00Z"
+  },
+  "evidence": [
+    {
+      "evidence_id": "E-G0",
+      "acceptance_criterion_id": null,
+      "requirement_ids": [],
+      "type": "FILE",
+      "source": "synthetic fixture",
+      "locator_type": "FILE",
+      "artifact_ref": "handoff-evidence/G0.md",
+      "created_at": "2026-12-18T01:00:00Z",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "limitations": [
+        "Synthetic test evidence; not project proof."
+      ]
+    },
+    {
+      "evidence_id": "E-G1",
+      "acceptance_criterion_id": null,
+      "requirement_ids": [],
+      "type": "FILE",
+      "source": "synthetic fixture",
+      "locator_type": "FILE",
+      "artifact_ref": "handoff-evidence/G1.md",
+      "created_at": "2026-12-18T01:00:00Z",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "limitations": [
+        "Synthetic test evidence; not project proof."
+      ]
+    },
+    {
+      "evidence_id": "E-G2",
+      "acceptance_criterion_id": null,
+      "requirement_ids": [],
+      "type": "FILE",
+      "source": "synthetic fixture",
+      "locator_type": "FILE",
+      "artifact_ref": "handoff-evidence/G2.md",
+      "created_at": "2026-12-18T01:00:00Z",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "limitations": [
+        "Synthetic test evidence; not project proof."
+      ]
+    },
+    {
+      "evidence_id": "E-G3",
+      "acceptance_criterion_id": null,
+      "requirement_ids": [],
+      "type": "FILE",
+      "source": "synthetic fixture",
+      "locator_type": "FILE",
+      "artifact_ref": "handoff-evidence/G3.md",
+      "created_at": "2026-12-18T01:00:00Z",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "limitations": [
+        "Synthetic test evidence; not project proof."
+      ]
+    },
+    {
+      "evidence_id": "E-G4",
+      "acceptance_criterion_id": null,
+      "requirement_ids": [],
+      "type": "FILE",
+      "source": "synthetic fixture",
+      "locator_type": "FILE",
+      "artifact_ref": "handoff-evidence/G4.md",
+      "created_at": "2026-12-18T01:00:00Z",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "limitations": [
+        "Synthetic test evidence; not project proof."
+      ]
+    },
+    {
+      "evidence_id": "E-G5",
+      "acceptance_criterion_id": "AC-001",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "type": "TEST_REPORT",
+      "source": "synthetic fixture",
+      "locator_type": "FILE",
+      "artifact_ref": "handoff-evidence/G5.md",
+      "created_at": "2026-12-18T01:00:00Z",
+      "code_revision": "fixture-revision",
+      "status": "CURRENT",
+      "result": "PASS",
+      "limitations": [
+        "Synthetic test evidence; not project proof."
+      ]
+    },
+    {
+      "evidence_id": "E-G7",
+      "acceptance_criterion_id": null,
+      "requirement_ids": [],
+      "type": "FILE",
+      "source": "synthetic fixture",
+      "locator_type": "FILE",
+      "artifact_ref": "handoff-evidence/G7.md",
+      "created_at": "2026-12-18T01:00:00Z",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "limitations": [
+        "Synthetic test evidence; not project proof."
+      ]
+    },
+    {
+      "evidence_id": "E-G8",
+      "acceptance_criterion_id": null,
+      "requirement_ids": [],
+      "type": "FILE",
+      "source": "synthetic fixture",
+      "locator_type": "FILE",
+      "artifact_ref": "handoff-evidence/G8.md",
+      "created_at": "2026-12-18T01:00:00Z",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "limitations": [
+        "Synthetic test evidence; not project proof."
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "synthetic test",
+      "result": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "independent_review": {
+    "required": false,
+    "decision_basis": "No independent review required by the synthetic low-risk fixture.",
+    "reviewer": null,
+    "result": "NOT_APPLICABLE",
+    "findings": [],
+    "evidence_refs": []
+  },
+  "integration": {
+    "pre_merge": [],
+    "post_merge": []
+  },
+  "blockers": [],
+  "known_risks": [],
+  "next_step": "Return the handoff to the plan owner for closure decision.",
+  "commit": {
+    "id": null,
+    "reason_if_unavailable": "No commit created in the synthetic fixture."
+  },
+  "risk_controls": {
+    "recovery_approach": "Low-risk fixture; retain scoped changes and re-run verification if needed.",
+    "recovery_owner": null,
+    "recovery_plan_evidence_ref": null,
+    "recovery_plan_verified": false,
+    "execution_window": null,
+    "stop_criteria": [],
+    "post_action_verification": null,
+    "authorization": {
+      "required": false,
+      "authorized_by": null,
+      "authorized_at": null,
+      "approval_reference": null,
+      "approved_scope": null,
+      "authorization_evidence_ref": null
+    }
+  }
+}

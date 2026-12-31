@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-20",
+  "group": "planner-agent",
+  "description": "Reject baseline when active task is absent from every wave",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; unscheduled active task refused. ERROR: active task P1-02 is not assigned to exactly one schedule wave",
+  "repo": "repos/planner-agent/PE-20",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

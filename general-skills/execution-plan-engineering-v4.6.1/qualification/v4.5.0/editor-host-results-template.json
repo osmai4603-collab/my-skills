@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0.0",
+  "skill_version": "4.5.0",
+  "campaign_status": "NOT_RUN",
+  "required_hosts": [
+    "vscode",
+    "antigravity"
+  ],
+  "host_results": [
+    {
+      "host_id": "vscode",
+      "status": "NOT_RUN",
+      "host_version": "NOT_RUN",
+      "os": "NOT_RUN",
+      "agent_identity": "NOT_RUN",
+      "repository_commit": "NOT_RUN",
+      "skill_package_sha256": "NOT_RUN",
+      "started_at": null,
+      "ended_at": null,
+      "reviewer": "NOT_RUN",
+      "checks": [
+        {
+          "check_id": "HOST-001",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-002",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-003",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-004",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-005",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-006",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-007",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-008",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-009",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-010",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-011",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-012",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        }
+      ],
+      "limitations": [
+        "Not executed in this host; template only."
+      ],
+      "reviewer_identity": "NOT_RUN",
+      "campaign_id": null,
+      "identity_attestations": null,
+      "isolation_attestation": null
+    },
+    {
+      "host_id": "antigravity",
+      "status": "NOT_RUN",
+      "host_version": "NOT_RUN",
+      "os": "NOT_RUN",
+      "agent_identity": "NOT_RUN",
+      "repository_commit": "NOT_RUN",
+      "skill_package_sha256": "NOT_RUN",
+      "started_at": null,
+      "ended_at": null,
+      "reviewer": "NOT_RUN",
+      "checks": [
+        {
+          "check_id": "HOST-001",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-002",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-003",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-004",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-005",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-006",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-007",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-008",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-009",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-010",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-011",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        },
+        {
+          "check_id": "HOST-012",
+          "status": "NOT_RUN",
+          "evidence": [],
+          "reviewer_identity": null
+        }
+      ],
+      "limitations": [
+        "Not executed in this host; template only."
+      ],
+      "reviewer_identity": "NOT_RUN",
+      "campaign_id": null,
+      "identity_attestations": null,
+      "isolation_attestation": null
+    }
+  ]
+}

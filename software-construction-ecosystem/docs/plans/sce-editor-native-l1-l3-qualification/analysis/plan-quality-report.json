@@ -1,0 +1,54 @@
+{
+  "plan_id": "PLAN-SCE-QUAL-L1-L3",
+  "plan_version": "1.0.0",
+  "assessment_version": "1.0.0",
+  "metrics": {
+    "requirement_coverage_pct": 100.0,
+    "acceptance_contract_coverage_pct": 100.0,
+    "acceptance_testability_pct": 100.0,
+    "execution_contract_presence_pct": 100.0,
+    "verification_contract_presence_pct": 100.0,
+    "duration_estimation_pct": 100.0,
+    "resource_assessment_pct": 100.0,
+    "schedule_assignment_pct": 100.0,
+    "risk_assessment_pct": 100.0
+  },
+  "weighted_score": 100.0,
+  "decision": "QUALITY_REVIEW_REQUIRED",
+  "critical_path_estimated_hours": 15,
+  "duration_estimate_gaps": [],
+  "duration_not_applicable": [],
+  "resource_assessment_gaps": [],
+  "dependency_cycles": [],
+  "resource_conflicts": [],
+  "missing_contract_pairs": [],
+  "blocking_open_questions": [],
+  "unresolved_assumptions": [],
+  "criterion_details": [
+    {
+      "work_package_id": "WP-SCE-L1-001",
+      "criterion_id": "AC-001",
+      "testable": true,
+      "covered_by_verification_contract": true
+    },
+    {
+      "work_package_id": "WP-SCE-L2-002",
+      "criterion_id": "AC-002",
+      "testable": true,
+      "covered_by_verification_contract": true
+    },
+    {
+      "work_package_id": "WP-SCE-L3-003",
+      "criterion_id": "AC-003",
+      "testable": true,
+      "covered_by_verification_contract": true
+    },
+    {
+      "work_package_id": "WP-SCE-L3-003",
+      "criterion_id": "AC-004",
+      "testable": true,
+      "covered_by_verification_contract": true
+    }
+  ],
+  "interpretation": "This is a diagnostic metric, not an approval decision. Human/independent quality review remains mandatory."
+}

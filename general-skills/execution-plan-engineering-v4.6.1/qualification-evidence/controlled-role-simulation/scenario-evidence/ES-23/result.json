@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-23",
+  "group": "executor-agent",
+  "description": "Reject HIGH risk READY handoff without G6 independent review and recovery controls",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; HIGH-risk gate and control requirements enforced. ERROR: required independent review must PASS before READY_FOR_REVIEW",
+  "repo": "repos/executor-agent/ES-23",
+  "evidence_refs": [
+    "handoff.json"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "record_type": "ARCHITECTURE_DECISION",
+  "schema_version": "1.0.0",
+  "decision_id": "ADR-SAMPLE-001",
+  "status": "PROPOSED",
+  "title": "Select an implementation approach for a project capability",
+  "context": "The project requires a capability whose implementation must satisfy current domain, integration, quality, security and operational constraints. The repository evidence and requirements must be reviewed before selecting a specific technology.",
+  "project_profile": {
+    "project_type": "TO_BE_DERIVED_FROM_PROJECT_EVIDENCE",
+    "domain_constraints": ["Record confirmed domain constraints here."],
+    "existing_architecture": ["Record observed architecture and versioned components here."],
+    "target_quality_attributes": ["Record measurable quality attributes here."]
+  },
+  "decision_scope": {
+    "components": ["COMPONENT-TO-BE-DECIDED"],
+    "requirement_refs": ["REQ-001"],
+    "work_package_refs": ["WP-SAMPLE-001"]
+  },
+  "decision_drivers": [
+    {
+      "driver_id": "DRV-001",
+      "category": "FUNCTIONAL_FIT",
+      "description": "The alternative must satisfy the referenced functional requirements.",
+      "importance": "MANDATORY",
+      "source_refs": ["REQ-001"]
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "ALT-001",
+      "description": "First candidate; determine from the actual project context.",
+      "advantages": [],
+      "disadvantages": [],
+      "risks": [],
+      "evidence_refs": []
+    },
+    {
+      "alternative_id": "ALT-002",
+      "description": "Second candidate; determine from the actual project context.",
+      "advantages": [],
+      "disadvantages": [],
+      "risks": [],
+      "evidence_refs": []
+    }
+  ],
+  "evaluation": {
+    "method": "QUALITATIVE_TRADEOFF",
+    "criteria": [
+      {
+        "criterion_id": "EVAL-001",
+        "description": "Fit against mandatory requirements and quality constraints.",
+        "weight": 100,
+        "scores": {"ALT-001": 1, "ALT-002": 1}
+      }
+    ],
+    "limitations": ["Template only: scores and alternatives must be replaced with project evidence before approval."]
+  },
+  "selected_alternative_id": null,
+  "decision_rationale": "No alternative is selected until the project profile, constraints, alternatives and evidence have been evaluated.",
+  "tradeoffs": ["Document the benefits and costs of the chosen option after evaluation."],
+  "migration_and_reversibility": "Describe migration effort, rollback/reversibility and exit cost.",
+  "security_and_operational_impacts": ["Describe security, deployment, observability and support impacts."],
+  "evidence_refs": ["EVIDENCE-TO-BE-ADDED"],
+  "owner": "DECISION-OWNER",
+  "created_at": "2026-12-28T10:00:00+03:00"
+}

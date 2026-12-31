@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tca:execution-record:1.0.0",
+  "title": "Execution Record 1.0.0",
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "EXECUTION_RECORD"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "execution_record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_package_ref": {
+          "type": "object",
+          "properties": {
+            "contract_type": {
+              "const": "WORK_PACKAGE"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "contract_type",
+            "id",
+            "contract_revision",
+            "schema_version"
+          ]
+        },
+        "execution_contract_ref": {
+          "type": "object",
+          "properties": {
+            "contract_type": {
+              "const": "EXECUTION"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "contract_type",
+            "id",
+            "contract_revision",
+            "schema_version"
+          ]
+        },
+        "attempt_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "executor_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_status": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "NOT_STARTED",
+            "READY",
+            "RUNNING",
+            "PAUSED",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCELLED",
+            "ABORTED"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "environment_snapshot_ref": {
+          "type": "string",
+          "minLength": 0
+        },
+        "actions_performed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "change_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "before_ref": {
+                "type": "string",
+                "minLength": 0
+              },
+              "after_ref": {
+                "type": "string",
+                "minLength": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "resource",
+              "operation"
+            ]
+          },
+          "minItems": 0
+        },
+        "outputs_produced": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "output_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifact_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "revision": {
+                "type": "string",
+                "minLength": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "output_id",
+              "artifact_ref"
+            ]
+          },
+          "minItems": 0
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "authorized": {
+                "type": "boolean"
+              },
+              "approval_ref": {
+                "type": "string",
+                "minLength": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "authorized"
+            ]
+          },
+          "minItems": 0
+        },
+        "failure_details": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": true
+        },
+        "checkpoint_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "handoff_package": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "execution_record_id",
+        "work_package_ref",
+        "execution_contract_ref",
+        "attempt_number",
+        "executor_ref",
+        "execution_status",
+        "actions_performed",
+        "change_set",
+        "outputs_produced",
+        "deviations"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

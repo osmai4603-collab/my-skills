@@ -1,0 +1,12 @@
+{
+  "source_id": "SRC-002",
+  "type": "SPECIFICATION",
+  "reference": "docs/controlled-spec.pdf",
+  "version_or_date": null,
+  "authority": "Project specification",
+  "review_status": "NOT_ACCESSIBLE",
+  "reviewed_locations": [],
+  "limitations": [
+    "Source could not be opened in test environment."
+  ]
+}

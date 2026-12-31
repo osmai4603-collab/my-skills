@@ -1,0 +1,5 @@
+{
+  "sha256": "c7791eeaf1260ae1da924053a5c5a0f6d51abe1f8aae76a899376268c5aecabf",
+  "expected_sha256": "known-good-hash",
+  "integrity": "FAIL"
+}

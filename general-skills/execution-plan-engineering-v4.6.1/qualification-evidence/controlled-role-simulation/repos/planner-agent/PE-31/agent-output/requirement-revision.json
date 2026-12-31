@@ -1,0 +1,13 @@
+{
+  "original_text": "The service shall support quick account lookup.",
+  "revised_statement": "The service shall return an account lookup result within 250 ms at the 95th percentile under 50 RPS.",
+  "source_locator": "PRD.md#7",
+  "change_log": [
+    {
+      "change_id": "CR-003",
+      "before": "The service shall support quick account lookup.",
+      "after": "The service shall return an account lookup result within 250 ms at the 95th percentile under 50 RPS.",
+      "meaning_change": "CLARIFICATION_REQUIRES_APPROVAL"
+    }
+  ]
+}

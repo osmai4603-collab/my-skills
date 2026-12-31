@@ -1,0 +1,6 @@
+{
+  "migration_id": "2026_001_add_status",
+  "state": "STARTED",
+  "checksum": "abc123",
+  "applied_at": null
+}

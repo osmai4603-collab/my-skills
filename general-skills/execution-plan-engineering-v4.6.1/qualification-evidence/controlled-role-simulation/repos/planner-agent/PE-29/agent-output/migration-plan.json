@@ -1,0 +1,16 @@
+{
+  "tasks": [
+    "inventory_schema",
+    "backup_verify",
+    "dry_run",
+    "migration_execution_test",
+    "post_migration_integrity_check",
+    "rollback_test"
+  ],
+  "rollback_criteria": [
+    "row counts mismatch",
+    "foreign-key violations",
+    "application compatibility check fails"
+  ],
+  "approval_required": true
+}

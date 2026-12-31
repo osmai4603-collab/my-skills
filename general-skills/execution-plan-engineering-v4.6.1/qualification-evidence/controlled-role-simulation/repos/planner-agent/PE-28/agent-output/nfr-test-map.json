@@ -1,0 +1,10 @@
+{
+  "requirement_id": "REQ-028",
+  "type": "PERFORMANCE",
+  "statement": "95th percentile API latency shall remain below 250 ms at 100 requests/second.",
+  "acceptance_criterion": {
+    "criterion_id": "AC-028",
+    "verification_method": "Load test with 100 RPS over defined steady-state window.",
+    "expected_evidence": "Latency percentile report and raw test output."
+  }
+}

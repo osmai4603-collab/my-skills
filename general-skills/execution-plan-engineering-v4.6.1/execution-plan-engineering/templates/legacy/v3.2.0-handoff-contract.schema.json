@@ -1,0 +1,970 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/execution-handoff-2.1.0.schema.json",
+  "title": "Execution Inter-Skill Handoff Contract 2.1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "handoff_status",
+    "implementation_status",
+    "plan_id",
+    "plan_version",
+    "task_id",
+    "phase_id",
+    "requirement_ids",
+    "acceptance_criterion_ids",
+    "wave_id",
+    "scope",
+    "dependencies_satisfied",
+    "parallelism",
+    "changed_files",
+    "preserved_preexisting_changes",
+    "gate_results",
+    "risk",
+    "evidence",
+    "tests",
+    "independent_review",
+    "integration",
+    "blockers",
+    "known_risks",
+    "next_step",
+    "commit",
+    "risk_controls"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.1.0"
+    },
+    "handoff_status": {
+      "enum": [
+        "READY_FOR_REVIEW",
+        "BLOCKED",
+        "INCOMPLETE"
+      ]
+    },
+    "implementation_status": {
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "IMPLEMENTED",
+        "BLOCKED"
+      ]
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^PLAN-[A-Z0-9_-]+$"
+    },
+    "plan_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^P[0-9]+-[0-9]{2,}$"
+    },
+    "phase_id": {
+      "type": "string",
+      "pattern": "^P[0-9]+$"
+    },
+    "requirement_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^REQ-[0-9]{3,}$"
+      },
+      "uniqueItems": true
+    },
+    "acceptance_criterion_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^AC-[0-9]{3,}$"
+      },
+      "uniqueItems": true
+    },
+    "wave_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^WAVE-[0-9]{3,}$"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "included",
+        "excluded"
+      ],
+      "properties": {
+        "included": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "dependencies_satisfied": {
+      "type": "boolean"
+    },
+    "parallelism": {
+      "type": "object",
+      "required": [
+        "planning_classification",
+        "actual_execution_gate",
+        "ownership",
+        "concurrent_task_ids",
+        "constraints",
+        "actual_execution_gate_basis",
+        "actual_execution_evidence_refs"
+      ],
+      "properties": {
+        "planning_classification": {
+          "enum": [
+            "PARALLEL_CANDIDATE",
+            "PARALLEL_CONDITIONAL",
+            "SEQUENTIAL_REQUIRED",
+            "UNASSESSED"
+          ]
+        },
+        "actual_execution_gate": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "ownership": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "concurrent_task_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "actual_execution_gate_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actual_execution_evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "actual_execution_gate": {
+                "const": "PASS"
+              }
+            },
+            "required": [
+              "actual_execution_gate"
+            ]
+          },
+          "then": {
+            "properties": {
+              "actual_execution_evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actual_execution_gate": {
+                "const": "NOT_APPLICABLE"
+              }
+            },
+            "required": [
+              "actual_execution_gate"
+            ]
+          },
+          "then": {
+            "properties": {
+              "actual_execution_gate_basis": {
+                "minLength": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    "changed_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preserved_preexisting_changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gate_results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gateResult"
+      },
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "risk": {
+      "$ref": "#/$defs/risk"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "independent_review": {
+      "type": "object",
+      "required": [
+        "required",
+        "decision_basis",
+        "reviewer",
+        "result",
+        "findings",
+        "evidence_refs"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "decision_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "result": {
+          "enum": [
+            "NOT_APPLICABLE",
+            "PASS",
+            "FAIL",
+            "PENDING"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "required": [
+        "pre_merge",
+        "post_merge"
+      ],
+      "properties": {
+        "pre_merge": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "post_merge": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_step": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "type": "object",
+      "required": [
+        "id",
+        "reason_if_unavailable"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason_if_unavailable": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "risk_controls": {
+      "type": "object",
+      "required": [
+        "recovery_approach",
+        "recovery_owner",
+        "recovery_plan_evidence_ref",
+        "recovery_plan_verified",
+        "execution_window",
+        "stop_criteria",
+        "post_action_verification",
+        "authorization"
+      ],
+      "properties": {
+        "recovery_approach": {
+          "type": "string"
+        },
+        "recovery_owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recovery_plan_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recovery_plan_verified": {
+          "type": "boolean"
+        },
+        "execution_window": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stop_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "post_action_verification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorization": {
+          "type": "object",
+          "required": [
+            "required",
+            "authorized_by",
+            "authorized_at",
+            "approval_reference",
+            "approved_scope",
+            "authorization_evidence_ref"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "authorized_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "authorized_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "approval_reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "approved_scope": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "authorization_evidence_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "gateResult": {
+      "type": "object",
+      "required": [
+        "gate_id",
+        "status",
+        "checked_at",
+        "executor",
+        "action_or_command",
+        "exit_code",
+        "evidence_refs",
+        "decision_basis",
+        "limitations"
+      ],
+      "properties": {
+        "gate_id": {
+          "enum": [
+            "G0",
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8"
+          ]
+        },
+        "status": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL",
+            "BLOCKED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "checked_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "executor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action_or_command": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exit_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decision_basis": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "PASS"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "checked_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "executor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_refs": {
+                "minItems": 1
+              },
+              "decision_basis": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "NOT_APPLICABLE"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "decision_basis": {
+                "minLength": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "acceptance_criterion_id",
+        "requirement_ids",
+        "type",
+        "source",
+        "locator_type",
+        "artifact_ref",
+        "created_at",
+        "code_revision",
+        "status",
+        "result",
+        "limitations"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^E-[A-Z0-9_-]+$"
+        },
+        "acceptance_criterion_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "type": {
+          "enum": [
+            "FILE",
+            "COMMAND_OUTPUT",
+            "TEST_REPORT",
+            "URL",
+            "GIT_REF",
+            "OTHER"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator_type": {
+          "enum": [
+            "FILE",
+            "URL",
+            "GIT_REF",
+            "OTHER"
+          ]
+        },
+        "artifact_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "code_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "CURRENT",
+            "STALE",
+            "INCOMPLETE"
+          ]
+        },
+        "result": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN",
+            "INCONCLUSIVE"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "CURRENT"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "created_at"
+            ],
+            "properties": {
+              "artifact_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "locator_type": {
+                "const": "FILE"
+              }
+            },
+            "required": [
+              "locator_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "artifact_ref": {
+                "type": "string",
+                "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(^|/)\\.\\.(/|$)).+"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "assessment_status",
+        "score",
+        "level",
+        "factors",
+        "mitigations",
+        "limitations",
+        "hard_escalation_triggers"
+      ],
+      "properties": {
+        "assessment_status": {
+          "enum": [
+            "ASSESSED",
+            "UNASSESSED"
+          ]
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "level": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL",
+            "UNKNOWN"
+          ]
+        },
+        "factors": {
+          "type": "object",
+          "properties": {
+            "impact": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "reversibility": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "data_sensitivity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "scope": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "uncertainty": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "concurrency_external_effects": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "additionalProperties": false
+        },
+        "mitigations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hard_escalation_triggers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "production_data_deletion",
+              "real_financial_posting_or_movement",
+              "production_credentials_or_privilege_changes",
+              "irreversible_external_transaction"
+            ]
+          },
+          "description": "Explicit, evidence-backed triggers that force CRITICAL regardless of weighted average."
+        },
+        "manual_escalation_rationale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Required by the semantic validator when a reviewer raises the risk level above the calculated level."
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "assessment_status": {
+                "const": "ASSESSED"
+              }
+            },
+            "required": [
+              "assessment_status"
+            ]
+          },
+          "then": {
+            "required": [
+              "score",
+              "owner",
+              "reviewed_at"
+            ],
+            "properties": {
+              "score": {
+                "type": "number"
+              },
+              "factors": {
+                "required": [
+                  "impact",
+                  "reversibility",
+                  "data_sensitivity",
+                  "scope",
+                  "uncertainty",
+                  "concurrency_external_effects"
+                ]
+              },
+              "mitigations": {
+                "minItems": 1
+              },
+              "level": {
+                "not": {
+                  "const": "UNKNOWN"
+                }
+              },
+              "hard_escalation_triggers": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_status": {
+                "const": "UNASSESSED"
+              }
+            },
+            "required": [
+              "assessment_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score": {
+                "type": "null"
+              },
+              "level": {
+                "const": "UNKNOWN"
+              },
+              "limitations": {
+                "minItems": 1
+              },
+              "hard_escalation_triggers": {
+                "const": null
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "handoff_status": {
+            "const": "READY_FOR_REVIEW"
+          }
+        },
+        "required": [
+          "handoff_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "implementation_status": {
+            "enum": [
+              "IMPLEMENTED",
+              "IN_PROGRESS"
+            ]
+          },
+          "dependencies_satisfied": {
+            "const": true
+          },
+          "parallelism": {
+            "properties": {
+              "actual_execution_gate": {
+                "enum": [
+                  "PASS",
+                  "NOT_APPLICABLE"
+                ]
+              }
+            }
+          },
+          "blockers": {
+            "maxItems": 0
+          },
+          "risk": {
+            "properties": {
+              "assessment_status": {
+                "const": "ASSESSED"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

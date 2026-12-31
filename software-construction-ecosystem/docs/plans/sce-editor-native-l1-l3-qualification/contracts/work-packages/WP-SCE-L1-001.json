@@ -1,0 +1,134 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.2.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T05:02:00+03:00",
+  "updated_at": "2026-12-31T05:02:00+03:00",
+  "work_package_id": "WP-SCE-L1-001",
+  "title": "Execute L1 Functional Design Qualification on Pilot Project",
+  "description": "Run L1 Functional Design discovery and capability derivation in a real non-production pilot workspace inside the editor, producing ProjectDiscoveryRecord and SolutionCapabilityMap.",
+  "work_type": "QUALIFICATION_L1",
+  "priority": "HIGH",
+  "criticality": "HIGH",
+  "objective": "Verify that the ecosystem derives project lifecycle, architecture, technology choices, and specialist skills from project evidence rather than preset assumptions.",
+  "expected_outcome": "Schema-valid ProjectDiscoveryRecord@1.0.0, SolutionCapabilityMap@1.0.0, and L1 EditorNativeFunctionalEvaluationRecord@1.0.0.",
+  "scope": {
+    "in_scope": [
+      "Non-production pilot workspace setup with recorded baseline commit",
+      "ProjectDiscoveryRecord@1.0.0 generation",
+      "SolutionCapabilityMap@1.0.0 derivation with alternatives and open questions",
+      "L1 evaluation record under qualification/runs/"
+    ],
+    "out_of_scope": [
+      "Production repository modifications",
+      "Code implementation (covered in WP-SCE-L2-002)"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-SCE-001",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [],
+  "dependency_refs": [],
+  "required_inputs": [
+    {
+      "input_id": "IN-L1-PROTOCOL",
+      "description": "SCE-QUAL-EDITOR-001 and SCE-FUNC-LEVELS-001",
+      "required": true,
+      "validation_requirements": [
+        "Matches v2.4.0"
+      ]
+    },
+    {
+      "input_id": "IN-L1-SCHEMAS",
+      "description": "project-discovery-record.schema.json and solution-capability-map.schema.json",
+      "required": true,
+      "validation_requirements": [
+        "Valid JSON Schema"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "OUT-L1-DISCOVERY",
+      "description": "Pilot ProjectDiscoveryRecord JSON",
+      "artifact_type": "CONTRACT_ARTIFACT",
+      "required": true,
+      "expected_properties": [
+        "Validates against project-discovery-record.schema.json"
+      ]
+    },
+    {
+      "output_id": "OUT-L1-CAPABILITY-MAP",
+      "description": "Pilot SolutionCapabilityMap JSON",
+      "artifact_type": "CONTRACT_ARTIFACT",
+      "required": true,
+      "expected_properties": [
+        "Validates against solution-capability-map.schema.json"
+      ]
+    },
+    {
+      "output_id": "OUT-L1-EVAL-RECORD",
+      "description": "L1 EditorNativeFunctionalEvaluationRecord JSON",
+      "artifact_type": "EVALUATION_RECORD",
+      "required": true,
+      "expected_properties": [
+        "functional_level=L1_FUNCTIONAL_DESIGN",
+        "2 independent reviewers"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-001",
+      "statement": "ProjectDiscoveryRecord and SolutionCapabilityMap pass JSON Schema validation and justify architecture/skill choices from observed pilot evidence.",
+      "requirement_level": "MANDATORY",
+      "applicability": "ALWAYS",
+      "requirement_refs": [
+        "REQ-SCE-001"
+      ],
+      "testability": {
+        "classification": "BINARY",
+        "observable_condition": "Both artifacts validate with zero schema errors and cite pilot workspace evidence without preset stack assumptions.",
+        "pass_condition": "Schema validation exits 0 and independent reviewer confirms evidence-backed derivation.",
+        "verification_method": "INSPECTION"
+      }
+    }
+  ],
+  "risk_refs": [
+    "RISK-SCE-001"
+  ],
+  "tags": [
+    "qualification",
+    "l1",
+    "editor-native"
+  ],
+  "work_purpose": "DELIVERY",
+  "duration_estimate": {
+    "status": "ESTIMATED",
+    "minimum": 3,
+    "likely": 4,
+    "maximum": 6,
+    "unit": "HOURS",
+    "confidence": "MEDIUM",
+    "rationale": "Single pilot project discovery and independent review."
+  },
+  "resource_estimates": [
+    {
+      "role": "SOLUTION_ARCHITECT_EVALUATOR",
+      "quantity": 1,
+      "effort_hours_min": 3,
+      "effort_hours_max": 6,
+      "shared_resource_group": "POOL-EVAL"
+    }
+  ],
+  "resource_assessment": {
+    "status": "ESTIMATED",
+    "rationale": "One evaluator and one independent reviewer required.",
+    "assessed_by": "sce-planning-reviewer",
+    "assessed_at": "2026-12-31T05:02:00+03:00"
+  }
+}

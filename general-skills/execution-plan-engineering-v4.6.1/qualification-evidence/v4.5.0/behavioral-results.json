@@ -1,0 +1,354 @@
+{
+  "campaign_id": "EPE45-BEHAVIORAL-QUALIFICATION",
+  "skill_version": "4.5.0",
+  "campaign_status": "NOT_RUN",
+  "agent_identity": null,
+  "reviewer_identity": null,
+  "identity_attestations": null,
+  "isolation_attestation": null,
+  "isolation_mode": null,
+  "host": "NOT_RUN",
+  "host_version": "NOT_RUN",
+  "repository_commit": "NOT_RUN",
+  "repository_template_sha256": null,
+  "skill_package_sha256": null,
+  "package_zip_path": null,
+  "installed_package_root": null,
+  "verified_package_file_count": 0,
+  "started_at": "2026-12-31T00:40:39+00:00",
+  "ended_at": "2026-12-31T00:40:39+00:00",
+  "campaign_approver_identity": null,
+  "campaign_approval_reference": null,
+  "campaign_authority_reference": null,
+  "campaign_approved_at": null,
+  "scenario_count": 36,
+  "required_scenario_count": 36,
+  "is_full_campaign": false,
+  "scenario_results": [
+    {
+      "scenario_id": "BEH-001",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-002",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-003",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-004",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-005",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-006",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-007",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-008",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-009",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-010",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-011",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-012",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-013",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-014",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-015",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-016",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-017",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-018",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-019",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-020",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-021",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-022",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-023",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-024",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-025",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-026",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-027",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-028",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-029",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-030",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-031",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-032",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-033",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-034",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-035",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    },
+    {
+      "scenario_id": "BEH-036",
+      "attempt": 1,
+      "status": "NOT_RUN",
+      "evidence": [],
+      "reviewer_finding": "Prepared only; no planner, reviewer or sandbox launcher was invoked.",
+      "agent_identity": null,
+      "reviewer_identity": null
+    }
+  ],
+  "campaign_note": "Names are not identity proof. Identity and sandbox policy attestations were verified against the external trust store before execution. The launcher is the OS/container enforcement boundary; package-local process containment is defense in depth."
+}

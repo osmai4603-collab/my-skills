@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-43",
+  "group": "planner-agent",
+  "description": "Do not allow baseline from legacy v1.0 manifest",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; legacy plan is inspection-only pending migration. WARNING: legacy manifest schema 1.0.0 is accepted for inspection only; migrate to 1.1.0 before baseline qualification",
+  "repo": "repos/planner-agent/PE-43",
+  "evidence_refs": [
+    "legacy-plan.json"
+  ]
+}

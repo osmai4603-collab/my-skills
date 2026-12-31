@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.2.0",
+  "intake_status": "READY_FOR_EXECUTION_SAFETY_PREFLIGHT",
+  "tca_specification": "TCA-SPEC-001@1.0.0",
+  "work_package_ref": {
+    "id": "WP-SCE-L1-001",
+    "contract_revision": 1,
+    "schema_version": "1.2.0"
+  },
+  "execution_contract_ref": {
+    "id": "EC-SCE-L1-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "source_artifacts": {
+    "work_package": {
+      "path": "contracts/work-packages/WP-SCE-L1-001.json",
+      "sha256": "ba23143d9cfd03e70a71bad217565bccac8da15b2c6615b90efa782d751860b7"
+    },
+    "execution_contract": {
+      "path": "contracts/execution/EC-SCE-L1-001.json",
+      "sha256": "d239403512ce52b96f09b46536adf5e0e11793208ab0263dcc6b166415be6839"
+    }
+  },
+  "objective": "Verify that the ecosystem derives project lifecycle, architecture, technology choices, and specialist skills from project evidence rather than preset assumptions.",
+  "expected_outcome": "Schema-valid ProjectDiscoveryRecord@1.0.0, SolutionCapabilityMap@1.0.0, and L1 EditorNativeFunctionalEvaluationRecord@1.0.0.",
+  "scope": {
+    "in_scope": [
+      "Non-production pilot workspace setup with recorded baseline commit",
+      "ProjectDiscoveryRecord@1.0.0 generation",
+      "SolutionCapabilityMap@1.0.0 derivation with alternatives and open questions",
+      "L1 evaluation record under qualification/runs/"
+    ],
+    "out_of_scope": [
+      "Production repository modifications",
+      "Code implementation (covered in WP-SCE-L2-002)"
+    ]
+  },
+  "required_inputs": [
+    {
+      "input_id": "IN-L1-PROTOCOL",
+      "description": "SCE-QUAL-EDITOR-001 and SCE-FUNC-LEVELS-001",
+      "required": true,
+      "validation_requirements": [
+        "Matches v2.4.0"
+      ]
+    },
+    {
+      "input_id": "IN-L1-SCHEMAS",
+      "description": "project-discovery-record.schema.json and solution-capability-map.schema.json",
+      "required": true,
+      "validation_requirements": [
+        "Valid JSON Schema"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "OUT-L1-DISCOVERY",
+      "description": "Pilot ProjectDiscoveryRecord JSON",
+      "artifact_type": "CONTRACT_ARTIFACT",
+      "required": true,
+      "expected_properties": [
+        "Validates against project-discovery-record.schema.json"
+      ]
+    },
+    {
+      "output_id": "OUT-L1-CAPABILITY-MAP",
+      "description": "Pilot SolutionCapabilityMap JSON",
+      "artifact_type": "CONTRACT_ARTIFACT",
+      "required": true,
+      "expected_properties": [
+        "Validates against solution-capability-map.schema.json"
+      ]
+    },
+    {
+      "output_id": "OUT-L1-EVAL-RECORD",
+      "description": "L1 EditorNativeFunctionalEvaluationRecord JSON",
+      "artifact_type": "EVALUATION_RECORD",
+      "required": true,
+      "expected_properties": [
+        "functional_level=L1_FUNCTIONAL_DESIGN",
+        "2 independent reviewers"
+      ]
+    }
+  ],
+  "execution_role": "SOLUTION_ARCHITECT_EVALUATOR",
+  "required_capabilities": [
+    "Editor-native skill execution",
+    "JSON Schema validation"
+  ],
+  "executor_constraints": {},
+  "preconditions": [
+    "Clean non-production pilot workspace with recorded Git commit"
+  ],
+  "dependency_readiness": {
+    "required_refs_must_resolve": true,
+    "approval_required_for_blocking_dependencies": true
+  },
+  "environment_requirements": [
+    "VS Code or Antigravity editor session",
+    "Python .venv with ecosystem dev dependencies"
+  ],
+  "tool_requirements": [
+    "Editor file/terminal tools",
+    "git",
+    "pytest"
+  ],
+  "execution_strategy": {
+    "mode": "SEQUENTIAL",
+    "description": "Execute sequentially per SCE-POL-EDITOR-001."
+  },
+  "execution_steps": [
+    {
+      "step_id": "STEP-01",
+      "description": "Verify baseline commit and load target skill/contracts",
+      "sequence": 1
+    },
+    {
+      "step_id": "STEP-02",
+      "description": "Execute scoped work and record artifacts",
+      "sequence": 2
+    },
+    {
+      "step_id": "STEP-03",
+      "description": "Run validation commands and capture evaluation record",
+      "sequence": 3
+    }
+  ],
+  "allowed_actions": [
+    {
+      "action_id": "ACT-READ-ECOSYSTEM",
+      "description": "Read skill definitions, schemas, and pilot workspace",
+      "approval_required": false
+    },
+    {
+      "action_id": "ACT-WRITE-QUAL-RECORDS",
+      "description": "Write qualification artifacts and evaluation records",
+      "approval_required": false
+    },
+    {
+      "action_id": "ACT-RUN-VALIDATION",
+      "description": "Run schema and ecosystem validation commands",
+      "approval_required": false
+    }
+  ],
+  "prohibited_actions": [
+    {
+      "action_id": "PROHIBITED-MODIFY-SKILLS",
+      "description": "Alter core role SKILL.md or conformance baselines during qualification"
+    },
+    {
+      "action_id": "PROHIBITED-SELF-APPROVE",
+      "description": "Self-approve evaluation record or business acceptance"
+    }
+  ],
+  "write_scope": {
+    "mode": "ALLOW_LIST",
+    "allow": [
+      "qualification/runs/**",
+      ".delivery-orchestrator/**"
+    ],
+    "deny": [
+      "roles/**",
+      "standards/**",
+      "conformance/**",
+      ".git/**"
+    ],
+    "permitted_operations": [
+      "CREATE",
+      "MODIFY"
+    ],
+    "approval_required_for_scope_expansion": true,
+    "path_match_policy": "SEGMENT_AWARE_GLOB_V1",
+    "symlink_policy": "DENY"
+  },
+  "protected_resources": [
+    {
+      "resource_id": "RES-ROLE-SKILLS",
+      "description": "Role skill definitions",
+      "path_patterns": [
+        "roles/**"
+      ],
+      "protected_operations": [
+        "CREATE",
+        "MODIFY",
+        "DELETE",
+        "MOVE"
+      ]
+    },
+    {
+      "resource_id": "RES-STANDARDS",
+      "description": "Ecosystem standards and policies",
+      "path_patterns": [
+        "standards/**"
+      ],
+      "protected_operations": [
+        "CREATE",
+        "MODIFY",
+        "DELETE",
+        "MOVE"
+      ]
+    },
+    {
+      "resource_id": "RES-CONFORMANCE",
+      "description": "Conformance assessment baselines",
+      "path_patterns": [
+        "conformance/**"
+      ],
+      "protected_operations": [
+        "CREATE",
+        "MODIFY",
+        "DELETE",
+        "MOVE"
+      ]
+    }
+  ],
+  "change_constraints": [
+    "Record all created or modified artifacts in qualification/runs/"
+  ],
+  "concurrency_policy": {
+    "conflict_detection_required": true,
+    "conflict_resolution": "PAUSE_AND_REQUEST_COORDINATION"
+  },
+  "failure_policy": {
+    "stop_on_scope_violation": true,
+    "stop_on_missing_mandatory_input": true,
+    "record_failure_context": true,
+    "escalation_required_for_unresolved_blocker": true
+  },
+  "resource_constraints": [],
+  "retry_policy": {
+    "allowed": true,
+    "max_attempts": 2,
+    "retryable_conditions": [
+      "Transient environment or tool error"
+    ],
+    "requires_state_review_before_retry": true
+  },
+  "rollback_policy": {
+    "required_for_partial_changes": true,
+    "method": "Revert pilot workspace to recorded baseline commit without touching unrelated files."
+  },
+  "checkpoint_policy": {
+    "required_after_steps": [
+      "STEP-01",
+      "STEP-02",
+      "STEP-03"
+    ]
+  },
+  "approval_gates": [],
+  "handoff_requirements": [
+    "Signed or reviewed EditorNativeFunctionalEvaluationRecord@1.0.0"
+  ],
+  "deviation_policy": {
+    "record_all_deviations": true,
+    "unauthorized_deviation_blocks_handoff": true
+  },
+  "authority_expansion_permitted": false,
+  "execution_authorized": false,
+  "next_action": "execution-safety must perform repository/environment preflight and obtain its own execution gate before making changes"
+}

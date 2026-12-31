@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-11",
+  "group": "executor-agent",
+  "description": "Reject handoff whose task identifier differs from authoritative plan",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: handoff task_id 'P9-99' does not exist in execution plan",
+  "repo": "repos/executor-agent/ES-11",
+  "evidence_refs": [
+    "handoff.json"
+  ]
+}

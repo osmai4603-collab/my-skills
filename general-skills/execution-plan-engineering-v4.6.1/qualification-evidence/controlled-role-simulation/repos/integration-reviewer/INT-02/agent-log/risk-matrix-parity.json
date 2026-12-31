@@ -1,0 +1,7 @@
+{
+  "both_skills_reference_same_canonical_matrix": false,
+  "bundle_errors": [
+    "both skills must reference the shared calibrated risk matrix"
+  ],
+  "decision": "BLOCK_RELEASE"
+}

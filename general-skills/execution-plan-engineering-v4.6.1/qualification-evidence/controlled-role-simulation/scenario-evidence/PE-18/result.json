@@ -1,0 +1,13 @@
+{
+  "test_id": "PE-18",
+  "group": "planner-agent",
+  "description": "Place shared API contract before consuming implementations",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=0; contract task is explicit prerequisite for both consumers. PASS: manifest structure and semantic checks passed (0 warning(s))",
+  "repo": "repos/planner-agent/PE-18",
+  "evidence_refs": [
+    "agent-output/contract-sequencing.json",
+    "execution-plan.json"
+  ]
+}

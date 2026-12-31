@@ -1,0 +1,200 @@
+{
+  "schema_version": "2.1.0",
+  "plan_id": "PLAN-API-SALES",
+  "plan_version": "1.0.0",
+  "title": "Sales API Contract Plan",
+  "status": "DRAFT",
+  "created_at": "2026-12-27T09:00:00+03:00",
+  "updated_at": "2026-12-27T09:00:00+03:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "source_type": "SPECIFICATION",
+      "reference": "fixture: approved Sales domain model",
+      "version_or_date": "1.0.0",
+      "authority": "Approved fixture source",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "domain model"
+      ],
+      "limitations": []
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-SALES-001",
+      "revision": 1,
+      "statement": "Define Sales API contract",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-001"
+      ],
+      "priority": "HIGH",
+      "requirement_type": "FUNCTIONAL"
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "title": "Contract Definition",
+      "objective": "Define and verify API contract",
+      "work_package_ids": [
+        "WP-API-SALES-001"
+      ],
+      "entry_criteria": [],
+      "exit_criteria": [
+        "Contract approved"
+      ],
+      "dependency_phase_ids": []
+    }
+  ],
+  "work_packages": [
+    {
+      "work_package_id": "WP-API-SALES-001",
+      "phase_id": "P1",
+      "schedule_wave_id": "WAVE-001",
+      "contract_ref": {
+        "id": "WP-API-SALES-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-API-SALES-001.json",
+        "schema_version": "1.1.0"
+      }
+    }
+  ],
+  "execution_contracts": [
+    {
+      "execution_contract_id": "EC-API-SALES-001",
+      "work_package_id": "WP-API-SALES-001",
+      "contract_ref": {
+        "id": "EC-API-SALES-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-API-SALES-001.json",
+        "schema_version": "1.0.0"
+      }
+    }
+  ],
+  "verification_contracts": [
+    {
+      "verification_contract_id": "VC-API-SALES-001",
+      "work_package_id": "WP-API-SALES-001",
+      "contract_ref": {
+        "id": "VC-API-SALES-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-API-SALES-001.json",
+        "schema_version": "1.0.0"
+      }
+    }
+  ],
+  "execution_records": [],
+  "verification_records": [],
+  "completion_decisions": [],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "sequence": 1,
+      "work_package_ids": [
+        "WP-API-SALES-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    }
+  ],
+  "decisions": [],
+  "assumptions": [],
+  "open_questions": [],
+  "risks": [],
+  "change_log": [],
+  "planning_readiness_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG1",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG2",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG3",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG4",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG5",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG6",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG7",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG8",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "Not assessed in fixture.",
+      "blockers": [],
+      "limitations": []
+    }
+  ],
+  "evidence_registry": []
+}

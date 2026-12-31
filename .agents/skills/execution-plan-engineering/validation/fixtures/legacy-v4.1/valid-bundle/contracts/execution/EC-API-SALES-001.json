@@ -1,0 +1,133 @@
+{
+  "contract_type": "EXECUTION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-27T09:10:00+03:00",
+  "updated_at": "2026-12-27T09:10:00+03:00",
+  "execution_contract_id": "EC-API-SALES-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-API-SALES-001",
+    "contract_revision": 1,
+    "schema_version": "1.1.0"
+  },
+  "execution_role": "API_CONTRACT_DESIGNER",
+  "required_capabilities": [
+    "Domain analysis",
+    "API schema design",
+    "Contract versioning"
+  ],
+  "preconditions": [
+    "Approved domain model is available"
+  ],
+  "dependency_readiness": {
+    "required_refs_must_resolve": true,
+    "approval_required_for_blocking_dependencies": true
+  },
+  "environment_requirements": [
+    "Read access to the project specification repository"
+  ],
+  "tool_requirements": [
+    "Ability to author and validate JSON or YAML artifacts"
+  ],
+  "execution_strategy": {
+    "mode": "SEQUENTIAL",
+    "description": "Analyze the domain, define operations, define schemas, then validate consistency."
+  },
+  "execution_steps": [
+    {
+      "step_id": "STEP-01",
+      "description": "Review approved domain inputs",
+      "sequence": 1
+    },
+    {
+      "step_id": "STEP-02",
+      "description": "Define operations and data schemas",
+      "sequence": 2
+    },
+    {
+      "step_id": "STEP-03",
+      "description": "Define errors and versioning",
+      "sequence": 3
+    },
+    {
+      "step_id": "STEP-04",
+      "description": "Validate the contract artifact",
+      "sequence": 4
+    }
+  ],
+  "allowed_actions": [
+    "Read in-scope specifications",
+    "Create contract artifacts in the approved output area",
+    "Run schema validation"
+  ],
+  "prohibited_actions": [
+    "Modify backend source code",
+    "Modify frontend source code",
+    "Change approved requirements without authorization"
+  ],
+  "write_scope": {
+    "mode": "ALLOW_LIST",
+    "allow": [
+      "docs/contracts/sales/**"
+    ],
+    "deny": [
+      "src/**",
+      "database/**"
+    ],
+    "permitted_operations": [
+      "CREATE",
+      "MODIFY"
+    ],
+    "approval_required_for_scope_expansion": true
+  },
+  "protected_resources": [
+    "Approved requirements",
+    "Backend source code",
+    "Frontend source code"
+  ],
+  "change_constraints": [
+    "Do not alter approved requirement meaning",
+    "Record all created or modified artifacts"
+  ],
+  "resource_constraints": [],
+  "concurrency_policy": {
+    "conflict_detection_required": true,
+    "conflict_resolution": "PAUSE_AND_REQUEST_COORDINATION"
+  },
+  "failure_policy": {
+    "stop_on_scope_violation": true,
+    "stop_on_missing_mandatory_input": true,
+    "record_failure_context": true,
+    "escalation_required_for_unresolved_blocker": true
+  },
+  "retry_policy": {
+    "allowed": true,
+    "max_attempts": 2,
+    "retryable_conditions": [
+      "Transient tool failure"
+    ],
+    "requires_state_review_before_retry": true
+  },
+  "rollback_policy": {
+    "required_for_partial_changes": true,
+    "method": "Restore the approved baseline or isolate partial artifacts before retry."
+  },
+  "checkpoint_policy": {
+    "required_after_steps": [
+      "STEP-02",
+      "STEP-04"
+    ]
+  },
+  "handoff_requirements": [
+    "List all produced artifacts",
+    "Provide validation output",
+    "Report deviations and unresolved issues"
+  ],
+  "approval_gates": [],
+  "deviation_policy": {
+    "record_all_deviations": true,
+    "unauthorized_deviation_blocks_handoff": true
+  }
+}

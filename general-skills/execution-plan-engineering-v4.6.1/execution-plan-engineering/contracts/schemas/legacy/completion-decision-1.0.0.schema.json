@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tca:completion-decision:1.0.0",
+  "title": "Completion Decision 1.0.0",
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "COMPLETION_DECISION"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "completion_decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_package_ref": {
+          "type": "object",
+          "properties": {
+            "contract_type": {
+              "const": "WORK_PACKAGE"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "contract_type",
+            "id",
+            "contract_revision",
+            "schema_version"
+          ]
+        },
+        "execution_contract_ref": {
+          "type": "object",
+          "properties": {
+            "contract_type": {
+              "const": "EXECUTION"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "contract_type",
+            "id",
+            "contract_revision",
+            "schema_version"
+          ]
+        },
+        "verification_contract_ref": {
+          "type": "object",
+          "properties": {
+            "contract_type": {
+              "const": "VERIFICATION"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "contract_type",
+            "id",
+            "contract_revision",
+            "schema_version"
+          ]
+        },
+        "execution_record_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record_type": {
+                "const": "EXECUTION_RECORD"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "schema_version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "record_type",
+              "id",
+              "schema_version"
+            ]
+          },
+          "minItems": 0
+        },
+        "verification_record_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record_type": {
+                "const": "VERIFICATION_RECORD"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "schema_version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "record_type",
+              "id",
+              "schema_version"
+            ]
+          },
+          "minItems": 0
+        },
+        "decision_status": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "PENDING",
+            "ACCEPTED",
+            "REJECTED",
+            "BLOCKED",
+            "ACCEPTED_WITH_WAIVER"
+          ]
+        },
+        "decision_rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unresolved_items": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "waiver_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "decided_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decided_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "completion_decision_id",
+        "work_package_ref",
+        "execution_contract_ref",
+        "verification_contract_ref",
+        "execution_record_refs",
+        "verification_record_refs",
+        "decision_status",
+        "decision_rationale",
+        "unresolved_items",
+        "waiver_refs",
+        "decided_by",
+        "decided_at"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

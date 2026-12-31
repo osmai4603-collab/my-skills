@@ -1,0 +1,121 @@
+{
+  "result_type": "SYNTHETIC_CROSS_SKILL_CONTRACT_TESTS",
+  "execution_plan_engineering_version": "4.5.0",
+  "execution_safety_version": "3.4.0",
+  "tca_execution_intake_version": "1.1.0",
+  "test_level": "LOCAL_SYNTHETIC_CONTRACT_INTEGRATION",
+  "result_status": "PASSED_CONTRACT_TESTS",
+  "passed_tests": 20,
+  "failed_tests": 0,
+  "total_tests": 20,
+  "live_agent_execution_status": "NOT_RUN",
+  "independent_reviewer_status": "NOT_RUN",
+  "sandbox_enforcement_status": "NOT_RUN",
+  "tests": [
+    {
+      "test_id": "XSI-001",
+      "description": "Generate and validate TCA Intake 1.1.0",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-002",
+      "description": "Project all seven additional Execution Contract control fields",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-003",
+      "description": "Reject source path traversal",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-004",
+      "description": "Reject manifest contract revision mismatch",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-005",
+      "description": "Reject execution authority grant",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-006",
+      "description": "Reject TCA Intake projection tampering",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-007",
+      "description": "Reject source contract mutation after Intake creation",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-008",
+      "description": "Accept valid scoped Execution Record",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-009",
+      "description": "Reject prohibited action",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-010",
+      "description": "Reject change outside ALLOW_LIST",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-011",
+      "description": "Reject disallowed change operation",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-012",
+      "description": "Require mandatory outputs",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-013",
+      "description": "Reject output digest tampering",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-014",
+      "description": "Validate Verification Record and evidence index",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-015",
+      "description": "Reject tampered verification evidence",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-016",
+      "description": "Reject mismatched reviewer identity",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-017",
+      "description": "Preserve source plan bundle validity",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-018",
+      "description": "Require matching approval reference for gated action",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-019",
+      "description": "Reject approval gate without a contract reference",
+      "status": "PASS"
+    },
+    {
+      "test_id": "XSI-020",
+      "description": "Reject duplicate approval references",
+      "status": "PASS"
+    }
+  ],
+  "limitations": [
+    "Synthetic fixture only; no real editor or repository agent was invoked.",
+    "This result is not an identity attestation, sandbox attestation, approval attestation or live execution proof.",
+    "Approval references are consistency links; the trusted approver and signature must be verified by the external approval process."
+  ]
+}

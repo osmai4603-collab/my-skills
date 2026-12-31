@@ -1,0 +1,6 @@
+{
+  "criterion_id": "AC-010",
+  "statement": "A request with valid credentials returns HTTP 200 and a session token with non-empty subject.",
+  "verification_method": "Automated API test asserting status and token claims.",
+  "expected_evidence": "JUnit/API test report with response assertions."
+}

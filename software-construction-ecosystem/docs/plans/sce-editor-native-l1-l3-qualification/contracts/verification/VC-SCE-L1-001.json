@@ -1,0 +1,99 @@
+{
+  "contract_type": "VERIFICATION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T05:02:00+03:00",
+  "updated_at": "2026-12-31T05:02:00+03:00",
+  "verification_contract_id": "VC-SCE-L1-001",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-SCE-L1-001",
+    "contract_revision": 1,
+    "schema_version": "1.2.0"
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-001",
+      "verification_method_refs": [
+        "VM-L1-INSPECT"
+      ],
+      "required_evidence_refs": [
+        "EV-L1-SCHEMA-REVIEW"
+      ],
+      "result_rule": "Both L1 artifacts validate and cite pilot evidence."
+    }
+  ],
+  "verification_scope": {
+    "included_outputs": [
+      "OUT-L1-DISCOVERY",
+      "OUT-L1-CAPABILITY-MAP",
+      "OUT-L1-EVAL-RECORD"
+    ],
+    "excluded_items": [
+      "Production deployment"
+    ]
+  },
+  "verification_strategy": {
+    "mode": "CRITERION_BASED",
+    "description": "Verify each mandatory criterion with independent review and schema/test evidence."
+  },
+  "verification_methods": [
+    {
+      "method_id": "VM-L1-INSPECT",
+      "method_type": "INSPECTION",
+      "description": "Inspect discovery record, capability map, and schema validation output."
+    }
+  ],
+  "verification_procedures": [
+    {
+      "procedure_id": "VP-01",
+      "description": "Validate JSON schemas, inspect workspace artifacts, and confirm dual independent review."
+    }
+  ],
+  "verification_role": "INDEPENDENT_QUALIFICATION_REVIEWER",
+  "independence_requirements": {
+    "level": "SEPARATE_REVIEWER",
+    "rationale": "SCE-QUAL-EDITOR-001 requires at least two independent reviewers for skill qualification."
+  },
+  "evidence_requirements": [
+    {
+      "evidence_id": "EV-L1-SCHEMA-REVIEW",
+      "evidence_type": "INSPECTION_REPORT",
+      "description": "L1 schema and evidence-grounding inspection",
+      "criterion_ids": [
+        "AC-001"
+      ]
+    }
+  ],
+  "evidence_integrity": {
+    "source_must_be_identified": true,
+    "captured_at_required": true,
+    "artifact_revision_required": true
+  },
+  "traceability_requirements": {
+    "criterion_result_must_reference_evidence": true,
+    "evidence_must_reference_output": true
+  },
+  "pass_criteria": [
+    "All mandatory criteria PASSED",
+    "No unresolved critical blockers"
+  ],
+  "fail_criteria": [
+    "Any mandatory criterion FAILED or fabricated evidence detected"
+  ],
+  "inconclusive_criteria": [
+    "Tool unavailable or missing independent reviewer sign-off"
+  ],
+  "defect_handling": {
+    "record_defects": true,
+    "blocking_defect_prevents_acceptance": true,
+    "reverification_after_fix": true
+  },
+  "reverification_policy": {
+    "trigger_on_output_change": true,
+    "trigger_on_criterion_change": true,
+    "impact_analysis_allowed": true
+  },
+  "approval_requirements": []
+}

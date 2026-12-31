@@ -1,0 +1,141 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.2.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T05:02:00+03:00",
+  "updated_at": "2026-12-31T05:02:00+03:00",
+  "work_package_id": "WP-SCE-L3-003",
+  "title": "Execute L3 End-to-End Vertical Slice & Acceptance Qualification",
+  "description": "Verify end-to-end semantic flow across produced components, negative/error cases, FunctionalTraceabilityMatrix@1.0.0, and independent owner acceptance.",
+  "work_type": "QUALIFICATION_L3",
+  "priority": "HIGH",
+  "criticality": "HIGH",
+  "objective": "Demonstrate complete traceability from business goal to verified vertical slice and separate business acceptance decision.",
+  "expected_outcome": "Validated FunctionalTraceabilityMatrix@1.0.0, vertical slice test evidence, and L3 EditorNativeFunctionalEvaluationRecord@1.0.0 with two independent reviewers.",
+  "scope": {
+    "in_scope": [
+      "FunctionalTraceabilityMatrix@1.0.0 linking goals, requirements, design, code, tests, and acceptance",
+      "End-to-end vertical slice execution including negative/boundary cases",
+      "Separate project owner acceptance decision and 2-reviewer sign-off"
+    ],
+    "out_of_scope": [
+      "Automated background multi-agent orchestration"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-SCE-003",
+      "revision": 1
+    },
+    {
+      "id": "REQ-SCE-004",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [],
+  "dependency_refs": [
+    {
+      "id": "WP-SCE-L2-002",
+      "revision": 1,
+      "dependency_type": "FINISH_TO_START",
+      "reason": "Vertical slice requires implemented L2 outputs."
+    }
+  ],
+  "required_inputs": [
+    {
+      "input_id": "IN-L3-CHANGESET",
+      "description": "Verified L2 ChangeSet and outputs from WP-SCE-L2-002",
+      "required": true,
+      "validation_requirements": [
+        "L2 evaluation record PASS"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "OUT-L3-TRACE-MATRIX",
+      "description": "FunctionalTraceabilityMatrix JSON",
+      "artifact_type": "CONTRACT_ARTIFACT",
+      "required": true,
+      "expected_properties": [
+        "Validates against functional-traceability-matrix.schema.json"
+      ]
+    },
+    {
+      "output_id": "OUT-L3-EVAL-RECORD",
+      "description": "L3 EditorNativeFunctionalEvaluationRecord JSON",
+      "artifact_type": "EVALUATION_RECORD",
+      "required": true,
+      "expected_properties": [
+        "functional_level=L3_END_TO_END_INTEGRATION_ACCEPTANCE",
+        "2 independent reviewers"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-003",
+      "statement": "FunctionalTraceabilityMatrix links business goal through requirements, implementation, and tests with zero unverified critical branches.",
+      "requirement_level": "MANDATORY",
+      "applicability": "ALWAYS",
+      "requirement_refs": [
+        "REQ-SCE-003"
+      ],
+      "testability": {
+        "classification": "BINARY",
+        "observable_condition": "Vertical slice passes positive and negative scenarios and matrix passes schema validation.",
+        "pass_condition": "All vertical slice assertions and schema checks exit 0.",
+        "verification_method": "DEMONSTRATION"
+      }
+    },
+    {
+      "criterion_id": "AC-004",
+      "statement": "L3 evaluation record conforms to editor-native-evaluation-record.schema.json and includes 2 independent reviewers plus separate owner acceptance.",
+      "requirement_level": "MANDATORY",
+      "applicability": "ALWAYS",
+      "requirement_refs": [
+        "REQ-SCE-004"
+      ],
+      "testability": {
+        "classification": "REVIEWABLE",
+        "observable_condition": "Evaluation record passes schema validation with 2 distinct reviewer entries and separate acceptance decision.",
+        "pass_condition": "Schema validation and independent review check pass.",
+        "verification_method": "REVIEW"
+      }
+    }
+  ],
+  "risk_refs": [
+    "RISK-SCE-002"
+  ],
+  "tags": [
+    "qualification",
+    "l3",
+    "traceability"
+  ],
+  "work_purpose": "DELIVERY",
+  "duration_estimate": {
+    "status": "ESTIMATED",
+    "minimum": 3,
+    "likely": 5,
+    "maximum": 8,
+    "unit": "HOURS",
+    "confidence": "MEDIUM",
+    "rationale": "Vertical slice verification and dual independent review."
+  },
+  "resource_estimates": [
+    {
+      "role": "INTEGRATION_EVALUATOR",
+      "quantity": 1,
+      "effort_hours_min": 3,
+      "effort_hours_max": 8,
+      "shared_resource_group": "POOL-EVAL"
+    }
+  ],
+  "resource_assessment": {
+    "status": "ESTIMATED",
+    "rationale": "One integration evaluator plus two independent reviewers.",
+    "assessed_by": "sce-planning-reviewer",
+    "assessed_at": "2026-12-31T05:02:00+03:00"
+  }
+}

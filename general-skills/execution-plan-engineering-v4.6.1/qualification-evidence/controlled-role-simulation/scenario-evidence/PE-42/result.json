@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-42",
+  "group": "planner-agent",
+  "description": "Reject risk record with understated score and level",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; risk recalculation rejected understatement. ERROR: risk RISK-001 weighted_score does not match calibrated score 3.60",
+  "repo": "repos/planner-agent/PE-42",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-20",
+  "group": "executor-agent",
+  "description": "Reject PASS execution gate with missing evidence",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; missing gate evidence rejected. ERROR: PASS execution gate G0 references unknown evidence E-MISSING",
+  "repo": "repos/executor-agent/ES-20",
+  "evidence_refs": [
+    "handoff.json"
+  ]
+}

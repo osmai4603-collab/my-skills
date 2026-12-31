@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-34",
+  "group": "planner-agent",
+  "description": "NOT_RUN readiness gate does not qualify baseline",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: baseline blocked: planning readiness gate PG0 is not PASS",
+  "repo": "repos/planner-agent/PE-34",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

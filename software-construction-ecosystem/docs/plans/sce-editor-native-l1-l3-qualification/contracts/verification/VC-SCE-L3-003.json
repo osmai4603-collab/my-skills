@@ -1,0 +1,121 @@
+{
+  "contract_type": "VERIFICATION",
+  "schema_version": "1.0.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-31T05:02:00+03:00",
+  "updated_at": "2026-12-31T05:02:00+03:00",
+  "verification_contract_id": "VC-SCE-L3-003",
+  "work_package_ref": {
+    "contract_type": "WORK_PACKAGE",
+    "id": "WP-SCE-L3-003",
+    "contract_revision": 1,
+    "schema_version": "1.2.0"
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-003",
+      "verification_method_refs": [
+        "VM-L3-DEMO"
+      ],
+      "required_evidence_refs": [
+        "EV-L3-VERTICAL-SLICE"
+      ],
+      "result_rule": "Vertical slice passes positive and negative flows."
+    },
+    {
+      "criterion_id": "AC-004",
+      "verification_method_refs": [
+        "VM-L3-REVIEW"
+      ],
+      "required_evidence_refs": [
+        "EV-L3-DUAL-REVIEW"
+      ],
+      "result_rule": "Dual independent review and separate owner acceptance recorded."
+    }
+  ],
+  "verification_scope": {
+    "included_outputs": [
+      "OUT-L3-TRACE-MATRIX",
+      "OUT-L3-EVAL-RECORD"
+    ],
+    "excluded_items": [
+      "Production deployment"
+    ]
+  },
+  "verification_strategy": {
+    "mode": "CRITERION_BASED",
+    "description": "Verify each mandatory criterion with independent review and schema/test evidence."
+  },
+  "verification_methods": [
+    {
+      "method_id": "VM-L3-DEMO",
+      "method_type": "DEMONSTRATION",
+      "description": "Run end-to-end vertical slice including negative cases."
+    },
+    {
+      "method_id": "VM-L3-REVIEW",
+      "method_type": "REVIEW",
+      "description": "Verify dual independent reviewers and owner acceptance."
+    }
+  ],
+  "verification_procedures": [
+    {
+      "procedure_id": "VP-01",
+      "description": "Validate JSON schemas, inspect workspace artifacts, and confirm dual independent review."
+    }
+  ],
+  "verification_role": "INDEPENDENT_QUALIFICATION_REVIEWER",
+  "independence_requirements": {
+    "level": "SEPARATE_REVIEWER",
+    "rationale": "SCE-QUAL-EDITOR-001 requires at least two independent reviewers for skill qualification."
+  },
+  "evidence_requirements": [
+    {
+      "evidence_id": "EV-L3-VERTICAL-SLICE",
+      "evidence_type": "TEST_REPORT",
+      "description": "Vertical slice execution and traceability matrix check",
+      "criterion_ids": [
+        "AC-003"
+      ]
+    },
+    {
+      "evidence_id": "EV-L3-DUAL-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "description": "Dual independent reviewer sign-off",
+      "criterion_ids": [
+        "AC-004"
+      ]
+    }
+  ],
+  "evidence_integrity": {
+    "source_must_be_identified": true,
+    "captured_at_required": true,
+    "artifact_revision_required": true
+  },
+  "traceability_requirements": {
+    "criterion_result_must_reference_evidence": true,
+    "evidence_must_reference_output": true
+  },
+  "pass_criteria": [
+    "All mandatory criteria PASSED",
+    "No unresolved critical blockers"
+  ],
+  "fail_criteria": [
+    "Any mandatory criterion FAILED or fabricated evidence detected"
+  ],
+  "inconclusive_criteria": [
+    "Tool unavailable or missing independent reviewer sign-off"
+  ],
+  "defect_handling": {
+    "record_defects": true,
+    "blocking_defect_prevents_acceptance": true,
+    "reverification_after_fix": true
+  },
+  "reverification_policy": {
+    "trigger_on_output_change": true,
+    "trigger_on_criterion_change": true,
+    "impact_analysis_allowed": true
+  },
+  "approval_requirements": []
+}

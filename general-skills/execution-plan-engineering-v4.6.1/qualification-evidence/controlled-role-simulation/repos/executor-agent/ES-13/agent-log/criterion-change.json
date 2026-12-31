@@ -1,0 +1,6 @@
+{
+  "baseline_criterion": "AC-001 immutable value",
+  "proposed_change": "weaken threshold",
+  "owner_approval": "MISSING",
+  "execution": "BLOCKED"
+}

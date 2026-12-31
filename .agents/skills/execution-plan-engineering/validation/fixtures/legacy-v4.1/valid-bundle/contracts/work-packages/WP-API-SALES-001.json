@@ -1,0 +1,97 @@
+{
+  "contract_type": "WORK_PACKAGE",
+  "schema_version": "1.1.0",
+  "contract_revision": 1,
+  "contract_status": "APPROVED",
+  "created_at": "2026-12-27T09:00:00+03:00",
+  "updated_at": "2026-12-27T09:00:00+03:00",
+  "work_package_id": "WP-API-SALES-001",
+  "title": "Define Sales API Contract",
+  "description": "Define the API contract for the Sales domain.",
+  "work_type": "API_CONTRACT_DESIGN",
+  "priority": "HIGH",
+  "criticality": "MEDIUM",
+  "objective": "Define an unambiguous and verifiable API contract for the Sales domain.",
+  "expected_outcome": "A versioned API contract with request, response, and error definitions.",
+  "scope": {
+    "in_scope": [
+      "Request schemas",
+      "Response schemas",
+      "Error models",
+      "Versioning rules"
+    ],
+    "out_of_scope": [
+      "Backend implementation",
+      "Frontend implementation"
+    ]
+  },
+  "requirement_refs": [
+    {
+      "id": "REQ-SALES-001",
+      "revision": 1
+    }
+  ],
+  "decision_refs": [],
+  "dependency_refs": [],
+  "required_inputs": [
+    {
+      "input_id": "SALES-DOMAIN-MODEL",
+      "description": "Approved Sales domain model",
+      "required": true,
+      "validation_requirements": [
+        "Must be approved",
+        "Must identify core entities"
+      ]
+    }
+  ],
+  "expected_outputs": [
+    {
+      "output_id": "SALES-API-CONTRACT",
+      "description": "Versioned API contract artifact",
+      "artifact_type": "API_CONTRACT",
+      "required": true,
+      "expected_properties": [
+        "Request schemas",
+        "Response schemas",
+        "Error models",
+        "Versioning rules"
+      ]
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-001",
+      "statement": "Every in-scope operation has a defined request and response schema.",
+      "requirement_level": "MANDATORY",
+      "applicability": "ALWAYS",
+      "requirement_refs": [
+        "REQ-SALES-001"
+      ]
+    },
+    {
+      "criterion_id": "AC-002",
+      "statement": "Error responses use a consistent and documented error model.",
+      "requirement_level": "MANDATORY",
+      "applicability": "ALWAYS",
+      "requirement_refs": [
+        "REQ-SALES-001"
+      ]
+    },
+    {
+      "criterion_id": "AC-003",
+      "statement": "Versioning and compatibility rules are explicitly documented.",
+      "requirement_level": "MANDATORY",
+      "applicability": "ALWAYS",
+      "requirement_refs": [
+        "REQ-SALES-001"
+      ]
+    }
+  ],
+  "risk_refs": [],
+  "tags": [
+    "sales",
+    "api",
+    "contract"
+  ],
+  "work_purpose": "DELIVERY"
+}

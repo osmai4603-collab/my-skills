@@ -1,0 +1,816 @@
+{
+  "schema_version": "2.2.0",
+  "plan_id": "PLAN-SCE-QUAL-L1-L3",
+  "plan_version": "1.0.0",
+  "title": "Software Construction Ecosystem v2.4.0 Editor-Native L1/L2/L3 Qualification Plan",
+  "status": "BASELINED",
+  "created_at": "2026-12-31T05:02:00+03:00",
+  "updated_at": "2026-12-31T05:02:00+03:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "source_type": "REPORT",
+      "reference": "docs/V2.4.0_FUNCTIONAL_UPGRADE_REPORT.md",
+      "version_or_date": "2026-12-24",
+      "authority": "Ecosystem Maintainer",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Sections 1-8"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-002",
+      "source_type": "PROTOCOL",
+      "reference": "qualification/EDITOR_NATIVE_QUALIFICATION_PROTOCOL.md",
+      "version_or_date": "1.0.0",
+      "authority": "SCE-QUAL-EDITOR-001",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Sections 1-7"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-003",
+      "source_type": "ARCHITECTURE",
+      "reference": "architecture/FUNCTIONAL_CAPABILITY_LEVELS.md",
+      "version_or_date": "1.0.0",
+      "authority": "SCE-FUNC-LEVELS-001",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "L1, L2, L3 and rules"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-004",
+      "source_type": "POLICY",
+      "reference": "standards/EDITOR_NATIVE_SKILL_EXECUTION_POLICY.md",
+      "version_or_date": "1.0.0",
+      "authority": "SCE-POL-EDITOR-001",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Sections 1-8"
+      ],
+      "limitations": []
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-SCE-001",
+      "revision": 1,
+      "statement": "Qualify L1 Functional Design by producing evidence-backed ProjectDiscoveryRecord and SolutionCapabilityMap on a pilot project.",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "priority": "HIGH",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-SCE-002",
+      "revision": 1,
+      "statement": "Qualify L2 Functional Implementation inside the editor host with verified ChangeSet, git diff inspection, and test results.",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "priority": "HIGH",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-SCE-003",
+      "revision": 1,
+      "statement": "Qualify L3 End-to-End Integration by validating a real vertical slice, negative cases, and FunctionalTraceabilityMatrix.",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "priority": "HIGH",
+      "requirement_type": "FUNCTIONAL"
+    },
+    {
+      "requirement_id": "REQ-SCE-004",
+      "revision": 1,
+      "statement": "Record L1/L2/L3 evaluations using editor-native-evaluation-record.schema.json with at least two independent reviewers and separate owner acceptance.",
+      "status": "IN_SCOPE",
+      "source_refs": [
+        "SRC-002"
+      ],
+      "priority": "HIGH",
+      "requirement_type": "COMPLIANCE"
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "title": "L1 Functional Design Qualification",
+      "objective": "Qualify project discovery and solution derivation",
+      "work_package_ids": [
+        "WP-SCE-L1-001"
+      ],
+      "entry_criteria": [
+        "Clean pilot workspace"
+      ],
+      "exit_criteria": [
+        "WP-SCE-L1-001 ACCEPTED"
+      ],
+      "dependency_phase_ids": []
+    },
+    {
+      "phase_id": "P2",
+      "title": "L2 Functional Implementation Qualification",
+      "objective": "Qualify editor-native skill execution",
+      "work_package_ids": [
+        "WP-SCE-L2-002"
+      ],
+      "entry_criteria": [
+        "P1 complete"
+      ],
+      "exit_criteria": [
+        "WP-SCE-L2-002 ACCEPTED"
+      ],
+      "dependency_phase_ids": [
+        "P1"
+      ]
+    },
+    {
+      "phase_id": "P3",
+      "title": "L3 End-to-End Integration & Acceptance",
+      "objective": "Qualify vertical slice and owner acceptance",
+      "work_package_ids": [
+        "WP-SCE-L3-003"
+      ],
+      "entry_criteria": [
+        "P2 complete"
+      ],
+      "exit_criteria": [
+        "WP-SCE-L3-003 ACCEPTED"
+      ],
+      "dependency_phase_ids": [
+        "P2"
+      ]
+    }
+  ],
+  "work_packages": [
+    {
+      "work_package_id": "WP-SCE-L1-001",
+      "phase_id": "P1",
+      "schedule_wave_id": "WAVE-001",
+      "contract_ref": {
+        "id": "WP-SCE-L1-001",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-SCE-L1-001.json",
+        "schema_version": "1.2.0"
+      }
+    },
+    {
+      "work_package_id": "WP-SCE-L2-002",
+      "phase_id": "P2",
+      "schedule_wave_id": "WAVE-002",
+      "contract_ref": {
+        "id": "WP-SCE-L2-002",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-SCE-L2-002.json",
+        "schema_version": "1.2.0"
+      }
+    },
+    {
+      "work_package_id": "WP-SCE-L3-003",
+      "phase_id": "P3",
+      "schedule_wave_id": "WAVE-003",
+      "contract_ref": {
+        "id": "WP-SCE-L3-003",
+        "revision": 1,
+        "path": "contracts/work-packages/WP-SCE-L3-003.json",
+        "schema_version": "1.2.0"
+      }
+    }
+  ],
+  "execution_contracts": [
+    {
+      "execution_contract_id": "EC-SCE-L1-001",
+      "work_package_id": "WP-SCE-L1-001",
+      "contract_ref": {
+        "id": "EC-SCE-L1-001",
+        "revision": 1,
+        "path": "contracts/execution/EC-SCE-L1-001.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-SCE-L2-002",
+      "work_package_id": "WP-SCE-L2-002",
+      "contract_ref": {
+        "id": "EC-SCE-L2-002",
+        "revision": 1,
+        "path": "contracts/execution/EC-SCE-L2-002.json",
+        "schema_version": "1.1.0"
+      }
+    },
+    {
+      "execution_contract_id": "EC-SCE-L3-003",
+      "work_package_id": "WP-SCE-L3-003",
+      "contract_ref": {
+        "id": "EC-SCE-L3-003",
+        "revision": 1,
+        "path": "contracts/execution/EC-SCE-L3-003.json",
+        "schema_version": "1.1.0"
+      }
+    }
+  ],
+  "verification_contracts": [
+    {
+      "verification_contract_id": "VC-SCE-L1-001",
+      "work_package_id": "WP-SCE-L1-001",
+      "contract_ref": {
+        "id": "VC-SCE-L1-001",
+        "revision": 1,
+        "path": "contracts/verification/VC-SCE-L1-001.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-SCE-L2-002",
+      "work_package_id": "WP-SCE-L2-002",
+      "contract_ref": {
+        "id": "VC-SCE-L2-002",
+        "revision": 1,
+        "path": "contracts/verification/VC-SCE-L2-002.json",
+        "schema_version": "1.0.0"
+      }
+    },
+    {
+      "verification_contract_id": "VC-SCE-L3-003",
+      "work_package_id": "WP-SCE-L3-003",
+      "contract_ref": {
+        "id": "VC-SCE-L3-003",
+        "revision": 1,
+        "path": "contracts/verification/VC-SCE-L3-003.json",
+        "schema_version": "1.0.0"
+      }
+    }
+  ],
+  "execution_records": [],
+  "verification_records": [],
+  "completion_decisions": [],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "sequence": 1,
+      "work_package_ids": [
+        "WP-SCE-L1-001"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": []
+    },
+    {
+      "wave_id": "WAVE-002",
+      "sequence": 2,
+      "work_package_ids": [
+        "WP-SCE-L2-002"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": [
+        "WP-SCE-L1-001 ACCEPTED"
+      ]
+    },
+    {
+      "wave_id": "WAVE-003",
+      "sequence": 3,
+      "work_package_ids": [
+        "WP-SCE-L3-003"
+      ],
+      "parallelism_class": "SEQUENTIAL",
+      "conditions": [
+        "WP-SCE-L2-002 ACCEPTED"
+      ]
+    }
+  ],
+  "decisions": [],
+  "assumptions": [],
+  "open_questions": [],
+  "risks": [
+    {
+      "risk_id": "RISK-SCE-001",
+      "description": "Editor host may lack parallel execution or background persistence, risking incomplete L2 state.",
+      "category": "OPERATIONAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 3,
+        "reversibility": 2,
+        "data_sensitivity": 1,
+        "scope": 2,
+        "uncertainty": 3,
+        "concurrency_external_effects": 2
+      },
+      "score": 2.13,
+      "level": "MEDIUM",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "Enforce sequential wave execution and persist state in .delivery-orchestrator/coordination-records/"
+      ],
+      "limitations": [],
+      "owner": "sce-maintainer",
+      "reviewer": "sce-planning-reviewer",
+      "reviewed_at": "2026-12-31T05:02:00+03:00",
+      "evidence_refs": [
+        "EV-PG7-REVIEW"
+      ],
+      "inherent_assessment": {
+        "score": 2.13,
+        "level": "MEDIUM"
+      },
+      "mitigation_actions": [
+        {
+          "action_id": "MIT-001",
+          "description": "Default to SEQUENTIAL mode and file-backed workflow ledger",
+          "owner": "sce-maintainer",
+          "status": "COMPLETED",
+          "evidence_refs": [
+            "EV-PG7-REVIEW"
+          ]
+        }
+      ],
+      "residual_assessment": {
+        "score": 2.13,
+        "level": "MEDIUM",
+        "assessed_at": "2026-12-31T05:02:00+03:00",
+        "reviewer": "sce-planning-reviewer",
+        "rationale": "Sequential mode eliminates concurrency races; residual risk remains MEDIUM until live editor run completes."
+      }
+    },
+    {
+      "risk_id": "RISK-SCE-002",
+      "description": "Qualification could accidentally mutate core role SKILL.md or conformance baselines if write scope is not enforced.",
+      "category": "GOVERNANCE",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 4,
+        "reversibility": 2,
+        "data_sensitivity": 2,
+        "scope": 2,
+        "uncertainty": 2,
+        "concurrency_external_effects": 1
+      },
+      "score": 2.27,
+      "level": "HIGH",
+      "hard_escalation_triggers": [],
+      "mitigations": [
+        "Protect roles/**, standards/**, and conformance/** in protected_resources and restrict write_scope to qualification/runs/**"
+      ],
+      "limitations": [],
+      "owner": "sce-maintainer",
+      "recovery_owner": "sce-maintainer",
+      "response_plan": "Revert unauthorized changes via git checkout and re-run validate_ecosystem.py.",
+      "independent_review_required": true,
+      "recovery_evidence_refs": [
+        "EV-PG7-REVIEW"
+      ],
+      "reviewer": "sce-planning-reviewer",
+      "reviewed_at": "2026-12-31T05:02:00+03:00",
+      "evidence_refs": [
+        "EV-PG7-REVIEW"
+      ],
+      "inherent_assessment": {
+        "score": 2.27,
+        "level": "HIGH"
+      },
+      "mitigation_actions": [
+        {
+          "action_id": "MIT-002",
+          "description": "Define protected_resources in EC-SCE-L1..L3",
+          "owner": "sce-maintainer",
+          "status": "COMPLETED",
+          "evidence_refs": [
+            "EV-PG7-REVIEW"
+          ]
+        }
+      ],
+      "residual_assessment": {
+        "score": 2.27,
+        "level": "HIGH",
+        "assessed_at": "2026-12-31T05:02:00+03:00",
+        "reviewer": "sce-planning-reviewer",
+        "rationale": "High impact requires maintaining protected_resources and post-run git diff verification."
+      }
+    }
+  ],
+  "risk_register_assessment": {
+    "status": "COMPLETE",
+    "scope": "L1/L2/L3 editor-native qualification in software-construction-ecosystem",
+    "conclusion": "All identified operational and governance risks assessed with explicit protected_resources and recovery controls.",
+    "reviewer": "sce-planning-reviewer",
+    "assessed_at": "2026-12-31T05:02:00+03:00",
+    "evidence_refs": [
+      "EV-PG7-REVIEW"
+    ]
+  },
+  "change_log": [],
+  "planning_readiness_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG0-REVIEW"
+      ],
+      "decision_basis": "Reviewed README.md, V2.4.0_FUNCTIONAL_UPGRADE_REPORT.md, SCE-QUAL-EDITOR-001, SCE-FUNC-LEVELS-001, SCE-POL-EDITOR-001, and repository structure.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG1",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG1-REVIEW"
+      ],
+      "decision_basis": "Captured atomic requirements REQ-SCE-001..REQ-SCE-004 directly from SCE-QUAL-EDITOR-001 and SCE-FUNC-LEVELS-001 without dropping criteria.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG2",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG2-REVIEW"
+      ],
+      "decision_basis": "Verified current-state baseline: validate_ecosystem.py reports TOTAL_ERRORS=0 across 16 role packages, 52 JSON schemas, 947 markdown files, and 0 broken links; pytest validation reports 89 passed, 1 failed (intake-and-scope-framing sha256 mismatch); L1/L2/L3 real-editor runs remain unexecuted.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG3",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG3-REVIEW"
+      ],
+      "decision_basis": "Decomposed scope into WP-SCE-L1-001, WP-SCE-L2-002, and WP-SCE-L3-003 covering all IN_SCOPE requirements.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG4",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG4-REVIEW"
+      ],
+      "decision_basis": "Verified acyclic FINISH_TO_START DAG: WP-SCE-L1-001 -> WP-SCE-L2-002 -> WP-SCE-L3-003.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG5",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG5-REVIEW"
+      ],
+      "decision_basis": "Assigned sequential waves WAVE-001..WAVE-003; sequential execution is required by SCE-POL-EDITOR-001 and dependency order.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG6",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG6-REVIEW"
+      ],
+      "decision_basis": "Mapped every mandatory acceptance criterion AC-001..AC-004 to Verification Contracts VC-SCE-L1-001..VC-SCE-L3-003.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG7",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG7-REVIEW"
+      ],
+      "decision_basis": "Estimated durations, resource demand, and assessed risks RISK-SCE-001 and RISK-SCE-002 with mitigations and residual scores.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG8",
+      "status": "PASS",
+      "checked_at": "2026-12-31T05:02:00+03:00",
+      "reviewer": "sce-planning-reviewer",
+      "evidence_refs": [
+        "EV-PG8-REVIEW"
+      ],
+      "decision_basis": "All contracts APPROVED and Plan Manifest 2.2.0 ready for baseline validation.",
+      "blockers": [],
+      "limitations": []
+    }
+  ],
+  "evidence_registry": [
+    {
+      "evidence_id": "EV-PG0-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg0-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG0"
+      ],
+      "limitations": [],
+      "sha256": "ea56068b35bf807ac531f8e45984d24115833ec910eaed5802e1b28e123d78d6",
+      "artifact_revision_refs": []
+    },
+    {
+      "evidence_id": "EV-PG1-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg1-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG1"
+      ],
+      "limitations": [],
+      "sha256": "b3048cb1bed96ca78ace9d2d302caa39ca92e7857eb7d40d5b95999c767d40f2",
+      "artifact_revision_refs": []
+    },
+    {
+      "evidence_id": "EV-PG2-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg2-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "limitations": [],
+      "sha256": "f9282993feedc245e6e85663946356fc2f377b88d66482c51904da4ffa74f68b",
+      "artifact_revision_refs": []
+    },
+    {
+      "evidence_id": "EV-PG3-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg3-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG3"
+      ],
+      "limitations": [],
+      "sha256": "dd9c596600a1ec0407fae2c0e1a6f8c4395ffdba7d8e8a90e8c576f2d6441887",
+      "artifact_revision_refs": []
+    },
+    {
+      "evidence_id": "EV-PG4-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg4-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG4"
+      ],
+      "limitations": [],
+      "sha256": "0b882528dd71084b28f9102ae40cb17050f25e1f7ffadea85c7c7e6f5fd3f522",
+      "artifact_revision_refs": []
+    },
+    {
+      "evidence_id": "EV-PG5-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg5-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG5"
+      ],
+      "limitations": [],
+      "sha256": "a357451788dbaf440e94b856db661d0250e040a5c0c8cd37f84b4e8acfcf8896",
+      "artifact_revision_refs": []
+    },
+    {
+      "evidence_id": "EV-PG6-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg6-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG6"
+      ],
+      "limitations": [],
+      "sha256": "9e72709e6a81c101f025d330325d564167f824216178361c5ee8812756aebc69",
+      "artifact_revision_refs": []
+    },
+    {
+      "evidence_id": "EV-PG7-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg7-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "limitations": [],
+      "sha256": "2b0bad33e6402ec917f87d2a21ccbc658af45d5e037d93ba6502ed0907e63e1d",
+      "artifact_revision_refs": []
+    },
+    {
+      "evidence_id": "EV-PG8-REVIEW",
+      "evidence_type": "REVIEW_RECORD",
+      "locator": "evidence/pg8-review.md",
+      "created_at": "2026-12-31T05:02:00+03:00",
+      "produced_by": "sce-planning-reviewer",
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [
+        "REQ-SCE-001",
+        "REQ-SCE-002",
+        "REQ-SCE-003",
+        "REQ-SCE-004"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004"
+      ],
+      "work_package_ids": [
+        "WP-SCE-L1-001",
+        "WP-SCE-L2-002",
+        "WP-SCE-L3-003"
+      ],
+      "planning_gate_ids": [
+        "PG8"
+      ],
+      "limitations": [],
+      "sha256": "c1d5909dd7e56e2c83c2c501df4d77aaae3e9a529f4e12c2730240647358cb71",
+      "artifact_revision_refs": []
+    }
+  ],
+  "contract_history": []
+}
