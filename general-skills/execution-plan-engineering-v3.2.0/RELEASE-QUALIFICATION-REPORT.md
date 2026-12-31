@@ -1,8 +1,8 @@
-# Release Qualification Report — Execution Plan Engineering & Execution Safety v3.2.0
+# Release Qualification Report — Execution Plan Engineering & Execution Safety v4.6.0
 
 **Release date:** 2026-12-25  
 **Qualification run:** 2026-12-24T23:39:22.048597+00:00 (2026-12-25, Asia/Aden)
-**Package / skill version:** 3.2.0  
+**Package / skill version:** 4.6.0  
 **Plan Manifest Schema:** 1.1.0 (unchanged)  
 **Inter-Skill Handoff Contract:** 2.1.0 (unchanged)  
 **Risk Assessment Matrix:** 1.0.0 (unchanged)  

@@ -1,4 +1,4 @@
-# Execution Plan Engineering & Execution Safety — v3.2.0
+# Execution Plan Engineering & Execution Safety — v4.6.0
 
 ## 1. الغرض
 
@@ -57,9 +57,9 @@
 
 | المكوّن | الإصدار |
 |---|---|
-| الحزمة | `3.2.0` |
-| `execution-plan-engineering` | `3.2.0` |
-| `execution-safety` | `3.2.0` |
+| الحزمة | `4.6.0` |
+| `execution-plan-engineering` | `4.6.0` |
+| `execution-safety` | `4.6.0` |
 | Plan Manifest Schema | `2.0.0` |
 | Inter-Skill Handoff Contract | `2.2.0` |
 | Risk Assessment Matrix | `1.0.0` |

@@ -3,7 +3,7 @@ name: execution-plan-engineering
 description: >-
   تحليل المتطلبات ومصادرها، وبناء خطط تنفيذية كاملة قابلة للتتبع،
   وتقسيمها إلى مراحل ومهام، وجدولة التبعيات والتوالي والتوازي دون فقد المتطلبات.
-version: "3.2.0"
+version: "4.6.0"
 plan_manifest_schema_version: "2.0.0"
 handoff_schema_version: "2.2.0"
 ---
@@ -609,7 +609,7 @@ python3 -m unittest discover -s execution-plan-engineering/validation -p 'test_*
 
 ## 16. سياسة الإصدار والتوافق
 
-- إصدار الحزمة والمهارتين `3.2.0`.
+- إصدار الحزمة والمهارتين `4.6.0`.
 - **نموذج حزم العمل الموحّد (`Manifest 2.0.0`):** استُبدل مفهوم «المهام (`tasks`)» بحزم العمل (`work_packages`) ذات العقود الثلاثة المستقلة (`WorkPackage`، `Execution Contract`، `Verification Contract`) في `templates/contracts/`. تبقى **المراحل (`phases`)** أوعية حوكمة وبوابات تكامل (`entry_criteria`/`exit_criteria`/`approval_gate`) لا تبعيات زمنية تلقائية، بينما تُحصر الخطوات التنفيذية الصغيرة في `execution_steps` داخل `Execution Contract`.
 - إصدار عقد البيان المنظم `2.0.0`؛ ويُحتفظ بمخططي `1.0.0` و`1.1.0` في `templates/legacy/` للفحص والترحيل فقط. لا يجوز اعتماد خط أساس ببيان `1.0.0` أو `1.1.0`.
 - إصدار عقد التسليم مع `execution-safety` هو `2.2.0` (`work_package_id`, `concurrent_work_package_ids`)، ويُفحص بمخطط مستقل ومدقق تكامل مخصص.

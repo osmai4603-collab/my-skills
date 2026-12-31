@@ -1,7 +1,7 @@
 ---
 name: execution-safety
 description: "حماية المستودع والتنفيذ، تقييم المخاطر، بوابات التنفيذ، الأدلة، الاستعادة، التوازي والمراجعة المستقلة."
-version: "3.2.0"
+version: "4.6.0"
 handoff_schema_version: "2.2.0"
 ---
 

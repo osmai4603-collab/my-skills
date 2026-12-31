@@ -151,8 +151,8 @@ def check_bundle(root: Path = ROOT) -> list[str]:
         errors.append("primary skill frontmatter name must be execution-plan-engineering")
     if safety.get("name") != "execution-safety":
         errors.append("supporting skill frontmatter name must be execution-safety")
-    if primary.get("version") != "3.2.0" or safety.get("version") != "3.2.0":
-        errors.append("both skills must declare version 3.2.0")
+    if primary.get("version") != "4.6.0" or safety.get("version") != "4.6.0":
+        errors.append("both skills must declare version 4.6.0")
 
     handoff_version = "2.2.0"
     if primary.get("handoff_schema_version") != handoff_version or safety.get("handoff_schema_version") != handoff_version:

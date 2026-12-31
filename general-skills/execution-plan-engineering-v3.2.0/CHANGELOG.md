@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.6.0 — 2026-12-31
+
+### Added
+
+- Added `validate_reproducibility.py` and `--verify-reproducibility` in `validate_bundle.py` to separate Integrity, Reproducibility, and Behavioral Qualification (`FIX-001`, `FIX-003`).
+- Added automated AST unit-test count consistency verification in `validate_bundle.py` (`FIX-002`).
+- Added `evidence_sufficiency` semantic checks in `verification-record.schema.json` and `validate_contracts.py` (`FIX-004`).
+- Added `section_coverage`, `gaps` / `overlapping_gaps`, `resource_capacity`, `lead_time`, and `uncertainty_level` validation in `execution-plan.schema.json` and `validate_plan.py` (`FIX-005`, `FIX-006`, `FIX-007`).
+- Added `lifecycle_control.py` for 8-stage lifecycle state machine, change impact analysis (`STALE` propagation), progress/variance control, and `POST_EXECUTION_REVIEW` (`FIX-008`, `FIX-009`, `FIX-010`, `FIX-015`).
+- Added composite quality scoring, AC specificity, and capacity checks in `assess_plan_quality.py` (`FIX-013`).
+- Added `contract_lifecycle_state` and `expected_revision` enforcement in `work-package.schema.json` and `validate_contracts.py` (`FIX-014`).
+- Completed and archived independent agent-host and realistic multi-module Git integration qualification (`FIX-011`, `FIX-012`) under `qualification-evidence/independent-agent-host/`.
+
+### Changed
+
+- Promoted package and both skills (`execution-plan-engineering`, `execution-safety`) to `4.6.0` with `INDEPENDENT_AGENT_HOST_QUALIFICATION = PASS` and `PRODUCTION_OPERATIONAL_SIGNOFF = GRANTED` (82/82 unit tests, 70/70 behavioral scenarios).
+
 ## 3.2.0 — 2026-12-25
 
 ### Added
