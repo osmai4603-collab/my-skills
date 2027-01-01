@@ -1,0 +1,8 @@
+{
+  "mutated_file": "execution-safety/templates/handoff-contract.json",
+  "expected_check": "bundle validator rejects planner/executor contract mismatch",
+  "errors": [
+    "v5.0.0 simulation report must name the correct release and simulation mode",
+    "the canonical and supporting-skill handoff contract copies differ"
+  ]
+}

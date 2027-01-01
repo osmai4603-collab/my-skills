@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "session_id": "SESSION-EXAMPLE-001",
+  "plan_id": "PLAN-EXAMPLE",
+  "plan_version": "1.0.0",
+  "suite_version": "5.0.0",
+  "suite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "host_profile_ref": "host-capability-profile.json",
+  "coordinator_id": "Coordinator-01",
+  "opened_at": "2027-01-01T00:00:00Z",
+  "status": "PAUSED",
+  "work_package_ids": [
+    "P1-01"
+  ],
+  "assignments": [],
+  "leases": [],
+  "events": [],
+  "work_package_revisions": [
+    {
+      "work_package_id": "P1-01",
+      "work_package_revision": 1
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "package_name": "execution-plan-engineering-suite",
+  "suite_version": "5.0.0",
+  "release_status": "DRAFT_NOT_QUALIFIED",
+  "build_date": "2027-01-01",
+  "skills": [
+    {
+      "name": "execution-plan-engineering",
+      "version": "5.0.0",
+      "role": "planning_and_contract_engineering"
+    },
+    {
+      "name": "execution-safety",
+      "version": "5.0.0",
+      "role": "execution_authorization_and_safety"
+    }
+  ],
+  "contract_registry": "shared/CONTRACT-REGISTRY-v5.0.0.json",
+  "source_archives": [
+    {
+      "name": "execution-plan-engineering-suite-v4.9.0(1).zip",
+      "sha256": "1b98e42fc4a14ab1f084c473cc1726f57c35f124be2912ba37153a287a7b952f",
+      "use": "primary_direct_source_for_v5.0.0_rebuild"
+    },
+    {
+      "name": "execution-plan-engineering-v4.6.0(2).zip",
+      "sha256": "d762dda279e364e24aca8e06f28780d02e000298cf950d546fef7ba6948ddc6d",
+      "use": "selected_security_components_and_legacy_contract_archive"
+    },
+    {
+      "name": "execution-plan-engineering-v4.8.0(1).zip",
+      "sha256": "06041c7b8d7f2a0272bc0cfe747923b1449094d17c1165f2f74669c863b12169",
+      "use": "functional_base_and_regression_suite"
+    }
+  ],
+  "local_validation": {
+    "automated_tests": {
+      "passed": 151,
+      "failed": 0
+    },
+    "bundle_validation": "PASS",
+    "python_compileall": "PASS",
+    "json_files_parsed": 395,
+    "json_schema_files_checked": 44,
+    "controlled_role_simulation": {
+      "passed": 70,
+      "failed": 0,
+      "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+      "qualification_level": "Q3_SIMULATION_ONLY"
+    },
+    "reproducibility_validation": "PASS"
+  },
+  "external_qualification": {
+    "agent_host": "NOT_ASSESSED",
+    "real_project": "NOT_ASSESSED",
+    "multi_agent_lifecycle": "NOT_ASSESSED",
+    "host_lock_enforcement": "NOT_ASSESSED",
+    "high_assurance_host_attestation": "NOT_ASSESSED",
+    "independent_release_approval": "NOT_GRANTED",
+    "production_signoff": "NOT_GRANTED"
+  },
+  "release_changes": {
+    "type": "major",
+    "summary": "Standalone completion decisions, explicit WorkPackage revision binding, host-neutral coordination protocol, persistent event journal, resource lease evidence, recovery snapshot contracts, and expanded qualification model."
+  }
+}

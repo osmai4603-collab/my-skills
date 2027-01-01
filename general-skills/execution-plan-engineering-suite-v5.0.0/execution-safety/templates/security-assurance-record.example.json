@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "SAR-EXAMPLE-001",
+  "plan_ref": {
+    "plan_id": "PLAN-EXAMPLE",
+    "plan_version": "1.0.0"
+  },
+  "work_package_ref": {
+    "id": "WP-EXAMPLE-01",
+    "revision": 1,
+    "schema_version": "1.0.0"
+  },
+  "execution_contract_ref": {
+    "id": "EC-EXAMPLE-01",
+    "revision": 1,
+    "schema_version": "1.0.0"
+  },
+  "execution_record_ref": {
+    "record_id": "EREC-EXAMPLE-01",
+    "path": "records/execution-record.json",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "assurance_level": "CONTROLLED",
+  "executor": {
+    "identity": "executor-agent",
+    "principal_id": "executor-principal",
+    "session_id": "executor-session"
+  },
+  "repository_commit": "0123456789abcdef0123456789abcdef01234567",
+  "write_scope": {
+    "mode": "ALLOW_LIST",
+    "allow": [
+      "src/**",
+      "tests/**"
+    ],
+    "deny": [
+      "secrets/**"
+    ],
+    "permitted_operations": [
+      "CREATE",
+      "MODIFY"
+    ],
+    "approval_required_for_scope_expansion": true,
+    "path_match_policy": "SEGMENT_AWARE_GLOB_V1",
+    "symlink_policy": "DENY"
+  },
+  "protected_resources": [
+    {
+      "resource_id": "PROTECTED-REQS",
+      "description": "Approved requirement baseline",
+      "path_patterns": [
+        "governance/requirements/**"
+      ],
+      "protected_operations": [
+        "MODIFY",
+        "DELETE"
+      ]
+    }
+  ],
+  "allowed_actions": [
+    {
+      "action_id": "ACT-EDIT",
+      "description": "Edit an approved source file",
+      "approval_required": false
+    }
+  ],
+  "prohibited_actions": [
+    {
+      "action_id": "ACT-DEPLOY",
+      "description": "Deploy to production"
+    }
+  ],
+  "approval_gates": [],
+  "action_events": [
+    {
+      "action_execution_id": "AX-001",
+      "action_id": "ACT-EDIT",
+      "occurred_at": "2026-12-31T08:00:00Z",
+      "approval_refs": []
+    }
+  ],
+  "changes": [
+    {
+      "change_id": "CHG-001",
+      "action_execution_id": "AX-001",
+      "action_id": "ACT-EDIT",
+      "resource": "src/example.py",
+      "operation": "MODIFY",
+      "approval_refs": []
+    }
+  ],
+  "outputs": [
+    {
+      "output_id": "OUT-001",
+      "change_id": "CHG-001",
+      "artifact_ref": "src/example.py",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "approval_attestations": [],
+  "authority_expansion_permitted": false,
+  "limitations": [
+    "Illustrative only; hashes and repository commit are placeholders and must be replaced with observed values."
+  ]
+}

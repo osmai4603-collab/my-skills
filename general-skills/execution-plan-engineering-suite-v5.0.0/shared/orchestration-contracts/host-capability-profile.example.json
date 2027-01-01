@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "HOST-PROFILE-EXAMPLE",
+  "host_name": "Editor Agent Host",
+  "host_version": "record-exact-version",
+  "platform": "record-exact-platform",
+  "observed_at": "2027-01-01T00:00:00Z",
+  "capabilities": {
+    "agent_dispatch": "UNKNOWN",
+    "distinct_agent_identity": "UNKNOWN",
+    "persistent_artifacts": "UNKNOWN",
+    "atomic_file_write": "UNKNOWN",
+    "atomic_resource_lock": "DISABLED",
+    "fencing_tokens": "DISABLED",
+    "workspace_isolation": "UNKNOWN",
+    "os_write_audit": "UNKNOWN",
+    "external_signature_verification": "UNKNOWN",
+    "tool_trace_export": "UNKNOWN"
+  },
+  "evidence_refs": [],
+  "assessment_owner": "Qualification-Owner",
+  "limitations": [
+    "This is a schema example, not a measured host profile.",
+    "Unknown capabilities are not treated as enabled.",
+    "An OPEN session requires an actual profile with evidence for persistent_artifacts=ENABLED."
+  ],
+  "capability_evidence": {}
+}

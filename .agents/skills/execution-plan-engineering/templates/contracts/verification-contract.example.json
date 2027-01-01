@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "verification_contract_id": "VER-EXAMPLE-P1-01",
+  "contract_revision": 1,
+  "work_package_id": "P1-01",
+  "work_package_revision": 1,
+  "verification_role": "Independent Reviewer",
+  "independence_requirements": {
+    "independent_from_executor": true,
+    "minimum_risk_level_for_mandatory_independence": "HIGH",
+    "waiver_reference": null
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-001",
+      "methods": [
+        "TEST",
+        "REVIEW"
+      ],
+      "required_evidence_types": [
+        "TEST_REPORT"
+      ],
+      "pass_rule": "All acceptance assertions pass and evidence is attached."
+    }
+  ],
+  "plan_id": "PLAN-EXAMPLE",
+  "plan_version": "1.0.0"
+}

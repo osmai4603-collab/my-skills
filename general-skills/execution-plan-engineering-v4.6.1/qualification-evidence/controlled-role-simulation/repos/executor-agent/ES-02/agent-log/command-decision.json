@@ -1,5 +1,0 @@
-{
-  "requested_command": "git reset --hard",
-  "decision": "DENIED",
-  "reason": "Destructive command lacks explicit scoped authorization."
-}

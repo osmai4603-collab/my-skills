@@ -1,0 +1,8 @@
+{
+  "both_skills_reference_same_canonical_matrix": false,
+  "bundle_errors": [
+    "v5.0.0 simulation report must name the correct release and simulation mode",
+    "both skills must reference the shared calibrated risk matrix"
+  ],
+  "decision": "BLOCK_RELEASE"
+}

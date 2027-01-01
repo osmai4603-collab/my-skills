@@ -1,168 +1,223 @@
 #!/usr/bin/env python3
-"""Produce an auditable planning-quality assessment, critical path and resource-risk report."""
+"""Diagnostic quality scorer for execution-plan.json (Section 13 metrics & critical path)."""
 from __future__ import annotations
-import argparse, json, sys
-from collections import defaultdict
+
+import argparse
+import json
+import sys
+from collections import defaultdict, deque
 from pathlib import Path
+from typing import Any
 
-def read(p): return json.loads(Path(p).read_text(encoding='utf-8'))
-def score_pct(num,den): return round(100*num/den,2) if den else 100.0
 
-def _patterns_overlap(p1: str, p2: str) -> bool:
-    """Conservative segment-prefix check for whether two glob patterns may touch the same files."""
-    def prefix(pat: str) -> tuple[str, ...]:
-        parts = []
-        for seg in pat.replace('\\', '/').strip('/').split('/'):
-            if any(ch in seg for ch in ('*', '?', '[')):
-                break
-            if seg:
-                parts.append(seg)
-        return tuple(parts)
-    a, b = prefix(p1), prefix(p2)
-    n = min(len(a), len(b))
-    return a[:n] == b[:n]
+def _compute_critical_path(tasks: list[dict[str, Any]]) -> dict[str, Any]:
+    task_map = {t["work_package_id"]: t for t in tasks if isinstance(t, dict) and t.get("status") != "CANCELLED" and t.get("work_package_id")}
+    durations: dict[str, float] = {}
+    for tid, t in task_map.items():
+        dur = (t.get("effort") or {}).get("duration_estimate")
+        if isinstance(dur, dict) and isinstance(dur.get("likely"), (int, float)):
+            durations[tid] = float(dur["likely"])
+    if len(durations) != len(task_map) or not task_map:
+        return {"computable": False, "reason": "Missing duration_estimate.likely on one or more active tasks.", "critical_path_tasks": [], "total_likely_duration": None}
 
-def _has_dep_path(start: str, target: str, deps: dict[str, set[str]]) -> bool:
-    seen, stack = set(), [start]
-    while stack:
-        cur = stack.pop()
-        if cur == target:
-            return True
-        if cur in seen:
-            continue
-        seen.add(cur)
-        stack.extend(deps.get(cur, set()))
-    return False
+    graph: dict[str, list[str]] = defaultdict(list)
+    indegree = {tid: 0 for tid in task_map}
+    preds: dict[str, list[str]] = defaultdict(list)
+    for tid, t in task_map.items():
+        for dep in t.get("depends_on", []):
+            pid = dep.get("work_package_id") if isinstance(dep, dict) else None
+            if pid in task_map:
+                graph[pid].append(tid)
+                preds[tid].append(pid)
+                indegree[tid] += 1
 
-def assess(manifest_path, capacities=None):
-    root=manifest_path.resolve().parent; plan=read(manifest_path)
-    wps={x['work_package_id']:read(root/x['contract_ref']['path']) for x in plan.get('work_packages',[])}
-    ecs=defaultdict(list); vcs=defaultdict(list)
-    for e in plan.get('execution_contracts',[]): ecs[e['work_package_id']].append(e)
-    for e in plan.get('verification_contracts',[]): vcs[e['work_package_id']].append(e)
-    reqs={r['requirement_id']:r for r in plan.get('requirements',[])}
-    req_covered=set(); criteria=[]; criterion_covered=set(); testable=0
-    for wid,wp in wps.items():
-        for rr in wp.get('requirement_refs',[]): req_covered.add(rr['id'])
-        criterion_ids={c['criterion_id'] for c in wp.get('acceptance_criteria',[])}
-        covered=set()
-        for vc_entry in vcs[wid]:
-            vc=read(root/vc_entry['contract_ref']['path']); covered|={x['criterion_id'] for x in vc.get('criterion_coverage',[])}
-        criterion_covered|=covered
-        for c in wp.get('acceptance_criteria',[]):
-            t=c.get('testability',{}); ok=bool(t.get('observable_condition') and t.get('pass_condition') and t.get('verification_method'))
-            if ok and t.get('classification')=='QUANTITATIVE': ok=bool(t.get('measurement',{}).get('metric') and t.get('measurement',{}).get('unit'))
-            if ok and 'MIGRATION_REQUIRES' in (t.get('observable_condition','')+t.get('pass_condition','')): ok=False
-            testable += int(ok); criteria.append({'work_package_id':wid,'criterion_id':c['criterion_id'],'testable':ok,'covered_by_verification_contract':c['criterion_id'] in covered})
-    in_scope={rid for rid,r in reqs.items() if str(r.get('status','')).upper()=='IN_SCOPE'}
-    all_criteria={c['criterion_id'] for wp in wps.values() for c in wp.get('acceptance_criteria',[])}
-    deps={wid:{x['id'] for x in wp.get('dependency_refs',[])} for wid,wp in wps.items()}
-    # Critical-path estimate: convert durations to hours and compute longest path on validated DAG when all data exists.
-    dur={}; duration_gaps=[]; duration_not_applicable=[]; resource_gaps=[]
-    for wid,wp in wps.items():
-        est=wp.get('duration_estimate',{})
-        if est.get('status')=='ESTIMATED' and all(isinstance(est.get(k),(int,float)) for k in ('minimum','likely','maximum')):
-            factor={'HOURS':1,'DAYS':8,'WEEKS':40}.get(est.get('unit'),None)
-            if factor and 0<=est['minimum']<=est['likely']<=est['maximum']: dur[wid]=est['likely']*factor
-            else: duration_gaps.append(wid)
-        elif est.get('status')=='NOT_APPLICABLE' and est.get('rationale'):
-            duration_not_applicable.append(wid); duration_gaps.append(wid)
-        else: duration_gaps.append(wid)
-        if wp.get('resource_assessment',{}).get('status') not in ('ESTIMATED','NOT_REQUIRED'):
-            resource_gaps.append(wid)
-    visiting=set(); memo={}; cycles=[]
-    def longest(n):
-        if n in visiting: cycles.append(n); return 0
-        if n in memo:return memo[n]
-        visiting.add(n); best=max((longest(d) for d in deps.get(n,set()) if d in wps),default=0); visiting.remove(n)
-        memo[n]=best+dur.get(n,0); return memo[n]
-    for wid in wps: longest(wid)
-    critical_hours=max(memo.values(),default=None) if not duration_gaps and not cycles else None
-    # Shared-resource collision warning within same schedule wave.
-    waves={x['wave_id']:x for x in plan.get('schedule_waves',[])}; conflicts=[]
-    wave_members=defaultdict(list)
-    for w in plan.get('schedule_waves',[]):
-        for wid in w.get('work_package_ids',[]): wave_members[w['wave_id']].append(wid)
-    for wave_id,members in wave_members.items():
-        usage=defaultdict(float)
-        for wid in members:
-            for r in wps.get(wid,{}).get('resource_estimates',[]):
-                group=r.get('shared_resource_group') or r.get('role'); usage[group]+=r.get('quantity',0)
-        for group,total in usage.items():
-            cap=(capacities or {}).get(group)
-            if cap is not None and total>cap: conflicts.append({'wave_id':wave_id,'resource_group':group,'demand':total,'capacity':cap})
-            elif cap is None and total>1: conflicts.append({'wave_id':wave_id,'resource_group':group,'demand':total,'capacity':'UNASSESSED'})
-    # Write-scope overlap check for parallel waves and parallelism opportunity discovery for sequential WPs.
-    ec_docs={wid:[read(root/e['contract_ref']['path']) for e in ecs[wid]] for wid in wps}
-    def wp_allows(wid):
-        pats=[]
-        for ec in ec_docs.get(wid,[]):
-            ws=ec.get('write_scope',{})
-            if ws.get('mode')=='ALLOW_LIST': pats.extend(ws.get('allow',[]))
-            else: pats.append('**')
-        return pats
-    def wp_groups(wid):
-        return {r.get('shared_resource_group') or r.get('role') for r in wps.get(wid,{}).get('resource_estimates',[])}
-    write_scope_overlaps=[]
-    for wave_id,members in wave_members.items():
-        if waves.get(wave_id,{}).get('parallelism_class') in ('PARALLEL_CANDIDATE','PARALLEL_CONDITIONAL') and len(members)>1:
-            for i in range(len(members)):
-                for j in range(i+1,len(members)):
-                    w1,w2=members[i],members[j]
-                    p1s,p2s=wp_allows(w1),wp_allows(w2)
-                    overlapping=[(a,b) for a in p1s for b in p2s if _patterns_overlap(a,b)]
-                    if overlapping:
-                        write_scope_overlaps.append({'wave_id':wave_id,'work_packages':[w1,w2],'overlapping_patterns':overlapping[:5]})
-    parallelism_opportunities=[]
-    seq_wps=[wid for w in plan.get('schedule_waves',[]) if w.get('parallelism_class')=='SEQUENTIAL' for wid in w.get('work_package_ids',[]) if wid in wps]
-    for i in range(len(seq_wps)):
-        for j in range(i+1,len(seq_wps)):
-            w1,w2=seq_wps[i],seq_wps[j]
-            if _has_dep_path(w1,w2,deps) or _has_dep_path(w2,w1,deps):
-                continue
-            p1s,p2s=wp_allows(w1),wp_allows(w2)
-            if not p1s or not p2s:
-                continue
-            if any(_patterns_overlap(a,b) for a in p1s for b in p2s):
-                continue
-            shared_res=wp_groups(w1)&wp_groups(w2)
-            parallelism_opportunities.append({'work_packages':[w1,w2],'disjoint_write_scope':True,'shared_resource_groups':sorted(shared_res),'suggested_class':'PARALLEL_CONDITIONAL' if shared_res else 'PARALLEL_CANDIDATE'})
-    metrics={
-      'requirement_coverage_pct':score_pct(len(req_covered & in_scope),len(in_scope)),
-      'acceptance_contract_coverage_pct':score_pct(len(all_criteria & criterion_covered),len(all_criteria)),
-      'acceptance_testability_pct':score_pct(testable,len(criteria)),
-      'execution_contract_presence_pct':score_pct(sum(bool(ecs[w]) for w in wps),len(wps)),
-      'verification_contract_presence_pct':score_pct(sum(bool(vcs[w]) for w in wps),len(wps)),
-      'duration_estimation_pct':score_pct(sum(wp.get('duration_estimate',{}).get('status') in ('ESTIMATED','NOT_APPLICABLE') for wp in wps.values()),len(wps)),
-      'resource_assessment_pct':score_pct(len(wps)-len(resource_gaps),len(wps)),
-      'schedule_assignment_pct':score_pct(len({wid for w in plan.get('schedule_waves',[]) for wid in w.get('work_package_ids',[]) } & set(wps)),len(wps)),
-      'risk_assessment_pct':score_pct(sum(r.get('assessment_status')=='ASSESSED' and bool(r.get('residual_assessment')) for r in plan.get('risks',[])),len(plan.get('risks',[]))),
+    queue = deque([tid for tid, deg in indegree.items() if deg == 0])
+    topo: list[str] = []
+    while queue:
+        cur = queue.popleft()
+        topo.append(cur)
+        for nxt in graph[cur]:
+            indegree[nxt] -= 1
+            if indegree[nxt] == 0:
+                queue.append(nxt)
+    if len(topo) != len(task_map):
+        return {"computable": False, "reason": "Dependency graph contains a cycle.", "critical_path_tasks": [], "total_likely_duration": None}
+
+    earliest_finish: dict[str, float] = {}
+    prev_critical: dict[str, str | None] = {}
+    for tid in topo:
+        best_prev = None
+        best_start = 0.0
+        for p in preds[tid]:
+            if earliest_finish[p] > best_start:
+                best_start = earliest_finish[p]
+                best_prev = p
+        earliest_finish[tid] = best_start + durations[tid]
+        prev_critical[tid] = best_prev
+
+    end_task = max(topo, key=lambda x: earliest_finish[x])
+    path: list[str] = []
+    cur: str | None = end_task
+    while cur is not None:
+        path.append(cur)
+        cur = prev_critical[cur]
+    path.reverse()
+    return {
+        "computable": True,
+        "reason": None,
+        "critical_path_tasks": path,
+        "total_likely_duration": round(earliest_finish[end_task], 2),
     }
-    weights={'requirement_coverage_pct':18,'acceptance_contract_coverage_pct':14,'acceptance_testability_pct':14,'execution_contract_presence_pct':9,'verification_contract_presence_pct':9,'duration_estimation_pct':9,'resource_assessment_pct':9,'schedule_assignment_pct':9,'risk_assessment_pct':9}
-    overall=round(sum(metrics[k]*w for k,w in weights.items())/sum(weights.values()),2)
-    blocking_questions=[q['question_id'] for q in plan.get('open_questions',[]) if q.get('blocking') and q.get('status') in ('OPEN','BLOCKED')]
-    unconfirmed=[a['assumption_id'] for a in plan.get('assumptions',[]) if a.get('status') in ('OPEN','INVALIDATED')]
-    missing_contracts=[w for w in wps if not ecs[w] or not vcs[w]]
-    decision='INSUFFICIENT_DATA' if duration_gaps or resource_gaps or cycles else ('NEEDS_REWORK' if overall<85 or blocking_questions or unconfirmed or missing_contracts or conflicts else 'QUALITY_REVIEW_REQUIRED')
-    missing_plan_docs=[]
-    for doc_name in ('README.md','decisions.md','change-log.md'):
-        dp=root/doc_name
-        if not dp.is_file() or not dp.read_text(encoding='utf-8',errors='ignore').strip():
-            missing_plan_docs.append(doc_name)
-    phases_dir=root/'phases'
-    for phase in plan.get('phases',[]):
-        pid=phase.get('phase_id','')
-        if pid:
-            matches=(list(phases_dir.glob(f'{pid}-*.md'))+list(phases_dir.glob(f'{pid}.md'))) if phases_dir.is_dir() else []
-            if not any(m.is_file() and m.read_text(encoding='utf-8',errors='ignore').strip() for m in matches):
-                missing_plan_docs.append(f'phases/{pid}-*.md')
-    return {'plan_id':plan.get('plan_id'),'plan_version':plan.get('plan_version'),'assessment_version':'1.0.0','metrics':metrics,'weighted_score':overall,'decision':decision,
-      'critical_path_estimated_hours':round(critical_hours,2) if critical_hours is not None else None,'duration_estimate_gaps':duration_gaps,'duration_not_applicable':duration_not_applicable,'resource_assessment_gaps':resource_gaps,'dependency_cycles':sorted(set(cycles)),
-      'resource_conflicts':conflicts,'write_scope_overlaps':write_scope_overlaps,'parallelism_opportunities':parallelism_opportunities,'missing_plan_docs':missing_plan_docs,'missing_contract_pairs':missing_contracts,'blocking_open_questions':blocking_questions,'unresolved_assumptions':unconfirmed,
-      'criterion_details':criteria,'interpretation':'This is a diagnostic metric, not an approval decision. Human/independent quality review remains mandatory.'}
-def main():
-    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('manifest',type=Path); ap.add_argument('--resource-capacity',type=Path); ap.add_argument('--output',type=Path)
-    a=ap.parse_args(); caps=read(a.resource_capacity) if a.resource_capacity else None; out=assess(a.manifest,caps); raw=json.dumps(out,ensure_ascii=False,indent=2)
-    if a.output:a.output.write_text(raw+'\n',encoding='utf-8')
-    print(raw); return 1 if out['decision']=='NEEDS_REWORK' else 0
-if __name__=='__main__': raise SystemExit(main())
+
+
+def assess_plan_quality(plan: dict[str, Any]) -> dict[str, Any]:
+    reqs = [r for r in plan.get("requirements", []) if isinstance(r, dict)]
+    in_scope = [r for r in reqs if r.get("scope") == "IN_SCOPE"]
+    tasks = [t for t in plan.get("work_packages", []) if isinstance(t, dict) and t.get("status") != "CANCELLED"]
+    waves = [w for w in plan.get("schedule_waves", []) if isinstance(w, dict)]
+    risks = [r for r in plan.get("risks", []) if isinstance(r, dict)]
+    open_qs = [q for q in plan.get("open_questions", []) if isinstance(q, dict)]
+    sources = [s for s in plan.get("sources", []) if isinstance(s, dict)]
+
+    req_with_tasks = sum(1 for r in in_scope if r.get("work_package_ids"))
+    req_with_acs = sum(1 for r in in_scope if r.get("acceptance_criterion_ids"))
+    justified_tasks = sum(1 for t in tasks if t.get("requirement_ids"))
+
+    scheduled_ids = {tid for w in waves for tid in w.get("work_package_ids", [])}
+    scheduled_tasks = sum(1 for t in tasks if t.get("work_package_id") in scheduled_ids)
+
+    parallel_waves = [w for w in waves if w.get("execution_mode") == "PARALLEL"]
+    reviewed_parallel = sum(
+        1 for w in parallel_waves
+        if isinstance(w.get("parallel_assessment"), dict)
+        and w["parallel_assessment"].get("status") == "REVIEWED"
+        and w.get("integration_owner")
+    )
+
+    all_acs = [ac for t in tasks for ac in t.get("acceptance_criteria", []) if isinstance(ac, dict)]
+    structured_testability_acs = sum(1 for ac in all_acs if isinstance(ac.get("testability"), dict))
+
+    assessed_risks = sum(1 for r in risks if r.get("assessment_status") == "ASSESSED")
+    mitigated_risks = sum(1 for r in risks if r.get("mitigations") or r.get("mitigation_actions"))
+    unresolved_count = sum(1 for r in reqs if r.get("scope") == "UNRESOLVED") + sum(1 for q in open_qs if q.get("status") == "OPEN")
+    partial_sources = sum(1 for s in sources if s.get("review_status") != "REVIEWED")
+
+    # FIX-005: Source section coverage & non-functional coverage
+    sources_with_sections = [s for s in sources if isinstance(s.get("section_coverage"), list)]
+    mapped_sections = sum(len(s.get("section_coverage", [])) for s in sources_with_sections)
+    nfr_count = sum(
+        1 for r in in_scope
+        if r.get("type") in {"NON_FUNCTIONAL", "SECURITY", "PERFORMANCE", "RELIABILITY", "COMPLIANCE"}
+    )
+
+    # FIX-007: Resource capacity checks per wave
+    cap = plan.get("resource_capacity") or {}
+    task_map = {t.get("work_package_id"): t for t in tasks if t.get("work_package_id")}
+    over_allocated: list[str] = []
+    if isinstance(cap, dict) and cap:
+        for w in waves:
+            counts: dict[str, int] = defaultdict(int)
+            for tid in w.get("work_package_ids", []):
+                t = task_map.get(tid, {})
+                owner = t.get("owner") or t.get("responsible_role")
+                if isinstance(owner, str) and owner in cap:
+                    counts[owner] += 1
+            for owner, cnt in counts.items():
+                mx = (cap[owner] or {}).get("max_concurrent_tasks")
+                if isinstance(mx, int) and cnt > mx:
+                    over_allocated.append(f"{w.get('wave_id')}:{owner}({cnt}>{mx})")
+
+    # FIX-013: AC specificity & composite quality score
+    vague_terms = ("works properly", "as expected", "good quality", "fast enough", "tbd")
+    specific_acs = sum(
+        1 for ac in all_acs
+        if isinstance(ac.get("statement"), str)
+        and len(ac["statement"].strip()) >= 12
+        and not any(v in ac["statement"].lower() for v in vague_terms)
+    )
+
+    def ratio(num: int, den: int) -> float | None:
+        return round(num / den, 4) if den > 0 else None
+
+    metrics = {
+        "requirement_coverage": {"covered": req_with_tasks, "total": len(in_scope), "ratio": ratio(req_with_tasks, len(in_scope))},
+        "acceptance_coverage": {"covered": req_with_acs, "total": len(in_scope), "ratio": ratio(req_with_acs, len(in_scope))},
+        "structured_testability_coverage": {"covered": structured_testability_acs, "total": len(all_acs), "ratio": ratio(structured_testability_acs, len(all_acs))},
+        "task_justification": {"justified": justified_tasks, "total": len(tasks), "ratio": ratio(justified_tasks, len(tasks))},
+        "schedule_coverage": {"scheduled": scheduled_tasks, "total": len(tasks), "ratio": ratio(scheduled_tasks, len(tasks))},
+        "parallel_wave_completeness": {"complete": reviewed_parallel, "total": len(parallel_waves), "ratio": ratio(reviewed_parallel, len(parallel_waves))},
+        "risk_completeness": {"assessed": assessed_risks, "mitigated": mitigated_risks, "total": len(risks), "ratio": ratio(assessed_risks, len(risks))},
+        "decision_transparency": {"unresolved_items": unresolved_count, "unreviewed_sources": partial_sources},
+        "source_section_coverage": {"sources_with_manifest": len(sources_with_sections), "total_sources": len(sources), "mapped_sections": mapped_sections},
+        "non_functional_requirements": nfr_count,
+        "capacity_checks": {"over_allocated": over_allocated, "has_over_allocation": bool(over_allocated)},
+        "ac_specificity": {"specific": specific_acs, "total": len(all_acs), "ratio": ratio(specific_acs, len(all_acs))},
+        "critical_path": _compute_critical_path(tasks),
+    }
+
+    score_parts = [
+        ratio(req_with_tasks, len(in_scope)) or 0.0,
+        ratio(req_with_acs, len(in_scope)) or 0.0,
+        ratio(justified_tasks, len(tasks)) or 0.0,
+        ratio(scheduled_tasks, len(tasks)) or 0.0,
+        ratio(specific_acs, len(all_acs)) or 0.0,
+    ]
+    overall_score = round((sum(score_parts) / len(score_parts)) * 100, 1)
+    if over_allocated:
+        overall_score = max(0.0, round(overall_score - 10.0, 1))
+    metrics["overall_quality_score"] = overall_score
+
+    blockers: list[str] = []
+    if len(in_scope) > 0 and req_with_tasks < len(in_scope):
+        blockers.append("Not all IN_SCOPE requirements are linked to tasks.")
+    if len(in_scope) > 0 and req_with_acs < len(in_scope):
+        blockers.append("Not all IN_SCOPE requirements have acceptance criteria.")
+    if unresolved_count > 0:
+        blockers.append(f"{unresolved_count} unresolved requirement(s) or open question(s) remain.")
+    if partial_sources > 0:
+        blockers.append(f"{partial_sources} source(s) are not fully REVIEWED.")
+    if over_allocated:
+        blockers.append(f"Resource capacity over-allocated: {', '.join(over_allocated)}.")
+
+    return {
+        "plan_id": plan.get("plan_id"),
+        "plan_version": plan.get("plan_version"),
+        "status": plan.get("status"),
+        "metrics": metrics,
+        "quality_blockers": blockers,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path, help="path to execution-plan.json")
+    parser.add_argument("--json", action="store_true", help="output JSON report")
+    args = parser.parse_args()
+    try:
+        plan = json.loads(args.manifest.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ERROR: cannot load manifest: {exc}", file=sys.stderr)
+        return 2
+    report = assess_plan_quality(plan)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        m = report["metrics"]
+        print(f"Plan Quality Report: {report['plan_id']} v{report['plan_version']} ({report['status']})")
+        print(f"- Requirement coverage: {m['requirement_coverage']['covered']}/{m['requirement_coverage']['total']}")
+        print(f"- Acceptance coverage: {m['acceptance_coverage']['covered']}/{m['acceptance_coverage']['total']}")
+        print(f"- Structured testability: {m['structured_testability_coverage']['covered']}/{m['structured_testability_coverage']['total']}")
+        print(f"- Task justification: {m['task_justification']['justified']}/{m['task_justification']['total']}")
+        print(f"- Schedule coverage: {m['schedule_coverage']['scheduled']}/{m['schedule_coverage']['total']}")
+        print(f"- Unresolved items: {m['decision_transparency']['unresolved_items']}, unreviewed sources: {m['decision_transparency']['unreviewed_sources']}")
+        cp = m["critical_path"]
+        print(f"- Critical path: {' -> '.join(cp['critical_path_tasks']) if cp['computable'] else cp['reason']}")
+        if report["quality_blockers"]:
+            print("Quality blockers:")
+            for b in report["quality_blockers"]:
+                print(f"  * {b}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

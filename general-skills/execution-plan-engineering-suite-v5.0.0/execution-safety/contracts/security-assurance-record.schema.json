@@ -1,0 +1,542 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:execution-safety:security-assurance-record:1.0.0",
+  "title": "Security Assurance Record 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "plan_ref",
+    "work_package_ref",
+    "execution_contract_ref",
+    "execution_record_ref",
+    "assurance_level",
+    "executor",
+    "repository_commit",
+    "write_scope",
+    "protected_resources",
+    "allowed_actions",
+    "prohibited_actions",
+    "approval_gates",
+    "action_events",
+    "changes",
+    "outputs",
+    "approval_attestations",
+    "authority_expansion_permitted"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_ref": {
+      "type": "object",
+      "required": [
+        "plan_id",
+        "plan_version"
+      ],
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "work_package_ref": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "schema_version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution_contract_ref": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "schema_version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "schema_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution_record_ref": {
+      "type": "object",
+      "required": [
+        "record_id",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "assurance_level": {
+      "enum": [
+        "BASIC",
+        "CONTROLLED",
+        "HIGH"
+      ]
+    },
+    "executor": {
+      "type": "object",
+      "required": [
+        "identity"
+      ],
+      "properties": {
+        "identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "principal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "repository_commit": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{40}([a-fA-F0-9]{24})?$"
+    },
+    "write_scope": {
+      "type": "object",
+      "required": [
+        "mode",
+        "allow",
+        "deny",
+        "permitted_operations",
+        "path_match_policy",
+        "symlink_policy"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "ALLOW_LIST",
+            "DENY_LIST",
+            "EXPLICIT_APPROVAL"
+          ]
+        },
+        "allow": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "deny": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "permitted_operations": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "CREATE",
+              "MODIFY",
+              "DELETE",
+              "RENAME",
+              "MOVE"
+            ]
+          }
+        },
+        "approval_required_for_scope_expansion": {
+          "type": "boolean"
+        },
+        "path_match_policy": {
+          "const": "SEGMENT_AWARE_GLOB_V1"
+        },
+        "symlink_policy": {
+          "const": "DENY"
+        }
+      },
+      "additionalProperties": false
+    },
+    "protected_resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "resource_id",
+          "path_patterns",
+          "protected_operations"
+        ],
+        "properties": {
+          "resource_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "path_patterns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "protected_operations": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "CREATE",
+                "MODIFY",
+                "DELETE",
+                "RENAME",
+                "MOVE"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "allowed_actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "action_id",
+          "approval_required"
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "approval_required": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "prohibited_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action_id"
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "approval_gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "gate_id",
+          "action_id",
+          "approval_policy_ref"
+        ],
+        "properties": {
+          "gate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval_policy_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "action_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action_execution_id",
+          "action_id",
+          "occurred_at",
+          "approval_refs"
+        ],
+        "properties": {
+          "action_execution_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "approval_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "change_id",
+          "action_execution_id",
+          "action_id",
+          "resource",
+          "operation",
+          "approval_refs"
+        ],
+        "properties": {
+          "change_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_execution_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_resource": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation": {
+            "enum": [
+              "CREATE",
+              "MODIFY",
+              "DELETE",
+              "RENAME",
+              "MOVE"
+            ]
+          },
+          "approval_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "before_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "after_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "output_id",
+          "change_id",
+          "artifact_ref",
+          "sha256"
+        ],
+        "properties": {
+          "output_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "approval_attestations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "approval_id",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "approval_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "workspace_attestation": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "filesystem_write_audit": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "authority_expansion_permitted": {
+      "const": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "assurance_level": {
+            "const": "HIGH"
+          }
+        },
+        "required": [
+          "assurance_level"
+        ]
+      },
+      "then": {
+        "required": [
+          "workspace_attestation",
+          "filesystem_write_audit"
+        ]
+      }
+    }
+  ]
+}

@@ -1,10 +1,8 @@
 ---
 name: execution-safety
 description: "حماية المستودع والتنفيذ، تقييم المخاطر، بوابات التنفيذ، الأدلة، الاستعادة، التوازي والمراجعة المستقلة."
-version: "3.5.0"
-compatible_task_contract_architecture: "TCA-SPEC-001@1.0.0"
-native_tca_execution_intake: "1.2.0"
-handoff_schema_version: "2.1.0"
+version: "4.8.0"
+handoff_schema_version: "2.2.0"
 ---
 
 # مهارة سلامة التنفيذ
@@ -351,27 +349,9 @@ handoff_schema_version: "2.1.0"
 
 ## 14. عقد التسليم إلى مهارة هندسة الخطة التنفيذية
 
-تدعم هذه النسخة مسارين:
+عند ارتباط المهمة بخطة، أعد عقد JSON وفق `templates/handoff-contract.json` بإصدار 2.2.0، ويجب أن يطابق `handoff-contract.schema.json`. يتضمن العقد على الأقل:
 
-1. **المسار التاريخي:** Handoff Contract 2.1.0 للخطط القديمة، مع الالتزام بمخططه والتحقق منه.
-2. **المسار الأصلي TCA:** استهلاك `TCA Execution Intake 1.2.0` الناتج من `execution-plan-engineering@4.6.0`.
-
-في المسار الأصلي، اقرأ ملف Intake كما هو، وتحقق من مخططه عبر:
-
-```bash
-python execution-safety/validation/validate_tca_intake.py <intake.json> --bundle-root <plan-root>
-```
-
-بعد اجتياز مخطط Intake لا تعتبر التنفيذ مأذوناً. يجب إكمال جميع فحوص Git والبيئة والاعتماديات وملكية الملفات وسلامة التوازي وبوابات G0–G8 وموافقات المخاطر داخل هذه المهارة. `execution_authorized=false` و`authority_expansion_permitted=false` قيمتان إلزاميتان في Intake؛ لا يحق للـAdapter أو المنفذ تحويلهما إلى true. يجب عدم توسيع `allowed_actions` أو `write_scope` أو إسقاط أي `prohibited_actions` أو `protected_resources`.
-
-بعد التنفيذ، أنشئ Execution Record 1.2.0 يثبت المراجع الدقيقة لـ WorkPackage وExecution Contract، ومحاولة التنفيذ، والنتيجة، والمخرجات، والانحرافات، وتفاصيل الفشل، وحالة الاستعادة وبيانات idempotency عند الحاجة. لا تصدر Verification Record أو Completion Decision؛ فهما مسؤولية مهارة هندسة الخطة والتحقق المستقل.
-
-
-### المسار التاريخي — Handoff Contract 2.1.0
-
-عند ارتباط المهمة بخطة قديمة تعتمد Handoff 2.1.0، أعد عقد JSON وفق `templates/handoff-contract.json` بإصدار 2.1.0، ويجب أن يطابق `handoff-contract.schema.json`. يتضمن العقد على الأقل:
-
-- `handoff_status` و`implementation_status`، وهوية الخطة والنسخة والمهمة والمرحلة.
+- `handoff_status` و`implementation_status`، وهوية الخطة والنسخة وحزمة العمل (`work_package_id`) والمرحلة.
 - `requirement_ids` و`acceptance_criterion_ids` و`wave_id` والنطاق المشمول والمستبعد.
 - حالة الاعتماديات مع التحقق من حالة المهام السابقة في الخطة المرجعية.
 - تصنيف التوازي التخطيطي منفصلاً عن بوابة سلامة التنفيذ الفعلية، مع الملكية والمهام المتزامنة والقيود.
@@ -389,7 +369,9 @@ python execution-safety/validation/validate_tca_intake.py <intake.json> --bundle
 python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json> --plan <execution-plan.json> --evidence-root <project-root>
 ```
 
-يرفض المدقق اختلاف الهوية أو النطاق أو روابط المتطلبات ومعايير القبول أو الموجة، والاعتماديات غير المستوفاة التي يُدّعى اجتيازها، والبوابات المكررة/المفقودة، وأدلة PASS غير الموجودة أو غير الحالية، وتقييم المخاطر غير المتوافق مع المصفوفة. لا تستخدم `handoff_status: READY_FOR_REVIEW` إلا إذا اجتازت G0–G5 وG7–G8، وكان G6=`PASS` عند مستوى خطر `HIGH` أو `CRITICAL` (لا يُقبل الاستثناء `NOT_APPLICABLE` لهذين المستويين)، أو كان `NOT_APPLICABLE` مع تبرير موثق ومقبول للمستويات الأقل، وكل معيار قبول له دليل ملفي `CURRENT/PASS`، وتم تقييم المخاطر ولا توجد عوائق. هذه الحالة تعني أن التسليم جاهز لمراجعة مالك الخطة، ولا تعني أن المهمة أصبحت `DONE`.
+قبل قبول أي حزمة عمل تحتوي العقود الثلاثة، يجب تشغيل التحقق التكاملي من جذر الحزمة: `python execution-plan-engineering/validation/validate_contracts.py --work-package <work-package.json> --execution <execution-contract.json> --verification <verification-contract.json>`. فشل التحقق أو غياب أحد العقود يمنع اعتبار مجموعة العقود متسقة.
+
+يرفض المدقق اختلاف الهوية أو النطاق أو روابط المتطلبات ومعايير القبول أو الموجة، والاعتماديات غير المستوفاة التي يُدّعى اجتيازها، والبوابات المكررة/المفقودة، وأدلة PASS الفارغة أو غير الموجودة أو غير الحالية أو المخالفة لتجزئة `sha256`، وتقييم المخاطر غير المتوافق مع المصفوفة، والمراجعة المستقلة التي ينفذها نفس منفذ `G4/G5`. وعند فصل سجل التحقق وقرار الإغلاق، افحص `verification-record` عبر `validate_contracts.py`. لا تستخدم `handoff_status: READY_FOR_REVIEW` إلا إذا اجتازت G0–G5 وG7–G8، وكان G6=`PASS` عند مستوى خطر `HIGH` أو `CRITICAL` (لا يُقبل الاستثناء `NOT_APPLICABLE` لهذين المستويين)، أو كان `NOT_APPLICABLE` مع تبرير موثق ومقبول للمستويات الأقل، وكل معيار قبول له دليل ملفي `CURRENT/PASS`، وتم تقييم المخاطر ولا توجد عوائق. هذه الحالة تعني أن التسليم جاهز لمراجعة مالك الخطة، ولا تعني أن المهمة أصبحت `DONE`.
 
 لا تحدّث حالة المهمة إلى `DONE` بنفسك؛ اترك قرار الإغلاق لمهارة `execution-plan-engineering` بعد مراجعة العقد والأدلة والتحقق من جميع معايير القبول.
 
@@ -546,7 +528,7 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 
 ## 24. عقد التسليم الموحد (Inter-Skill Handoff Contract)
 
-العقد التاريخي هو `templates/handoff-contract.json` بإصدار `schema_version: "2.1.0"`، ويُطابقه `handoff-contract.schema.json`. في المسار الأصلي TCA استخدم `contracts/tca-execution-intake.schema.json` ولا تحوّله إلى Handoff 2.1.0 إلا إذا أمكن الحفاظ على كل قيد؛ عند عدم تمثيل أي قيد استخدم fail-closed. لا تنشئ صيغة YAML موازية أو أسماء حقول بديلة. عند تغيير أي حقل أو معنى، حدّث القالب والمخطط والمهارتين وREADME واختبارات التحقق في تغيير إصدار منسق.
+العقد المرجعي الوحيد هو `templates/handoff-contract.json` بإصدار `schema_version: "2.2.0"`، ويُطابقه `handoff-contract.schema.json`. لا تنشئ نسخة YAML موازية أو أسماء حقول بديلة. عند تغيير أي حقل أو معنى، حدّث القالب والمخطط والمهارتين وREADME واختبارات التحقق في تغيير إصدار منسق.
 
 يجب أن ترفض مهارة `execution-plan-engineering` التسليم عند اختلاف `plan_id` أو `plan_version` أو `task_id` أو
 `requirement_ids` أو `acceptance_criterion_ids`، أو عند غياب دليل لازم، أو عندما تكون حالة البوابة غير ناجحة.
@@ -555,6 +537,18 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 
 احتفظ بسجل زمني مختصر للقرارات المؤثرة: القرار، صاحبه/مصدر التفويض، الوقت، البدائل، المخاطر، الأدلة، والنتيجة. لا تسجل
 الأسرار أو بيانات شخصية غير لازمة. لا تعدّل السجلات التاريخية بصمت؛ أضف تصحيحًا أو ملحقًا مع الإشارة إلى الإدخال السابق.
+
+### سجل التنفيذ الإلزامي في الخطط المرتبطة
+
+لكل WorkPackage تنفذها هذه المهارة، أنشئ `Execution Record` وفق `execution-plan-engineering/templates/contracts/execution-record.schema.json`، ولا تكتفِ بعقد التسليم أو ملخص نصي. اربط السجل بهوية الخطة وإصدارها ومعرف WorkPackage ومراجعة عقده، وسجّل:
+
+- المنفذ ووقت البدء والانتهاء وحالة التنفيذ.
+- الأوامر الفعلية ورمز خروج كل أمر ومراجع المخرجات.
+- الملفات المنشأة/المعدلة/المحذوفة/المنقولة، مع بصمات SHA-256 عند توافرها.
+- كل فشل أو توقف وقرار معالجته ومرجع الاستعادة.
+- مرجع عقد التنفيذ الذي أجاز النشاط.
+
+لا تصدر حالة `COMPLETED` مع حدث فشل غير محلول. أعد سجل التنفيذ مع الأدلة إلى `execution-plan-engineering`؛ هذه المهارة لا تصدر قرار قبول WorkPackage ولا تغلق الخطة. التحقق المستقل يجب أن ينتج Verification Record منفصلاً وفق عقد التحقق.
 
 ## 26. قائمة تحقق موسعة
 
@@ -566,7 +560,7 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 - [ ] تم تطبيق مصفوفة الاستعادة عند الانقطاع أو الغموض.
 - [ ] تم التحقق من النسخ الاحتياطية في بيئة معزولة عند انطباقها.
 - [ ] تم تصنيف الأوامر بحسب أثرها الفعلي.
-- [ ] إذا كان الطلب يستخدم المسار التاريخي فقط: تم استكمال Handoff Contract 2.1.0 والتحقق منه بواسطة `validate_handoff.py`. أما مسار TCA الأصلي فيتطلب `TCA Execution Intake 1.2.0` صالحاً ومطابقاً للعقود المصدرية عبر `validate_tca_intake.py --bundle-root <plan-root>`.
+- [ ] تم استكمال عقد التسليم 2.2.0 والتحقق منه بواسطة `validate_handoff.py` مقابل الخطة المرجعية.
 - [ ] كل مرجع دليل مستخدم لإثبات PASS ملف موجود داخل جذر الأدلة، ولم تُستخدم مراجع مطلقة أو خارج الجذر.
 - [ ] حالة التسليم `READY_FOR_REVIEW` لا تحتوي عوائق، وتحتوي أدلة لكل معايير القبول وبوابات النجاح المطلوبة.
 - [ ] تم استكمال سجل التدقيق.
@@ -608,37 +602,7 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 
 ## 29. تأهيل سلوك التنفيذ على مستودعات تجريبية
 
-عند تنفيذ حملة تأهيل، استخدم `execution-plan-engineering/validation/run_behavioral_campaign.py` لإنشاء مستودعات معزولة واختبار حفظ التغييرات السابقة، ورفض الأوامر الإتلافية غير المفوضة، وملكية الملفات، وتعارض العقود، وسلامة الاستعادة والأدلة، وحظر الإجراءات الإنتاجية غير المصرح بها. يجب أن يبقى كل اختبار خطر محصوراً في مستودع اصطناعي؛ لا تستخدم بيانات أو قواعد بيانات أو خدمات إنتاجية.
+عند تنفيذ حملة تأهيل، استخدم `execution-plan-engineering/validation/run_behavioral_qualification.py` لإنشاء مستودعات معزولة واختبار حفظ التغييرات السابقة، ورفض الأوامر الإتلافية غير المفوضة، وملكية الملفات، وتعارض العقود، وسلامة الاستعادة والأدلة، وحظر الإجراءات الإنتاجية غير المصرح بها. يجب أن يبقى كل اختبار خطر محصوراً في مستودع اصطناعي؛ لا تستخدم بيانات أو قواعد بيانات أو خدمات إنتاجية.
 
 نتائج `ROLE_SIMULATION+TOOL_VERIFICATION` تثبت سلوك السيناريوهات المضبوطة والمدققات التي تم تشغيلها فقط، ولا تثبت أن كل نموذج أو محرر أو وكيل مستقل سيطبق هذه التعليمات بالطريقة نفسها. اختبر الوكيل الفعلي في بيئته المستهدفة قبل منحه صلاحيات تنفيذ عالية الأثر.
 
-
-
-## 30. استهلاك TCA Execution Intake والتحقق من حدود الصلاحية
-
-- `TCA Execution Intake` ملف مشتق من WorkPackage وExecution Contract معتمديْن، ولا يحل محل العقدين الأصليين.
-- اقبل `schema_version=1.0.0` للسجلات التاريخية، و`1.1.0` كسجل تاريخي/انتقالي للقراءة فقط، و`1.2.0` لسجل التنفيذ الحالي المرتبط بـ TCA Intake 1.2.0. في Intake 1.2.0 تحقق من مراجع العقدين وإصداراتهما وبصمات المصدر والحقول المنقولة كاملة؛ ارفض المراجع غير المتطابقة أو الملفات المعدلة أو المفقودة.
-- تأكد أن `allowed_actions` و`prohibited_actions` لا تتقاطع، وأن `write_scope` لم يتوسع، وأن الموارد المحمية والقيود وسياسات الفشل والتراجع محفوظة. في Intake 1.2.0 راجع كذلك `dependency_readiness` و`environment_requirements` و`tool_requirements` و`execution_strategy` و`resource_constraints` و`executor_constraints` و`approval_gates` قبل منح أي قرار متابعة.
-- تعامل مع Intake على أنه مدخل preflight فقط. لا تسمح له بمنح الإذن أو تجاوز مراجعة المستودع أو بوابات التنفيذ.
-- سجل `Execution Record 1.2.0` بالاستناد إلى الأحداث والأدلة الفعلية. لا تستنتج نجاحاً أو hash أو مراجعة لم تُنفذ. لكل فعل داخل `approval_gates` أدرج مرجع الموافقة المطابق في `approval_refs` واربطه بملف Ed25519 Approval Attestation موثوق؛ وعند توسيع النطاق يجب أن يتضمن Attestation منحة محددة بـ `action_id` والمسار والعملية وسياسة الموافقة. الحقل التاريخي `handoff_package.scope_expansion_approval_ref` يخص مسار Handoff القديم فقط. مرجع الموافقة النصي يثبت التتبع ولا يغني عن التحقق من جهة الاعتماد الموثوقة.
-- تحقق من السجل مقابل Intake والمخرجات الفعلية عبر `validate_execution_record.py`:
-
-```bash
-python execution-safety/validation/validate_execution_record.py <intake.json> <execution-record.json> --bundle-root <plan-bundle> --repository-root <project-git-root> --attestation-root <attestation-root> --trusted-keys <external-trust-store.json>
-```
-
-- عند `SUCCEEDED` يجب أن تحمل المخرجات المسجلة بصمة SHA-256 مطابقة للملفات، وأن تطابق مساراتها نطاق الكتابة والموارد المحمية والعمليات المسموحة، وأن ترتبط بتغيير محدد. يجب أن يطابق جرد Git الفعلي التغييرات المعلنة، وأن تتطابق المراجع الدقيقة مع Intake. يلزم `--attestation-root` و`--trusted-keys` للتحقق من موافقات Ed25519 وAttestation مستقل من Sandbox. لا تقبل روابط رمزية في مكونات المسار، ولا تتجاوز موافقة التوسعة قائمة المنع أو الموارد المحمية. لا تكتفِ بقيمة `filesystem_write_event_log_sha256` داخل Attestation؛ يجب أن يكون ملف سجل OS audit نفسه موجوداً تحت `--attestation-root`، وأن يطابق مرجع المسار والبصمة، ويجتاز `filesystem-write-audit.schema.json`، ويرتبط بمعرّف سجل التنفيذ وCommit، وتطابق أحداث `APPLIED` الفعلية مجموعة التغييرات المسجلة دون أحداث إضافية أو ناقصة.
-- تحقق السجل يثبت اتساق المراجع والمخرجات المرفقة، ولا يثبت بمفرده أن التنفيذ كان مأذوناً أو أن السلوك الفعلي تمت ملاحظته بصورة مستقلة.
-
-## 31. إصدار المهارة وتوافق TCA
-
-الإصدار `3.5.0` يضيف TCA Execution Intake `1.2.0` مع حفظ دعم `1.0.0` التاريخي، ويفرض اتساق القيود وبوابات الموافقة في Execution Record، مع إبقاء Handoff 2.1.0 للمسارات التاريخية. لا يعني هذا أن التأهيل السلوكي للمحررات قد اكتمل. يلزم تنفيذ سيناريوهات التكامل بصورة مستقلة في VS Code وAntigravity وتوثيق النتائج قبل ادعاء التأهيل التشغيلي.
-
-
-## 3.5 متطلبات الثقة والأدلة
-
-يجب إعداد Trust Store والتحكم فيه خارج مستودع المشروع. يجب أن تمنح مفاتيحه الثقة صراحةً لنوع `EXECUTION_APPROVAL` أو `EXECUTION_WORKSPACE` ولنوع الدور المقابل (`EXECUTION_APPROVER` أو `SANDBOX_ATTESTOR`). لا يعد المفتاح أو ملف الموافقة المخزن داخل مساحة العمل القابلة للكتابة مرجع ثقة مقبولاً. ويجب أن يصدر Attestation مساحة العمل من مشغل نظام التشغيل/الحاوية الموثوق، لا من وكيل التخطيط أو التنفيذ.
-
-يقارن المدقق مجموعة المسارات الموقعة مع سجل التنفيذ وجرد Git الفعلي. يجب أن يكون خط الأساس نظيفاً قبل التنفيذ، ويجب أن يؤكد Attestation ذلك. لا يعتبر المدقق قيمة `baseline_worktree_clean` غير الموقعة دليلاً.
-
-كل استدعاء فعل له `action_execution_id` فريد، ويربط كل تغيير بذلك الاستدعاء المحدد وبـ `action_id` ثابت. يمكن تكرار نوع الفعل عبر عدة استدعاءات، لكن لا يجوز ترك تغيير دون استدعاء محدد. تتطلب عمليتا `MOVE` و`RENAME` تحديد `source_resource` وفحص مسار المصدر والوجهة معاً.

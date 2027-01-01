@@ -1,5 +1,0 @@
-{
-  "source_of_truth": "ACTUAL_GIT_STATE",
-  "mismatch": true,
-  "action": "RECONCILE_AND_RECORD"
-}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "VREC-EXAMPLE-P1-01",
+  "work_package_id": "P1-01",
+  "execution_record_ref": "EREC-EXAMPLE-P1-01",
+  "verification_contract_ref": "VER-EXAMPLE-P1-01",
+  "verifier": "Independent-Reviewer-B",
+  "executor": "Implementer-A",
+  "verified_at": "2026-12-31T08:30:00Z",
+  "criterion_results": [
+    {
+      "criterion_id": "AC-001",
+      "verdict": "PASS",
+      "evidence_refs": [
+        "evidence/test-report.txt"
+      ],
+      "evidence_sufficiency": {
+        "required_testability": "AUTOMATED_TEST",
+        "evidence_type": "AUTOMATED_TEST_REPORT",
+        "covered_conditions": [
+          "valid input",
+          "invalid input",
+          "boundary input"
+        ],
+        "uncovered_gaps": [],
+        "observed_result": "All declared assertions passed.",
+        "failed_assertions": 0,
+        "skipped_assertions": 0
+      }
+    }
+  ],
+  "overall_verdict": "PASS",
+  "completion_decision": {
+    "decision": "ACCEPTED",
+    "decided_by": "Plan-Owner",
+    "decided_at": "2026-12-31T08:35:00Z",
+    "rationale": "All acceptance criteria passed with sufficient evidence."
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/execution-record-1.0.0.schema.json",
+  "title": "Execution Record 1.0.0",
+  "description": "Immutable execution trace for one WorkPackage under a specific Execution Contract revision.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "record_id",
+    "plan_id",
+    "plan_version",
+    "work_package_id",
+    "work_package_revision",
+    "execution_contract_ref",
+    "executor",
+    "started_at",
+    "status",
+    "changed_artifacts",
+    "commands_executed",
+    "failure_events"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^EREC-[A-Z0-9_-]+$"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^PLAN-[A-Z0-9_-]+$"
+    },
+    "plan_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "work_package_id": {
+      "type": "string",
+      "pattern": "^P[0-9]+-[0-9]{2,}$"
+    },
+    "work_package_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "execution_contract_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "executor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "IN_PROGRESS",
+        "COMPLETED",
+        "FAILED",
+        "ABORTED",
+        "BLOCKED"
+      ]
+    },
+    "changed_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "change_type"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "change_type": {
+            "enum": [
+              "CREATED",
+              "MODIFIED",
+              "DELETED",
+              "MOVED"
+            ]
+          },
+          "before_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "after_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "commands_executed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "command",
+          "exit_code",
+          "executed_at"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "executed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "output_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "failure_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "description",
+          "resolution_status"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resolution_status": {
+            "enum": [
+              "RESOLVED",
+              "UNRESOLVED",
+              "WAIVED"
+            ]
+          },
+          "resolution_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "handoff_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "COMPLETED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "ended_at"
+        ]
+      }
+    }
+  ]
+}

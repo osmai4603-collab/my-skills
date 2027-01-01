@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "RECOVERY-EXAMPLE-001",
+  "session_id": "SESSION-EXAMPLE-001",
+  "plan_id": "PLAN-EXAMPLE",
+  "plan_version": "1.0.0",
+  "captured_at": "2027-01-01T00:00:00Z",
+  "last_event_sequence": 0,
+  "last_event_sha256": null,
+  "active_assignment_ids": [],
+  "active_lease_ids": [],
+  "uncertain_side_effects": [],
+  "recovery_status": "CAPTURED",
+  "source_session_digest": null
+}

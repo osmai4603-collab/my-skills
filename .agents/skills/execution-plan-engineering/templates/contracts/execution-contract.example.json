@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "execution_contract_id": "EXEC-EXAMPLE-P1-01",
+  "contract_revision": 1,
+  "work_package_id": "P1-01",
+  "work_package_revision": 1,
+  "execution_role": "Implementer",
+  "write_scope": {
+    "policy_mode": "ALLOW_LIST",
+    "glob_semantics": "SEGMENT_AWARE_GLOB_V1",
+    "symlink_policy": "DENY",
+    "allow": [
+      "src/example/**"
+    ],
+    "deny": [
+      ".env",
+      "secrets/**"
+    ]
+  },
+  "protected_resources": [],
+  "allowed_actions": [
+    {
+      "action_id": "RUN_TESTS",
+      "description": "Run project tests",
+      "approval_required": false,
+      "approval_gate_id": null
+    }
+  ],
+  "prohibited_actions": [
+    "DELETE_PRODUCTION_DATA"
+  ],
+  "execution_steps": [
+    "Inspect scope",
+    "Implement change",
+    "Run tests"
+  ],
+  "failure_policy": {
+    "on_failure": "STOP_AND_ESCALATE",
+    "rollback_required": true,
+    "recovery_approach": "Restore only executor-owned changes"
+  },
+  "plan_id": "PLAN-EXAMPLE",
+  "plan_version": "1.0.0"
+}
