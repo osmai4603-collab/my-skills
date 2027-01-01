@@ -1,0 +1,45 @@
+schema_version: "1.0.0"
+skill_id: "execution-safety"
+skill_version: "5.0.0"
+build_policy_version: "1.0.0"
+artifact_name: "execution-safety-v5.0.0-runtime.zip"
+
+required_files:
+  - "SKILL.md"
+  - "VERSION"
+  - "shared/CONTRACT-REGISTRY-v5.0.0.json"
+  - "shared/AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md"
+  - "shared/SECURITY-ASSURANCE-PROFILE-v5.0.0.md"
+  - "contracts/profile-resolution.schema.json"
+  - "contracts/schemas/execution-record.schema.json"
+  - "contracts/security-assurance-record.schema.json"
+  - "references/profile-resolution-policy.md"
+  - "references/reference-lifecycle.md"
+  - "templates/handoff-contract.json"
+  - "templates/execution-gates.md"
+  - "validation/validate_execution_record.py"
+  - "validation/validate_security_assurance.py"
+  - "validation/validate_tca_intake.py"
+
+allowed_classes:
+  - "RUNTIME_REQUIRED"
+  - "RUNTIME_SHARED"
+  - "PUBLIC_DOCUMENTATION"
+
+excluded_classes:
+  - "DEVELOPMENT_ONLY"
+  - "TEST_FIXTURE_PUBLIC"
+  - "TEST_FIXTURE_PRIVATE"
+  - "QUALIFICATION_PRIVATE"
+  - "BUILD_ONLY"
+  - "SECRET_OR_CREDENTIAL"
+  - "DEPRECATED_OR_ARCHIVED"
+
+forbidden_path_patterns:
+  - "shared/legacy/**"
+  - "packaging/**"
+  - "development/**"
+  - "evaluation-vault/**"
+  - "**/.env"
+  - "**/*.pem"
+  - "**/*.key"

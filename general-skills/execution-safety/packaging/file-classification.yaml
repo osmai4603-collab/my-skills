@@ -1,0 +1,113 @@
+schema_version: "1.0.0"
+skill_id: "execution-safety"
+skill_version: "5.0.0"
+build_policy_version: "1.0.0"
+specification_version: "SCE-SKL-SEP-001@1.0.0"
+skill_standard_reference: "SKL-STD-001@1.2.0"
+contract_version: "5.0.0"
+evaluation_suite_version: "not-assessed"
+gold_standard_version: "not-assessed"
+
+# Directories ignored entirely during source scanning (generated/cache only).
+ignored_dirs:
+  - "__pycache__"
+  - "dist"
+
+ignored_suffixes:
+  - ".pyc"
+  - ".pyo"
+
+rules:
+  # Entry point & metadata
+  - pattern: "SKILL.md"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Primary operational entry point for the skill."
+  - pattern: "VERSION"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Canonical skill version identifier."
+  - pattern: "README.md"
+    classification: "PUBLIC_DOCUMENTATION"
+    include_in_runtime: true
+    reason: "Usage, scope, separation summary, and limitations for consumers."
+  - pattern: "CHANGELOG.md"
+    classification: "PUBLIC_DOCUMENTATION"
+    include_in_runtime: true
+    reason: "Release history required for version transparency."
+
+  # Runtime references & contracts
+  - pattern: "references/**"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Operational policies and reference lifecycle register."
+  - pattern: "contracts/**"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Current execution-record, security-assurance, TCA intake, and profile-resolution schemas."
+  - pattern: "specifications/**"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "TCA specifications referenced during intake validation."
+  - pattern: "templates/**"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Current execution-gates, handoff-contract, and security-assurance example."
+
+  # Shared current contracts & operational coordination validator
+  - pattern: "shared/legacy/**"
+    classification: "DEPRECATED_OR_ARCHIVED"
+    include_in_runtime: false
+    reason: "Historical v4.9.0 registry retained for reference/migration only."
+  - pattern: "shared/validation/validate_coordination.py"
+    classification: "RUNTIME_SHARED"
+    include_in_runtime: true
+    reason: "Used at runtime and during development to validate coordination contracts."
+  - pattern: "shared/CONTRACT-REGISTRY-v5.0.0.json"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Canonical index of current contract versions."
+  - pattern: "shared/AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Operational host integration protocol referenced by SKILL.md."
+  - pattern: "shared/SECURITY-ASSURANCE-PROFILE-v5.0.0.md"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Operational security assurance profile referenced by SKILL.md."
+  - pattern: "shared/orchestration-contracts/**"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Current orchestration/coordination JSON schemas and examples."
+
+  # Operational safety validators
+  - pattern: "validation/attestation_security.py"
+    classification: "RUNTIME_SHARED"
+    include_in_runtime: true
+    reason: "Operational attestation verification helper."
+  - pattern: "validation/path_policy.py"
+    classification: "RUNTIME_SHARED"
+    include_in_runtime: true
+    reason: "Operational path boundary policy helper."
+  - pattern: "validation/validate_execution_record.py"
+    classification: "RUNTIME_SHARED"
+    include_in_runtime: true
+    reason: "Operational execution record validator referenced by SKILL.md."
+  - pattern: "validation/validate_security_assurance.py"
+    classification: "RUNTIME_SHARED"
+    include_in_runtime: true
+    reason: "Operational security assurance record validator referenced by SKILL.md."
+  - pattern: "validation/validate_tca_intake.py"
+    classification: "RUNTIME_SHARED"
+    include_in_runtime: true
+    reason: "Operational TCA intake validator referenced by SKILL.md."
+
+  # Packaging & development domain
+  - pattern: "packaging/**"
+    classification: "BUILD_ONLY"
+    include_in_runtime: false
+    reason: "Build policy, allowlist, and manifest schema."
+  - pattern: "development/**"
+    classification: "DEVELOPMENT_ONLY"
+    include_in_runtime: false
+    reason: "Build scripts, runtime validators, separation tests, and evaluation plan."

@@ -498,7 +498,7 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 سجّل زمنيًا للقرارات المؤثرة: القرار، صاحبه/مصدر التفويض، الوقت، البدائل، المخاطر، الأدلة، النتيجة. لا أسرار ولا بيانات شخصية غير لازمة. لا تعديل صامت للسجل التاريخي؛ أضف تصحيحًا/ملحقًا بالإشارة للسابق.
 
 ### سجل التنفيذ الإلزامي في الخطط المرتبطة
-لكل WorkPackage منفذ أنشئ `Execution Record` وفق `execution-plan-engineering/templates/contracts/execution-record.schema.json` (لا يكتفى بعقد التسليم/ملخص نصي). اربطه بهوية الخطة/إصدارها و`work_package_id` ومراجعته، وسجّل المنفذ ووقت البدء/الانتهاء وسجل الأوامر والملفات المتغيرة وبصماتها والفشل/المعالجة ومراجع الأدلة.
+لكل WorkPackage منفذ أنشئ `Execution Record` وفق `contracts/schemas/execution-record.schema.json` (لا يكتفى بعقد التسليم/ملخص نصي). اربطه بهوية الخطة/إصدارها و`work_package_id` ومراجعته، وسجّل المنفذ ووقت البدء/الانتهاء وسجل الأوامر والملفات المتغيرة وبصماتها والفشل/المعالجة ومراجع الأدلة.
 
 ## 26. قائمة تحقق موسعة
 
@@ -530,9 +530,9 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 4. **التبعيات:** أي إضافة/تحديث تبعية يتطلب سببًا، فحص توافق/ترخيص/ثغرات معروف، وتثبيت إصدار. ممنوع `latest` العائم للإنتاج.
 5. **الطوارئ:** إصلاح طارئ = أقل تغيير يعيد الخدمة + توثيق فوري + مراجعة لاحقة خلال 24 ساعة عمل + مهمة متابعة لإزالة الدين التقني.
 
-## 29. تأهيل سلوك التنفيذ على مستودعات تجريبية
+## 29. تأهيل سلوك التنفيذ والتحقق المحلي
 
-شغّل `validation/run_behavioral_qualification.py` من جذر الحزمة. النتيجة `ROLE_SIMULATION+TOOL_VERIFICATION` (محاكاة أدوار + تشغيل مدققات/أوامر محلية) وليست اختبار وكيل/فريق فعلي في Agent Host مستقل. اختبارات مضيف الوكلاء/الوكيل المستقل تُسجل كحملة منفصلة بمعرف النموذج/الوكيل/إصدار المضيف/الأدوات/الإعدادات/السجلات/مخرجات المستودع. لا تعتمد سلامة الإنتاج من المحاكاة.
+تُحفظ مدققات العقود والسلامة التشغيلية المحلية في `validation/` (`validate_execution_record.py`, `validate_security_assurance.py`, `validate_tca_intake.py`, `path_policy.py`, `attestation_security.py`). أما مشغّل المحاكاة متعددة المهارات (`run_behavioral_qualification.py`) فيقع خارج حزمة `execution-safety` المستقلة وداخل حزمة التخطيط/الـSuite فقط. اختبارات مضيف الوكلاء/الوكيل المستقل (`Q4`) تُسجل كحملة منفصلة بمعرف النموذج/الوكيل/إصدار المضيف/الأدوات/الإعدادات/السجلات/مخرجات المستودع. لا تعتمد سلامة الإنتاج من المحاكاة أو من الاختبارات المحلية.
 
 ## 30. ضمان السلامة الموحد v5.0.0
 
@@ -594,4 +594,33 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
    - عند اكتشاف تغيير مطلوب خارج النطاق أو متطلب أمني/تشغيلي تخصصي، أوقف الجزء المتأثر وأحِل الحالة مع الدليل إلى المهارة المختصة في مصفوفة التداخل أعلاه.
 4. **الاستدعاء البرمجي / الفحص الآلي (CLI Validation):**
    - تشغيل مدققات السلامة والمخططات داخل `validation/` قبل إغلاق جلسة التنفيذ.
+
+## 37. اللغة المعيارية وحلّ السياقات (`SKL-STD-001 v1.2.0`)
+
+- **الكلمات المعيارية (`§3`):** تُفسّر الكلمات `MUST` (يجب — إلزامي)، `MUST NOT` (يجب ألا — حظر إلزامي)، `SHOULD` (ينبغي — توصية قوية)، `SHOULD NOT` (لا ينبغي)، و`MAY` (يجوز) بدلالاتها الثابتة في `SKL-STD-001 v1.2.0` و`SCE-SKL-SEP-001 v1.0.0`.
+- **حلّ السياقات (`Profile Resolution`, `§34`):** عند تعدد أو تركيب `Context Profiles`، `MUST` توثيق القرار وفق `contracts/profile-resolution.schema.json` والسياسة في `references/profile-resolution-policy.md`. عند التعارض غير المحسوم `MUST` تسجيل `conflict` والتوقف الآمن، وعند غياب إثبات المضيف `MUST NOT` إعلان `HIGH` assurance.
+
+## 38. مصفوفة تحميل المراجع ودورة حياتها (`Reference Loading & Lifecycle Matrix`)
+
+| Reference ID / File | Purpose | Version | Load Rule | Trigger / Stage | Required | Owner | Status | Fallback if Missing |
+|---|---|---|---|---|---|---|---|---|
+| `shared/CONTRACT-REGISTRY-v5.0.0.json` | فهرس إصدارات العقود الحالية | `1.0.0` | Always | بدء Preflight/التحقق | Yes | `execution-safety` | `Active` | `BLOCK` التحقق من العقود |
+| `shared/SECURITY-ASSURANCE-PROFILE-v5.0.0.md` | ضوابط ضمان السلامة | `5.0.0` | Conditional | عند مستوى `HIGH`/`CRITICAL` | Yes عند الانطباق | Shared Suite Contract | `Active` | `BLOCK` ادعاء `HIGH` assurance |
+| `shared/AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md` | بروتوكول المضيف والتنسيق | `5.0.0` | Conditional | عند تنسيق متعدد الأدوار | Yes عند الانطباق | Shared Suite Contract | `Active` | فرض التسلسل وتقييد الادعاءات |
+| `contracts/schemas/execution-record.schema.json` | مخطط سجل التنفيذ | `1.0.0` | On completion | قبل تسليم نتيجة التنفيذ | Yes | `execution-safety` | `Active` | `BLOCK` تسليم السجل |
+| `contracts/security-assurance-record.schema.json` | مخطط سجل ضمان السلامة | `1.0.0` | Conditional | عند تسجيل ضمان سلامة | Yes عند الانطباق | `execution-safety` | `Active` | `BLOCK` ادعاء ضمان السلامة |
+| `specifications/TCA-SPEC-001-reference-v1.0.0.md` | مرجع مواصفة TCA | `1.0.0` | Conditional | مسار TCA Intake فقط | Yes في TCA | `execution-safety` | `Active` | تعذر التحقق من TCA |
+| `specifications/TCA-ADDENDUM-001-v1.0.0.md` | ملحق مواصفة TCA | `1.0.0` | Conditional | مسار TCA Intake فقط | Yes في TCA | `execution-safety` | `Active` | تعذر التحقق من TCA |
+| `references/profile-resolution-policy.md` | سياسة حلّ وتركيب Profiles | `1.0.0` | Conditional | عند تحديد/تركيب السياقات | Yes عند تعدد Profiles | `execution-safety` | `Active` | تسجيل `not_determined` والتوقف |
+| `contracts/profile-resolution.schema.json` | مخطط سجل حلّ السياقات | `1.0.0` | Conditional | عند إصدار سجل Profile | Yes عند الانطباق | `execution-safety` | `Active` | فشل التحقق الهيكلي |
+| `references/reference-lifecycle.md` | سجل دورة حياة المراجع | `1.0.0` | On audit/change | مراجعة الحداثة أو التغيير | Recommended | `execution-safety` | `Active` | عدم تحديث مراجع تلقائياً |
+
+## 39. فصل بيئة التشغيل عن التطوير والتأهيل (`SCE-SKL-SEP-001 v1.0.0`)
+
+- `MUST` تصنيف كل ملف في المصدر داخل `packaging/file-classification.yaml`؛ أي ملف غير مصنف يؤدي إلى فشل البناء.
+- `MUST` بناء حزمة `Runtime` آلياً من المصدر عبر `development/build/build_runtime.py` باستخدام سياسة `Allowlist` (`packaging/runtime-allowlist.yaml`). `MUST NOT` تعديل `dist/runtime/` يدوياً.
+- `MUST` استبعاد `shared/legacy/` ومواد التطوير والبناء (`packaging/`, `development/`) من حزمة `Runtime`.
+- `MUST` فصل حالات الجودة: `RUNTIME_BUILT` و`RUNTIME_VALIDATED` لا تساويان `BEHAVIORALLY_QUALIFIED` أو `HOST_QUALIFIED` أو `RELEASE_APPROVED`.
+- **الحالة الحالية:** `DRAFT_NOT_QUALIFIED` (مؤهلات `Q4` على مضيفين مستقلين `NOT_ASSESSED`، واعتماد الإصدار `PENDING`). راجع `development/evaluation/evaluation-plan.md`.
+
 

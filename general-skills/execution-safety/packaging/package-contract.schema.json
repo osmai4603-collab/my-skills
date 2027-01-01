@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-skills.local/packaging/package-contract.schema.json",
+  "title": "Runtime Manifest (SCE-SKL-SEP-001 v1.0.0)",
+  "description": "Schema for runtime-manifest.json proving runtime contents, source provenance, and separated quality/qualification statuses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "skill_id",
+    "skill_version",
+    "artifact_type",
+    "specification_version",
+    "skill_standard_reference",
+    "source_revision",
+    "source_sha256_method",
+    "source_sha256",
+    "artifact_name",
+    "artifact_sha256",
+    "build_policy_version",
+    "build_tool_version",
+    "source_date_epoch",
+    "contract_version",
+    "evaluation_suite_version",
+    "gold_standard_version",
+    "files",
+    "excluded_classes",
+    "build_status",
+    "runtime_validation_status",
+    "leakage_scan_status",
+    "host_qualification_status",
+    "qualification_status",
+    "release_approval_status"
+  ],
+  "properties": {
+    "manifest_version": { "const": "1.0.0" },
+    "skill_id": { "type": "string", "minLength": 1 },
+    "skill_version": { "type": "string", "minLength": 1 },
+    "artifact_type": { "const": "runtime" },
+    "specification_version": { "const": "SCE-SKL-SEP-001@1.0.0" },
+    "skill_standard_reference": { "const": "SKL-STD-001@1.2.0" },
+    "source_revision": { "type": "string", "minLength": 1 },
+    "source_sha256_method": { "const": "canonical-sorted-tree-sha256" },
+    "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "artifact_name": { "type": "string", "minLength": 1 },
+    "artifact_sha256": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        { "const": "COMPUTED_OUTSIDE_ARCHIVE" }
+      ]
+    },
+    "build_policy_version": { "type": "string", "minLength": 1 },
+    "build_tool_version": { "type": "string", "minLength": 1 },
+    "source_date_epoch": { "type": "integer", "minimum": 0 },
+    "contract_version": { "type": "string", "minLength": 1 },
+    "evaluation_suite_version": { "type": "string", "minLength": 1 },
+    "gold_standard_version": { "type": "string", "minLength": 1 },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "classification", "sha256", "size_bytes"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "RUNTIME_REQUIRED",
+              "RUNTIME_SHARED",
+              "PUBLIC_DOCUMENTATION",
+              "RELEASE_EVIDENCE"
+            ]
+          },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "excluded_classes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "build_status": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED"] },
+    "runtime_validation_status": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "NOT_ASSESSED"] },
+    "leakage_scan_status": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "NOT_ASSESSED"] },
+    "host_qualification_status": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "NOT_ASSESSED"] },
+    "qualification_status": { "type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "NOT_ASSESSED", "NOT_APPLICABLE"] },
+    "release_approval_status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "CONDITIONALLY_APPROVED"] }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "manifest_version": "1.0.0",
+  "skill_id": "execution-safety",
+  "skill_version": "5.0.0",
+  "artifact_type": "runtime",
+  "specification_version": "SCE-SKL-SEP-001@1.0.0",
+  "skill_standard_reference": "SKL-STD-001@1.2.0",
+  "source_revision": "ff0e938748e2e12a05fe6f404d5606a58ddd91c9",
+  "source_sha256_method": "canonical-sorted-tree-sha256",
+  "source_sha256": "90e06a1466d6577c9e2954b0c4bbe0f9ad3833f06b22321e5b83e10b3eab7dc5",
+  "artifact_name": "execution-safety-v5.0.0-runtime.zip",
+  "artifact_sha256": "9533587393ec7fefa0f6413dd144cc163872fa4a24b5f8e57d3e91f8a343df59",
+  "build_policy_version": "1.0.0",
+  "build_tool_version": "1.0.0",
+  "source_date_epoch": 1798761600,
+  "contract_version": "5.0.0",
+  "evaluation_suite_version": "not-assessed",
+  "gold_standard_version": "not-assessed",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "classification": "PUBLIC_DOCUMENTATION",
+      "sha256": "433c5ec868a5dbe6d3c668be63625c45c6b1e2093cc6563d644454233e34af08",
+      "size_bytes": 1821
+    },
+    {
+      "path": "README.md",
+      "classification": "PUBLIC_DOCUMENTATION",
+      "sha256": "53f8ac6a0266605eb466effe753bcd89069f84c237a051a657ed9c7e0dcdff4c",
+      "size_bytes": 2587
+    },
+    {
+      "path": "SKILL.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "0ef7577eff262324c0dc0c7484f0d581593cce27d0cca02e442d98e7d9e8e142",
+      "size_bytes": 64697
+    },
+    {
+      "path": "VERSION",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "1cc3d76ac7c21a664e79848fd481e9791016451b244e7de5feeeb9bea5fd2184",
+      "size_bytes": 6
+    },
+    {
+      "path": "contracts/profile-resolution.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "59dee8b2c7b5dd0219f400bc4ff7609f26656ec250aedd1b7d0e4406f05d134f",
+      "size_bytes": 2629
+    },
+    {
+      "path": "contracts/schemas/execution-approval-attestation.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "0b32614c394d6b003f5813e0284810db348f05ab61320ee82b1c57503cc3ba99",
+      "size_bytes": 4012
+    },
+    {
+      "path": "contracts/schemas/execution-record-1.1.0.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "4b985f177b6536b925c9b6c476bf8c52b7b93455c77a00b39c4d6e2a8f11ee67",
+      "size_bytes": 9550
+    },
+    {
+      "path": "contracts/schemas/execution-record.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "650fe987aa9c94396da343185135ce85f6ec93e55be6e39575c9c799f1c880a2",
+      "size_bytes": 12919
+    },
+    {
+      "path": "contracts/schemas/execution-workspace-attestation.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "67e7eab2920a7ef0ee288ac906b88b2a89887e8be61f0bc82812ba03588c6af6",
+      "size_bytes": 4275
+    },
+    {
+      "path": "contracts/schemas/filesystem-write-audit.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "e6e9cceee2fb196e470405a7fac757dd4664d77ef6fb84cab339a90b0d3d3c1a",
+      "size_bytes": 1886
+    },
+    {
+      "path": "contracts/security-assurance-record.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "fb45e8fa42d52945e5ddf8d63df2947d3444bb481ff36538952b4f5dfef7c7f5",
+      "size_bytes": 11760
+    },
+    {
+      "path": "contracts/tca-execution-intake-v1.0.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "a069c7198008c1004f436ffc5317babe455aad3c2ae3695b62d32d5e389f17b9",
+      "size_bytes": 4082
+    },
+    {
+      "path": "contracts/tca-execution-intake-v1.1.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "ffe70be5c8611e1aa8a7f3482360e81ea66bfeacdfe8cbc5f8d0354d60a78d64",
+      "size_bytes": 6197
+    },
+    {
+      "path": "contracts/tca-execution-intake.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "4c10711993aa115f46b0a85a194bb82d41f6bb7dd86f81b1e27159a9db6d2d39",
+      "size_bytes": 9352
+    },
+    {
+      "path": "references/profile-resolution-policy.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "49df8662498f038ba251e87436388250e97eef8afee0c47d69e83f8b2a05b263",
+      "size_bytes": 2365
+    },
+    {
+      "path": "references/reference-lifecycle.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "7d6a5358df69b01bdc58a02682f8fbe1193b9f6e9accbbe603318775ebef81fe",
+      "size_bytes": 2963
+    },
+    {
+      "path": "shared/AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "3d730355cdcc355786cd0e5f40ffe33f18e2b4535eb07f0329abb37bc70a803b",
+      "size_bytes": 8080
+    },
+    {
+      "path": "shared/CONTRACT-REGISTRY-v5.0.0.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "63764987775918df3601facebfb1a609a4154c14ef10cf06b21cd01636a7f6df",
+      "size_bytes": 6266
+    },
+    {
+      "path": "shared/SECURITY-ASSURANCE-PROFILE-v5.0.0.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "3fe1f2d5904797bc4dac5389bcd5b4a4dced97f544f8ae1dce0f3d474cc1456c",
+      "size_bytes": 2464
+    },
+    {
+      "path": "shared/orchestration-contracts/agent-assignment.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "d4a6ff5938e4dfd3b6882cd859645b402f062f2d7a30abaedfa8abd6f8efc26c",
+      "size_bytes": 2158
+    },
+    {
+      "path": "shared/orchestration-contracts/coordination-event.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "d1aabaac765207b5fd402aa9ed6d98fc48155392da05b9ebae3778b13b636709",
+      "size_bytes": 1999
+    },
+    {
+      "path": "shared/orchestration-contracts/coordination-session.example.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "f703d6d0d1da50c22beb1265a8c8c561dc15c9eec4999dbd668a6a0f04858cbe",
+      "size_bytes": 602
+    },
+    {
+      "path": "shared/orchestration-contracts/coordination-session.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "a51c392bceadfcfecde01187a2dfbddf345173981a14b408bf3b80258302b3c3",
+      "size_bytes": 2603
+    },
+    {
+      "path": "shared/orchestration-contracts/host-capability-profile.example.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "b170e2cb4d50cc59030f98fd83dba9f0b7493a7f83198e6ecd34c6f2d158581d",
+      "size_bytes": 964
+    },
+    {
+      "path": "shared/orchestration-contracts/host-capability-profile.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "c71ad8f7220a59cd0c0ea5a2a7cac3973ab2a97f37efe9be678f5abdc791b15b",
+      "size_bytes": 4221
+    },
+    {
+      "path": "shared/orchestration-contracts/recovery-snapshot.example.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "993a15bfc656f780f900c4ab5e5ac8e16b8efacf169f8258531e6b6bb217489a",
+      "size_bytes": 421
+    },
+    {
+      "path": "shared/orchestration-contracts/recovery-snapshot.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "3bbcdfa1b68aeee3b6f9b9da7fd098e950270e05e16625d0ac68266ef9926fc7",
+      "size_bytes": 2873
+    },
+    {
+      "path": "shared/orchestration-contracts/resource-lease.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "21e7cc5f606ac219c3f4a0eed411ece42ad58ead9a1c8edb597a4f28958796c5",
+      "size_bytes": 2839
+    },
+    {
+      "path": "shared/validation/validate_coordination.py",
+      "classification": "RUNTIME_SHARED",
+      "sha256": "b30394daf468b0722efca7e82873a034332d3167ebe328a6770707a34e324d14",
+      "size_bytes": 20982
+    },
+    {
+      "path": "specifications/TCA-ADDENDUM-001-v1.0.0.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "1fc8652c71d3936b15dec8b08d39f357630a1b7952ac7b55f69d68139dfa136c",
+      "size_bytes": 7645
+    },
+    {
+      "path": "specifications/TCA-SPEC-001-reference-v1.0.0.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "231c6e56dec2fd5d8836cc14bb8503464adceeb2f423114621770290d46953c7",
+      "size_bytes": 76320
+    },
+    {
+      "path": "templates/execution-gates.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "96097ed676e2facee0a4875d0b8cc2942e3447469da539e8f4f417656f201998",
+      "size_bytes": 1704
+    },
+    {
+      "path": "templates/handoff-contract.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "a0128290fa4e3fc26021226aed987222f3ab3dd7b0c025979561b025be156dff",
+      "size_bytes": 4610
+    },
+    {
+      "path": "templates/security-assurance-record.example.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "c5d029fe445166d2d5f30a6ff1649ac86bf1db91cf68dcba55030b3fb7420bab",
+      "size_bytes": 2548
+    },
+    {
+      "path": "validation/attestation_security.py",
+      "classification": "RUNTIME_SHARED",
+      "sha256": "41cb5a54da26d5fdc9c3ab7280dc016ed52193d4c3a228073b6c4db8706a83bc",
+      "size_bytes": 11918
+    },
+    {
+      "path": "validation/path_policy.py",
+      "classification": "RUNTIME_SHARED",
+      "sha256": "9dae06e15dc8bc83ce51931135e7e2565d1f8fd82195e2021239f6599eb2efeb",
+      "size_bytes": 5059
+    },
+    {
+      "path": "validation/validate_execution_record.py",
+      "classification": "RUNTIME_SHARED",
+      "sha256": "03c7f8bd5c798bd950e6e2da084b5e79c3366df6e619a02ceb1b5b1d18cc5a83",
+      "size_bytes": 28588
+    },
+    {
+      "path": "validation/validate_security_assurance.py",
+      "classification": "RUNTIME_SHARED",
+      "sha256": "613f71e1c4df10e8c1e84baa21972cb15a49308f5b3108342c9aa26d41279290",
+      "size_bytes": 17469
+    },
+    {
+      "path": "validation/validate_tca_intake.py",
+      "classification": "RUNTIME_SHARED",
+      "sha256": "5d89f47335e459e59e3292a4800b3aea896bbdcfba5646e3fca2ef1465664b29",
+      "size_bytes": 7467
+    }
+  ],
+  "excluded_classes": [
+    "DEVELOPMENT_ONLY",
+    "TEST_FIXTURE_PUBLIC",
+    "TEST_FIXTURE_PRIVATE",
+    "QUALIFICATION_PRIVATE",
+    "BUILD_ONLY",
+    "SECRET_OR_CREDENTIAL",
+    "DEPRECATED_OR_ARCHIVED"
+  ],
+  "build_status": "PASS",
+  "runtime_validation_status": "NOT_ASSESSED",
+  "leakage_scan_status": "NOT_ASSESSED",
+  "host_qualification_status": "NOT_ASSESSED",
+  "qualification_status": "NOT_ASSESSED",
+  "release_approval_status": "PENDING"
+}

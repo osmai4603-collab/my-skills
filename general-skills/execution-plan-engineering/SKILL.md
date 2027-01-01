@@ -574,3 +574,31 @@ python3 execution-plan-engineering/validation/run_behavioral_qualification.py --
    - فحص الخطة والعقود: `python3 validation/validate_plan.py ...` و`python3 validation/validate_handoff.py ...`
    - تحليل أثر التغيير: `python3 validation/lifecycle_control.py ...`
    - التحقق من قرار الإكمال المستقل: `python3 validation/validate_completion_decision.py --evidence-root <dir> --evidence-artifacts-root <dir> ...`
+
+## 26. اللغة المعيارية وحلّ السياقات (`SKL-STD-001 v1.2.0`)
+
+- **الكلمات المعيارية (`§3`):** تُفسّر الكلمات `MUST` (يجب — إلزامي)، `MUST NOT` (يجب ألا — حظر إلزامي)، `SHOULD` (ينبغي — توصية قوية)، `SHOULD NOT` (لا ينبغي)، و`MAY` (يجوز) بدلالاتها الثابتة في `SKL-STD-001 v1.2.0` و`SCE-SKL-SEP-001 v1.0.0`.
+- **حلّ السياقات (`Profile Resolution`, `§34`):** عند تعدد أو تركيب `Context Profiles`، `MUST` توثيق القرار وفق `contracts/profile-resolution.schema.json` والسياسة في `references/profile-resolution-policy.md`. عند التعارض غير المحسوم `MUST` تسجيل `conflict` وعدم الحسم ضمنياً، وعند تعذر تحديد السياق `MUST` تسجيل `not_determined`.
+
+## 27. مصفوفة تحميل المراجع ودورة حياتها (`Reference Loading & Lifecycle Matrix`)
+
+| Reference ID / File | Purpose | Version | Load Rule | Trigger / Stage | Required | Owner | Status | Fallback if Missing |
+|---|---|---|---|---|---|---|---|---|
+| `shared/CONTRACT-REGISTRY-v5.0.0.json` | فهرس إصدارات العقود الحالية | `1.0.0` | Always | بدء التخطيط/التحقق | Yes | `execution-plan-engineering` | `Active` | `BLOCK` اعتماد الخطة أو التسليم |
+| `templates/execution-plan.schema.json` | مخطط `plan-manifest` | `2.0.0` | On plan validation | التحقق من الخطة | Yes | `execution-plan-engineering` | `Active` | `BLOCK` خط الأساس |
+| `templates/handoff-contract.schema.json` | مخطط `inter-skill-handoff` | `3.0.0` | On handoff | قبل التسليم للتنفيذ | Yes | `execution-plan-engineering` | `Active` | `BLOCK` التسليم |
+| `templates/risk-assessment-matrix.md` | مرجع تقييم المخاطر | `5.0.0` | On risk assessment | قبل `READY/HANDOFF` | Yes | Shared Suite Contract | `Active` | `BLOCK` التسليم |
+| `shared/SECURITY-ASSURANCE-PROFILE-v5.0.0.md` | ضوابط ضمان السلامة | `5.0.0` | Conditional | عند مستوى `HIGH`/`CRITICAL` | Yes عند الانطباق | Shared Suite Contract | `Active` | `BLOCK` ادعاء `HIGH` assurance |
+| `shared/AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md` | بروتوكول المضيف والتنسيق | `5.0.0` | Conditional | عند تنسيق متعدد الأدوار | Yes عند الانطباق | Shared Suite Contract | `Active` | تقييد الادعاءات والتسلسل |
+| `references/profile-resolution-policy.md` | سياسة حلّ وتركيب Profiles | `1.0.0` | Conditional | عند تحديد/تركيب السياقات | Yes عند تعدد Profiles | `execution-plan-engineering` | `Active` | تسجيل `not_determined` |
+| `contracts/profile-resolution.schema.json` | مخطط سجل حلّ السياقات | `1.0.0` | Conditional | عند إصدار سجل Profile | Yes عند الانطباق | `execution-plan-engineering` | `Active` | فشل التحقق الهيكلي |
+| `references/reference-lifecycle.md` | سجل دورة حياة المراجع | `1.0.0` | On audit/change | مراجعة الحداثة أو التغيير | Recommended | `execution-plan-engineering` | `Active` | عدم تحديث مراجع تلقائياً |
+
+## 28. فصل بيئة التشغيل عن التطوير والتأهيل (`SCE-SKL-SEP-001 v1.0.0`)
+
+- `MUST` تصنيف كل ملف في المصدر داخل `packaging/file-classification.yaml`؛ أي ملف غير مصنف يؤدي إلى فشل البناء.
+- `MUST` بناء حزمة `Runtime` آلياً من المصدر عبر `development/build/build_runtime.py` باستخدام سياسة `Allowlist` (`packaging/runtime-allowlist.yaml`). `MUST NOT` تعديل `dist/runtime/` يدوياً.
+- `MUST` استبعاد الاختبارات (`validation/test_*.py`), والـFixtures (`validation/fixtures/`), والعقود التاريخية (`legacy-contracts/`, `templates/legacy/`, `shared/legacy/`), ومشغّل المحاكاة (`validation/run_behavioral_qualification.py`), ومواد التطوير والبناء (`packaging/`, `development/`) من حزمة `Runtime`.
+- `MUST` فصل حالات الجودة: `RUNTIME_BUILT` و`RUNTIME_VALIDATED` لا تساويان `BEHAVIORALLY_QUALIFIED` أو `HOST_QUALIFIED` أو `RELEASE_APPROVED`.
+- **الحالة الحالية:** `DRAFT_NOT_QUALIFIED` (مؤهلات `Q4` على مضيفين مستقلين `NOT_ASSESSED`، واعتماد الإصدار `PENDING`). راجع `development/evaluation/evaluation-plan.md`.
+
