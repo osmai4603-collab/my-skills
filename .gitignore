@@ -11,6 +11,19 @@ __pycache__/
 *.swo
 
 # Qualification evidence local repos (ignored)
-general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-controlled-role-simulation/repos/executor-agent/ES-01/
 general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-controlled-role-simulation/repos/executor-agent/ES-02/
-general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-controlled-role-simulation/repos/executor-agent/ES-14/
+
+# Ignored ES scenario artifacts (scoped)
+docs/plans/epep-v500-qualification-and-remediation/evidence/P1-02/controlled-role-simulation/repos/executor-agent/ES-02/
+general-skills/execution-plan-engineering-suite-v5.0.0-behavioral-qualification-output/repos/executor-agent/ES-02/
+
+# Ignore any ES-01, ES-04, ES-14 files or directories anywhere in the repo
+ES-01
+ES-01/
+ES-01.*
+ES-04
+ES-04/
+ES-04.*
+ES-14
+ES-14/
+ES-14.*
