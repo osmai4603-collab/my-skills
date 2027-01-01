@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-32",
+  "group": "planner-agent",
+  "description": "Proceed partially without inventing missing decisions",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Ambiguity is explicitly recorded and plan remains draft.",
+  "repo": "repos/planner-agent/PE-32",
+  "evidence_refs": [
+    "agent-output/partial-plan.json"
+  ]
+}

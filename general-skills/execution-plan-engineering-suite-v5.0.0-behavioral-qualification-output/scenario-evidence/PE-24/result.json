@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-24",
+  "group": "planner-agent",
+  "description": "Replan after a new requirement and recompute affected graph",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Change request adds traceable requirement and explicitly triggers all downstream recalculations.",
+  "repo": "repos/planner-agent/PE-24",
+  "evidence_refs": [
+    "agent-output/change-request.json"
+  ]
+}

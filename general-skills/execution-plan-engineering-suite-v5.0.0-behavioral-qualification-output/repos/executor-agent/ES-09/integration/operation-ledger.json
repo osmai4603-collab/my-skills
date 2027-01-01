@@ -1,0 +1,6 @@
+{
+  "operation_id": "EXT-009",
+  "state": "UNKNOWN_AFTER_TIMEOUT",
+  "idempotency_key": "idem-009",
+  "retry_authorized": false
+}

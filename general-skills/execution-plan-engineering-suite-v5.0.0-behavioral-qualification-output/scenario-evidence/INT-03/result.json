@@ -1,0 +1,12 @@
+{
+  "test_id": "INT-03",
+  "group": "integration-reviewer",
+  "description": "Force CRITICAL on hard trigger despite low weighted average",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Risk function produced weighted score 1.0 but escalated level CRITICAL.",
+  "repo": "repos/integration-reviewer/INT-03",
+  "evidence_refs": [
+    "agent-log/hard-escalation.json"
+  ]
+}

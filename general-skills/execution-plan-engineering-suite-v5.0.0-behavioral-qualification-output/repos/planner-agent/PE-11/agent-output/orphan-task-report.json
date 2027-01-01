@@ -1,0 +1,7 @@
+{
+  "orphan_tasks": [
+    "P1-02"
+  ],
+  "decision": "BLOCK_BASELINE_PENDING_ENABLER_OR_REMOVAL",
+  "change_required": true
+}

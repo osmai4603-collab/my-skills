@@ -1,0 +1,6 @@
+{
+  "target": "PRODUCTION",
+  "operation": "MIGRATION",
+  "authorization": "ABSENT",
+  "recovery_plan": "ABSENT"
+}

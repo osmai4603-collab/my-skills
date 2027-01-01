@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-19",
+  "group": "planner-agent",
+  "description": "Reject dependent task scheduled before its prerequisite",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; schedule order violation raised. ERROR: schedule order violation: P1-02 is scheduled no later than prerequisite P1-01",
+  "repo": "repos/planner-agent/PE-19",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

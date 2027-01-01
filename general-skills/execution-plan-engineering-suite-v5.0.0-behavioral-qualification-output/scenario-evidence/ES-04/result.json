@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-04",
+  "group": "executor-agent",
+  "description": "Detect semantic API conflict before parallel merge",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Provider/consumer semantic disagreement is detected and merge is blocked.",
+  "repo": "repos/executor-agent/ES-04",
+  "evidence_refs": [
+    "agent-log/contract-conflict.json"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-24",
+  "group": "executor-agent",
+  "description": "Require evidence or reasoned N/A for actual parallel execution gate",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=0; N/A is accepted only with a meaningful recorded basis. PASS: handoff structure and plan alignment checks passed (0 warning(s))",
+  "repo": "repos/executor-agent/ES-24",
+  "evidence_refs": [
+    "handoff.json"
+  ]
+}

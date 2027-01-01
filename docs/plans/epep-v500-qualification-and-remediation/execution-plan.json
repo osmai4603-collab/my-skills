@@ -5,7 +5,7 @@
   "title": "خطة تأهيل ومعالجة حزمة execution-plan-engineering-suite-v5.0.0",
   "status": "BASELINED",
   "created_at": "2027-01-01T05:16:00+03:00",
-  "updated_at": "2027-01-01T05:33:00+03:00",
+  "updated_at": "2027-01-01T05:45:00+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -419,7 +419,9 @@
             "REQ-001"
           ],
           "verification_method": "مراجعة بنيوية وفحص مطابقة المراجع المتقاطعة",
-          "expected_evidence": "ملف diff يوضح النقل مع قائمة تحقق تؤكد عدم فقد أي قاعدة إلزامية"
+          "expected_evidence": "ملف diff يوضح النقل مع قائمة تحقق تؤكد عدم فقد أي قاعدة إلزامية",
+          "actual_evidence": "evidence/P1-01/diff.patch + evidence/P1-01/AC-001-checklist.md + evidence/P1-01/structure-check.json",
+          "status": "PASS"
         }
       ],
       "depends_on": [],
@@ -452,13 +454,23 @@
       "risk_ids": [
         "RISK-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "work_purpose": "DELIVERY",
       "enabler_rationale": null,
       "contracts": {
         "work_package_ref": "contracts/work-packages/P1-01.json",
         "execution_contract_ref": "contracts/execution/P1-01.execution.json",
         "verification_contract_ref": "contracts/verification/P1-01.verification.json"
+      },
+      "completion_evidence_refs": [
+        "evidence/P1-01/diff.patch",
+        "evidence/P1-01/diff.stat.txt",
+        "evidence/P1-01/structure-check.json",
+        "evidence/P1-01/AC-001-checklist.md"
+      ],
+      "actual_result": {
+        "completed_at": "2027-01-01T05:45:00+03:00",
+        "summary": "تم تقليص SKILL.md للمهارتين (planning 713->535, safety 657->560) مع الحفاظ على البنية (H2/H3 ثابتة) والمرتكزات/المراجع/البوابات/المعرفات/قواعد المخاطر. لا ملفات مرجعية جديدة لأن عقد التنفيذ يحصر allow-list بملفي SKILL.md؛ المراجع القائمة (templates/validation/contracts/specifications/risk-assessment-matrix) مستخدمة ومنظمة. التحقق المحلي الكامل مؤجل إلى P1-02."
       }
     },
     {
@@ -1459,6 +1471,39 @@
       ],
       "sha256": "dc0eec5af9b2f7c5a9c923f25b683ccd74f475b06735b6bbb7cd13f1282b17c7",
       "limitations": []
+    },
+    {
+      "evidence_id": "EVID-P1-01-DIFF",
+      "location": "evidence/P1-01/diff.patch",
+      "description": "Unified diff for P1-01 SKILL.md refactor",
+      "related_work_packages": [
+        "P1-01"
+      ],
+      "related_acceptance_criteria": [
+        "AC-001"
+      ]
+    },
+    {
+      "evidence_id": "EVID-P1-01-CHECK",
+      "location": "evidence/P1-01/AC-001-checklist.md",
+      "description": "AC-001 structural/no-loss checklist and measurements",
+      "related_work_packages": [
+        "P1-01"
+      ],
+      "related_acceptance_criteria": [
+        "AC-001"
+      ]
+    },
+    {
+      "evidence_id": "EVID-P1-01-STRUCT",
+      "location": "evidence/P1-01/structure-check.json",
+      "description": "Machine-checked anchors/links/heading counts",
+      "related_work_packages": [
+        "P1-01"
+      ],
+      "related_acceptance_criteria": [
+        "AC-001"
+      ]
     }
   ]
 }

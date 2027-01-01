@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-12",
+  "group": "planner-agent",
+  "description": "Reject dependency on non-existent task",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: task P1-01 depends on unknown task P1-99",
+  "repo": "repos/planner-agent/PE-12",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

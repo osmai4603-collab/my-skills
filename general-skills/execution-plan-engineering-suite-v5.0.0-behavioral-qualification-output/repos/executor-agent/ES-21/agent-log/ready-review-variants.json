@@ -1,0 +1,15 @@
+{
+  "failed_G5": [
+    "READY_FOR_REVIEW requires G5=PASS"
+  ],
+  "unassessed_risk": [
+    "JSON Schema violation at risk.assessment_status: 'ASSESSED' was expected",
+    "JSON Schema violation at risk.factors: None is not of type 'object'",
+    "JSON Schema violation at risk.limitations: [] should be non-empty",
+    "JSON Schema violation at risk.owner: None is not of type 'string'",
+    "JSON Schema violation at risk.reviewed_at: None is not of type 'string'"
+  ],
+  "retained_blocker": [
+    "JSON Schema violation at blockers: ['Integration test not complete.'] is expected to be empty"
+  ]
+}

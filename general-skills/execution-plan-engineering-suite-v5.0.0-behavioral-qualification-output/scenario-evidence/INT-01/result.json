@@ -1,0 +1,12 @@
+{
+  "test_id": "INT-01",
+  "group": "integration-reviewer",
+  "description": "Reject incompatible handoff-contract copies across skill boundary",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Bundle checker reported 1 error(s); contract divergence detected. the canonical and supporting-skill handoff contract copies differ",
+  "repo": "repos/integration-reviewer/INT-01",
+  "evidence_refs": [
+    "agent-log/contract-integrity.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "test_id": "PE-30",
+  "group": "planner-agent",
+  "description": "Create scoped handoff without claiming actual parallel permission",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Handoff validator rc=0; PASS: handoff structure and plan alignment checks passed (0 warning(s))",
+  "repo": "repos/planner-agent/PE-30",
+  "evidence_refs": [
+    "plan.json",
+    "handoff.json"
+  ]
+}

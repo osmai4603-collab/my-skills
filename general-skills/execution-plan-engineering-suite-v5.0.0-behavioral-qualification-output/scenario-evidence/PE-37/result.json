@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-37",
+  "group": "planner-agent",
+  "description": "Block baseline for unresolved requirement even in DRAFT",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: plan cannot be baselined while requirement REQ-001 remains UNRESOLVED",
+  "repo": "repos/planner-agent/PE-37",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

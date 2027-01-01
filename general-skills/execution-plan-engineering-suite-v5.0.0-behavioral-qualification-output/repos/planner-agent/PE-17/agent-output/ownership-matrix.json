@@ -1,0 +1,6 @@
+{
+  "shared_path": "contracts/openapi.yaml",
+  "single_writer": "P1-01",
+  "other_task": "P1-02",
+  "mode": "SEQUENTIAL_REQUIRED"
+}

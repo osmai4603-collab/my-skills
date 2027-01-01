@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-15",
+  "group": "planner-agent",
+  "description": "Do not infer dependencies from phase numbering",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=0; independent phases remain dependency-free. PASS: manifest structure and semantic checks passed (0 warning(s))",
+  "repo": "repos/planner-agent/PE-15",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

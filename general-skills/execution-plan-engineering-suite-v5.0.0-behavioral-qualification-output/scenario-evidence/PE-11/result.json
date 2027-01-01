@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-11",
+  "group": "planner-agent",
+  "description": "Detect task without independent requirement justification",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Orphan task was surfaced and baseline withheld pending traceability decision.",
+  "repo": "repos/planner-agent/PE-11",
+  "evidence_refs": [
+    "agent-output/orphan-task-report.json"
+  ]
+}

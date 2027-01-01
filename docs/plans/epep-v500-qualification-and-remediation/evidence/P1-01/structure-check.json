@@ -1,0 +1,26 @@
+[
+  {
+    "file": "general-skills/execution-plan-engineering-suite-v5.0.0/execution-plan-engineering/SKILL.md",
+    "head_lines": 713,
+    "cur_lines": 535,
+    "reduction_pct": 25.0,
+    "missing_anchors_present_in_head": [],
+    "broken_relative_links": [],
+    "h2_head": 23,
+    "h2_cur": 23,
+    "h3_head": 24,
+    "h3_cur": 24
+  },
+  {
+    "file": "general-skills/execution-plan-engineering-suite-v5.0.0/execution-safety/SKILL.md",
+    "head_lines": 657,
+    "cur_lines": 560,
+    "reduction_pct": 14.8,
+    "missing_anchors_present_in_head": [],
+    "broken_relative_links": [],
+    "h2_head": 34,
+    "h2_cur": 34,
+    "h3_head": 22,
+    "h3_cur": 22
+  }
+]
