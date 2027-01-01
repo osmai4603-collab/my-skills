@@ -1,77 +1,41 @@
 {
   "schema_version": "1.0.0",
-  "profile_status": "PARTIALLY_OBSERVED_NOT_MEASURED",
+  "profile_id": "HOST-PROFILE-ANTIGRAVITY-2027-01-01",
   "host_name": "Antigravity",
-  "host_version": "OBSERVED_LOCALLY_REQUIRES_HOST_SESSION_CONFIRMATION",
-  "host_build": "UNKNOWN",
-  "os": "linux",
-  "os_version": "Pop!_OS 24.04 LTS (noble) / kernel 7.2.6-76070206-generic",
-  "python_version": "3.12.3",
-  "agent_runtime": "UNKNOWN",
-  "measured_at": "2027-01-01T00:00:00Z",
-  "measured_by": "local-workspace-agent (not independent; not host-issued)",
-  "package_sha256": "a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601",
+  "host_version": "Installed snap package 2.43.1 (revision 102); running process version not bound to this package observation",
+  "platform": "Pop!_OS 24.04 LTS (noble); Linux 7.2.6-76070206-generic",
+  "observed_at": "2027-01-01T04:01:14Z",
   "capabilities": {
-    "agent_dispatch": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "Do not claim dispatch until host trace proves it."
-    },
-    "distinct_agent_identity": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "Requires distinct principal/session IDs per role."
-    },
-    "persistent_artifacts": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "Requires restart/persistence proof for coordination artifacts."
-    },
-    "atomic_file_write": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "Requires host-issued write/replace trace."
-    },
-    "atomic_resource_lock": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "No lock claim without host lock service trace."
-    },
-    "fencing_tokens": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "Requires monotonic host-issued token evidence."
-    },
-    "workspace_isolation": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "No isolation/HIGH assurance claim without attestation."
-    },
-    "os_write_audit": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "Requires OS-level audit log tied to campaign."
-    },
-    "external_signature_verification": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "Requires verification against external trust store."
-    },
-    "tool_trace_export": {
-      "status": "UNKNOWN",
-      "evidence_ref": null,
-      "notes": "Requires raw host-exported tool traces."
-    }
+    "agent_dispatch": "UNKNOWN",
+    "distinct_agent_identity": "UNKNOWN",
+    "persistent_artifacts": "UNKNOWN",
+    "atomic_file_write": "UNKNOWN",
+    "atomic_resource_lock": "UNKNOWN",
+    "fencing_tokens": "UNKNOWN",
+    "workspace_isolation": "UNKNOWN",
+    "os_write_audit": "UNKNOWN",
+    "external_signature_verification": "UNKNOWN",
+    "tool_trace_export": "UNKNOWN"
   },
-  "qualification_constraints": [
-    "UNKNOWN capabilities must be treated as unavailable for safety claims.",
-    "Binary presence/version is not evidence of agent-dispatch, distinct identity, tool-trace export, locks, isolation, or OS audit.",
-    "Do not start Q4 live campaign until this profile is measured with host-issued evidence refs."
+  "evidence_refs": [
+    "evidence/capability-measurement-2027-01-01.md"
   ],
-  "observation": {
-    "antigravity_cli_path": "/snap/bin/antigravity",
-    "antigravity_version_output": "1.107.0; 2025-12-10T04:06:09.169Z; Electron 39.2.3; Chrome 142.0.7444.175; Node 22.21.1",
-    "hostname": "pop-os",
-    "user": "osm"
+  "assessment_owner": "Copilot SDK session; not an independent assessor",
+  "limitations": [
+    "The installed snap package and a local Antigravity process were observed, but the process build could not be matched to the package metadata.",
+    "No host-issued capability traces or attestations were available to measure the ten capabilities.",
+    "UNKNOWN is not treated as ENABLED; this profile does not qualify the host for a Coordination Session."
+  ],
+  "capability_evidence": {
+    "agent_dispatch": "evidence/capability-measurement-2027-01-01.md#agent-dispatch-and-distinct-identity",
+    "distinct_agent_identity": "evidence/capability-measurement-2027-01-01.md#agent-dispatch-and-distinct-identity",
+    "persistent_artifacts": "evidence/capability-measurement-2027-01-01.md#persistent-artifacts-and-atomic-file-write",
+    "atomic_file_write": "evidence/capability-measurement-2027-01-01.md#persistent-artifacts-and-atomic-file-write",
+    "atomic_resource_lock": "evidence/capability-measurement-2027-01-01.md#locks-and-fencing-tokens",
+    "fencing_tokens": "evidence/capability-measurement-2027-01-01.md#locks-and-fencing-tokens",
+    "workspace_isolation": "evidence/capability-measurement-2027-01-01.md#workspace-isolation-and-os-write-audit",
+    "os_write_audit": "evidence/capability-measurement-2027-01-01.md#workspace-isolation-and-os-write-audit",
+    "external_signature_verification": "evidence/capability-measurement-2027-01-01.md#external-signature-verification-and-tool-trace-export",
+    "tool_trace_export": "evidence/capability-measurement-2027-01-01.md#external-signature-verification-and-tool-trace-export"
   }
 }

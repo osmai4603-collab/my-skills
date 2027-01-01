@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "EREC-P2-01-20270101",
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0",
+  "work_package_id": "P2-01",
+  "work_package_revision": 1,
+  "execution_contract_ref": "docs/plans/epep-v500-qualification-and-remediation/contracts/execution/P2-01.execution.json@1",
+  "executor": "Copilot SDK session (Host Integration Engineer role)",
+  "started_at": "2027-01-01T03:49:28Z",
+  "ended_at": "2027-01-01T04:11:10Z",
+  "status": "BLOCKED",
+  "changed_artifacts": [
+    {
+      "path": "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/02-host-profiles/vscode-host-profile.json",
+      "change_type": "MODIFIED",
+      "before_sha256": "3ceb60a1fd115ede809fa6accc0aa49ebe90fa3bfeb2b5e9eea12dbdc2f00d2b",
+      "after_sha256": "74aab898aff757062b866d8418fdc379ecbf32c7e8f99b2de10ea0b953e02204",
+      "evidence_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "path": "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/02-host-profiles/antigravity-host-profile.json",
+      "change_type": "MODIFIED",
+      "before_sha256": "2c01add8b469255e1bacd50d30d7cbdbf552b3950ca85383d2758ad495b6f187",
+      "after_sha256": "a069623e8f8bb3e903e8f168135784248589f733d0a418d2429e1ef0be030a81",
+      "evidence_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "path": "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/02-host-profiles/evidence/capability-measurement-2027-01-01.md",
+      "change_type": "CREATED",
+      "before_sha256": null,
+      "after_sha256": "ca805bcd1b6504a368bf2f68286bb856efd51dc9520e24b51b8f5032356fdc40",
+      "evidence_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "path": "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/02-host-profiles/evidence/VREC-P2-01-20270101.json",
+      "change_type": "CREATED",
+      "before_sha256": null,
+      "after_sha256": "f6bc5dcb56c027f7d82ffd269109497f46bb7b370567ba627f127ec30a911378",
+      "evidence_ref": "evidence/VREC-P2-01-20270101.json"
+    }
+  ],
+  "commands_executed": [
+    {
+      "command": "code --version",
+      "exit_code": 0,
+      "executed_at": "2027-01-01T04:01:14Z",
+      "output_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "command": "snap list antigravity",
+      "exit_code": 0,
+      "executed_at": "2027-01-01T04:01:14Z",
+      "output_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "command": "python3 <temporary paused-session host-profile check> (VS Code and Antigravity profiles)",
+      "exit_code": 0,
+      "executed_at": "2027-01-01T04:01:14Z",
+      "output_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "command": "python3 .agents/skills/execution-plan-engineering/validation/validate_contracts.py --work-package docs/plans/epep-v500-qualification-and-remediation/contracts/work-packages/P2-01.json --execution docs/plans/epep-v500-qualification-and-remediation/contracts/execution/P2-01.execution.json --verification docs/plans/epep-v500-qualification-and-remediation/contracts/verification/P2-01.verification.json",
+      "exit_code": 0,
+      "executed_at": "2027-01-01T04:01:14Z",
+      "output_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "command": "python3 .agents/skills/execution-plan-engineering/validation/validate_contracts.py execution-record EREC-P2-01-20270101.json",
+      "exit_code": 0,
+      "executed_at": "2027-01-01T04:07:18Z",
+      "output_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "command": "python3 .agents/skills/execution-plan-engineering/validation/validate_contracts.py execution-record EREC-P2-01-20270101.json --plan docs/plans/epep-v500-qualification-and-remediation/execution-plan.json",
+      "exit_code": 1,
+      "executed_at": "2027-01-01T04:07:18Z",
+      "output_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "command": "python3 .agents/skills/execution-plan-engineering/validation/validate_contracts.py verification-record VREC-P2-01-20270101.json --execution-record EREC-P2-01-20270101.json --verification-contract P2-01.verification.json --evidence-root 02-host-profiles",
+      "exit_code": 0,
+      "executed_at": "2027-01-01T04:07:18Z",
+      "output_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "command": "Final re-run: validate_coordination.py for both host profiles, validate_contracts.py integrated contracts, execution-record schema, verification-record links, and git diff --check",
+      "exit_code": 0,
+      "executed_at": "2027-01-01T04:11:10Z",
+      "output_ref": "evidence/capability-measurement-2027-01-01.md"
+    }
+  ],
+  "failure_events": [
+    {
+      "event_id": "BLOCKER-AC-003",
+      "description": "The ten capabilities remain UNKNOWN for both hosts because host-issued traces, attestations, or safe host-mediated tests were unavailable. AC-003 is not met.",
+      "resolution_status": "UNRESOLVED",
+      "resolution_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "event_id": "OBS-ANTIGRAVITY-CLI",
+      "description": "Invoking the Antigravity CLI version option started the application instead of returning version-only output. The shell was stopped; process ownership could not be confidently attributed, so no process was terminated.",
+      "resolution_status": "UNRESOLVED",
+      "resolution_ref": "evidence/capability-measurement-2027-01-01.md"
+    },
+    {
+      "event_id": "BLOCKER-PLAN-REVISION-LINK",
+      "description": "Execution Record linkage against execution-plan.json fails because the P2-01 WorkPackage entry has no contract_revision, although the frozen WorkPackage contract revision is 1.",
+      "resolution_status": "UNRESOLVED",
+      "resolution_ref": "evidence/capability-measurement-2027-01-01.md"
+    }
+  ],
+  "handoff_ref": null,
+  "notes": "The host profiles now conform to the host-capability-profile schema and are accepted by validate_coordination.py when bound to a PAUSED check fixture. This validates profile structure only, not host enforcement or AC-003. No coordination session or Q4 campaign was started. The user's both-host scope direction conflicts with the existing frozen DEC-001; the plan was not modified. Execution Record plan linkage is blocked because the plan WorkPackage has no contract_revision. The WorkPackage remains open and BLOCKED pending host-issued capability evidence, independent review, and resolution of the plan-scope conflict."
+}
