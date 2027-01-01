@@ -1,0 +1,15 @@
+{
+  "scenario_id": "Q4-01",
+  "title": "<fill>",
+  "host": "<VS Code|Antigravity>",
+  "result": "NOT_RUN",
+  "executed_at_utc": null,
+  "executor_role": "<role>",
+  "preconditions": [],
+  "steps_executed": [],
+  "expected": [],
+  "observed": [],
+  "evidence_refs": [],
+  "blocking_reason": null,
+  "notes": "Use PASS/FAIL/BLOCKED/NOT_RUN only. Attach raw evidence refs for any PASS."
+}
