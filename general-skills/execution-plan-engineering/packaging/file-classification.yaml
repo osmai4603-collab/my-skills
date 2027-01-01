@@ -30,7 +30,7 @@ rules:
   - pattern: "requirements.txt"
     classification: "RUNTIME_REQUIRED"
     include_in_runtime: true
-    reason: "Runtime dependency declaration (jsonschema>=4.18,<5)."
+    reason: "Runtime dependency declaration (jsonschema>=4.18,<5, cryptography>=41,<47)."
   - pattern: "README.md"
     classification: "PUBLIC_DOCUMENTATION"
     include_in_runtime: true
@@ -48,7 +48,15 @@ rules:
   - pattern: "contracts/**"
     classification: "RUNTIME_REQUIRED"
     include_in_runtime: true
-    reason: "Runtime JSON schemas (profile resolution)."
+    reason: "Runtime JSON schemas (profile resolution, referral record)."
+  - pattern: "security/**"
+    classification: "RUNTIME_REQUIRED"
+    include_in_runtime: true
+    reason: "Threat model, tool allowlist, and permission policy required at runtime."
+  - pattern: "docs/**"
+    classification: "PUBLIC_DOCUMENTATION"
+    include_in_runtime: true
+    reason: "Skill governance roles, gate register, exception policy, and incident response."
 
   # Shared current contracts & operational coordination validator
   - pattern: "shared/legacy/**"

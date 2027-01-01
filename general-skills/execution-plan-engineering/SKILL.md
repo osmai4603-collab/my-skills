@@ -468,7 +468,7 @@ python3 execution-plan-engineering/validation/validate_contracts.py execution-re
 python3 -m unittest discover -s execution-plan-engineering/validation -p 'test_*.py' -v
 ```
 
-`validate_handoff.py` يقارن الهوية والنطاق والمتطلبات ومعايير القبول والموجة والاعتماديات والبوابات والأدلة مع الخطة المرجعية؛ لا تقبل تسليمًا نصيًا حراً بديلاً عن العقد.
+`validation/validate_handoff.py` يقارن الهوية والنطاق والمتطلبات ومعايير القبول والموجة والاعتماديات والبوابات والأدلة مع الخطة المرجعية؛ لا تقبل تسليمًا نصيًا حراً بديلاً عن العقد.
 
 ## 16. سياسة الإصدار والتوافق
 
@@ -477,7 +477,7 @@ python3 -m unittest discover -s execution-plan-engineering/validation -p 'test_*
 - إصدار عقد البيان المنظم `2.0.0`؛ ويُحتفظ بمخططي `1.0.0` و`1.1.0` في `templates/legacy/` للفحص والترحيل فقط. لا يجوز اعتماد خط أساس ببيان `1.0.0` أو `1.1.0`.
 - إصدار عقد التسليم مع `execution-safety` هو `3.0.0` (`work_package_id`, `work_package_revision`, `concurrent_work_package_ids`)، ويُفحص بمخطط مستقل ومدقق تكامل مخصص.
 - أي تعديل على معنى الحقول أو حالات المتطلبات/المهام أو قواعد الموجات أو الأدلة أو البوابات يتطلب تحديث العقد والمدقق والقوالب والاختبارات وREADME معًا.
-- تعتمد الحزمة `jsonschema>=4.18,<5` لتطبيق JSON Schema Draft 2020-12؛ لا تصف المدققات بأنها dependency-free.
+- تعتمد الحزمة `jsonschema>=4.18,<5` لتطبيق JSON Schema Draft 2020-12، و`cryptography>=41,<47` للتحقق التشفيري (`validation/attestation_security.py`)؛ لا تصف المدققات بأنها dependency-free.
 - استخدم `validation/migrate_manifest.py` لترحيل بيان 1.0.0 أو 1.1.0 إلى 2.0.0؛ الترحيل ينشئ PG0–PG8 بحالة `NOT_RUN` وسجل أدلة فارغ ولا يمنح تأهيلاً تلقائياً.
 - لا تخلط إصدارًا من المهارتين إذا لم يعلن توافقه مع عقد التسليم نفسه.
 - احتفظ بسجل التغييرات؛ لا تستبدل نتائج الاختبارات السابقة دون توثيق.
@@ -503,7 +503,7 @@ python3 execution-plan-engineering/validation/run_behavioral_qualification.py --
 4. لا تقبل READY/HANDOFF قبل فحص المخاطر والاعتماديات والملكية وبوابات G0–G8 وفق انطباقها.
 5. بعد التنفيذ، اربط Execution Record وVerification Record بالأدلة الفعلية الحديثة وبنسخ العقود.
 6. الإغلاق يحتاج قرار Acceptance Owner مستقل عن المنفذ، ويجب أن يرفض إذا بقيت مهمة مطلوبة غير مكتملة أو دليل مطلوب قديماً أو غير قابل للحل.
-7. عند التغيير، شغّل `lifecycle_control.py` لتحليل الأثر، واجعل `--apply-stale` إجراءً صريحاً بعد اعتماد تغيير النسخة؛ تحليل الأثر الافتراضي قراءة فقط.
+7. عند التغيير، شغّل `validation/lifecycle_control.py` لتحليل الأثر، واجعل `--apply-stale` إجراءً صريحاً بعد اعتماد تغيير النسخة؛ تحليل الأثر الافتراضي قراءة فقط.
 8. عند مستوى `HIGH` أو `CRITICAL` أو عند وجود إجراء مصنّف approval-gated، يجب تطبيق متطلبات ضمان السلامة المحددة في `shared/SECURITY-ASSURANCE-PROFILE-v5.0.0.md`.
 
 لا تدّعِ أن التأهيل المستقل على أي Agent Host اكتمل من نتائج الاختبارات المحلية أو محاكاة الأدوار.
@@ -511,7 +511,7 @@ python3 execution-plan-engineering/validation/run_behavioral_qualification.py --
 
 ## 19. v5.0.0 التكامل والتنسيق
 
-- المصدر المرجعي لإصدارات العقود هو `shared/CONTRACT-REGISTRY-v5.0.0.json`؛ مسارات العقود تُحل نسبة إلى جذر هذه المهارة المستقلة وليس نسبة إلى حزمة أم أو مجلد جلسة عشوائية. إذا تعذر تحديد جذر المهارة أو كان الملف مفقودًا، توقف واطلب تثبيت المهارة كاملة.
+- المصدر المرجعي لإصدارات العقود هو `shared/CONTRACT-REGISTRY-v5.0.0.json`؛ في وضع `standalone` تُحل المسارات المحلية عبر `standalone_path` نسبة إلى جذر هذه المهارة المستقلة، بينما تحمل العقود الخارجية (مثل `execution-safety`) الوسم `path_scope: external_skill`. إذا تعذر تحديد جذر المهارة أو كان الملف مفقودًا، توقف واطلب تثبيت المهارة كاملة.
 - `work_package_id` و`work_package_revision` هما الهوية الحالية في جميع العقود والتسليم والاعتماد. لا تستخدم `task_id` في أي عقد v5.0.0 جديد. إذا ورد `task_id` في بيانات قديمة، لا تحوله ضمنيًا؛ أنشئ mapping موثقًا إلى `work_package_id` مع حفظ المصدر.
 - أنشئ Coordination Session عند تشغيل دورة متعددة الأدوار. سجّل suite digest، host profile، coordinator، وكل Assignment وEvent وLease. لا تدّعِ أن العقد يوفّر dispatch أو locks بنفسه.
 - قبل تفعيل تنفيذ متوازٍ، افحص Host Capability Profile، تعارض نطاقات الكتابة، Resource Leases، وجود atomic locks وfencing tokens. عند غياب enforcement فعلي، افرض التسلسل على الموارد المتداخلة.
@@ -548,17 +548,17 @@ python3 execution-plan-engineering/validation/run_behavioral_qualification.py --
 
 ## 24. مصفوفة تحليل التداخل والملكية (`Overlap Analysis`)
 
-| المجال / الحالة | `execution-plan-engineering` | المهارة الأخرى | نوع العلاقة | المالك الأساسي | إجراء التنسيق / الإحالة |
-|---|---|---|---|---|---|
-| تحليل المتطلبات وبناء الخطة والمراحل | تملك بالكامل | `execution-safety` | `Exclusive` | `execution-plan-engineering` | تسليم `plan-manifest` / `handoff-contract` 3.0.0 |
-| تدقيق جودة الخطة التنفيذية | لا تدقق عملها باستقلالية | `execution-plan-auditor-v2.1.0` | `Referral` | `execution-plan-auditor-v2.1.0` | إحالة مع `plan-manifest` 2.0.0 |
-| حماية المستودع والتنفيذ الآمن والتعافي | لا تنفذ تعديلات | `execution-safety` | `Referral` | `execution-safety` | استدعاء مستقل عبر `handoff-contract` 3.0.0 |
-| تدقيق المعمارية وتصميم النظام | تخطط الأعمال فقط | `architecture-auditor` | `Referral` | `architecture-auditor` | إحالة مراجعة التصميم المعماري |
-| تقييم أمن الشيفرة واكتشاف الثغرات | لا تملك الفحص الأمني | `security-auditor` | `Referral` | `security-auditor` | إحالة المتطلبات أو النتائج الأمنية |
-| التحقق من الاختبارات وضمان الجودة | تربط معايير القبول بالأدلة | `testing-qa-auditor` | `Primary + Contributing` | `testing-qa-auditor` (لحكم QA المستقل) | تزويد سجل `Verification Record` |
-| الجاهزية الإنتاجية والتشغيل | تدرج مهام التشغيل فقط | `production-readiness-auditor`, `operational-auditor` | `Referral` | المهارة المختصة | إحالة قبل الإطلاق |
-| تدقيق الوثائق والاكتمال التوثيقي | تدرج مهام التوثيق فقط | `documentation-auditor-2.0` | `Referral` | `documentation-auditor-2.0` | إحالة لمراجعة جودة الوثائق |
-| التحقق الوظيفي المستقل | تصوغ معايير القبول | `functional-auditor` | `Referral` | `functional-auditor` | إحالة لتأكيد المطابقة الوظيفية |
+| المجال / الحالة | `execution-plan-engineering` | المهارة الأخرى | نوع العلاقة | المالك الأساسي | إجراء التنسيق / الإحالة | Decision Status |
+|---|---|---|---|---|---|---|
+| تحليل المتطلبات وبناء الخطة والمراحل | تملك بالكامل | `execution-safety` | `Exclusive` | `execution-plan-engineering` | تسليم `plan-manifest` / `handoff-contract` 3.0.0 | `Approved` |
+| تدقيق جودة الخطة التنفيذية | لا تدقق عملها باستقلالية | `execution-plan-auditor-v2.1.0` | `Referral` | `execution-plan-auditor-v2.1.0` | إحالة وفق `contracts/referral-record.schema.json` مع `plan-manifest` 2.0.0 | `Approved` |
+| حماية المستودع والتنفيذ الآمن والتعافي | لا تنفذ تعديلات | `execution-safety` | `Referral` | `execution-safety` | استدعاء مستقل عبر `handoff-contract` 3.0.0 | `Approved` |
+| تدقيق المعمارية وتصميم النظام | تخطط الأعمال فقط | `architecture-auditor` | `Referral` | `architecture-auditor` | إحالة مراجعة التصميم المعماري | `Approved` |
+| تقييم أمن الشيفرة واكتشاف الثغرات | لا تملك الفحص الأمني | `security-auditor` | `Referral` | `security-auditor` | إحالة المتطلبات أو النتائج الأمنية | `Approved` |
+| التحقق من الاختبارات وضمان الجودة | تربط معايير القبول بالأدلة | `testing-qa-auditor` | `Primary + Contributing` | `testing-qa-auditor` (لحكم QA المستقل) | تزويد سجل `Verification Record` | `Approved` |
+| الجاهزية الإنتاجية والتشغيل | تدرج مهام التشغيل فقط | `production-readiness-auditor`, `operational-auditor` | `Referral` | المهارة المختصة | إحالة قبل الإطلاق | `Approved` |
+| تدقيق الوثائق والاكتمال التوثيقي | تدرج مهام التوثيق فقط | `documentation-auditor-2.0` | `Referral` | `documentation-auditor-2.0` | إحالة لمراجعة جودة الوثائق | `Approved` |
+| التحقق الوظيفي المستقل | تصوغ معايير القبول | `functional-auditor` | `Referral` | `functional-auditor` | إحالة لتأكيد المطابقة الوظيفية | `Approved` |
 
 ## 25. طرق الاستدعاء والتكامل المستقل (`Invocation Methods`)
 
@@ -592,7 +592,11 @@ python3 execution-plan-engineering/validation/run_behavioral_qualification.py --
 | `shared/AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md` | بروتوكول المضيف والتنسيق | `5.0.0` | Conditional | عند تنسيق متعدد الأدوار | Yes عند الانطباق | Shared Suite Contract | `Active` | تقييد الادعاءات والتسلسل |
 | `references/profile-resolution-policy.md` | سياسة حلّ وتركيب Profiles | `1.0.0` | Conditional | عند تحديد/تركيب السياقات | Yes عند تعدد Profiles | `execution-plan-engineering` | `Active` | تسجيل `not_determined` |
 | `contracts/profile-resolution.schema.json` | مخطط سجل حلّ السياقات | `1.0.0` | Conditional | عند إصدار سجل Profile | Yes عند الانطباق | `execution-plan-engineering` | `Active` | فشل التحقق الهيكلي |
+| `references/rules-catalog.md` | كتالوج القواعد المنظم | `1.0.0` | On rules/validation | اختيار ومراجعة القواعد | Yes | `execution-plan-engineering` | `Active` | `BLOCK` الادعاء بالامتثال لقواعد غير موثقة |
 | `references/reference-lifecycle.md` | سجل دورة حياة المراجع | `1.0.0` | On audit/change | مراجعة الحداثة أو التغيير | Recommended | `execution-plan-engineering` | `Active` | عدم تحديث مراجع تلقائياً |
+| `contracts/referral-record.schema.json` | مخطط سجل الإحالة (`Appendix E`) | `1.0.0` | Conditional | عند إصدار إحالة لمهارة أخرى | Yes عند الإحالة | `execution-plan-engineering` | `Active` | فشل التحقق الهيكلي للإحالة |
+| `security/threat-and-permission-model.md` | نموذج التهديد وسياسة الأدوات والصلاحيات | `1.0.0` | On review/execution | مراجعة الصلاحيات أو المخاطر | Yes عند الانطباق | `execution-plan-engineering` | `Review Required` | منع ادعاء اجتياز `Security Review` |
+| `docs/governance/skill-roles-and-gates.md` | أدوار §23 وبوابات `G1–G6` والاستثناءات والحوادث | `1.0.0` | On governance/release | مراجعة الحوكمة أو الإصدار | Recommended | `execution-plan-engineering` | `Active` | إبقاء حالة الإصدار `DRAFT_NOT_QUALIFIED` |
 
 ## 28. فصل بيئة التشغيل عن التطوير والتأهيل (`SCE-SKL-SEP-001 v1.0.0`)
 

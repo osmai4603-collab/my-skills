@@ -180,23 +180,23 @@ class PlanValidatorTests(unittest.TestCase):
     def test_json_schema_rejects_empty_title(self):
         plan = load_plan()
         plan["title"] = ""
-        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
+        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[1])
         self.assertTrue(any("title" in error for error in errors))
 
     def test_json_schema_rejects_malformed_plan_version(self):
         plan = load_plan()
         plan["plan_version"] = "v1"
-        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
+        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[1])
         self.assertTrue(any("plan_version" in error for error in errors))
 
     def test_json_schema_requires_phase_entry_and_exit_criteria(self):
         plan = load_plan()
         del plan["phases"][0]["entry_criteria"]
-        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
+        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[1])
         self.assertTrue(any("entry_criteria" in error for error in errors))
 
     def test_json_schema_rejects_windows_drive_and_backslash_evidence_paths(self):
-        root = Path(__file__).resolve().parents[2]
+        root = Path(__file__).resolve().parents[1]
         for locator in ("C:/private/evidence.md", "evidence\\private.md"):
             plan = load_plan()
             plan["evidence_registry"][0]["locator"] = locator
@@ -206,7 +206,7 @@ class PlanValidatorTests(unittest.TestCase):
     def test_json_schema_requires_task_dependencies(self):
         plan = load_plan()
         del plan["work_packages"][0]["depends_on"]
-        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
+        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[1])
         self.assertTrue(any("depends_on" in error for error in errors))
 
     def test_require_baseline_blocks_unresolved_draft_requirement(self):
@@ -374,11 +374,11 @@ class PlanValidatorTests(unittest.TestCase):
             "reviewed_at": "2026-12-18T00:00:00Z", "limitations": []
         }]
         plan["risks"][0]["owner"] = ""
-        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
+        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[1])
         self.assertTrue(any("owner" in error for error in errors))
         plan["risks"][0]["owner"] = "Risk owner"
         plan["risks"][0]["reviewed_at"] = None
-        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
+        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[1])
         self.assertTrue(any("reviewed_at" in error for error in errors))
 
     def test_calibrated_risk_record_rejects_forged_score(self):
@@ -460,7 +460,7 @@ class PlanValidatorTests(unittest.TestCase):
     def test_schemaless_empty_decision_object_is_rejected(self):
         plan = load_plan()
         plan["decisions"] = [{}]
-        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[2])
+        errors = validate_manifest_schema(plan, Path(__file__).resolve().parents[1])
         self.assertTrue(any("JSON Schema violation" in e for e in errors))
 
     def test_residual_risk_cannot_drop_without_completed_mitigation(self):

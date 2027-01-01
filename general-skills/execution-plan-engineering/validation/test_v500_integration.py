@@ -1,7 +1,7 @@
 import hashlib, json, sys, tempfile, unittest
 from pathlib import Path
 VAL=Path(__file__).resolve().parent
-ROOT=VAL.parents[1]
+ROOT=VAL.parents[0]
 sys.path.insert(0,str(ROOT/'shared'/'validation'))
 sys.path.insert(0,str(VAL))
 from validate_coordination import validate_session, validate_recovery, digest

@@ -39,7 +39,7 @@ class ManifestMigrationTests(unittest.TestCase):
         self.assertEqual(risk["hard_escalation_triggers"], None)
         self.assertEqual(risk["level"], "UNKNOWN")
         self.assertEqual(risk["legacy_source_record"], data["risks"][0])
-        bundle_root = Path(__file__).resolve().parents[2]
+        bundle_root = Path(__file__).resolve().parents[1]
         self.assertEqual(validate_manifest_schema(migrated, bundle_root), [])
         baseline_errors, _ = PlanValidator(migrated, require_baseline=True).validate()
         self.assertTrue(any("is UNASSESSED" in error for error in baseline_errors))

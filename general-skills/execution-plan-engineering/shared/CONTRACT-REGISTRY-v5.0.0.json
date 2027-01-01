@@ -2,7 +2,11 @@
   "registry_version": "1.0.0",
   "suite_version": "5.0.0",
   "release_state": "DRAFT_NOT_QUALIFIED",
-  "policy": "This registry is the single index of current package contracts. Historical schemas are not current by filename or presence.",
+  "policy": "This registry is the single index of current package contracts. Historical schemas are not current by filename or presence. In standalone mode, resolve local contracts using standalone_path relative to the skill root; entries with path_scope='external_skill' belong to execution-safety.",
+  "path_resolution_policy": {
+    "suite_mode": "Resolve 'path' relative to the parent suite root.",
+    "standalone_mode": "Resolve 'standalone_path' relative to the execution-plan-engineering skill root. External-skill contracts require separate resolution."
+  },
   "skills": [
     {
       "name": "execution-plan-engineering",
@@ -20,93 +24,123 @@
       "name": "plan-manifest",
       "version": "2.0.0",
       "path": "execution-plan-engineering/templates/execution-plan.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/execution-plan.schema.json"
     },
     {
       "name": "inter-skill-handoff",
       "version": "3.0.0",
       "path": "execution-plan-engineering/templates/handoff-contract.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/handoff-contract.schema.json"
     },
     {
       "name": "work-package",
       "version": "1.0.0",
       "path": "execution-plan-engineering/templates/contracts/work-package.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/contracts/work-package.schema.json"
     },
     {
       "name": "execution-contract",
       "version": "1.0.0",
       "path": "execution-plan-engineering/templates/contracts/execution-contract.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/contracts/execution-contract.schema.json"
     },
     {
       "name": "verification-contract",
       "version": "1.0.0",
       "path": "execution-plan-engineering/templates/contracts/verification-contract.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/contracts/verification-contract.schema.json"
     },
     {
       "name": "execution-record",
       "version": "1.0.0",
       "path": "execution-plan-engineering/templates/contracts/execution-record.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/contracts/execution-record.schema.json"
     },
     {
       "name": "security-assurance-record",
       "version": "1.0.0",
       "path": "execution-safety/contracts/security-assurance-record.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "external_skill",
+      "owner_skill": "execution-safety"
     },
     {
       "name": "completion-decision-standalone",
       "version": "1.0.0",
       "path": "execution-plan-engineering/templates/contracts/completion-decision.schema.json",
       "authority": "canonical_current_mandatory_for_closure",
-      "note": "New separated mandatory decision artifact; legacy embedded decisions from v4.8/v4.9 are read-only and have no closure authority."
+      "note": "New separated mandatory decision artifact; legacy embedded decisions from v4.8/v4.9 are read-only and have no closure authority.",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/contracts/completion-decision.schema.json"
     },
     {
       "name": "independent-verification-record",
       "version": "2.0.0",
       "path": "execution-plan-engineering/templates/contracts/verification-record.schema.json",
       "authority": "canonical_current",
-      "note": "Verification evidence only; acceptance decision is a separate artifact."
+      "note": "Verification evidence only; acceptance decision is a separate artifact.",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/contracts/verification-record.schema.json"
     },
     {
       "name": "coordination-session",
       "version": "1.0.0",
       "path": "shared/orchestration-contracts/coordination-session.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_shared",
+      "standalone_path": "shared/orchestration-contracts/coordination-session.schema.json"
     },
     {
       "name": "agent-assignment",
       "version": "1.0.0",
       "path": "shared/orchestration-contracts/agent-assignment.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_shared",
+      "standalone_path": "shared/orchestration-contracts/agent-assignment.schema.json"
     },
     {
       "name": "coordination-event",
       "version": "1.0.0",
       "path": "shared/orchestration-contracts/coordination-event.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_shared",
+      "standalone_path": "shared/orchestration-contracts/coordination-event.schema.json"
     },
     {
       "name": "resource-lease",
       "version": "1.0.0",
       "path": "shared/orchestration-contracts/resource-lease.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_shared",
+      "standalone_path": "shared/orchestration-contracts/resource-lease.schema.json"
     },
     {
       "name": "host-capability-profile",
       "version": "1.0.0",
       "path": "shared/orchestration-contracts/host-capability-profile.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_shared",
+      "standalone_path": "shared/orchestration-contracts/host-capability-profile.schema.json"
     },
     {
       "name": "recovery-snapshot",
       "version": "1.0.0",
       "path": "shared/orchestration-contracts/recovery-snapshot.schema.json",
-      "authority": "canonical_current"
+      "authority": "canonical_current",
+      "path_scope": "local_shared",
+      "standalone_path": "shared/orchestration-contracts/recovery-snapshot.schema.json"
     }
   ],
   "legacy_compatibility": [
@@ -114,7 +148,9 @@
       "name": "TCA-SPEC-001",
       "version": "1.0.0",
       "path": "execution-safety/specifications/TCA-SPEC-001-reference-v1.0.0.md",
-      "status": "approved_reference_retained_from_v4.6"
+      "status": "approved_reference_retained_from_v4.6",
+      "path_scope": "external_skill",
+      "owner_skill": "execution-safety"
     },
     {
       "name": "TCA-execution-intake",
@@ -124,19 +160,25 @@
         "1.2.0"
       ],
       "path": "execution-safety/contracts/",
-      "status": "legacy_security_adapter_only"
+      "status": "legacy_security_adapter_only",
+      "path_scope": "external_skill",
+      "owner_skill": "execution-safety"
     },
     {
       "name": "legacy-work-package",
       "version": "1.2.0",
       "path": "execution-plan-engineering/legacy-contracts/v4.6.0/schemas/work-package.schema.json",
-      "status": "not_current"
+      "status": "not_current",
+      "path_scope": "local_skill",
+      "standalone_path": "legacy-contracts/v4.6.0/schemas/work-package.schema.json"
     },
     {
       "name": "legacy-execution-contract",
       "version": "1.1.0",
       "path": "execution-plan-engineering/legacy-contracts/v4.6.0/schemas/execution-contract.schema.json",
-      "status": "not_current"
+      "status": "not_current",
+      "path_scope": "local_skill",
+      "standalone_path": "legacy-contracts/v4.6.0/schemas/execution-contract.schema.json"
     },
     {
       "name": "legacy-execution-record",
@@ -145,19 +187,25 @@
         "1.2.0"
       ],
       "path": "execution-safety/contracts/schemas/",
-      "status": "not_current_for_v4.8_execution_record"
+      "status": "not_current_for_v4.8_execution_record",
+      "path_scope": "external_skill",
+      "owner_skill": "execution-safety"
     },
     {
       "name": "verification-record",
       "version": "1.0.0",
       "path": "execution-plan-engineering/legacy-contracts/v4.9.0/schemas/verification-record-1.0.0.schema.json",
-      "status": "legacy_read_only_no_acceptance_authority"
+      "status": "legacy_read_only_no_acceptance_authority",
+      "path_scope": "local_skill",
+      "standalone_path": "legacy-contracts/v4.9.0/schemas/verification-record-1.0.0.schema.json"
     },
     {
       "name": "inter-skill-handoff",
       "version": "2.2.0",
       "path": "execution-plan-engineering/templates/legacy/handoff-contract-2.2.0.schema.json",
-      "status": "legacy_read_only"
+      "status": "legacy_read_only",
+      "path_scope": "local_skill",
+      "standalone_path": "templates/legacy/handoff-contract-2.2.0.schema.json"
     }
   ],
   "versioning_rules": [

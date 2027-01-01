@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-skills.local/contracts/referral-record.schema.json",
+  "title": "Referral / Handoff Record",
+  "description": "SKL-STD-001 v1.2.0 Section 16.3 / Appendix E contract for traceable inter-skill referrals with lifecycle states.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "referral_id",
+    "source_skill",
+    "source_skill_version",
+    "target_skill",
+    "reason",
+    "evidence_refs",
+    "status",
+    "requested_at"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "referral_id": { "type": "string", "minLength": 1 },
+    "source_skill": { "type": "string", "minLength": 1 },
+    "source_skill_version": { "type": "string", "minLength": 1 },
+    "target_skill": { "type": "string", "minLength": 1 },
+    "target_skill_version_constraint": { "type": "string" },
+    "reason": { "type": "string", "minLength": 1 },
+    "related_rule": { "type": "string" },
+    "source_result_id": { "type": "string" },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "context_ref": { "type": "string" },
+    "profile_resolution_ref": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["requested", "accepted", "not_applicable", "blocked", "completed", "rejected", "cancelled"]
+    },
+    "requested_at": { "type": "string", "minLength": 1 },
+    "accepted_at": { "type": "string" },
+    "resolution": { "type": "string" },
+    "completed_at": { "type": "string" }
+  }
+}

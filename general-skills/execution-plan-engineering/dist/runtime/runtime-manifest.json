@@ -5,11 +5,11 @@
   "artifact_type": "runtime",
   "specification_version": "SCE-SKL-SEP-001@1.0.0",
   "skill_standard_reference": "SKL-STD-001@1.2.0",
-  "source_revision": "ff0e938748e2e12a05fe6f404d5606a58ddd91c9",
+  "source_revision": "8ada9a06e3eec59c449d1972396447aa05100693",
   "source_sha256_method": "canonical-sorted-tree-sha256",
-  "source_sha256": "d63aaeb4ee81dd34b0b6fca07a76760b22a4a728717eb86ae35bc7aa5df4bcb6",
+  "source_sha256": "2d558dde7c8c73bfaa444dc21fe2d11b2032901e5a32d1cbb0eaa67e80b3da0c",
   "artifact_name": "execution-plan-engineering-v5.0.0-runtime.zip",
-  "artifact_sha256": "ae870857854ff7b8befc91615508168afdf3f0bb3796ce6e32a407625c14390c",
+  "artifact_sha256": "01fddc7492239c6bfdaf2e553559454875f1299a35072f36f1bef1f865b42f08",
   "build_policy_version": "1.0.0",
   "build_tool_version": "1.0.0",
   "source_date_epoch": 1798761600,
@@ -20,20 +20,20 @@
     {
       "path": "CHANGELOG.md",
       "classification": "PUBLIC_DOCUMENTATION",
-      "sha256": "736ce9b11f8ffd4700079b8d64fcbb5de93a1dfd606446a6b0442b5163264858",
-      "size_bytes": 1603
+      "sha256": "14bcfb3833bf43d1a062a88aa03394519af143114e6d4c1ed05bdde2a46fe687",
+      "size_bytes": 2615
     },
     {
       "path": "README.md",
       "classification": "PUBLIC_DOCUMENTATION",
-      "sha256": "77d971bb7ec23b54ecde0aeb4cece78282d7da69f66c3d6d2c74b1c2ccf8586f",
-      "size_bytes": 2927
+      "sha256": "7a476e842c36f1e1147b6e83460f144931f9bf589954df0e18e0ea7070e50f96",
+      "size_bytes": 3054
     },
     {
       "path": "SKILL.md",
       "classification": "RUNTIME_REQUIRED",
-      "sha256": "6799407f3a452b8117a04b8551db49a23b4a892fe0a0cccd27f3986cbc7ef790",
-      "size_bytes": 68696
+      "sha256": "8745daaead46284556c018d351be50c063dcc2fa95d542b9efe68bae86c75b21",
+      "size_bytes": 70339
     },
     {
       "path": "VERSION",
@@ -48,6 +48,18 @@
       "size_bytes": 2629
     },
     {
+      "path": "contracts/referral-record.schema.json",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "1c84a4c1da859389f21bf4c4daedb4ebbb629759578499efa53da5337045f754",
+      "size_bytes": 1601
+    },
+    {
+      "path": "docs/governance/skill-roles-and-gates.md",
+      "classification": "PUBLIC_DOCUMENTATION",
+      "sha256": "2cfe835eccebd40127956a934fc4492b9a113ddffbd8d2c3687a3752de04edc8",
+      "size_bytes": 5002
+    },
+    {
       "path": "references/profile-resolution-policy.md",
       "classification": "RUNTIME_REQUIRED",
       "sha256": "45de553dc2974f04852a4a0f7645c2ea0b8edff346d21ab4eb5cca055ea53e76",
@@ -56,14 +68,26 @@
     {
       "path": "references/reference-lifecycle.md",
       "classification": "RUNTIME_REQUIRED",
-      "sha256": "874d7abd14f8caf9166834fd66974a21aa99e8791e6fe5c8ee136a5f625348c6",
-      "size_bytes": 3292
+      "sha256": "92b87dc2f56e08d1f320e5e3ca97ad35fb84b1c77875b60c717289be98cf2eff",
+      "size_bytes": 5693
+    },
+    {
+      "path": "references/rules-catalog.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "ad21dc7291420a014ae690d1e8b9969d6fdb6d6774981737d679ab29e0e674ce",
+      "size_bytes": 10117
     },
     {
       "path": "requirements.txt",
       "classification": "RUNTIME_REQUIRED",
       "sha256": "f0e2a40a3332f11e3032e54f30e283902e583591d1c7c9e4e5d544166e5c012c",
       "size_bytes": 41
+    },
+    {
+      "path": "security/threat-and-permission-model.md",
+      "classification": "RUNTIME_REQUIRED",
+      "sha256": "c1cebaecacb87afde45128a146a1663988d6ab80c516b3d2946d41afa0862d66",
+      "size_bytes": 7188
     },
     {
       "path": "shared/AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md",
@@ -74,8 +98,8 @@
     {
       "path": "shared/CONTRACT-REGISTRY-v5.0.0.json",
       "classification": "RUNTIME_REQUIRED",
-      "sha256": "63764987775918df3601facebfb1a609a4154c14ef10cf06b21cd01636a7f6df",
-      "size_bytes": 6266
+      "sha256": "2c0145bebc4b27a98a9152d9cfc3432e8f0049eaf5cdb13df8eedf1f202fa57e",
+      "size_bytes": 9144
     },
     {
       "path": "shared/SECURITY-ASSURANCE-PROFILE-v5.0.0.md",

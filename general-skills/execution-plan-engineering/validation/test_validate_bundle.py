@@ -7,6 +7,10 @@ import unittest
 from validate_bundle import ROOT, check_bundle
 
 
+@unittest.skipUnless(
+    (ROOT / "PACKAGE-MANIFEST.json").is_file(),
+    "Suite-level bundle consistency tests require the parent suite layout (PACKAGE-MANIFEST.json).",
+)
 class BundleConsistencyTests(unittest.TestCase):
     def test_bundle_contracts_and_skill_metadata_are_consistent(self):
         self.assertEqual(check_bundle(ROOT), [])

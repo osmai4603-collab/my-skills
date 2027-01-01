@@ -50,6 +50,10 @@ class RemediationSuiteTests(unittest.TestCase):
         errors, _ = PlanValidator(plan).validate()
         self.assertTrue(any("boilerplate" in e.lower() for e in errors), errors)
 
+    @unittest.skipUnless(
+        (ROOT / "PACKAGE-MANIFEST.json").is_file(),
+        "Suite-level release qualification report test requires the parent suite layout.",
+    )
     def test_fix002_bundle_rejects_unit_test_count_mismatch(self):
         with tempfile.TemporaryDirectory() as tmp:
             clone = Path(tmp) / "bundle"

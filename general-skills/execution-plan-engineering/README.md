@@ -37,6 +37,7 @@ python3 -m unittest discover -s development/tests -p 'test_*.py' -v
 ## اعتمادية التشغيل
 
 - `jsonschema>=4.18,<5` لتنفيذ فحص مخططات JSON Schema Draft 2020-12.
+- `cryptography>=41,<47` للتحقق التشفيري من التوقيعات والشهادات (`attestation_security.py`).
 - أدوات البناء والتحقق التطويرية تستخدم أيضاً `PyYAML`.
 
 ## القيود وحالة التأهيل
