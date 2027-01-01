@@ -19,7 +19,7 @@
 
 - **Runtime Artifact:** يُبنى آلياً من المصدر عبر `development/build/build_runtime.py` إلى `dist/runtime/` وفق `packaging/file-classification.yaml` و`packaging/runtime-allowlist.yaml`.
 - **لا يُعدّل `dist/` يدوياً.** أي تعديل يعود إلى المصدر ثم يُعاد البناء والتحقق.
-- **المستبعد من Runtime:** ملفات الاختبار (`validation/test_*.py`), الـFixtures (`validation/fixtures/`), العقود التاريخية (`legacy-contracts/`, `templates/legacy/`, `shared/legacy/`), مشغّل المحاكاة (`validation/run_behavioral_qualification.py`), ومجلدات `packaging/` و`development/`.
+- **المستبعد من Runtime:** ملفات الاختبار (`validation/test_*.py`), الـFixtures (`validation/fixtures/`), مخططات الترحيل التاريخية المتبقية (`templates/legacy/`), مشغّل المحاكاة (`validation/run_behavioral_qualification.py`), ومجلدات `packaging/` و`development/`.
 
 ## الاستخدام والتحقق (للمطورين)
 

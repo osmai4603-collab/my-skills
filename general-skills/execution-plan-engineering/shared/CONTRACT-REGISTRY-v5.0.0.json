@@ -165,22 +165,6 @@
       "owner_skill": "execution-safety"
     },
     {
-      "name": "legacy-work-package",
-      "version": "1.2.0",
-      "path": "execution-plan-engineering/legacy-contracts/v4.6.0/schemas/work-package.schema.json",
-      "status": "not_current",
-      "path_scope": "local_skill",
-      "standalone_path": "legacy-contracts/v4.6.0/schemas/work-package.schema.json"
-    },
-    {
-      "name": "legacy-execution-contract",
-      "version": "1.1.0",
-      "path": "execution-plan-engineering/legacy-contracts/v4.6.0/schemas/execution-contract.schema.json",
-      "status": "not_current",
-      "path_scope": "local_skill",
-      "standalone_path": "legacy-contracts/v4.6.0/schemas/execution-contract.schema.json"
-    },
-    {
       "name": "legacy-execution-record",
       "versions": [
         "1.1.0",
@@ -190,22 +174,6 @@
       "status": "not_current_for_v4.8_execution_record",
       "path_scope": "external_skill",
       "owner_skill": "execution-safety"
-    },
-    {
-      "name": "verification-record",
-      "version": "1.0.0",
-      "path": "execution-plan-engineering/legacy-contracts/v4.9.0/schemas/verification-record-1.0.0.schema.json",
-      "status": "legacy_read_only_no_acceptance_authority",
-      "path_scope": "local_skill",
-      "standalone_path": "legacy-contracts/v4.9.0/schemas/verification-record-1.0.0.schema.json"
-    },
-    {
-      "name": "inter-skill-handoff",
-      "version": "2.2.0",
-      "path": "execution-plan-engineering/templates/legacy/handoff-contract-2.2.0.schema.json",
-      "status": "legacy_read_only",
-      "path_scope": "local_skill",
-      "standalone_path": "templates/legacy/handoff-contract-2.2.0.schema.json"
     }
   ],
   "versioning_rules": [

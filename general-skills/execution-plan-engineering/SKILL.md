@@ -602,7 +602,7 @@ python3 execution-plan-engineering/validation/run_behavioral_qualification.py --
 
 - `MUST` تصنيف كل ملف في المصدر داخل `packaging/file-classification.yaml`؛ أي ملف غير مصنف يؤدي إلى فشل البناء.
 - `MUST` بناء حزمة `Runtime` آلياً من المصدر عبر `development/build/build_runtime.py` باستخدام سياسة `Allowlist` (`packaging/runtime-allowlist.yaml`). `MUST NOT` تعديل `dist/runtime/` يدوياً.
-- `MUST` استبعاد الاختبارات (`validation/test_*.py`), والـFixtures (`validation/fixtures/`), والعقود التاريخية (`legacy-contracts/`, `templates/legacy/`, `shared/legacy/`), ومشغّل المحاكاة (`validation/run_behavioral_qualification.py`), ومواد التطوير والبناء (`packaging/`, `development/`) من حزمة `Runtime`.
+- `MUST` استبعاد الاختبارات (`validation/test_*.py`), والـFixtures (`validation/fixtures/`), ومخططات الترحيل التاريخية (`templates/legacy/`), ومشغّل المحاكاة (`validation/run_behavioral_qualification.py`), ومواد التطوير والبناء (`packaging/`, `development/`) من حزمة `Runtime`.
 - `MUST` فصل حالات الجودة: `RUNTIME_BUILT` و`RUNTIME_VALIDATED` لا تساويان `BEHAVIORALLY_QUALIFIED` أو `HOST_QUALIFIED` أو `RELEASE_APPROVED`.
 - **الحالة الحالية:** `DRAFT_NOT_QUALIFIED` (مؤهلات `Q4` على مضيفين مستقلين `NOT_ASSESSED`، واعتماد الإصدار `PENDING`). راجع `development/evaluation/evaluation-plan.md`.
 

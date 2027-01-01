@@ -21,5 +21,8 @@
 ### Changed
 - توحيد المهارة بوصفها حزمة مستقلة (`deployment_mode: standalone`) متوافقة بنيةً مع `SKL-STD-001 v1.2.0`.
 
+### Removed
+- إزالة 19 ملفاً تاريخياً متقاعداً (`legacy-contracts/v4.6.0/`, `legacy-contracts/v4.9.0/`, `shared/legacy/CONTRACT-REGISTRY-v4.9.0.json`, و`templates/legacy/handoff-contract-2.2.0.schema.json`) مع إبقاء `templates/legacy/execution-plan-v1.0.0.schema.json` و`v1.1.0.schema.json` فقط لدعم التحقق والترحيل في `validation/validate_plan.py`.
+
 ### Status
 - حالة الإصدار: `DRAFT_NOT_QUALIFIED` — لم تُستكمل حملة التأهيل المستقلة على مضيفين فعليين (`Q4`) أو قرار الاعتماد النهائي.
