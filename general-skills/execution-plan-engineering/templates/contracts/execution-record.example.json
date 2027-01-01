@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "EREC-EXAMPLE-P1-01",
+  "plan_id": "PLAN-EXAMPLE",
+  "plan_version": "1.0.0",
+  "work_package_id": "P1-01",
+  "work_package_revision": 1,
+  "execution_contract_ref": "EXEC-EXAMPLE-P1-01@1",
+  "executor": "Implementer-A",
+  "started_at": "2026-12-31T08:00:00Z",
+  "ended_at": "2026-12-31T08:15:00Z",
+  "status": "COMPLETED",
+  "changed_artifacts": [
+    {
+      "path": "src/example/example.go",
+      "change_type": "MODIFIED",
+      "before_sha256": null,
+      "after_sha256": null
+    }
+  ],
+  "commands_executed": [
+    {
+      "command": "go test ./...",
+      "exit_code": 0,
+      "executed_at": "2026-12-31T08:14:00Z",
+      "output_ref": "evidence/test-report.txt"
+    }
+  ],
+  "failure_events": [],
+  "handoff_ref": "handoff/P1-01.json",
+  "notes": "Example only; evidence references must be resolved in the consuming project."
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/recovery-snapshot-1.0.0.schema.json",
+  "title": "Coordination Recovery Snapshot 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "session_id",
+    "plan_id",
+    "plan_version",
+    "captured_at",
+    "last_event_sequence",
+    "last_event_sha256",
+    "active_assignment_ids",
+    "active_lease_ids",
+    "uncertain_side_effects",
+    "recovery_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_event_sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "last_event_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "active_assignment_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "active_lease_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "uncertain_side_effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "effect_id",
+          "idempotency_key",
+          "reconciliation_status",
+          "retry_authorized"
+        ],
+        "properties": {
+          "effect_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reconciliation_status": {
+            "enum": [
+              "UNKNOWN",
+              "RECONCILED_NO_EFFECT",
+              "RECONCILED_EFFECT_APPLIED",
+              "SAFE_TO_RETRY",
+              "NOT_RETRYABLE"
+            ]
+          },
+          "retry_authorized": {
+            "type": "boolean"
+          },
+          "reconciliation_evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reconciled_by": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "recovery_status": {
+      "enum": [
+        "CAPTURED",
+        "RECONCILING",
+        "RECONCILED",
+        "BLOCKED"
+      ]
+    },
+    "source_session_digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

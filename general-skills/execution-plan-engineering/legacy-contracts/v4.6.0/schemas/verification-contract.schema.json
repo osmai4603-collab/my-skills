@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tca:verification-contract:1.0.0",
+  "title": "Verification Contract 1.0.0",
+  "description": "Normative Verification Contract aligned with TCA-SPEC-001 v1.0.0.",
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "const": "VERIFICATION"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "contract_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contract_status": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "DRAFT",
+            "DEFINED",
+            "APPROVED",
+            "SUPERSEDED",
+            "RETIRED"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verification_contract_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^VC-[A-Z0-9_-]+$"
+        },
+        "work_package_ref": {
+          "type": "object",
+          "properties": {
+            "contract_type": {
+              "const": "WORK_PACKAGE"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "contract_type",
+            "id",
+            "contract_revision",
+            "schema_version"
+          ]
+        },
+        "criterion_coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "criterion_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "verification_method_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "required_evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "result_rule": {
+                "type": "string",
+                "minLength": 1
+              },
+              "applicability_rule": {
+                "type": "string",
+                "minLength": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "criterion_id",
+              "verification_method_refs",
+              "required_evidence_refs",
+              "result_rule"
+            ]
+          },
+          "minItems": 1
+        },
+        "verification_scope": {
+          "type": "object",
+          "properties": {
+            "included_outputs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "excluded_items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "included_outputs",
+            "excluded_items"
+          ]
+        },
+        "verification_strategy": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "description"
+          ]
+        },
+        "verification_methods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "method_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method_type": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "INSPECTION",
+                  "TEST",
+                  "ANALYSIS",
+                  "DEMONSTRATION",
+                  "RECONCILIATION",
+                  "REVIEW",
+                  "OPERATIONAL_TRIAL"
+                ]
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "method_id",
+              "method_type",
+              "description"
+            ]
+          },
+          "minItems": 1
+        },
+        "verification_procedures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "procedure_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "method_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "procedure_id",
+              "description"
+            ]
+          },
+          "minItems": 1
+        },
+        "verification_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence_requirements": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "string",
+              "minLength": 1,
+              "enum": [
+                "SELF_CHECK_ALLOWED",
+                "SEPARATE_REVIEWER",
+                "INDEPENDENT_AUTHORITY"
+              ]
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "rationale"
+          ]
+        },
+        "evidence_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "evidence_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_requirement": {
+                "type": "string",
+                "minLength": 0
+              },
+              "capture_condition": {
+                "type": "string",
+                "minLength": 0
+              },
+              "integrity_requirement": {
+                "type": "string",
+                "minLength": 0
+              },
+              "retention_requirement": {
+                "type": "string",
+                "minLength": 0
+              },
+              "criterion_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "evidence_id",
+              "evidence_type",
+              "description"
+            ]
+          },
+          "minItems": 1
+        },
+        "evidence_integrity": {
+          "type": "object",
+          "properties": {
+            "source_must_be_identified": {
+              "type": "boolean"
+            },
+            "captured_at_required": {
+              "type": "boolean"
+            },
+            "artifact_revision_required": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "source_must_be_identified",
+            "captured_at_required",
+            "artifact_revision_required"
+          ]
+        },
+        "traceability_requirements": {
+          "type": "object",
+          "properties": {
+            "criterion_result_must_reference_evidence": {
+              "type": "boolean"
+            },
+            "evidence_must_reference_output": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "criterion_result_must_reference_evidence",
+            "evidence_must_reference_output"
+          ]
+        },
+        "pass_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "fail_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "inconclusive_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "defect_handling": {
+          "type": "object",
+          "properties": {
+            "record_defects": {
+              "type": "boolean"
+            },
+            "blocking_defect_prevents_acceptance": {
+              "type": "boolean"
+            },
+            "reverification_after_fix": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "record_defects",
+            "blocking_defect_prevents_acceptance",
+            "reverification_after_fix"
+          ]
+        },
+        "reverification_policy": {
+          "type": "object",
+          "properties": {
+            "trigger_on_output_change": {
+              "type": "boolean"
+            },
+            "trigger_on_criterion_change": {
+              "type": "boolean"
+            },
+            "impact_analysis_allowed": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "trigger_on_output_change",
+            "trigger_on_criterion_change",
+            "impact_analysis_allowed"
+          ]
+        },
+        "approval_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "approval_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "approval_id",
+              "role",
+              "required"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "contract_type",
+        "schema_version",
+        "contract_revision",
+        "contract_status",
+        "created_at",
+        "updated_at",
+        "verification_contract_id",
+        "work_package_ref",
+        "criterion_coverage",
+        "verification_scope",
+        "verification_strategy",
+        "verification_methods",
+        "verification_procedures",
+        "verification_role",
+        "independence_requirements",
+        "evidence_requirements",
+        "evidence_integrity",
+        "traceability_requirements",
+        "pass_criteria",
+        "fail_criteria",
+        "inconclusive_criteria",
+        "defect_handling",
+        "reverification_policy"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

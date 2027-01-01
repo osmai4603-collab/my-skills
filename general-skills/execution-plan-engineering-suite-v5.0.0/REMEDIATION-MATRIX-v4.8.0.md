@@ -6,7 +6,7 @@
 ## Status semantics
 
 - `IMPLEMENTED & UNIT-TESTED`: code and targeted tests exist; this is not a claim of target-host qualification.
-- `IMPLEMENTED — INTEGRATION EVIDENCE REQUIRED`: package-level behavior is implemented, but a live multi-agent/editor-host run is still required.
+- `IMPLEMENTED — INTEGRATION EVIDENCE REQUIRED`: package-level behavior is implemented, but a live multi-agent/agent-host run is still required.
 - `OPEN`: not completed in this build.
 
 | ID | v4.7.0 finding | Priority | v4.8.0 change | Verification / remaining gate | Status |
@@ -23,8 +23,8 @@
 | EPE-470-010 | Handoff contract version drift in skill instructions | P1 | Operational references aligned to 2.2.0 | Bundle/reference inventory required | IMPLEMENTED & UNIT-TESTED |
 | EPE-470-011 | Execution Safety did not define required execution record return | P0 | Added mandatory Execution Record handback instructions | Agent-host workflow evidence required | IMPLEMENTED — INTEGRATION EVIDENCE REQUIRED |
 | EPE-470-012 | Lifecycle and inter-skill end-to-end operation unproven | P0 | Added explicit lifecycle and record linkage rules | Independent Planner/Executor/Verifier run in supported host required | OPEN |
-| EPE-470-013 | Independent agent-host qualification absent | P0 | Qualification status remains explicitly NOT_ASSESSED | Actual VS Code/Antigravity agent-host evidence required | OPEN |
-| EPE-470-014 | Multi-environment qualification absent | P1 | No unsupported compatibility claim added | Python/OS/editor-host matrix required | OPEN |
+| EPE-470-013 | Independent agent-host qualification absent | P0 | Qualification status remains explicitly NOT_ASSESSED | Actual agent-host evidence required | OPEN |
+| EPE-470-014 | Multi-environment qualification absent | P1 | No unsupported compatibility claim added | Python/OS/agent-host matrix required | OPEN |
 | EPE-470-015 | Artifact-level reproducibility incomplete | P1 | No claim of closure; historical scenario evidence remains historical | Re-run generation and compare normalized plan/contracts/evidence artifacts | OPEN |
 | EPE-470-016 | Skill files large; modularization not performed | P2 | Deferred to behavior-preserving refactor | Separate refactor and regression qualification | OPEN |
 

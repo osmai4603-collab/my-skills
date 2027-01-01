@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/host-capability-profile-1.0.0.schema.json",
+  "title": "Agent Host Capability Profile 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "host_name",
+    "host_version",
+    "platform",
+    "observed_at",
+    "capabilities",
+    "evidence_refs",
+    "assessment_owner",
+    "capability_evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "platform": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "agent_dispatch",
+        "distinct_agent_identity",
+        "persistent_artifacts",
+        "atomic_file_write",
+        "atomic_resource_lock",
+        "fencing_tokens",
+        "workspace_isolation",
+        "os_write_audit",
+        "external_signature_verification",
+        "tool_trace_export"
+      ],
+      "properties": {
+        "agent_dispatch": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "distinct_agent_identity": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "persistent_artifacts": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "atomic_file_write": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "atomic_resource_lock": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "fencing_tokens": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "workspace_isolation": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "os_write_audit": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "external_signature_verification": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        },
+        "tool_trace_export": {
+          "enum": [
+            "ENABLED",
+            "DISABLED",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "assessment_owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "capability_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agent_dispatch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distinct_agent_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "persistent_artifacts": {
+          "type": "string",
+          "minLength": 1
+        },
+        "atomic_file_write": {
+          "type": "string",
+          "minLength": 1
+        },
+        "atomic_resource_lock": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fencing_tokens": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace_isolation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os_write_audit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "external_signature_verification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool_trace_export": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

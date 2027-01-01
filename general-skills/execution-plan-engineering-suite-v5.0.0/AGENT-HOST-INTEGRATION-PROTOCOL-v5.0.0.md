@@ -2,7 +2,7 @@
 
 ## 1. Purpose and non-goals
 
-This protocol defines how editor-hosted agents and human reviewers coordinate the suite without a dedicated Runtime. It is a portable operating protocol, not a scheduler, agent dispatcher, distributed lock service, sandbox, or OS audit collector. The host must provide and evidence those capabilities before the suite may claim them.
+This protocol defines how hosted agents and human reviewers coordinate the suite without a dedicated Runtime. It is a portable operating protocol, not a scheduler, agent dispatcher, distributed lock service, sandbox, or OS audit collector. The host must provide and evidence those capabilities before the suite may claim them.
 
 Supported operating modes:
 
@@ -69,4 +69,4 @@ Record each capability as ENABLED/DISABLED/UNKNOWN with evidence. UNKNOWN is nev
 
 ## 12. Qualification evidence
 
-For each run preserve exact package SHA-256, host profile, OS/editor/agent versions, principal/session IDs, prompts/instructions, tool dispatch traces, event journal, assignments, leases, Git before/after state, command results, verification records, completion decisions, reviewer notes, and final approval. Synthetic scenarios and local validator tests must be labeled as such and cannot be used as live host evidence.
+For each run preserve exact package SHA-256, host profile, OS/host/agent versions, principal/session IDs, prompts/instructions, tool dispatch traces, event journal, assignments, leases, Git before/after state, command results, verification records, completion decisions, reviewer notes, and final approval. Synthetic scenarios and local validator tests must be labeled as such and cannot be used as live host evidence.

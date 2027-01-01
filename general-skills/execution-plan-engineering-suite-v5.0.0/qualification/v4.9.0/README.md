@@ -19,7 +19,7 @@ Use distinct Planner, Executor, Verifier and Acceptance Owner identities for hig
 9. Issue/reject/defer standalone Completion Decision as appropriate.
 10. Exercise interruption, retry, rework authorization, stale evidence, partial completion and closure blocking.
 11. Re-run the retained 70 scenarios against exact v4.9 package digest and record each result artifact.
-12. Run on actual supported VS Code and Antigravity hosts; collect prompt, agent identity, tool trace, commands, outputs, Git diff, report and reviewer decision.
+12. Run on actual supported agent hosts; collect prompt, agent identity, tool trace, commands, outputs, Git diff, report and reviewer decision.
 
 ## Release blockers
 

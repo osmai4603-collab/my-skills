@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/coordination-event-1.0.0.schema.json",
+  "title": "Coordination Event 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "session_id",
+    "sequence",
+    "event_type",
+    "occurred_at",
+    "actor_id",
+    "idempotency_key",
+    "payload",
+    "previous_event_sha256",
+    "event_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event_type": {
+      "enum": [
+        "SESSION_OPENED",
+        "ASSIGNMENT_CREATED",
+        "ASSIGNMENT_ACTIVATED",
+        "HANDOFF_PUBLISHED",
+        "HANDOFF_ACCEPTED",
+        "WORK_STARTED",
+        "WORK_BLOCKED",
+        "WORK_COMPLETED",
+        "EVIDENCE_PUBLISHED",
+        "VERIFICATION_COMPLETED",
+        "COMPLETION_DECIDED",
+        "LEASE_ACQUIRED",
+        "LEASE_RELEASED",
+        "CHANGE_REQUESTED",
+        "REPLANNING_STARTED",
+        "RECOVERY_STARTED",
+        "RECOVERY_RECONCILED",
+        "SESSION_PAUSED",
+        "SESSION_CLOSED"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "work_package_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "assignment_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "previous_event_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "event_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

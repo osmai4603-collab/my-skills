@@ -31,7 +31,7 @@
 
 ## Scope limitations
 
-- Q4 Agent Host qualification is `NOT_ASSESSED`: no independent Planner/Executor/Verifier/Acceptance Owner agents were run in VS Code or Antigravity as part of this build.
+- Q4 Agent Host qualification is `NOT_ASSESSED`: no independent Planner/Executor/Verifier/Acceptance Owner agents were run in target agent hosts as part of this build.
 - Q5 real-project integration is `NOT_ASSESSED`: no live multi-module project, API or database integration qualification is claimed.
 - Q6 host security evidence is `NOT_ASSESSED`: no host-issued Sandbox/OS write audit or external trust attestation was generated.
 - Q7 independent release approval is `NOT_GRANTED`.

@@ -60,7 +60,7 @@ The native `TCA Execution Intake 1.0.0` preserves exact WorkPackage and Executio
 
 ## 12. Qualification evidence
 
-Behavioral and editor-host qualification are separate from schema/unit tests. v4.2.0 historically defined a 30-scenario behavioral campaign. v4.3.0 supersedes that campaign with 36 scenarios and executable adapters, and retains separate VS Code and Antigravity host protocols. A package cannot be labeled QUALIFIED until those campaigns have been executed by agents in those hosts and independently reviewed. A protocol, template or validator is not evidence of a completed campaign.
+Behavioral and agent-host qualification are separate from schema/unit tests. v4.2.0 historically defined a 30-scenario behavioral campaign. v4.3.0 supersedes that campaign with 36 scenarios and executable adapters, and retains separate agent-host protocols. A package cannot be labeled QUALIFIED until those campaigns have been executed by agents in target hosts and independently reviewed. A protocol, template or validator is not evidence of a completed campaign.
 
 
 ## 13. Architecture decision records

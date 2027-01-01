@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "decision_id": "CD-EXAMPLE-01",
+  "plan_id": "PLAN-EXAMPLE",
+  "plan_version": "1.0.0",
+  "work_package_id": "P1-01",
+  "work_package_revision": 1,
+  "verification_record_ref": {
+    "record_id": "VREC-EXAMPLE-P1-01",
+    "path": "records/verification-record.json",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "decision": "ACCEPTED",
+  "decided_by": "Authorized-Acceptance-Owner",
+  "decided_at": "2026-12-31T08:40:00Z",
+  "rationale": "All mandatory criteria were independently verified with current sufficient evidence."
+}

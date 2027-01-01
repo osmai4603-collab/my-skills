@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tca:verification-record:1.0.0",
+  "title": "Verification Record 1.0.0",
+  "allOf": [
+    {
+      "type": "object",
+      "properties": {
+        "record_type": {
+          "const": "VERIFICATION_RECORD"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "verification_record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work_package_ref": {
+          "type": "object",
+          "properties": {
+            "contract_type": {
+              "const": "WORK_PACKAGE"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "contract_type",
+            "id",
+            "contract_revision",
+            "schema_version"
+          ]
+        },
+        "verification_contract_ref": {
+          "type": "object",
+          "properties": {
+            "contract_type": {
+              "const": "VERIFICATION"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contract_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "contract_type",
+            "id",
+            "contract_revision",
+            "schema_version"
+          ]
+        },
+        "execution_record_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "record_type": {
+                "const": "EXECUTION_RECORD"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "schema_version": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "record_type",
+              "id",
+              "schema_version"
+            ]
+          },
+          "minItems": 1
+        },
+        "verifier_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_status": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "NOT_VERIFIED",
+            "IN_PROGRESS",
+            "PASSED",
+            "FAILED",
+            "PARTIALLY_PASSED",
+            "INCONCLUSIVE",
+            "BLOCKED"
+          ]
+        },
+        "criterion_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "criterion_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "result": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "PASSED",
+                  "FAILED",
+                  "INCONCLUSIVE",
+                  "BLOCKED",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "rationale": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "criterion_id",
+              "result",
+              "evidence_refs",
+              "rationale"
+            ]
+          },
+          "minItems": 0
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        },
+        "defects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "defect_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "severity": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "defect_id",
+              "description",
+              "severity",
+              "status"
+            ]
+          },
+          "minItems": 0
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": true
+          },
+          "minItems": 0
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reviewer_approval": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "record_type",
+        "schema_version",
+        "verification_record_id",
+        "work_package_ref",
+        "verification_contract_ref",
+        "execution_record_refs",
+        "verifier_ref",
+        "verification_status",
+        "criterion_results",
+        "evidence_refs",
+        "defects",
+        "deviations"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

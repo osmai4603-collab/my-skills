@@ -1,0 +1,121 @@
+{
+  "registry_version": "1.0.0",
+  "suite_version": "4.9.0",
+  "release_state": "DRAFT_NOT_QUALIFIED",
+  "policy": "This registry is the single index of current package contracts. Historical schemas are not current by filename or presence.",
+  "skills": [
+    {
+      "name": "execution-plan-engineering",
+      "version": "4.9.0",
+      "role": "planning_and_plan_lifecycle"
+    },
+    {
+      "name": "execution-safety",
+      "version": "4.9.0",
+      "role": "repository_preflight_and_execution_safety"
+    }
+  ],
+  "current_contracts": [
+    {
+      "name": "plan-manifest",
+      "version": "2.0.0",
+      "path": "execution-plan-engineering/templates/execution-plan.schema.json",
+      "authority": "canonical_current"
+    },
+    {
+      "name": "inter-skill-handoff",
+      "version": "2.2.0",
+      "path": "execution-plan-engineering/templates/handoff-contract.schema.json",
+      "authority": "canonical_current"
+    },
+    {
+      "name": "work-package",
+      "version": "1.0.0",
+      "path": "execution-plan-engineering/templates/contracts/work-package.schema.json",
+      "authority": "canonical_current"
+    },
+    {
+      "name": "execution-contract",
+      "version": "1.0.0",
+      "path": "execution-plan-engineering/templates/contracts/execution-contract.schema.json",
+      "authority": "canonical_current"
+    },
+    {
+      "name": "verification-contract",
+      "version": "1.0.0",
+      "path": "execution-plan-engineering/templates/contracts/verification-contract.schema.json",
+      "authority": "canonical_current"
+    },
+    {
+      "name": "execution-record",
+      "version": "1.0.0",
+      "path": "execution-plan-engineering/templates/contracts/execution-record.schema.json",
+      "authority": "canonical_current"
+    },
+    {
+      "name": "verification-record-and-completion-decision",
+      "version": "1.0.0",
+      "path": "execution-plan-engineering/templates/contracts/verification-record.schema.json",
+      "authority": "canonical_current",
+      "note": "Completion decision remains nested in this schema in the v4.8 compatibility line; role separation is mandatory."
+    },
+    {
+      "name": "security-assurance-record",
+      "version": "1.0.0",
+      "path": "execution-safety/contracts/security-assurance-record.schema.json",
+      "authority": "new_v4.9_supplemental"
+    },
+    {
+      "name": "completion-decision-standalone",
+      "version": "1.0.0",
+      "path": "execution-plan-engineering/templates/contracts/completion-decision.schema.json",
+      "authority": "new_v4.9_supplemental",
+      "note": "New separated decision artifact; legacy embedded decision remains readable for v4.8 compatibility."
+    }
+  ],
+  "legacy_compatibility": [
+    {
+      "name": "TCA-SPEC-001",
+      "version": "1.0.0",
+      "path": "execution-safety/specifications/TCA-SPEC-001-reference-v1.0.0.md",
+      "status": "approved_reference_retained_from_v4.6"
+    },
+    {
+      "name": "TCA-execution-intake",
+      "versions": [
+        "1.0.0",
+        "1.1.0",
+        "1.2.0"
+      ],
+      "path": "execution-safety/contracts/",
+      "status": "legacy_security_adapter_only"
+    },
+    {
+      "name": "legacy-work-package",
+      "version": "1.2.0",
+      "path": "execution-plan-engineering/legacy-contracts/v4.6.0/schemas/work-package.schema.json",
+      "status": "not_current"
+    },
+    {
+      "name": "legacy-execution-contract",
+      "version": "1.1.0",
+      "path": "execution-plan-engineering/legacy-contracts/v4.6.0/schemas/execution-contract.schema.json",
+      "status": "not_current"
+    },
+    {
+      "name": "legacy-execution-record",
+      "versions": [
+        "1.1.0",
+        "1.2.0"
+      ],
+      "path": "execution-safety/contracts/schemas/",
+      "status": "not_current_for_v4.8_execution_record"
+    }
+  ],
+  "versioning_rules": [
+    "Do not silently replace or downgrade a schema version.",
+    "A schema change requires a new schema artifact, examples, validators, positive and negative tests, and migration notes.",
+    "The package's historical files are evidence/context, not authority for current versions unless listed under current_contracts.",
+    "TCA Intake 1.2.0 does not authorize execution; it is a preflight projection only."
+  ]
+}

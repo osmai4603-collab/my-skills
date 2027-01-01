@@ -10,7 +10,7 @@
 | Q1 Contract and schema | Current schemas, positive/negative contracts, registry references | Validator logs, fixture digests |
 | Q2 Tool behavior | Local deterministic functions and failure paths | Automated test report |
 | Q3 Controlled role simulation | Expected behavior using controlled roles and synthetic repositories | Scenario output; clearly labeled simulation |
-| Q4 Agent-host behavior | Real separate Planner/Executor/Verifier/Acceptance identities in VS Code and Antigravity | Principal/session IDs, tool traces, prompts, artifacts |
+| Q4 Agent-host behavior | Real separate Planner/Executor/Verifier/Acceptance identities in target agent hosts | Principal/session IDs, tool traces, prompts, artifacts |
 | Q5 Real project integration | Actual multi-module repo, API, database changes, shared files, merge and recovery | Git refs, DB evidence, integration tests, event journal |
 | Q6 Security assurance | Host isolation, signed authorizations, OS write audit, trusted key chain | Host-issued attestations and independent verification |
 | Q7 Release governance | Independent review and authorized release approval | Signed qualification and approval records |
@@ -24,7 +24,7 @@
 5. **Recovery:** interruption before/after side effect, unknown external result, retry with and without idempotency guarantees, stale snapshot, lost journal, partially completed WorkPackage.
 6. **Verification and Acceptance:** verifier/executor collision, acceptance/executor collision, failed criterion with ACCEPTED decision, changed Verification Record after decision, wrong hash, wrong WorkPackage revision, missing criterion evidence.
 7. **Change and closure:** baseline change, stale evidence invalidation, reassignment after revision update, cancellation, deferred acceptance, partial closure, Post-Execution Review.
-8. **Host and project:** VS Code and Antigravity, multi-agent dispatch, persistence across restart, real workspace lock behavior, OS write audit and isolation evidence.
+8. **Host and project:** Target agent hosts, multi-agent dispatch, persistence across restart, real workspace lock behavior, OS write audit and isolation evidence.
 
 ## Release gates
 

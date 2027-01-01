@@ -129,7 +129,7 @@ python3 -m unittest discover -s execution-plan-engineering/validation -p 'test_*
 
 ## F. محاكاة الأدوار المضبوطة الموروثة والمعاد تشغيلها على v5.0.0
 
-السيناريوهات PE-01..PE-43 وES-01..ES-24 وINT-01..INT-03 هي مجموعة سلوكية موروثة، أعيد تشغيلها على أدوات v5.0.0 داخل مستودعات اصطناعية معزولة. النتيجة الحالية للحزمة: 70 PASS / 0 FAIL في وضع `ROLE_SIMULATION+TOOL_VERIFICATION`. هذه محاكاة أدوار مضبوطة وليست تأهيلاً مستقلاً لوكلاء داخل VS Code أو Antigravity، ولا تغطي وحدها كل العقود الجديدة في v5.0.0؛ تغطي اختبارات التكامل المحلية الجديدة عقود Completion Decision والتنسيق والاستعادة. راجع `qualification-evidence/v5.0.0-controlled-role-simulation/BEHAVIORAL-QUALIFICATION-RESULTS.md`. النتائج التاريخية الأقدم في `qualification-evidence/controlled-role-simulation/` محفوظة ولا تمثل تأهيلاً لهذا الإصدار.
+السيناريوهات PE-01..PE-43 وES-01..ES-24 وINT-01..INT-03 هي مجموعة سلوكية موروثة، أعيد تشغيلها على أدوات v5.0.0 داخل مستودعات اصطناعية معزولة. النتيجة الحالية للحزمة: 70 PASS / 0 FAIL في وضع `ROLE_SIMULATION+TOOL_VERIFICATION`. هذه محاكاة أدوار مضبوطة وليست تأهيلاً مستقلاً لوكلاء داخل Agent Host فعلي، ولا تغطي وحدها كل العقود الجديدة في v5.0.0؛ تغطي اختبارات التكامل المحلية الجديدة عقود Completion Decision والتنسيق والاستعادة. راجع `qualification-evidence/v5.0.0-controlled-role-simulation/BEHAVIORAL-QUALIFICATION-RESULTS.md`. النتائج التاريخية الأقدم في `qualification-evidence/controlled-role-simulation/` محفوظة ولا تمثل تأهيلاً لهذا الإصدار.
 
 
 ## G. اختبارات تكامل عقود v5.0.0

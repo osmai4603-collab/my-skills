@@ -94,13 +94,13 @@ On resume, inspect Git, workspace, persisted data and external side effects befo
 
 ## 13. Qualification and release policy
 
-Qualification is layered: structure/schema, functional positive/negative behavior, contract-set integration, lifecycle workflow, independent agent-host, real-project, and release review. Local tests and controlled role simulation do not substitute for VS Code/Antigravity agent-host runs. Record exact commands, interpreter, OS, host, agent identities, commits, source package digest, tool traces and raw evidence. The release state remains NOT QUALIFIED until required host and reviewer gates have evidence and authorized approval.
+Qualification is layered: structure/schema, functional positive/negative behavior, contract-set integration, lifecycle workflow, independent agent-host, real-project, and release review. Local tests and controlled role simulation do not substitute for independent agent-host runs. Record exact commands, interpreter, OS, host, agent identities, commits, source package digest, tool traces and raw evidence. The release state remains NOT QUALIFIED until required host and reviewer gates have evidence and authorized approval.
 
 ## 14. Explicitly deferred
 
-No dedicated Runtime, scheduler, multi-agent orchestrator, editor-specific execution adapter or production deployment automation is added in v4.9. Those are separate products/versions. v4.9 remains editor/agent neutral and focuses on contracts, planning, safety, verification and lifecycle controls.
+No dedicated Runtime, scheduler, multi-agent orchestrator, host-specific execution adapter or production deployment automation is added in v4.9. Those are separate products/versions. v4.9 remains host/agent neutral and focuses on contracts, planning, safety, verification and lifecycle controls.
 
 
 ## v5.0.0 integration delta
 
-The v5.0.0 normative model adds separate acceptance authority, orchestration artifacts, persistent event integrity, host capability gating, explicit resource lease evidence, and recovery snapshots. It intentionally does not add a dedicated runtime. Agents and editor hosts exchange versioned artifacts through the protocol in `AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md`. Current Verification Record 2.0.0 contains verification facts only; Completion Decision 1.0.0 is a separate required closure artifact. See `shared/CONTRACT-REGISTRY-v5.0.0.json`.
+The v5.0.0 normative model adds separate acceptance authority, orchestration artifacts, persistent event integrity, host capability gating, explicit resource lease evidence, and recovery snapshots. It intentionally does not add a dedicated runtime. Agents and agent hosts exchange versioned artifacts through the protocol in `AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md`. Current Verification Record 2.0.0 contains verification facts only; Completion Decision 1.0.0 is a separate required closure artifact. See `shared/CONTRACT-REGISTRY-v5.0.0.json`.

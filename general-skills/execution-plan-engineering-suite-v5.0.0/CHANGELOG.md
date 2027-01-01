@@ -22,4 +22,4 @@
 
 ### Not claimed
 - No dedicated Runtime, scheduler, or agent dispatcher is implemented by this package.
-- No live VS Code/Antigravity or real-project qualification has been executed by this build.
+- No live independent agent-host or real-project qualification has been executed by this build.

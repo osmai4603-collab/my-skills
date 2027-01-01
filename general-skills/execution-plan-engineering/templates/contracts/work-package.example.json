@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "work_package_id": "P1-01",
+  "contract_revision": 1,
+  "contract_lifecycle_state": "DRAFT",
+  "plan_id": "PLAN-EXAMPLE",
+  "plan_version": "1.0.0",
+  "phase_id": "P1",
+  "title": "Example work package",
+  "work_purpose": "DELIVERY",
+  "problem": "An example problem statement for the deliverable.",
+  "objective": "Deliver the defined example outcome.",
+  "inputs": [],
+  "deliverables": [
+    "Example deliverable"
+  ],
+  "scope": {
+    "included": [
+      "Example scope"
+    ],
+    "excluded": []
+  },
+  "requirement_ids": [
+    "REQ-001"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-001",
+      "statement": "The example deliverable is produced and validated.",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "verification_method": "Automated test",
+      "expected_evidence": "Test report",
+      "testability": {
+        "classification": "AUTOMATED_TEST",
+        "observable_condition": "Test command completes",
+        "pass_condition": "All assertions pass",
+        "quantitative_target": null
+      }
+    }
+  ]
+}

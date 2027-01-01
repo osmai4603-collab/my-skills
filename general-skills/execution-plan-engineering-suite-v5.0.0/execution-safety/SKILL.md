@@ -526,7 +526,7 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 
 ## 29. تأهيل سلوك التنفيذ على مستودعات تجريبية
 
-شغّل `validation/run_behavioral_qualification.py` من جذر الحزمة. النتيجة `ROLE_SIMULATION+TOOL_VERIFICATION` (محاكاة أدوار + تشغيل مدققات/أوامر محلية) وليست اختبار وكيل/فريق فعلي في VS Code/Antigravity. اختبارات المحرر/الوكيل المستقل تُسجل كحملة منفصلة بمعرف النموذج/الوكيل/إصدار المحرر/الأدوات/الإعدادات/السجلات/مخرجات المستودع. لا تعتمد سلامة الإنتاج من المحاكاة.
+شغّل `validation/run_behavioral_qualification.py` من جذر الحزمة. النتيجة `ROLE_SIMULATION+TOOL_VERIFICATION` (محاكاة أدوار + تشغيل مدققات/أوامر محلية) وليست اختبار وكيل/فريق فعلي في Agent Host مستقل. اختبارات مضيف الوكلاء/الوكيل المستقل تُسجل كحملة منفصلة بمعرف النموذج/الوكيل/إصدار المضيف/الأدوات/الإعدادات/السجلات/مخرجات المستودع. لا تعتمد سلامة الإنتاج من المحاكاة.
 
 ## 30. ضمان السلامة الموحد v5.0.0
 
@@ -539,10 +539,10 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 - لا تدّعِ HIGH دون: عزل مثبت، تدقيق كتابة فعلي على مستوى OS/host، مفاتيح خارج المستودع، وتحقق توقيع ناجح لمواد موثوقة.
 - لا تضع مفاتيح خاصة/tokens داخل `workspace_root`.
 
-## 31. التنسيق متعدد الأدوار ومضيف المحرر v5.0.0
+## 31. التنسيق متعدد الأدوار ومضيف الوكلاء v5.0.0
 
 - طبّق بروتوكول `../AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md` حرفيًا. الحزمة لا توفّر scheduler/lock daemon/OS sandbox؛ غياب قدرة مضيف = تقييد لا التفاف.
-- أدلة Q4 على VS Code/Antigravity تبقى host-run ومستقلة. لا تمثّل نتائج المحاكاة المحلية كدليل تشغيل فعلي.
+- أدلة Q4 تبقى host-run ومستقلة. لا تمثّل نتائج المحاكاة المحلية كدليل تشغيل فعلي.
 - سجّل Host Capability Profile وCoordination Session وAssignments وLeases وEvents. UNKNOWN capability يمنع الادعاء ويُعامل كـ disabled.
 - منع التداخل: Lease نشط لمورد حصري + نطاق غير متداخل + fencing token متزايد. عند غياب host enforcement استخدم execution waves تسلسلية لمسارات الكتابة.
 
@@ -551,7 +551,7 @@ python3 execution-plan-engineering/validation/validate_handoff.py <handoff.json>
 - Event Journal append-only مع `previous_event_hash`؛ أي فجوة/تلاعب/إعادة ترتيب = HOLD وتحقيق.
 - Recovery Snapshot مطلوب قبل إعادة التشغيل بعد انقطاع أو timeout أو فشل host. side effect خارجي `UNKNOWN` ⇒ غير قابل لإعادة التنفيذ حتى reconciliation موثق (idempotency/retry-safe فقط بعد إثبات الأثر).
 - عند الحاجة لتراجع (rollback) نفّذه ضمن النطاق المملوك فقط وبخطة موثقة؛ لا rollback أعمى.
-- لا تعد استخدام محرر/خيط محادثة جديد استعادة صالحة دون snapshot وإعادة تحقق من الأثر.
+- لا تعد استخدام جلسة/خيط محادثة جديد استعادة صالحة دون snapshot وإعادة تحقق من الأثر.
 
 ## 33. حدود المضيف
 

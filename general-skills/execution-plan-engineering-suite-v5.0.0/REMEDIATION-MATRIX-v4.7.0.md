@@ -18,7 +18,7 @@
 | FIX-08 | Lifecycle engine not operationally embedded | High | PARTIALLY IMPLEMENTED | Added mandatory workflow instructions; target-agent workflow evidence remains open. |
 | FIX-09 | Reproducibility compares limited outputs | Medium | OPEN | Existing scenario comparison remains historical; artifact-level reproducibility for generated plans/contracts is required. |
 | FIX-10 | Skill instruction files too large | Medium | OPEN | No aggressive content deletion performed; modularization requires a separate behavior-preserving refactor and regression qualification. |
-| FIX-11 | Multi-environment qualification missing | Medium | OPEN | Python/platform matrix and target editor/agent-host evidence required. |
+| FIX-11 | Multi-environment qualification missing | Medium | OPEN | Python/platform matrix and target agent-host evidence required. |
 
 ## Release gate
 

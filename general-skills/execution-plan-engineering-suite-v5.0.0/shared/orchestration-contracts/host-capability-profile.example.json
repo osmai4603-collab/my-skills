@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "profile_id": "HOST-PROFILE-EXAMPLE",
-  "host_name": "Editor Agent Host",
+  "host_name": "Agent Host",
   "host_version": "record-exact-version",
   "platform": "record-exact-platform",
   "observed_at": "2027-01-01T00:00:00Z",

@@ -8,7 +8,7 @@
 | Status | `Draft — Proposed Companion Specification` |
 | Document Type | `Normative Specification` |
 | Scope | جميع حزم المهارات المستقلة والمهارات ضمن منظومات متعددة المهارات |
-| Governing Reference | `SKL-STD-001 v1.2.0` |
+| Governing Reference | `SKL-STD-001 v1.2.0` (`docs/guides/SKL-STD-001-v1.2.0.md`؛ مطابقة بايتيًا لـ`software-construction-ecosystem/standards/SKL-STD-001-v1.2.0.md`، SHA-256: `84bc77e00ed9c8fdea8e04e6d3f3c16274466986bc647f7a7db0082e64d723d0`) |
 | Language | العربية، مع الإبقاء على المصطلحات التقنية الإنجليزية |
 | Normative Keywords | `MUST / MUST NOT / SHOULD / SHOULD NOT / MAY` |
 | Approval | `PENDING` |
@@ -129,7 +129,7 @@
 
 1. يجب ألا تحتوي Runtime على Gold Standard أو الإجابات المرجعية أو التوقعات السرية أو مفاتيح التحكيم أو سجلات الإجابات.
 2. يجب ألا يكون الوكيل الجاري تقييمه قادرًا على قراءة Evaluation Vault عبر مسارات محلية أو روابط أو متغيرات بيئة أو أدوات أخرى متاحة له.
-3. يجب الفصل بين هوية وكيل التدقيق وهوية الوكيل/العملية التي تملك بيانات Gold Standard.
+3. يجب الفصل بين هوية وكيل التشغيل أو التقييم (`Skill Runtime Agent` / `Evaluation Agent`) وهوية الوكيل أو العملية التي تملك بيانات Gold Standard.
 4. لا يكفي حذف ملفات Gold Standard من Runtime إذا ظلت متاحة في مجلد مجاور يمكن للوكيل قراءته.
 
 ### 5.5 فصل الأدلة عن الادعاءات
@@ -191,7 +191,8 @@ flowchart TD
 | `RUNTIME_REQUIRED` | ملف لازم لتشغيل المهارة | MUST INCLUDE | MAY READ | MAY USE |
 | `RUNTIME_SHARED` | ملف تشغيلي يستخدمه التشغيل وأدوات التطوير | MUST INCLUDE | MUST USE SAME SOURCE | MAY USE |
 | `DEVELOPMENT_ONLY` | أداة بناء أو فحص أو اختبار لا يحتاجها التشغيل | MUST EXCLUDE | MUST INCLUDE | MAY USE |
-| `TEST_FIXTURE` | مدخل اختبار أو مشروع اصطناعي أو عينة اختبار | MUST EXCLUDE | MUST EXCLUDE from runtime | MUST ISOLATE |
+| `TEST_FIXTURE_PUBLIC` | مدخل اختبار أو مشروع اصطناعي غير سري للتحقق التطويري | MUST EXCLUDE | MUST INCLUDE | MAY USE |
+| `TEST_FIXTURE_PRIVATE` | مدخل اختبار سري أو عيوب مزروعة أو Mutation Briefs لحملة التأهيل | MUST EXCLUDE | MUST EXCLUDE from ordinary dev bundle | RESTRICTED ONLY |
 | `QUALIFICATION_PRIVATE` | Gold Standard أو إجابات مرجعية أو بيانات تحكيم سرية | MUST EXCLUDE | MUST EXCLUDE from ordinary dev bundle | RESTRICTED ONLY |
 | `BUILD_ONLY` | وصفات البناء ومساعداته | MUST EXCLUDE | MUST INCLUDE | MAY VERIFY |
 | `PUBLIC_DOCUMENTATION` | توثيق عام للتثبيت والاستخدام والقيود | MAY INCLUDE | MUST INCLUDE | MAY PUBLISH |
@@ -245,11 +246,6 @@ skill-name/
 │       ├── architecture.md
 │       └── development-guide.md
 │
-├── qualification-private/           # Restricted; preferably separate access-controlled store
-│   ├── gold-standard/
-│   ├── adjudication/
-│   └── confidential-fixtures/
-│
 ├── packaging/
 │   ├── file-classification.yaml
 │   ├── runtime-allowlist.yaml
@@ -258,6 +254,12 @@ skill-name/
 └── dist/                            # Generated output; never source of truth
     ├── runtime/
     └── development/
+
+# خارج شجرة المصدر وبصلاحيات وصول مستقلة (يُشار إليه بمعرّف وبصمة فقط):
+evaluation-vault/                    # Restricted Qualification Domain
+├── gold-standard/
+├── adjudication/
+└── confidential-fixtures/
 ```
 
 ### 8.1 قواعد البنية
@@ -267,7 +269,7 @@ skill-name/
 - يجوز أن يحتوي `contracts/` على مخططات يحتاجها الوكيل أو المضيف للتحقق من المدخلات والمخرجات؛ أما مخططات اختبارات الحزمة فقط فمكانها Development.
 - يجب وضع الاختبارات والـFixtures وأدوات التأهيل خارج Runtime.
 - يجب ألا يُستخدم `dist/` مصدرًا لعملية بناء لاحقة.
-- يفضل وضع Qualification Vault خارج شجرة المصدر القابلة للقراءة من وكيل التدقيق، مع استخدام معرفات وبصمات للإشارة إلى البيانات دون كشفها.
+- ينبغي وضع Qualification Vault (`evaluation-vault/`) خارج شجرة المصدر القابلة للقراءة من وكيل التشغيل أو التقييم، مع استخدام معرفات وبصمات للإشارة إلى البيانات دون كشفها.
 - لا يجوز إنشاء ملفات فارغة أو تكرار ملفات لمجرد مطابقة الشجرة المثال.
 
 ## 9. محتويات Runtime Artifact
@@ -337,7 +339,7 @@ Development Package مخصص للمطورين ومراجعي الحزمة، وي
 
 ### 11.1 فصل الأصول
 
-يجب إدارة مواد التأهيل في Qualification Domain مستقل منطقيًا، ويفضل ماديًا أو عبر صلاحيات تخزين مستقلة عندما تكون الإجابات المرجعية حساسة.
+يجب إدارة مواد التأهيل في Qualification Domain مستقل منطقيًا، وينبغي عزله ماديًا أو عبر صلاحيات تخزين مستقلة عندما تكون الإجابات المرجعية حساسة.
 
 يشمل ذلك، حسب طبيعة المهارة:
 
@@ -439,7 +441,7 @@ Development Package مخصص للمطورين ومراجعي الحزمة، وي
 2. يجب أن تستخدم الأداة مسارات نسبية آمنة وأن تمنع تجاوز جذر المصدر.
 3. يجب أن ترفض الروابط الرمزية التي تخرج عن نطاق المصدر أو تؤدي إلى ملفات غير مصنفة.
 4. يجب ألا تنفذ Build Pipeline ملفات المشروع أو Scripts عشوائية من دون مراجعة وتفويض.
-5. يجب أن تكون عملية البناء حتمية قدر الإمكان. إذا تعذر التطابق البايتّي بسبب الطوابع الزمنية أو بيانات الأرشفة، يجب توثيق سبب الاختلاف وتوفير تحقق تكافؤ محتوى الملفات.
+5. يجب أن تكون عملية البناء حتمية قدر الإمكان؛ وينبغي تطبيق الممارسات القياسية لذلك مثل تثبيت الطوابع الزمنية (`SOURCE_DATE_EPOCH`)، وترتيب مسارات الملفات أبجديًا (`canonical ordering`)، وتوحيد أذونات الملفات والبيانات الوصفية داخل الأرشيف. وإذا تعذر التطابق البايتّي رغم ذلك، يجب توثيق سبب الاختلاف وتوفير تحقق تكافؤ محتوى الملفات.
 6. يجب أن يكون فشل أي فحص مانع سببًا لإيقاف الإصدار، لا تحذيرًا يمكن تجاهله دون موافقة موثقة.
 
 ## 14. تحقق Runtime بعد البناء
@@ -483,7 +485,9 @@ Development Package مخصص للمطورين ومراجعي الحزمة، وي
 3. فحص الأرشيف بعد إنشائه، وليس المجلد قبل ضغطه فقط.
 4. فحص الملفات النصية والـJSON والـYAML والـCSV والـLogs وأي ملفات أرشيف متداخلة.
 5. التحقق من أن Evaluation Vault غير مركب أو متاح في بيئة وكيل التقييم.
-6. توثيق نتيجة الفحص وإصدار قواعده وبصمته.
+6. توثيق نتيجة الفحص وإصدار قواعده وبصمته **بصيغة منقّحة (`Redacted Reporting`)** لا تطبع القيم السرية أو الأسطر المطابقة من Gold Standard في سجلات `CI` أو تقارير الفحص؛ ويُكتفى بتسجيل اسم الملف، ومعرّف القاعدة، والموقع، وتصنيف المطابقة.
+7. توثيق حدود الفحص المبني على الأنماط (`pattern-based scan`)، ومراعاة احتمال الإفلات (`False Negative`) عند إعادة الصياغة أو الترميز (`base64`) أو الضغط المتداخل، واحتمال الإنذار الكاذب (`False Positive`) عند تشابه الأمثلة التوثيقية مع معرفات الاختبار.
+8. فصل صلاحيات تشغيل فحص التسرب بحيث لا يحصل وكيل التشغيل أو التقييم على نسخة قواعد الفحص السرية أو قيم Gold Standard المستخدمة للمطابقة.
 
 إذا تعذر إثبات عدم التسرب، تكون النتيجة `BLOCKED`، ولا يجوز توزيع Runtime على حملة التأهيل.
 
@@ -535,11 +539,17 @@ execution-plan-auditor-v2.1.0-development.zip
   "skill_id": "example-skill",
   "skill_version": "1.0.0",
   "artifact_type": "runtime",
+  "specification_version": "SCE-SKL-SEP-001@1.0.0",
+  "skill_standard_reference": "SKL-STD-001@1.2.0",
   "source_revision": "<immutable-commit-or-tag>",
+  "source_sha256_method": "canonical-sorted-tree-sha256",
   "source_sha256": "<sha256>",
+  "artifact_sha256": "<sha256-of-final-runtime-archive>",
   "build_policy_version": "1.0.0",
   "build_tool_version": "<version>",
-  "skill_standard_reference": "SKL-STD-001@1.2.0",
+  "contract_version": "<version-or-not-applicable>",
+  "evaluation_suite_version": "<version-or-not-assessed>",
+  "gold_standard_version": "<version-or-not-assessed>",
   "files": [
     {
       "path": "SKILL.md",
@@ -549,19 +559,26 @@ execution-plan-auditor-v2.1.0-development.zip
   ],
   "excluded_classes": [
     "DEVELOPMENT_ONLY",
-    "TEST_FIXTURE",
+    "TEST_FIXTURE_PUBLIC",
+    "TEST_FIXTURE_PRIVATE",
     "QUALIFICATION_PRIVATE",
     "BUILD_ONLY",
     "SECRET_OR_CREDENTIAL"
   ],
   "build_status": "PASS",
-  "qualification_status": "NOT_ASSESSED"
+  "runtime_validation_status": "NOT_ASSESSED",
+  "leakage_scan_status": "NOT_ASSESSED",
+  "host_qualification_status": "NOT_ASSESSED",
+  "qualification_status": "NOT_ASSESSED",
+  "release_approval_status": "PENDING"
 }
 ```
 
-هذا مثال توضيحي وليس Schema كاملًا. يجب أن يعرف عقد Runtime Manifest الحقول الإلزامية وقواعد التحقق ودلالات الحالات.
+هذا مثال توضيحي وليس Schema كاملًا. يجب أن يعرّف عقد Runtime Manifest الحقول الإلزامية وقواعد التحقق ودلالات الحالات، مع الالتزام بما يلي:
 
-يجب أن تكون البصمة مرتبطة بملف Manifest واضح، وأن تمنع سياسة الإصدار تعديل المحتوى بعد إنشاء البصمة دون إعادة إصدارها.
+- يجب التمييز بين بصمة ملف `runtime-manifest.json` نفسه وبصمة الأرشيف النهائي (`artifact_sha256`).
+- يجب توثيق طريقة حساب `source_sha256` (`source_sha256_method`)، مثل `canonical-sorted-tree-sha256` أو بصمة أرشيف المصدر الموحّد، لضمان قابلية المقارنة وإعادة البناء.
+- يجب ربط البصمة بملف Manifest واضح، وأن تمنع سياسة الإصدار تعديل المحتوى بعد إنشاء البصمة دون إعادة إصدارها.
 
 ## 18. توزيع الصلاحيات والتحكم في الوصول
 
@@ -638,9 +655,25 @@ execution-plan-auditor-v2.1.0-development.zip
 - `BLOCKED`
 - `NOT_ASSESSED`
 - `NOT_APPLICABLE` مع مبرر معتمد
-- `CONDITIONALLY_APPROVED` ضمن شروط وحدود مكتوبة ولا تعادل الاعتماد الكامل
+- `CONDITIONALLY_APPROVED` ضمن شروط وحدود مكتوبة ولا تعادل الاعتماد الكامل. يجب أن تستوفي هذه الحالة:
+  1. صدورها عن `Release Approver` المخول مع تسجيل المبرر والمخاطر المقبولة وخطة الإغلاق.
+  2. تحديد تاريخ انتهاء أو مراجعة إلزامي (`expiration / review date`) لا يبقى مفتوحًا دون أجل.
+  3. **حظر منحها** للبوابات الأمنية أو بوابات منع التسرب الحرجة (`SEP-G4` عند وجود أسرار أو مواد تطوير محظورة، و`SEP-G5` الخاصة بعزل `Gold Standard`).
 
 وجود وثيقة أو Script أو نتيجة اختبار لا يكفي وحده لحالة `PASS`. يجب أن يثبت الدليل تحقق شرط البوابة فعلًا.
+
+### 21.2 مصفوفة تكييف البوابات حسب نوع المهارة (Applicability & Tailoring)
+
+| البوابة | مهارة تعليمات ومراجع فقط (`Instructions-only`) | مهارة بأدوات تشغيلية (`Script-backed`) | مهارة دون حملة تأهيل `Gold Standard` |
+|---|---|---|---|
+| SEP-G1 | إلزامية | إلزامية | إلزامية |
+| SEP-G2 | إلزامية | إلزامية | إلزامية |
+| SEP-G3 | إلزامية (الروابط والمراجع) | إلزامية (المراجع + Scripts والاعتماديات) | إلزامية |
+| SEP-G4 | إلزامية | إلزامية | إلزامية |
+| SEP-G5 | `NOT_APPLICABLE` مع مبرر إن لم توجد بيانات تأهيل سرية | إلزامية عند وجود تأهيل سري | `NOT_APPLICABLE` مع مبرر وتصريح بأن المهارة غير مؤهلة سلوكيًا |
+| SEP-G6 | إلزامية | إلزامية | إلزامية |
+| SEP-G7 | إلزامية لكل Host معلن دعمه | إلزامية لكل Host معلن دعمه | إلزامية لكل Host معلن دعمه |
+| SEP-G8 | إلزامية | إلزامية | إلزامية |
 
 ## 22. متطلبات حزمة الإصدار
 
@@ -649,16 +682,16 @@ execution-plan-auditor-v2.1.0-development.zip
 1. Runtime Artifact.
 2. Runtime Manifest.
 3. Build Provenance.
-4. `MANIFEST.sha256` أو آلية بصمات مكافئة.
+4. `MANIFEST.sha256` أو آلية بصمات مكافئة (تغطي الأرشيف النهائي و`runtime-manifest.json` وتستبعد نفسها لتجنب دائرية البصمة `self-hash`).
 5. README للاستخدام والتثبيت والقيود.
 6. CHANGELOG وإصدار المهارة.
 7. تقرير Runtime Validation.
-8. تقرير استبعاد مواد التطوير والتأهيل.
+8. تقرير استبعاد مواد التطوير والتأهيل (بصيغة منقّحة لا تكشف قيماً سرية).
 9. بيان المضيفين وإصداراتهم التي تم اختبارها.
 10. حالة التأهيل السلوكي والبيئات التي تم تقييمها.
 11. حالة الاعتماد ومرجع القرار، أو التصريح الواضح بأن الاعتماد Pending.
 
-لا يجب توزيع Development Package مع Runtime إلا إذا كان المستلم يحتاجه ومخولًا به. ويجب تسمية نوع كل Artifact بوضوح.
+يجب ألا تُوزع Development Package مع Runtime إلا إذا كان المستلم يحتاجها ومخولًا بها. ويجب تسمية نوع كل Artifact بوضوح.
 
 ## 23. متطلبات التحقق والاختبار
 
@@ -699,9 +732,9 @@ execution-plan-auditor-v2.1.0-development.zip
 
 ## 25. تطبيق المواصفة على `execution-plan-auditor`
 
-يوضح الجدول التالي كيف تطبق المواصفة على المهارة `execution-plan-auditor@2.1.0` دون أن يكون ذلك شهادة اجتياز للمواصفة.
+يوضح الجدول التالي مثالًا توضيحيًا لكيفية تطبيق المواصفة على المهارة `execution-plan-auditor@2.1.0` دون أن يكون ذلك شهادة اجتياز للمواصفة أو تأكيدًا لقائمة ملفات الإصدار الفعلي ما لم يُربط ببصمة وإصدار موثقين.
 
-| المكون | التصنيف المقترح | Runtime | Full Development |
+| المكون | التصنيف المقترح | Runtime | Development Package |
 |---|---|---:|---:|
 | `SKILL.md` | `RUNTIME_REQUIRED` | نعم | نعم |
 | `references/criteria-catalog.json` | `RUNTIME_REQUIRED` | نعم | نعم |
@@ -712,7 +745,7 @@ execution-plan-auditor-v2.1.0-development.zip
 | Unit tests | `DEVELOPMENT_ONLY` | لا | نعم |
 | `evaluation/run_scenario.py` | `DEVELOPMENT_ONLY` | لا | نعم |
 | `evaluation/snapshot_readonly.py` | حسب الاستخدام؛ `RUNTIME_SHARED` فقط إن كان مطلوبًا في التدقيق الاعتيادي، وإلا `DEVELOPMENT_ONLY` | حسب إثبات الحاجة | نعم |
-| Mutation Briefs | `TEST_FIXTURE` | لا | نعم ضمن بيئة الاختبار |
+| Mutation Briefs | `TEST_FIXTURE_PRIVATE` | لا | لا ضمن الحزمة الاعتيادية؛ في بيئة التأهيل المعزولة فقط |
 | Gold Standard / Expected Labels | `QUALIFICATION_PRIVATE` | لا | لا ضمن الحزمة التطويرية الاعتيادية؛ في Vault مستقل |
 | Benchmark Metrics Engine | `DEVELOPMENT_ONLY` | لا | نعم |
 | README التشغيل | `PUBLIC_DOCUMENTATION` | يجوز | نعم |
@@ -730,22 +763,26 @@ execution-plan-auditor-v2.1.0-development.zip
 |---|---|---|
 | §4.3–4.7 | الاستقلال، الأدلة، الاختصاص والقدرات المثبتة | فصل المستهلكين والمصادر وعدم ادعاء القدرة من وجود الملفات |
 | §5 | دورة حياة المهارة | ربط التصميم والتنفيذ وQA والتأهيل والإصدار |
-| §10 | Reference Loading & Lifecycle | إدراج المراجع التشغيلية اللازمة فقط وضبط إصدارها |
-| §11 | Workflow, Trust & Permissions | فصل أدوات التشغيل عن البناء وفرض أقل صلاحية |
-| §12 | Evidence & Artifact Contracts | Manifests وBuild Provenance وEvaluation Results |
+| §10 | Reference Management & Loading Policy | إدراج المراجع التشغيلية اللازمة فقط وضبط سياسة التحميل وإصداراتها |
+| §11 | Execution Methodology & Lifecycle | فصل أدوات التنفيذ والتشغيل الفعلي عن أدوات البناء والتطوير |
+| §12 | Evidence, Verification & Output Governance | حوكمة الأدلة والتحقق وفصل حالة المخرج عن الادعاء |
 | §14 | Reference Package & Artifact Architecture | تصنيف بنية المصدر والمخرجات |
-| §15 | SKILL.md Entry Point | تضمين نقطة الدخول التشغيلية ومتطلبات التحميل |
+| §15 | SKILL.md — متطلبات نقطة الدخول | تضمين نقطة الدخول التشغيلية ومتطلبات التحميل |
 | §16 | Integration Contracts | الحفاظ على إصدارات العقود والتحقق من توافقها |
 | §17 | Quality Assurance & Test Strategy | اختبارات البناء والاستبعاد والتسرب والـRuntime |
 | §18 | Acceptance Gates | بوابات فصل مستقلة وأدلة قابلة للتحقق |
 | §19 | Documentation & Release Management | تسمية الحزم والإصدارات وManifest وChangelog |
 | §20 | Change Management | تحليل أثر تغييرات Runtime وDevelopment وQualification |
+| §21 | الاستثناءات والمخاطر المقبولة | ضبط `CONDITIONALLY_APPROVED` وحدود الاستثناءات ومدتها |
 | §22 | Definition of Done | جعل الفصل وإثباته جزءًا من شروط الإكمال عندما ينطبق |
-| §33 | Security & Permissions | عزل Gold Standard والأسرار ومواد التطوير |
+| §26 | Artifact Ownership & Output Contracts | ملكية المخرجات وعقود Manifests وBuild Provenance |
+| §30 | Validation & Completion Semantics | طبقات التحقق وفصل حالة التنفيذ عن حالة التأهيل والاعتماد |
+| §33 | Security, Trust & Permission Governance | عزل Gold Standard والأسرار ومواد التطوير وأقل صلاحية |
 | §36 | Skill Evaluation & Calibration | فصل أدوات القياس عن Runtime ومنع تلوث التقييم |
-| §37 | Reference Lifecycle | تتبع إصدارات المراجع ومصادرها |
-| §39 | Operations & Audit Trail | ربط الإصدار والبناء والتشغيل بإصداراتها وأدلتها |
-| §40 | Governance & Conformance | حفظ قرار الاعتماد والاستثناءات والجهات المخولة |
+| §37 | Reference Lifecycle Management | تتبع إصدارات المراجع ومصادرها وتقاعدها |
+| §38 | Multi-Skill Orchestration & Coordination | توضيح حدود عدم شمول تنسيق عدة مهارات ضمن هذه المواصفة |
+| §39 | Operations, Observability & Audit Trail | ربط الإصدار والبناء والتشغيل بإصداراتها وأدلتها |
+| §40 | Governance, Publication & Conformance | حفظ قرار الاعتماد والاستثناءات والجهات المخولة |
 
 ## 27. Definition of Done
 
@@ -810,6 +847,7 @@ execution-plan-auditor-v2.1.0-development.zip
 | الإصدار | التاريخ | التغيير | الحالة |
 |---|---|---|---|
 | `1.0.0` | `2026-12-27` | الإصدار الأول: تعريف فصل Runtime وDevelopment وQualification، وتصنيف الملفات، وقواعد البناء والتحقق والتوزيع | `Draft — Proposed` |
+| `1.0.0` (تنقيح مسودة) | `2027-01-01` | تصحيح مصفوفة التتبع مع `SKL-STD-001 v1.2.0` وتوثيق بصمته، فصل `TEST_FIXTURE_PUBLIC/PRIVATE`، إخراج `evaluation-vault/` من شجرة المصدر المرجعية، إضافة قواعد `Redacted Reporting` لفحص التسرب، استكمال حقول `Runtime Manifest`، ضبط `CONDITIONALLY_APPROVED` ومصفوفة التكييف، تقوية البناء الحتمي، وتوحيد اللغة المعيارية والمصطلحات | `Draft — Proposed` |
 
 ---
 

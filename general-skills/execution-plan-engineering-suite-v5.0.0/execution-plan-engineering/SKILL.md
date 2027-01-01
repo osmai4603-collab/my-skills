@@ -485,7 +485,7 @@ python3 -m unittest discover -s execution-plan-engineering/validation -p 'test_*
 python3 execution-plan-engineering/validation/run_behavioral_qualification.py --output-dir ./qualification-output
 ```
 
-نتيجة المشغّل تمثل `ROLE_SIMULATION+TOOL_VERIFICATION`: محاكاة أدوار Planner وExecutor وIntegration Reviewer مع تشغيل المدققات وأوامر Git المحلية. لا تساوِ بينها وبين اختبار نموذج وكيل مستقل أو فريق وكلاء فعلي داخل VS Code/Antigravity. سجّل اختبار المحرر/الوكيل المستقل كحملة منفصلة مع معرف النموذج والوكيل وإصدار المحرر والأدوات والإعدادات وسجلات المحادثة ومخرجات المستودع. لا تعتمد سلامة التشغيل الإنتاجي من نتيجة محاكاة.
+نتيجة المشغّل تمثل `ROLE_SIMULATION+TOOL_VERIFICATION`: محاكاة أدوار Planner وExecutor وIntegration Reviewer مع تشغيل المدققات وأوامر Git المحلية. لا تساوِ بينها وبين اختبار نموذج وكيل مستقل أو فريق وكلاء فعلي داخل Agent Host مستقل. سجّل اختبار مضيف الوكلاء/الوكيل المستقل كحملة منفصلة مع معرف النموذج والوكيل وإصدار المضيف والأدوات والإعدادات وسجلات المحادثة ومخرجات المستودع. لا تعتمد سلامة التشغيل الإنتاجي من نتيجة محاكاة.
 
 
 ## 18. الحوكمة الموحدة والإغلاق
@@ -501,7 +501,7 @@ python3 execution-plan-engineering/validation/run_behavioral_qualification.py --
 7. عند التغيير، شغّل `lifecycle_control.py` لتحليل الأثر، واجعل `--apply-stale` إجراءً صريحاً بعد اعتماد تغيير النسخة؛ تحليل الأثر الافتراضي قراءة فقط.
 8. عند مستوى `HIGH` أو `CRITICAL` أو عند وجود إجراء مصنّف approval-gated، يجب تطبيق متطلبات ضمان السلامة المحددة في `../SECURITY-ASSURANCE-PROFILE-v5.0.0.md`.
 
-لا تدّعِ أن التأهيل المستقل على VS Code أو Antigravity أو أي Agent Host اكتمل من نتائج الاختبارات المحلية أو محاكاة الأدوار.
+لا تدّعِ أن التأهيل المستقل على أي Agent Host اكتمل من نتائج الاختبارات المحلية أو محاكاة الأدوار.
 
 
 ## 19. v5.0.0 التكامل والتنسيق
