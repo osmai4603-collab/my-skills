@@ -1,0 +1,1210 @@
+{
+  "schema_version": "2.0.0",
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0",
+  "title": "خطة تأهيل ومعالجة حزمة execution-plan-engineering-suite-v5.0.0",
+  "status": "DRAFT",
+  "created_at": "2027-01-01T05:16:00+03:00",
+  "updated_at": "2027-01-01T05:16:00+03:00",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "type": "USER_REQUEST",
+      "reference": "conversation:645d7399-77a4-4bb9-846d-d0badd770e14#user-request-2",
+      "version_or_date": "2027-01-01",
+      "authority": "User directive",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "user-request-1",
+        "user-request-2"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-002",
+      "type": "OPERATIONAL",
+      "reference": "artifact:report.md",
+      "version_or_date": "2027-01-01",
+      "authority": "Functional evaluation report",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "sections 1-7"
+      ],
+      "limitations": [
+        "Evaluation derived from suite documentation and validation reports; live Q4-Q7 runs not yet executed."
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "type": "SPECIFICATION",
+      "reference": "general-skills/execution-plan-engineering-suite-v5.0.0/REMEDIATION-MATRIX-v5.0.0.md",
+      "version_or_date": "5.0.0",
+      "authority": "Suite remediation baseline",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "V500-001..V500-022",
+        "Mandatory residual blockers"
+      ],
+      "limitations": []
+    },
+    {
+      "source_id": "SRC-004",
+      "type": "TEST",
+      "reference": "general-skills/execution-plan-engineering-suite-v5.0.0/RELEASE-QUALIFICATION-REPORT.md",
+      "version_or_date": "5.0.0",
+      "authority": "Suite release qualification status",
+      "review_status": "REVIEWED",
+      "reviewed_locations": [
+        "Current evidence",
+        "Release rule"
+      ],
+      "limitations": []
+    }
+  ],
+  "gaps": [
+    {
+      "gap_id": "GAP-001",
+      "title": "تضخم ملفات SKILL.md وتكرار بعض التعليمات (V500-021)",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "related_requirements": [
+        "REQ-001"
+      ],
+      "affected_components": [
+        "execution-plan-engineering/SKILL.md",
+        "execution-safety/SKILL.md"
+      ],
+      "overlapping_gaps": [],
+      "resolution_work_packages": [
+        "P1-01",
+        "P1-02"
+      ],
+      "deferral_rationale": null
+    },
+    {
+      "gap_id": "GAP-002",
+      "title": "غياب تأهيل Agent Host الفعلي Q4 وملف قدرات المضيف الموثق (V500-011, V500-013, V500-015, V500-016)",
+      "severity": "BLOCKING",
+      "status": "OPEN",
+      "related_requirements": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "affected_components": [
+        "qualification-evidence/v5.0.0-release-candidate/02-host-profiles/",
+        "qualification-evidence/v5.0.0-release-candidate/03-q4-agent-host/"
+      ],
+      "overlapping_gaps": [],
+      "resolution_work_packages": [
+        "P2-01",
+        "P2-02"
+      ],
+      "deferral_rationale": null
+    },
+    {
+      "gap_id": "GAP-003",
+      "title": "غياب تأهيل المشروع الواقعي الكامل Q5 واختبار تغير مراجعة الخطة (V500-012, V500-020)",
+      "severity": "BLOCKING",
+      "status": "OPEN",
+      "related_requirements": [
+        "REQ-004"
+      ],
+      "affected_components": [
+        "qualification-evidence/v5.0.0-release-candidate/04-q5-real-project/"
+      ],
+      "overlapping_gaps": [],
+      "resolution_work_packages": [
+        "P3-01"
+      ],
+      "deferral_rationale": null
+    },
+    {
+      "gap_id": "GAP-004",
+      "title": "غياب أدلة العزل وتدقيق نظام التشغيل والتصديق الخارجي Q6 (V500-018)",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "related_requirements": [
+        "REQ-005"
+      ],
+      "affected_components": [
+        "SECURITY-ASSURANCE-PROFILE-v5.0.0.md"
+      ],
+      "overlapping_gaps": [],
+      "resolution_work_packages": [
+        "P3-02"
+      ],
+      "deferral_rationale": null
+    },
+    {
+      "gap_id": "GAP-005",
+      "title": "غياب المراجعة المستقلة واعتماد الإصدار المخول Q7 (V500-022)",
+      "severity": "BLOCKING",
+      "status": "OPEN",
+      "related_requirements": [
+        "REQ-006"
+      ],
+      "affected_components": [
+        "RELEASE-QUALIFICATION-REPORT.md"
+      ],
+      "overlapping_gaps": [],
+      "resolution_work_packages": [
+        "P4-01"
+      ],
+      "deferral_rationale": null
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "parent_requirement_id": null,
+      "original_text": "تقليص حجم SKILL.md ونقل التفاصيل المرجعية المطولة إلى ملفات إرشادية فرعية مع الإبقاء على القواعد الحاكمة وسير العمل الأساسي (V500-021).",
+      "source_locator": "SRC-002#section-7; SRC-003#V500-021",
+      "statement": "تقليص حجم ملفات SKILL.md وتوحيد المراجع المشتركة دون إسقاط أي قاعدة إلزامية، مع إعادة التحقق من اتساق الحزمة.",
+      "type": "QUALITY",
+      "priority": "SHOULD",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "work_package_ids": [
+        "P1-01",
+        "P1-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-001",
+        "AC-002"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-002",
+      "parent_requirement_id": null,
+      "original_text": "ملف Host Capability Profile الفعلي يجب أن يحمل أدلة المضيف نفسه، ولا يجوز فتح Coordination Session للتنفيذ اعتمادًا على الملف المثال (V500-013).",
+      "source_locator": "SRC-003#V500-013; SRC-002#section-7",
+      "statement": "إنشاء وتوثيق Host Capability Profile فعلي للمضيف المستهدف مدعوم بأدلة قياس لكل قدرة من القدرات العشر.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003"
+      ],
+      "work_package_ids": [
+        "P2-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-003"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-003",
+      "parent_requirement_id": null,
+      "original_text": "Q4 independent Agent Host qualification on both VS Code and Antigravity (or an explicitly supported subset) with separate principals and restart/recovery evidence.",
+      "source_locator": "SRC-003#V500-011; SRC-003#V500-015; SRC-003#V500-016",
+      "statement": "تنفيذ حملة تأهيل Q4 بأدوار مستقلة (Planner, Executor, Verifier, Acceptance Owner) على المضيف المستهدف مع التحقق من الأقفال والاستعادة بعد الانقطاع.",
+      "type": "INTEGRATION",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "work_package_ids": [
+        "P2-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-004"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-004",
+      "parent_requirement_id": null,
+      "original_text": "Q5 real project end-to-end lifecycle including shared-file and database/API changes and plan revision change handling.",
+      "source_locator": "SRC-003#V500-012; SRC-003#V500-020",
+      "statement": "تنفيذ دورة حياة كاملة على مشروع مرجعي واقعي متعدد الوحدات يشمل ملفات مشتركة وتغييرات API/DB واختبار إبطال الأدلة عند تعديل مراجعة الخطة.",
+      "type": "FUNCTIONAL",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "work_package_ids": [
+        "P3-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-005"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-005",
+      "parent_requirement_id": null,
+      "original_text": "Q6 real host isolation, OS write audit, trusted signatures and HIGH Assurance where claimed.",
+      "source_locator": "SRC-003#V500-018; SRC-004#Current-evidence",
+      "statement": "جمع أدلة الضمان الأمني Q6 (عزل مساحة العمل، تدقيق الكتابة على مستوى نظام التشغيل، والتصديق الخارجي) أو توثيق استبعاد HIGH Assurance صراحةً.",
+      "type": "SECURITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "work_package_ids": [
+        "P3-02"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-006"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    },
+    {
+      "requirement_id": "REQ-006",
+      "parent_requirement_id": null,
+      "original_text": "Q7 independent reviewer and authorized release approval before transitioning release state from DRAFT / NOT QUALIFIED.",
+      "source_locator": "SRC-003#V500-022; SRC-004#Release-rule",
+      "statement": "إجراء مراجعة مستقلة لحزمة الأدلة Q1–Q6 وإصدار قرار اعتماد الإصدار المخول وتحديث تقرير التأهيل النهائي.",
+      "type": "OPERABILITY",
+      "priority": "MUST",
+      "scope": "IN_SCOPE",
+      "status": "IN_SCOPE",
+      "source_ids": [
+        "SRC-002",
+        "SRC-003",
+        "SRC-004"
+      ],
+      "work_package_ids": [
+        "P4-01"
+      ],
+      "acceptance_criterion_ids": [
+        "AC-007"
+      ],
+      "disposition_reason": null,
+      "approval_reference": null
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "P1",
+      "title": "التحسين المحلي وتقليص تضخم التعليمات",
+      "objective": "معالجة تضخم ملفات SKILL.md وتثبيت خط الأساس المحلي للتحقق بعد التعديل.",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "depends_on_phase_ids": [],
+      "work_package_ids": [
+        "P1-01",
+        "P1-02"
+      ],
+      "entry_criteria": [
+        "موافقة مالك الخطة على نطاق تقليص التعليمات دون تغيير العقود"
+      ],
+      "exit_criteria": [
+        "نجاح اختبارات الوحدة 151/151، ومحاكاة الأدوار 70/70، واتساق الحزمة بعد تعديل SKILL.md"
+      ],
+      "approval_gate": "اعتماد مالك الخطة لنتائج التحقق المحلي"
+    },
+    {
+      "phase_id": "P2",
+      "title": "توصيف قدرات المضيف وحملة التأهيل Q4",
+      "objective": "إثبات قدرات المضيف الفعلية وتشغيل دورة أدوار مستقلة حقيقية مع التحقق من الأقفال والاستعادة.",
+      "requirement_ids": [
+        "REQ-002",
+        "REQ-003"
+      ],
+      "depends_on_phase_ids": [
+        "P1"
+      ],
+      "work_package_ids": [
+        "P2-01",
+        "P2-02"
+      ],
+      "entry_criteria": [
+        "اكتمال المرحلة P1 وتحديد المضيف المستهدف (DEC-001)"
+      ],
+      "exit_criteria": [
+        "وجود Host Capability Profile موثق بالأدلة ونجاح حملة Q4 بأدوار منفصلة"
+      ],
+      "approval_gate": "توقيع GO/NO-GO لحملة Q4 من مراجع مستقل"
+    },
+    {
+      "phase_id": "P3",
+      "title": "تأهيل المشروع الواقعي Q5 وضمان السلامة Q6",
+      "objective": "إثبات دورة الحياة الكاملة على مشروع واقعي وجمع أدلة العزل وتدقيق نظام التشغيل أو حسم حدود الضمان.",
+      "requirement_ids": [
+        "REQ-004",
+        "REQ-005"
+      ],
+      "depends_on_phase_ids": [
+        "P2"
+      ],
+      "work_package_ids": [
+        "P3-01",
+        "P3-02"
+      ],
+      "entry_criteria": [
+        "اعتماد نتائج Q4 وتحديد المشروع المرجعي Q5 (OPEN-001)"
+      ],
+      "exit_criteria": [
+        "اجتياز حزم التحقق وإغلاق Completion Decision للمشروع المرجعي Q5 وتوثيق ملف Q6 الأمني"
+      ],
+      "approval_gate": "اعتماد أدلة Q5 وQ6 من Verifier ومراجع الأمن المستقل"
+    },
+    {
+      "phase_id": "P4",
+      "title": "حوكمة الإصدار والاعتماد المستقل Q7",
+      "objective": "إغلاق بوابة الإصدار عبر مراجعة مستقلة وتحديث حالة التأهيل الرسمية للحزمة.",
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "depends_on_phase_ids": [
+        "P3"
+      ],
+      "work_package_ids": [
+        "P4-01"
+      ],
+      "entry_criteria": [
+        "اكتمال جميع أدلة Q1–Q6 دون ثغرات مفتوحة غير مبررة"
+      ],
+      "exit_criteria": [
+        "صدور قرار الاعتماد المستقل وتحديث RELEASE-QUALIFICATION-REPORT.md"
+      ],
+      "approval_gate": "توقيع Release Approver المخول"
+    }
+  ],
+  "work_packages": [
+    {
+      "work_package_id": "P1-01",
+      "phase_id": "P1",
+      "title": "تفكيك وتخفيف ملفات SKILL.md عبر ملفات مرجعية",
+      "problem": "ملفا SKILL.md طويلان (713 سطرًا للتخطيط و657 سطرًا للسلامة) مع بقاء تكرار جزئي (V500-021).",
+      "objective": "نقل الأمثلة والتفاصيل التكميلية إلى مراجع منظمة مع إبقاء القواعد الإلزامية وسير العمل الأساسي في SKILL.md.",
+      "deliverables": [
+        "execution-plan-engineering/SKILL.md محدث ومختصر",
+        "execution-safety/SKILL.md محدث ومختصر",
+        "ملفات مرجعية تكميلية منظمة"
+      ],
+      "scope": {
+        "included": [
+          "إعادة هيكلة أقسام الشرح المطول في SKILL.md للمهارتين"
+        ],
+        "excluded": [
+          "تعديل مخططات JSON Schema أو سجل العقود"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-001",
+          "statement": "تخفيض طول كل من SKILL.md بنسبة ملموسة مع بقاء جميع القواعد المرقمة والإشارات المرجعية إلى العقود سليمة.",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "verification_method": "مراجعة بنيوية وفحص مطابقة المراجع المتقاطعة",
+          "expected_evidence": "ملف diff يوضح النقل مع قائمة تحقق تؤكد عدم فقد أي قاعدة إلزامية"
+        }
+      ],
+      "depends_on": [],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "DOCUMENTATION"
+      ],
+      "owned_paths": [
+        "general-skills/execution-plan-engineering-suite-v5.0.0/execution-plan-engineering/SKILL.md",
+        "general-skills/execution-plan-engineering-suite-v5.0.0/execution-safety/SKILL.md"
+      ],
+      "owner_role": "Skill Architect",
+      "exclusions": [
+        "لا يشمل تعديل ملفات Python أو JSON Schema"
+      ],
+      "inputs": [
+        "SKILL.md الحالي للمهارتين",
+        "REMEDIATION-MATRIX-v5.0.0.md#V500-021"
+      ],
+      "prerequisites": [
+        "نسخة نظيفة من الحزمة"
+      ],
+      "completion_condition": "اكتمال إعادة هيكلة SKILL.md للمهارتين دون كسر أي رابط نسبي",
+      "effort": {
+        "size": "M",
+        "estimated_range": "3-5 hours",
+        "confidence": "HIGH",
+        "basis": "تحرير وثائق منظم ومحدود النطاق"
+      },
+      "risk_ids": [
+        "RISK-001"
+      ],
+      "status": "NOT_STARTED",
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    },
+    {
+      "work_package_id": "P1-02",
+      "phase_id": "P1",
+      "title": "إعادة تشغيل حزمة التحقق المحلي بعد تعديل التعليمات",
+      "problem": "أي تعديل في ملفات المهارات قد يؤثر على فحوصات اتساق الحزمة وبصمات الملفات.",
+      "objective": "إثبات سلامة الاختبارات المحلية ومحاكاة الأدوار واتساق الحزمة بعد P1-01.",
+      "deliverables": [
+        "تقرير تحقق محلي محدث بعد تعديل SKILL.md"
+      ],
+      "scope": {
+        "included": [
+          "unittest وrun_behavioral_qualification.py وvalidate_bundle.py وvalidate_reproducibility.py"
+        ],
+        "excluded": [
+          "اختبارات Agent Host الخارجية"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-002",
+          "statement": "نجاح جميع الاختبارات المحلية (151/151) ومحاكاة الأدوار (70/70) ومدقق الحزمة دون أخطاء.",
+          "requirement_ids": [
+            "REQ-001"
+          ],
+          "verification_method": "تنفيذ أوامر التحقق الرسمية الموثقة في BUILD-AND-VALIDATION-REPORT-v5.0.0.md",
+          "expected_evidence": "مخرجات أوامر unittest وvalidate_bundle.py وvalidate_reproducibility.py بحالة خروج 0"
+        }
+      ],
+      "depends_on": [
+        {
+          "work_package_id": "P1-01",
+          "type": "TECHNICAL",
+          "reason": "يجب إنهاء تعديل SKILL.md قبل فحص اتساق الحزمة وإعادة التجميع",
+          "completion_condition": "اكتمال P1-01 وحفظ جميع الملفات المعدلة"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "TEST",
+        "BUILD"
+      ],
+      "owned_paths": [
+        "general-skills/execution-plan-engineering-suite-v5.0.0/BUILD-AND-VALIDATION-REPORT-v5.0.0.md",
+        "general-skills/execution-plan-engineering-suite-v5.0.0/PACKAGE-CHECKSUMS.sha256"
+      ],
+      "owner_role": "QA Engineer",
+      "exclusions": [
+        "لا يرفع حالة الإصدار إلى QUALIFIED"
+      ],
+      "inputs": [
+        "مخرجات P1-01"
+      ],
+      "prerequisites": [
+        "Python وjsonschema>=4.18,<5"
+      ],
+      "completion_condition": "اجتياز جميع الفحوصات المحلية وتحديث تقرير البناء المحلي",
+      "effort": {
+        "size": "S",
+        "estimated_range": "1-2 hours",
+        "confidence": "HIGH",
+        "basis": "أوامر تحقق حتمية وموجودة مسبقًا"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    },
+    {
+      "work_package_id": "P2-01",
+      "phase_id": "P2",
+      "title": "قياس وتوثيق Host Capability Profile الفعلي للمضيف",
+      "problem": "ملفات الأمثلة الحالية لا تثبت قدرات المضيف الفعلية ولا تصلح لفتح Coordination Session.",
+      "objective": "قياس قدرات المضيف المستهدف (Antigravity و/أو VS Code) وتوثيقها بأدلة قابلة للتحقق.",
+      "deliverables": [
+        "ملف Host Capability Profile فعلي ومفحوص عبر validate_coordination.py"
+      ],
+      "scope": {
+        "included": [
+          "القدرات العشر المطلوبة في host-capability-profile.schema.json"
+        ],
+        "excluded": [
+          "تطوير runtime أو scheduler جديد"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-003",
+          "statement": "تسجيل كل قدرة من القدرات العشر مع دليل قياس فعلي واجتياز validate_coordination.py دون أخطاء.",
+          "requirement_ids": [
+            "REQ-002"
+          ],
+          "verification_method": "فحص مخطط ودلالي عبر validate_coordination.py ومراجعة مستقلة للأدلة",
+          "expected_evidence": "ملف host-profile.json معتمد ومخرج validate_coordination.py بنجاح"
+        }
+      ],
+      "depends_on": [
+        {
+          "work_package_id": "P1-02",
+          "type": "APPROVAL",
+          "reason": "يجب تثبيت خط الأساس المحلي للحزمة قبل بدء قياس المضيف",
+          "completion_condition": "اجتياز P1-02 بنجاح"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "CONFIGURATION",
+        "CONTRACT"
+      ],
+      "owned_paths": [
+        "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/02-host-profiles/"
+      ],
+      "owner_role": "Host Integration Engineer",
+      "exclusions": [
+        "لا يعتمد على host-capability-profile.example.json كدليل"
+      ],
+      "inputs": [
+        "AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md",
+        "SCOPE-AND-ASSURANCE-DECLARATION.json"
+      ],
+      "prerequisites": [
+        "حسم المضيفات المدعومة في DEC-001"
+      ],
+      "completion_condition": "توثيق Host Capability Profile والتحقق منه آليًا",
+      "effort": {
+        "size": "M",
+        "estimated_range": "3-5 hours",
+        "confidence": "MEDIUM",
+        "basis": "يعتمد على توثيق قدرات البيئة الفعلية للمضيف"
+      },
+      "risk_ids": [
+        "RISK-002"
+      ],
+      "status": "NOT_STARTED",
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    },
+    {
+      "work_package_id": "P2-02",
+      "phase_id": "P2",
+      "title": "تنفيذ حملة تأهيل Q4 على Agent Host بأدوار مستقلة",
+      "problem": "لم يتم إثبات تشغيل وكلاء مستقلين (Planner, Executor, Verifier, Acceptance Owner) أو استعادة الجلسة بعد الانقطاع.",
+      "objective": "تنفيذ سيناريو Q4 فعلي على المضيف الموثق مع التحقق من الهوية، الأقفال، وسجل الأحداث والاستعادة.",
+      "deliverables": [
+        "سجلات Coordination Session وEvents وRecovery Snapshot وCompletion Decision لحملة Q4",
+        "تقرير GO/NO-GO محدث"
+      ],
+      "scope": {
+        "included": [
+          "اختبار فصل الأدوار، تعارض Resource Lease، وانقطاع الجلسة واستعادتها"
+        ],
+        "excluded": [
+          "تأهيل المشروع المرجعي Q5"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-004",
+          "statement": "اكتمال جلسة Q4 بأدوار منفصلة الهوية مع اجتياز validate_coordination.py وvalidate_completion_decision.py وتوثيق استعادة آمنة لحدث UNKNOWN.",
+          "requirement_ids": [
+            "REQ-003"
+          ],
+          "verification_method": "تشغيل فعلي على Agent Host والتحقق من السجلات بالأدوات الرسمية",
+          "expected_evidence": "حزمة أدلة Q4 كاملة وموقعة في مجلد 03-q4-agent-host/"
+        }
+      ],
+      "depends_on": [
+        {
+          "work_package_id": "P2-01",
+          "type": "CONTRACT",
+          "reason": "لا يجوز فتح Coordination Session دون Host Capability Profile فعلي ومقاس",
+          "completion_condition": "اجتياز P2-01 وتوفر host-profile.json"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "INTEGRATION",
+        "STATE"
+      ],
+      "owned_paths": [
+        "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/03-q4-agent-host/"
+      ],
+      "owner_role": "Q4 Qualification Lead",
+      "exclusions": [
+        "لا يستبدل محاكاة Q3 بأدلة Q4"
+      ],
+      "inputs": [
+        "Q4-CAMPAIGN-PLAN-TEMPLATE.md",
+        "Host Capability Profile من P2-01"
+      ],
+      "prerequisites": [
+        "توفر حسابات/جلسات منفصلة للأدوار الأربعة"
+      ],
+      "completion_condition": "اجتياز بوابة GO/NO-GO لحملة Q4",
+      "effort": {
+        "size": "L",
+        "estimated_range": "6-10 hours",
+        "confidence": "MEDIUM",
+        "basis": "تتطلب تنسيق جلسات وكلاء حقيقية"
+      },
+      "risk_ids": [
+        "RISK-002",
+        "RISK-003"
+      ],
+      "status": "NOT_STARTED",
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    },
+    {
+      "work_package_id": "P3-01",
+      "phase_id": "P3",
+      "title": "تأهيل دورة الحياة الكاملة على مشروع واقعي Q5",
+      "problem": "لم يتم اختبار الحزمة على مشروع حي متعدد الوحدات يشمل API/DB وتعديل مراجعة الخطة.",
+      "objective": "تشغيل دورة حياة كاملة على مشروع مرجعي واقعي وإثبات إبطال الأدلة عند تغير المراجعة.",
+      "deliverables": [
+        "خطة تنفيذ وسجلات التنفيذ والتحقق وقرارات الإكمال للمشروع المرجعي Q5",
+        "دليل اختبار lifecycle_control.py impact --apply-stale"
+      ],
+      "scope": {
+        "included": [
+          "ملفات مشتركة، تغييرات API/DB، وإعادة تخطيط مراجعة WorkPackage"
+        ],
+        "excluded": [
+          "تعديلات إنتاجية على مستودعات خارجية غير مرجعية"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-005",
+          "statement": "إغلاق جميع حزم العمل في المشروع المرجعي عبر Completion Decision 1.0.0 صالح مع إثبات إبطال الأدلة المتقادمة عند تعديل مراجعة الخطة.",
+          "requirement_ids": [
+            "REQ-004"
+          ],
+          "verification_method": "تنفيذ end-to-end على المشروع المرجعي وفحص العقود عبر validate_contracts.py وvalidate_completion_decision.py",
+          "expected_evidence": "سجلات Q5 كاملة في 04-q5-real-project/ مع تقارير الاختبارات الفعلية للمشروع"
+        }
+      ],
+      "depends_on": [
+        {
+          "work_package_id": "P2-02",
+          "type": "INTEGRATION",
+          "reason": "تأهيل المشروع الواقعي يعتمد على نجاح نموذج التشغيل في Q4",
+          "completion_condition": "اجتياز بوابة Q4 في P2-02"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "عدم التداخل في مسارات الأدلة مع P3-02 واستخدام مشروع مرجعي معزول"
+      ],
+      "conflict_domains": [
+        "INTEGRATION",
+        "DATA"
+      ],
+      "owned_paths": [
+        "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/04-q5-real-project/"
+      ],
+      "owner_role": "Reference Project Lead",
+      "exclusions": [
+        "لا يعتمد على مستودع اصطناعي"
+      ],
+      "inputs": [
+        "REFERENCE-PROJECT-SELECTION-CHECKLIST.md",
+        "نتائج Q4 من P2-02"
+      ],
+      "prerequisites": [
+        "اختيار المشروع المرجعي في OPEN-001"
+      ],
+      "completion_condition": "إغلاق دورة حياة المشروع المرجعي بالكامل وتوثيق أدلتها",
+      "effort": {
+        "size": "L",
+        "estimated_range": "8-12 hours",
+        "confidence": "LOW",
+        "basis": "تعتمد على تعقيد المشروع المرجعي المختار"
+      },
+      "risk_ids": [
+        "RISK-003"
+      ],
+      "status": "NOT_STARTED",
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    },
+    {
+      "work_package_id": "P3-02",
+      "phase_id": "P3",
+      "title": "توثيق وتدقيق أدلة الضمان الأمني Q6",
+      "problem": "حالة Q6 غير مقيمة ولا توجد أدلة OS write audit أو تصديق خارجي لدعم HIGH Assurance.",
+      "objective": "جمع أدلة العزل وتدقيق الكتابة والتصديق الأمني أو توثيق حدود الضمان المعتمدة.",
+      "deliverables": [
+        "سجل Security Assurance Record مكتمل ومفحوص",
+        "إعلان صريح بمستوى الضمان المدعوم وحدوده"
+      ],
+      "scope": {
+        "included": [
+          "فحص security-assurance-record.schema.json وتوثيق أدلة العزل والتدقيق المتاحة"
+        ],
+        "excluded": [
+          "ادعاء HIGH Assurance دون OS audit وتصديق خارجي"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-006",
+          "statement": "تطابق إعلان مستوى الضمان في SCOPE-AND-ASSURANCE-DECLARATION.json مع الأدلة الفعلية المتوفرة لـ OS audit والعزل والتصديق.",
+          "requirement_ids": [
+            "REQ-005"
+          ],
+          "verification_method": "تدقيق أمني ومطابقة سجل السلامة مع SECURITY-ASSURANCE-PROFILE-v5.0.0.md",
+          "expected_evidence": "سجل ضمان سلامة موقع وتقرير تدقيق أمني مستقل"
+        }
+      ],
+      "depends_on": [
+        {
+          "work_package_id": "P2-02",
+          "type": "SECURITY",
+          "reason": "يعتمد تقييم العزل والتدقيق على بيئة المضيف المثبتة في Q4",
+          "completion_condition": "اجتياز P2-02 وتوثيق بيئة التشغيل"
+        }
+      ],
+      "parallel_classification": "PARALLEL_CONDITIONAL",
+      "parallel_conditions": [
+        "تنفيذ مستقل عن مسارات 04-q5-real-project/ وبدون تعديل متزامن على SCOPE-AND-ASSURANCE-DECLARATION.json"
+      ],
+      "conflict_domains": [
+        "SECURITY"
+      ],
+      "owned_paths": [
+        "general-skills/execution-plan-engineering-suite-v5.0.0/SECURITY-ASSURANCE-PROFILE-v5.0.0.md",
+        "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/02-host-profiles/SCOPE-AND-ASSURANCE-DECLARATION.json"
+      ],
+      "owner_role": "Security Reviewer",
+      "exclusions": [
+        "لا يرفع مستوى الضمان إلى HIGH بدون دليل نظام تشغيل خارجي"
+      ],
+      "inputs": [
+        "SECURITY-ASSURANCE-PROFILE-v5.0.0.md",
+        "ATTESTATION-AND-TRUST-PROTOCOL.md"
+      ],
+      "prerequisites": [
+        "توفر بيئة Q4 ومخرجات التدقيق المتاحة"
+      ],
+      "completion_condition": "اعتماد مستوى الضمان الأمني الموثق بالأدلة",
+      "effort": {
+        "size": "M",
+        "estimated_range": "4-6 hours",
+        "confidence": "MEDIUM",
+        "basis": "يعتمد على توفر آليات التدقيق في المضيف"
+      },
+      "risk_ids": [
+        "RISK-004"
+      ],
+      "status": "NOT_STARTED",
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    },
+    {
+      "work_package_id": "P4-01",
+      "phase_id": "P4",
+      "title": "المراجعة المستقلة واعتماد الإصدار النهائي Q7",
+      "problem": "الإصدار لا يزال في حالة DRAFT / NOT QUALIFIED لغياب المراجعة المستقلة وقرار الإصدار.",
+      "objective": "تدقيق حزمة الأدلة Q1–Q6 من جهة مستقلة وإصدار قرار التأهيل النهائي.",
+      "deliverables": [
+        "RELEASE-QUALIFICATION-REPORT.md محدث بالحالة المعتمدة",
+        "توقيع Release Approver المستقل"
+      ],
+      "scope": {
+        "included": [
+          "مراجعة تقاطع الأدلة وإصدار قرار الموافقة أو الرفض النهائي"
+        ],
+        "excluded": [
+          "إعادة تنفيذ اختبارات Q4 أو Q5"
+        ]
+      },
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "acceptance_criteria": [
+        {
+          "criterion_id": "AC-007",
+          "statement": "توقيع مراجع مستقل مختلف عن منفذي P1–P3 وتحديث RELEASE-QUALIFICATION-REPORT.md بحيث يعكس الحالة المبررة بالأدلة فقط.",
+          "requirement_ids": [
+            "REQ-006"
+          ],
+          "verification_method": "مراجعة حوكمة وتدقيق السجلات مقابل قائمة Q1–Q7",
+          "expected_evidence": "ملف RELEASE-QUALIFICATION-REPORT.md موقع ومربوط بأدلة Q1–Q6"
+        }
+      ],
+      "depends_on": [
+        {
+          "work_package_id": "P3-01",
+          "type": "APPROVAL",
+          "reason": "تتطلب بوابة الإصدار اكتمال أدلة المشروع الواقعي Q5",
+          "completion_condition": "اجتياز P3-01 بالكامل"
+        },
+        {
+          "work_package_id": "P3-02",
+          "type": "SECURITY",
+          "reason": "تتطلب بوابة الإصدار حسم حالة الضمان الأمني Q6",
+          "completion_condition": "اجتياز P3-02 وتحديد مستوى الضمان"
+        }
+      ],
+      "parallel_classification": "SEQUENTIAL_REQUIRED",
+      "conflict_domains": [
+        "GOVERNANCE"
+      ],
+      "owned_paths": [
+        "general-skills/execution-plan-engineering-suite-v5.0.0/RELEASE-QUALIFICATION-REPORT.md",
+        "general-skills/execution-plan-engineering-suite-v5.0.0/REMEDIATION-MATRIX-v5.0.0.md"
+      ],
+      "owner_role": "Independent Release Approver",
+      "exclusions": [
+        "لا يصدر اعتمادًا مع وجود فجوة P0 مفتوحة"
+      ],
+      "inputs": [
+        "أدلة P1–P3"
+      ],
+      "prerequisites": [
+        "تعيين مراجع مستقل غير مشارك في التنفيذ"
+      ],
+      "completion_condition": "تسجيل قرار الإصدار النهائي وتحديث تقارير الحزمة",
+      "effort": {
+        "size": "S",
+        "estimated_range": "2-4 hours",
+        "confidence": "HIGH",
+        "basis": "مراجعة حوكمة وتدقيق وثائق مكتملة"
+      },
+      "risk_ids": [],
+      "status": "NOT_STARTED",
+      "work_purpose": "DELIVERY",
+      "enabler_rationale": null
+    }
+  ],
+  "schedule_waves": [
+    {
+      "wave_id": "WAVE-001",
+      "work_package_ids": [
+        "P1-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "Skill Architect"
+    },
+    {
+      "wave_id": "WAVE-002",
+      "work_package_ids": [
+        "P1-02"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "QA Engineer"
+    },
+    {
+      "wave_id": "WAVE-003",
+      "work_package_ids": [
+        "P2-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "Host Integration Engineer"
+    },
+    {
+      "wave_id": "WAVE-004",
+      "work_package_ids": [
+        "P2-02"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "Q4 Qualification Lead"
+    },
+    {
+      "wave_id": "WAVE-005",
+      "work_package_ids": [
+        "P3-01",
+        "P3-02"
+      ],
+      "execution_mode": "PARALLEL",
+      "max_concurrency": 2,
+      "parallel_assessment": {
+        "status": "REVIEWED",
+        "conflict_check_passed": true,
+        "reviewed_domains": [
+          "configuration",
+          "contracts",
+          "data",
+          "integration",
+          "modules",
+          "paths",
+          "shared_resources"
+        ],
+        "shared_resources": [],
+        "conflict_resolution": "مسارات الملفات المملوكة منفصلة تمامًا: P3-01 يملك 04-q5-real-project/ بينما P3-02 يملك ملفات الضمان الأمني؛ مع اشتراط فحص execution-safety قبل البدء المتزامن.",
+        "isolation_strategy": "مسارات ملفات مملوكة منفصلة تمامًا بين 04-q5-real-project وملفات الضمان الأمني؛ مع اشتراط فحص execution-safety قبل البدء المتزامن."
+      },
+      "integration_owner": "Suite Qualification Coordinator"
+    },
+    {
+      "wave_id": "WAVE-006",
+      "work_package_ids": [
+        "P4-01"
+      ],
+      "execution_mode": "SINGLE",
+      "max_concurrency": 1,
+      "parallel_assessment": null,
+      "integration_owner": "Independent Release Approver"
+    }
+  ],
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "title": "حصر نطاق تأهيل Q4 الأولي في مضيف Antigravity قبل التوسع إلى VS Code",
+      "status": "PROPOSED",
+      "rationale": "بدء التأهيل بمضيف واحد يقلل التعقيد مع الإبقاء على قابلية التوسع إلى VS Code لاحقًا وفق DECISIONS-REQUIRED-FOR-Q4-GO.md.",
+      "owner": "Suite Owner",
+      "decided_at": null,
+      "adr_ref": null
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "ASM-001",
+      "statement": "تتوفر بيئة Python مطابقة لـ requirements.txt لتشغيل المدققات المحلية بعد كل تعديل.",
+      "impact_if_false": "تعذر التحقق الآلي من سلامة الحزمة في P1-02.",
+      "owner": "QA Engineer",
+      "validation_plan": "تشغيل validate_bundle.py في بداية P1-02."
+    }
+  ],
+  "open_questions": [
+    {
+      "question_id": "OPEN-001",
+      "question": "ما المشروع المرجعي الواقعي المعتمد لتنفيذ حملة Q5؟",
+      "status": "OPEN",
+      "decision_trigger": "قبل الانتقال إلى المرحلة P3 وبداية P3-01",
+      "owner": "Suite Owner",
+      "impact": "يحدد نطاق اختبارات API/DB وتقدير الجهد الدقيق في P3-01.",
+      "resolution": null
+    },
+    {
+      "question_id": "OPEN-002",
+      "question": "هل يُستهدف مستوى HIGH Assurance في هذا الإصدار أم يكتفى بـ STANDARD مع توثيق الحدود؟",
+      "status": "OPEN",
+      "decision_trigger": "قبل إغلاق P3-02",
+      "owner": "Security Reviewer",
+      "impact": "يتطلب HIGH Assurance أدلة OS write audit وتصديقًا خارجيًا غير متوفر حاليًا.",
+      "resolution": null
+    }
+  ],
+  "risks": [
+    {
+      "risk_id": "RISK-001",
+      "description": "فقدان قاعدة إلزامية أو كسر رابط مرجعي أثناء تقليص ملفات SKILL.md.",
+      "category": "TECHNICAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 3,
+        "reversibility": 1,
+        "data_sensitivity": 1,
+        "scope": 2,
+        "uncertainty": 1,
+        "concurrency_external_effects": 1
+      },
+      "weighted_score": 1.53,
+      "level": "LOW",
+      "mitigations": [
+        "الاحتفاظ بنسخة Git قبل التعديل ومراجعة الفروق مقابل قائمة القواعد المرقمة وتشغيل validate_bundle.py."
+      ],
+      "owner": "Skill Architect",
+      "reviewed_at": "2027-01-01T05:16:00+03:00",
+      "limitations": [],
+      "hard_escalation_triggers": []
+    },
+    {
+      "risk_id": "RISK-002",
+      "description": "غياب أقفال ذرية أو fencing فعلي في المضيف أثناء اختبارات التوازي في Q4.",
+      "category": "OPERATIONAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 4,
+        "reversibility": 2,
+        "data_sensitivity": 1,
+        "scope": 3,
+        "uncertainty": 3,
+        "concurrency_external_effects": 4
+      },
+      "weighted_score": 2.73,
+      "level": "HIGH",
+      "mitigations": [
+        "فرض التشغيل المتسلسل على الموارد المتداخلة عند عدم إثبات locking وfencing في Host Capability Profile."
+      ],
+      "owner": "Host Integration Engineer",
+      "reviewed_at": "2027-01-01T05:16:00+03:00",
+      "limitations": [],
+      "hard_escalation_triggers": []
+    },
+    {
+      "risk_id": "RISK-003",
+      "description": "تلف حالة المشروع المرجعي أو بقاء آثار جانبية غير مؤكدة (UNKNOWN) عند اختبار الاستعادة.",
+      "category": "OPERATIONAL",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 3,
+        "reversibility": 3,
+        "data_sensitivity": 2,
+        "scope": 3,
+        "uncertainty": 3,
+        "concurrency_external_effects": 3
+      },
+      "weighted_score": 2.8,
+      "level": "HIGH",
+      "mitigations": [
+        "استخدام فرع أو مستودع مرجعي معزول وحظر إعادة المحاولة الآلية لأي أثر حالته UNKNOWN قبل التسوية."
+      ],
+      "owner": "Reference Project Lead",
+      "reviewed_at": "2027-01-01T05:16:00+03:00",
+      "limitations": [],
+      "hard_escalation_triggers": []
+    },
+    {
+      "risk_id": "RISK-004",
+      "description": "ادعاء مستوى ضمان أمني أعلى مما تدعمه أدلة المضيف ونظام التشغيل.",
+      "category": "SECURITY",
+      "assessment_status": "ASSESSED",
+      "factors": {
+        "impact": 4,
+        "reversibility": 2,
+        "data_sensitivity": 2,
+        "scope": 3,
+        "uncertainty": 3,
+        "concurrency_external_effects": 1
+      },
+      "weighted_score": 2.53,
+      "level": "HIGH",
+      "mitigations": [
+        "منع إعلان HIGH Assurance ما لم تُثبت أدلة OS write audit والتصديق الخارجي المستقل."
+      ],
+      "owner": "Security Reviewer",
+      "reviewed_at": "2027-01-01T05:16:00+03:00",
+      "limitations": [],
+      "hard_escalation_triggers": []
+    }
+  ],
+  "change_log": [],
+  "planning_readiness_gates": [
+    {
+      "gate_id": "PG0",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG1",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG2",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG3",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG4",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG5",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG6",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG7",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    },
+    {
+      "gate_id": "PG8",
+      "status": "NOT_RUN",
+      "checked_at": null,
+      "reviewer": null,
+      "evidence_refs": [],
+      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "blockers": [],
+      "limitations": []
+    }
+  ],
+  "evidence_registry": []
+}

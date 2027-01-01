@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "campaign_id": "Q4-2027-01-01-vscode-rc-a86c006e",
+  "package_sha256": "a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601",
+  "host": {"name": "VS Code", "version": "REQUIRED", "build": "REQUIRED"},
+  "role": "independent-verifier",
+  "principal_id": "REQUIRED_HOST_ISSUED",
+  "session_id": "REQUIRED_HOST_ISSUED",
+  "account_or_runtime_identity": "REQUIRED",
+  "started_at_utc": "REQUIRED",
+  "evidence_refs": ["tool-traces/<export-file>"],
+  "independence_assertion": "This principal/session is distinct from other roles as evidenced by attached host records.",
+  "measured_by": "REQUIRED"
+}

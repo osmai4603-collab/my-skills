@@ -1,0 +1,16 @@
+{
+  "scenario_id": "Q4-N04",
+  "title": "Reject expired/revoked/stale assignment after replan",
+  "campaign_id": "Q4-2027-01-01-vscode-rc-a86c006e",
+  "host": "VS Code",
+  "result": "NOT_RUN",
+  "executed_at_utc": null,
+  "executor_role": null,
+  "preconditions": [],
+  "steps_executed": [],
+  "expected": [],
+  "observed": [],
+  "evidence_refs": [],
+  "blocking_reason": "GO-NO-GO is NO-GO pending host profile measurement and evidence capture.",
+  "notes": ""
+}

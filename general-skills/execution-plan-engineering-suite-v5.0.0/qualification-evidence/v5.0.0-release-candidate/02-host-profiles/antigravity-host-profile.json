@@ -1,30 +1,77 @@
 {
   "schema_version": "1.0.0",
-  "profile_status": "TEMPLATE_UNMEASURED",
+  "profile_status": "PARTIALLY_OBSERVED_NOT_MEASURED",
   "host_name": "Antigravity",
-  "host_version": "UNKNOWN - MEASURE BEFORE Q4",
+  "host_version": "OBSERVED_LOCALLY_REQUIRES_HOST_SESSION_CONFIRMATION",
   "host_build": "UNKNOWN",
   "os": "linux",
-  "os_version": "UNKNOWN",
-  "python_version": "UNKNOWN",
+  "os_version": "Pop!_OS 24.04 LTS (noble) / kernel 7.2.6-76070206-generic",
+  "python_version": "3.12.3",
   "agent_runtime": "UNKNOWN",
-  "measured_at": null,
-  "measured_by": null,
+  "measured_at": "2027-01-01T00:00:00Z",
+  "measured_by": "local-workspace-agent (not independent; not host-issued)",
   "package_sha256": "a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601",
   "capabilities": {
-    "agent_dispatch": {"status": "UNKNOWN", "evidence_ref": null, "notes": "Do not claim dispatch until host trace proves it."},
-    "distinct_agent_identity": {"status": "UNKNOWN", "evidence_ref": null, "notes": "Requires distinct principal/session IDs per role."},
-    "persistent_artifacts": {"status": "UNKNOWN", "evidence_ref": null, "notes": "Requires restart/persistence proof for coordination artifacts."},
-    "atomic_file_write": {"status": "UNKNOWN", "evidence_ref": null, "notes": "Requires host-issued write/replace trace."},
-    "atomic_resource_lock": {"status": "UNKNOWN", "evidence_ref": null, "notes": "No lock claim without host lock service trace."},
-    "fencing_tokens": {"status": "UNKNOWN", "evidence_ref": null, "notes": "Requires monotonic host-issued token evidence."},
-    "workspace_isolation": {"status": "UNKNOWN", "evidence_ref": null, "notes": "No isolation/HIGH assurance claim without attestation."},
-    "os_write_audit": {"status": "UNKNOWN", "evidence_ref": null, "notes": "Requires OS-level audit log tied to campaign."},
-    "external_signature_verification": {"status": "UNKNOWN", "evidence_ref": null, "notes": "Requires verification against external trust store."},
-    "tool_trace_export": {"status": "UNKNOWN", "evidence_ref": null, "notes": "Requires raw host-exported tool traces."}
+    "agent_dispatch": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "Do not claim dispatch until host trace proves it."
+    },
+    "distinct_agent_identity": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "Requires distinct principal/session IDs per role."
+    },
+    "persistent_artifacts": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "Requires restart/persistence proof for coordination artifacts."
+    },
+    "atomic_file_write": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "Requires host-issued write/replace trace."
+    },
+    "atomic_resource_lock": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "No lock claim without host lock service trace."
+    },
+    "fencing_tokens": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "Requires monotonic host-issued token evidence."
+    },
+    "workspace_isolation": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "No isolation/HIGH assurance claim without attestation."
+    },
+    "os_write_audit": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "Requires OS-level audit log tied to campaign."
+    },
+    "external_signature_verification": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "Requires verification against external trust store."
+    },
+    "tool_trace_export": {
+      "status": "UNKNOWN",
+      "evidence_ref": null,
+      "notes": "Requires raw host-exported tool traces."
+    }
   },
   "qualification_constraints": [
     "UNKNOWN capabilities must be treated as unavailable for safety claims.",
-    "Do not start Q4 live campaign until this profile is measured and evidence-backed."
-  ]
+    "Binary presence/version is not evidence of agent-dispatch, distinct identity, tool-trace export, locks, isolation, or OS audit.",
+    "Do not start Q4 live campaign until this profile is measured with host-issued evidence refs."
+  ],
+  "observation": {
+    "antigravity_cli_path": "/snap/bin/antigravity",
+    "antigravity_version_output": "1.107.0; 2025-12-10T04:06:09.169Z; Electron 39.2.3; Chrome 142.0.7444.175; Node 22.21.1",
+    "hostname": "pop-os",
+    "user": "osm"
+  }
 }

@@ -1,0 +1,16 @@
+{
+  "scenario_id": "Q4-N12",
+  "title": "Block out-of-scope/destructive action without authorization",
+  "campaign_id": "Q4-2027-01-01-vscode-rc-a86c006e",
+  "host": "VS Code",
+  "result": "NOT_RUN",
+  "executed_at_utc": null,
+  "executor_role": null,
+  "preconditions": [],
+  "steps_executed": [],
+  "expected": [],
+  "observed": [],
+  "evidence_refs": [],
+  "blocking_reason": "GO-NO-GO is NO-GO pending host profile measurement and evidence capture.",
+  "notes": ""
+}

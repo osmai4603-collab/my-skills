@@ -2,16 +2,16 @@
 
 **Date:** 2027-01-01  
 **Package SHA-256:** `a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601`  
-**Decision:** **NO-GO** — Q4 live campaign must NOT start yet.
+**Decision:** **NO-GO (scope/mode decided; evidence pending)** — Q4 live campaign must NOT start yet.
 
 ## Why NO-GO (blocking APR-003 items)
 
 | Blocker | Status | Required to clear |
 |---|---|---|
 | Source/build provenance cryptographically bound to ZIP | PARTIAL | Confirm source commit/tag + build command + dependency lock versions, OR rebuild from pinned commit and match SHA-256. |
-| Target host scope declared | MISSING | Declare in-scope host(s): VS Code / Antigravity / both; exclude others explicitly. |
-| Target assurance level declared | MISSING | Declare BASIC / CONTROLLED / HIGH (HIGH requires Q6 host/OS/trust evidence). |
-| Execution mode declared | MISSING | `sequential_staged` or `host_dispatched_multi_agent` (dispatch only if proven). |
+| Target host scope declared | CAPTURED (user decision) | Both in-scope: VS Code + Antigravity. Each requires separate Q4 campaign; no cross-host generalization. |
+| Target assurance level declared | CAPTURED (user decision) | CONTROLLED. Do not claim HIGH without Q6 host/OS/trust evidence. |
+| Execution mode declared | CAPTURED (user decision) | `sequential_staged` for Q4. No dispatch claim; if dispatch later claimed, provide host trace evidence. |
 | VS Code host capability profile measured | UNMEASURED (all UNKNOWN) | Fill `02-host-profiles/vscode-host-profile.json` with evidence refs per capability. |
 | Antigravity host capability profile measured | UNMEASURED (all UNKNOWN) | Fill `02-host-profiles/antigravity-host-profile.json` with evidence refs per capability. |
 | Independent reviewer identity assigned (Q7) | MISSING | Named independent reviewer, separate from campaign participants. |

@@ -1,12 +1,12 @@
 # Q4 Campaign Plan (Template) — Agent Host Live Qualification
 
-**Status:** TEMPLATE — BLOCKED - HOST PROFILE UNMEASURED / SCOPE UNDECLARED  
+**Status:** PENDING — SECOND IN-SCOPE HOST (run after VS Code campaign evidence or in parallel with separate evidence)  
 **Package SHA-256:** `a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601`  
-**Host (one per campaign):** `antigravity`  
-**Host version/build:** `<fill>`  
-**Execution mode:** `<sequential_staged | host_dispatched_multi_agent>` (dispatch only if evidenced)  
-**Target assurance level:** `<BASIC | CONTROLLED | HIGH>`  
-**Campaign ID:** `<Q4-YYYYMMDD-host-rc>`  
+**Host (one per campaign):** `Antigravity` (second in-scope host)  
+**Host version/build:** `<REQUIRED - fill from measured host>`  
+**Execution mode:** `sequential_staged` (user decision; no dispatch claim)  
+**Target assurance level:** `CONTROLLED` (user decision)  
+**Campaign ID:** `Q4-2027-01-01-antigravity-rc-a86c006e`  
 **Date window:** `<start/end UTC>`
 
 ## 1. Roles (must be distinct for independent qualification)

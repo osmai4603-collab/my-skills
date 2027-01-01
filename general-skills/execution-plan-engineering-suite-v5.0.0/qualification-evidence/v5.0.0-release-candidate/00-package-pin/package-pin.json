@@ -19,10 +19,11 @@
     "python": "3.12.3"
   },
   "q4_blockers": [
-    "source commit/build provenance not cryptographically bound to ZIP",
-    "VS Code host capability profile not measured",
-    "Antigravity host capability profile not measured",
-    "target host scope and assurance level not declared",
-    "independent reviewer / release approver identities not assigned"
-  ]
+    "source commit/build provenance not cryptographically bound to ZIP (partial record only)",
+    "VS Code host capability profile not measured with evidence (all UNKNOWN)",
+    "Antigravity host capability profile not measured with evidence (all UNKNOWN)",
+    "independent reviewer / release approver identities not assigned",
+    "4 Q4 role principal/session identities not captured from host"
+  ],
+  "next_action": "Measure VS Code host profile + capture 4 role identities/tool-trace export, then set GO for VS Code only and execute Q4-01..Q4-10 + N01..N12."
 }

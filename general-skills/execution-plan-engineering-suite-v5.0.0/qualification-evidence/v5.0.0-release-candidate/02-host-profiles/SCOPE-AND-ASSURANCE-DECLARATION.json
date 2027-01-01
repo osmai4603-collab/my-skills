@@ -1,20 +1,39 @@
 {
   "schema_version": "1.0.0",
-  "status": "DRAFT_UNAPPROVED_DECISION_REQUIRED",
+  "status": "DRAFT_DECISIONS_CAPTURED_PENDING_EVIDENCE",
   "package_sha256": "a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601",
-  "declared_at": null,
-  "declared_by": null,
-  "decision_required": true,
+  "declared_at": "2027-01-01T00:00:00Z",
+  "declared_by": "user (conversation decision)",
+  "decision_required": false,
   "in_scope_hosts": [
-    {"host": "VS Code", "version": "REQUIRED", "in_scope": "DECISION_REQUIRED", "profile_ref": "02-host-profiles/vscode-host-profile.json"},
-    {"host": "Antigravity", "version": "REQUIRED", "in_scope": "DECISION_REQUIRED", "profile_ref": "02-host-profiles/antigravity-host-profile.json"}
+    {
+      "host": "VS Code",
+      "version": "REQUIRED_MEASURED",
+      "in_scope": true,
+      "priority": 1,
+      "profile_ref": "02-host-profiles/vscode-host-profile.json"
+    },
+    {
+      "host": "Antigravity",
+      "version": "REQUIRED_MEASURED",
+      "in_scope": true,
+      "priority": 2,
+      "profile_ref": "02-host-profiles/antigravity-host-profile.json"
+    }
   ],
-  "target_assurance_level": "DECISION_REQUIRED",
+  "target_assurance_level": "CONTROLLED",
   "allowed_values": {
-    "target_assurance_level": ["BASIC", "CONTROLLED", "HIGH"],
-    "execution_mode": ["sequential_staged", "host_dispatched_multi_agent"]
+    "target_assurance_level": [
+      "BASIC",
+      "CONTROLLED",
+      "HIGH"
+    ],
+    "execution_mode": [
+      "sequential_staged",
+      "host_dispatched_multi_agent"
+    ]
   },
-  "execution_mode": "DECISION_REQUIRED",
+  "execution_mode": "sequential_staged",
   "dispatch_claim": "NOT_CLAIMED",
   "rules": [
     "A host not measured and not qualified MUST be explicitly excluded from approval scope.",
@@ -22,7 +41,15 @@
     "Do not declare HIGH without Q6 host/OS/trust evidence.",
     "UNKNOWN capabilities are treated as unavailable."
   ],
-  "independent_reviewer": {"name": "REQUIRED", "identity_ref": null, "independent_of_campaign": true},
-  "release_approver": {"name": "REQUIRED", "identity_ref": null, "authorized": true},
-  "blocking_note": "Q4 GO blocked until this declaration is completed and in-scope host profiles are measured with evidence."
+  "independent_reviewer": {
+    "name": "REQUIRED",
+    "identity_ref": null,
+    "independent_of_campaign": true
+  },
+  "release_approver": {
+    "name": "REQUIRED",
+    "identity_ref": null,
+    "authorized": true
+  },
+  "blocking_note": "Decisions captured. Q4 still NO-GO until host profiles measured with evidence, provenance closed/accepted, and role/governance identities assigned."
 }
