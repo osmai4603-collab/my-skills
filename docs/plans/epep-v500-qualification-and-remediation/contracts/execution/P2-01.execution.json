@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "execution_contract_id": "EXEC-P2-01",
+  "contract_revision": 1,
+  "work_package_id": "P2-01",
+  "work_package_revision": 1,
+  "execution_role": "Host Integration Engineer",
+  "write_scope": {
+    "policy_mode": "ALLOW_LIST",
+    "glob_semantics": "SEGMENT_AWARE_GLOB_V1",
+    "symlink_policy": "DENY",
+    "allow": [
+      "general-skills/execution-plan-engineering-suite-v5.0.0/qualification-evidence/v5.0.0-release-candidate/02-host-profiles/"
+    ],
+    "deny": [
+      ".env",
+      "secrets/**"
+    ]
+  },
+  "protected_resources": [],
+  "allowed_actions": [
+    {
+      "action_id": "EXECUTE_SCOPED_WORK",
+      "description": "تنفيذ نطاق حزمة العمل P2-01 داخل المسارات المملوكة فقط",
+      "approval_required": false,
+      "approval_gate_id": null
+    }
+  ],
+  "prohibited_actions": [
+    "DELETE_PRODUCTION_DATA",
+    "MODIFY_OUT_OF_SCOPE_PATHS"
+  ],
+  "execution_steps": [
+    "فحص المدخلات والنطاق المحدد لحزمة العمل P2-01",
+    "تنفيذ المخرجات المطلوبة ضمن owned_paths فقط",
+    "جمع الأدلة وتسليم Execution Record"
+  ],
+  "failure_policy": {
+    "on_failure": "STOP_AND_ESCALATE",
+    "rollback_required": true,
+    "recovery_approach": "التراجع فقط عن التغييرات المملوكة لحزمة العمل وتوثيق سبب التوقف"
+  },
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0"
+}

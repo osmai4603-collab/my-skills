@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "work_package_id": "P2-01",
+  "contract_revision": 1,
+  "contract_lifecycle_state": "FROZEN",
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0",
+  "phase_id": "P2",
+  "title": "قياس وتوثيق Host Capability Profile الفعلي للمضيف",
+  "work_purpose": "DELIVERY",
+  "problem": "ملفات الأمثلة الحالية لا تثبت قدرات المضيف الفعلية ولا تصلح لفتح Coordination Session.",
+  "objective": "قياس قدرات المضيف المستهدف (Antigravity و/أو VS Code) وتوثيقها بأدلة قابلة للتحقق.",
+  "inputs": [
+    "AGENT-HOST-INTEGRATION-PROTOCOL-v5.0.0.md",
+    "SCOPE-AND-ASSURANCE-DECLARATION.json"
+  ],
+  "deliverables": [
+    "ملف Host Capability Profile فعلي ومفحوص عبر validate_coordination.py"
+  ],
+  "scope": {
+    "included": [
+      "القدرات العشر المطلوبة في host-capability-profile.schema.json"
+    ],
+    "excluded": [
+      "تطوير runtime أو scheduler جديد"
+    ]
+  },
+  "requirement_ids": [
+    "REQ-002"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-003",
+      "statement": "تسجيل كل قدرة من القدرات العشر مع دليل قياس فعلي واجتياز validate_coordination.py دون أخطاء.",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "verification_method": "فحص مخطط ودلالي عبر validate_coordination.py ومراجعة مستقلة للأدلة",
+      "expected_evidence": "ملف host-profile.json معتمد ومخرج validate_coordination.py بنجاح",
+      "testability": {
+        "classification": "AUTOMATED_TEST",
+        "observable_condition": "تسجيل كل قدرة من القدرات العشر مع دليل قياس فعلي واجتياز validate_coordination.py دون أخطاء.",
+        "pass_condition": "ملف host-profile.json معتمد ومخرج validate_coordination.py بنجاح",
+        "quantitative_target": null
+      }
+    }
+  ]
+}

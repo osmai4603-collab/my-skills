@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "work_package_id": "P1-01",
+  "contract_revision": 1,
+  "contract_lifecycle_state": "FROZEN",
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0",
+  "phase_id": "P1",
+  "title": "تفكيك وتخفيف ملفات SKILL.md عبر ملفات مرجعية",
+  "work_purpose": "DELIVERY",
+  "problem": "ملفا SKILL.md طويلان (713 سطرًا للتخطيط و657 سطرًا للسلامة) مع بقاء تكرار جزئي (V500-021).",
+  "objective": "نقل الأمثلة والتفاصيل التكميلية إلى مراجع منظمة مع إبقاء القواعد الإلزامية وسير العمل الأساسي في SKILL.md.",
+  "inputs": [
+    "SKILL.md الحالي للمهارتين",
+    "REMEDIATION-MATRIX-v5.0.0.md#V500-021"
+  ],
+  "deliverables": [
+    "execution-plan-engineering/SKILL.md محدث ومختصر",
+    "execution-safety/SKILL.md محدث ومختصر",
+    "ملفات مرجعية تكميلية منظمة"
+  ],
+  "scope": {
+    "included": [
+      "إعادة هيكلة أقسام الشرح المطول في SKILL.md للمهارتين"
+    ],
+    "excluded": [
+      "تعديل مخططات JSON Schema أو سجل العقود"
+    ]
+  },
+  "requirement_ids": [
+    "REQ-001"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-001",
+      "statement": "تخفيض طول كل من SKILL.md بنسبة ملموسة مع بقاء جميع القواعد المرقمة والإشارات المرجعية إلى العقود سليمة.",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "verification_method": "مراجعة بنيوية وفحص مطابقة المراجع المتقاطعة",
+      "expected_evidence": "ملف diff يوضح النقل مع قائمة تحقق تؤكد عدم فقد أي قاعدة إلزامية",
+      "testability": {
+        "classification": "MANUAL_REVIEW",
+        "observable_condition": "تخفيض طول كل من SKILL.md بنسبة ملموسة مع بقاء جميع القواعد المرقمة والإشارات المرجعية إلى العقود سليمة.",
+        "pass_condition": "ملف diff يوضح النقل مع قائمة تحقق تؤكد عدم فقد أي قاعدة إلزامية",
+        "quantitative_target": null
+      }
+    }
+  ]
+}

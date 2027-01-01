@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "verification_contract_id": "VER-P4-01",
+  "contract_revision": 1,
+  "work_package_id": "P4-01",
+  "work_package_revision": 1,
+  "verification_role": "Independent Reviewer",
+  "independence_requirements": {
+    "independent_from_executor": true,
+    "minimum_risk_level_for_mandatory_independence": "HIGH",
+    "waiver_reference": null
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-007",
+      "methods": [
+        "REVIEW"
+      ],
+      "required_evidence_types": [
+        "FILE"
+      ],
+      "pass_rule": "ملف RELEASE-QUALIFICATION-REPORT.md موقع ومربوط بأدلة Q1–Q6"
+    }
+  ],
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "verification_contract_id": "VER-P3-02",
+  "contract_revision": 1,
+  "work_package_id": "P3-02",
+  "work_package_revision": 1,
+  "verification_role": "Independent Reviewer",
+  "independence_requirements": {
+    "independent_from_executor": true,
+    "minimum_risk_level_for_mandatory_independence": "HIGH",
+    "waiver_reference": null
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-006",
+      "methods": [
+        "TEST",
+        "REVIEW"
+      ],
+      "required_evidence_types": [
+        "TEST_REPORT",
+        "FILE"
+      ],
+      "pass_rule": "سجل ضمان سلامة موقع وتقرير تدقيق أمني مستقل"
+    }
+  ],
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0"
+}

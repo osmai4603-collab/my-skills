@@ -2,7 +2,7 @@
 
 - **Plan ID:** `PLAN-EPEP-V500-QUALIFICATION`
 - **الإصدار:** `1.0.0`
-- **الحالة:** `DRAFT`
+- **الحالة:** `BASELINED`
 - **البيان المنظم (Source of Truth):** [execution-plan.json](execution-plan.json)
 
 ## 1. الملخص والنطاق

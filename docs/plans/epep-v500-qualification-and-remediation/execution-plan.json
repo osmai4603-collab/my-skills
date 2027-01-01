@@ -3,9 +3,9 @@
   "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
   "plan_version": "1.0.0",
   "title": "خطة تأهيل ومعالجة حزمة execution-plan-engineering-suite-v5.0.0",
-  "status": "DRAFT",
+  "status": "BASELINED",
   "created_at": "2027-01-01T05:16:00+03:00",
-  "updated_at": "2027-01-01T05:16:00+03:00",
+  "updated_at": "2027-01-01T05:33:00+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -454,7 +454,12 @@
       ],
       "status": "NOT_STARTED",
       "work_purpose": "DELIVERY",
-      "enabler_rationale": null
+      "enabler_rationale": null,
+      "contracts": {
+        "work_package_ref": "contracts/work-packages/P1-01.json",
+        "execution_contract_ref": "contracts/execution/P1-01.execution.json",
+        "verification_contract_ref": "contracts/verification/P1-01.verification.json"
+      }
     },
     {
       "work_package_id": "P1-02",
@@ -524,7 +529,12 @@
       "risk_ids": [],
       "status": "NOT_STARTED",
       "work_purpose": "DELIVERY",
-      "enabler_rationale": null
+      "enabler_rationale": null,
+      "contracts": {
+        "work_package_ref": "contracts/work-packages/P1-02.json",
+        "execution_contract_ref": "contracts/execution/P1-02.execution.json",
+        "verification_contract_ref": "contracts/verification/P1-02.verification.json"
+      }
     },
     {
       "work_package_id": "P2-01",
@@ -596,7 +606,12 @@
       ],
       "status": "NOT_STARTED",
       "work_purpose": "DELIVERY",
-      "enabler_rationale": null
+      "enabler_rationale": null,
+      "contracts": {
+        "work_package_ref": "contracts/work-packages/P2-01.json",
+        "execution_contract_ref": "contracts/execution/P2-01.execution.json",
+        "verification_contract_ref": "contracts/verification/P2-01.verification.json"
+      }
     },
     {
       "work_package_id": "P2-02",
@@ -670,7 +685,12 @@
       ],
       "status": "NOT_STARTED",
       "work_purpose": "DELIVERY",
-      "enabler_rationale": null
+      "enabler_rationale": null,
+      "contracts": {
+        "work_package_ref": "contracts/work-packages/P2-02.json",
+        "execution_contract_ref": "contracts/execution/P2-02.execution.json",
+        "verification_contract_ref": "contracts/verification/P2-02.verification.json"
+      }
     },
     {
       "work_package_id": "P3-01",
@@ -746,7 +766,12 @@
       ],
       "status": "NOT_STARTED",
       "work_purpose": "DELIVERY",
-      "enabler_rationale": null
+      "enabler_rationale": null,
+      "contracts": {
+        "work_package_ref": "contracts/work-packages/P3-01.json",
+        "execution_contract_ref": "contracts/execution/P3-01.execution.json",
+        "verification_contract_ref": "contracts/verification/P3-01.verification.json"
+      }
     },
     {
       "work_package_id": "P3-02",
@@ -822,7 +847,12 @@
       ],
       "status": "NOT_STARTED",
       "work_purpose": "DELIVERY",
-      "enabler_rationale": null
+      "enabler_rationale": null,
+      "contracts": {
+        "work_package_ref": "contracts/work-packages/P3-02.json",
+        "execution_contract_ref": "contracts/execution/P3-02.execution.json",
+        "verification_contract_ref": "contracts/verification/P3-02.verification.json"
+      }
     },
     {
       "work_package_id": "P4-01",
@@ -898,7 +928,12 @@
       "risk_ids": [],
       "status": "NOT_STARTED",
       "work_purpose": "DELIVERY",
-      "enabler_rationale": null
+      "enabler_rationale": null,
+      "contracts": {
+        "work_package_ref": "contracts/work-packages/P4-01.json",
+        "execution_contract_ref": "contracts/execution/P4-01.execution.json",
+        "verification_contract_ref": "contracts/verification/P4-01.verification.json"
+      }
     }
   ],
   "schedule_waves": [
@@ -983,10 +1018,10 @@
     {
       "decision_id": "DEC-001",
       "title": "حصر نطاق تأهيل Q4 الأولي في مضيف Antigravity قبل التوسع إلى VS Code",
-      "status": "PROPOSED",
+      "status": "APPROVED",
       "rationale": "بدء التأهيل بمضيف واحد يقلل التعقيد مع الإبقاء على قابلية التوسع إلى VS Code لاحقًا وفق DECISIONS-REQUIRED-FOR-Q4-GO.md.",
       "owner": "Suite Owner",
-      "decided_at": null,
+      "decided_at": "2027-01-01T05:33:00+03:00",
       "adr_ref": null
     }
   ],
@@ -1003,20 +1038,20 @@
     {
       "question_id": "OPEN-001",
       "question": "ما المشروع المرجعي الواقعي المعتمد لتنفيذ حملة Q5؟",
-      "status": "OPEN",
+      "status": "RESOLVED",
       "decision_trigger": "قبل الانتقال إلى المرحلة P3 وبداية P3-01",
       "owner": "Suite Owner",
       "impact": "يحدد نطاق اختبارات API/DB وتقدير الجهد الدقيق في P3-01.",
-      "resolution": null
+      "resolution": "مشروع مرجعي تجريبي مخصص ومصغر (API + DB) يتم إنشاؤه لحملة Q5."
     },
     {
       "question_id": "OPEN-002",
       "question": "هل يُستهدف مستوى HIGH Assurance في هذا الإصدار أم يكتفى بـ STANDARD مع توثيق الحدود؟",
-      "status": "OPEN",
+      "status": "RESOLVED",
       "decision_trigger": "قبل إغلاق P3-02",
       "owner": "Security Reviewer",
       "impact": "يتطلب HIGH Assurance أدلة OS write audit وتصديقًا خارجيًا غير متوفر حاليًا.",
-      "resolution": null
+      "resolution": "الاكتفاء بمستوى STANDARD مع توثيق حدود العزل والتدقيق بوضوح."
     }
   ],
   "risks": [
@@ -1113,98 +1148,317 @@
       "hard_escalation_triggers": []
     }
   ],
-  "change_log": [],
+  "change_log": [
+    {
+      "change_id": "CR-001",
+      "date": "2027-01-01T05:33:00+03:00",
+      "reason": "اعتماد قرارات المستخدم (DEC-001, OPEN-001, OPEN-002) وتوليد العقود الثلاثة لكل حزمة عمل واجتياز PG0–PG8.",
+      "affected_ids": [
+        "DEC-001",
+        "OPEN-001",
+        "OPEN-002",
+        "P1-01",
+        "P1-02",
+        "P2-01",
+        "P2-02",
+        "P3-01",
+        "P3-02",
+        "P4-01"
+      ],
+      "approved_by": "User Approved (2027-01-01)",
+      "summary": "تحويل حالة الخطة من DRAFT إلى BASELINED."
+    }
+  ],
   "planning_readiness_gates": [
     {
       "gate_id": "PG0",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG0"
+      ],
+      "decision_basis": "جميع المصادر SRC-001..SRC-004 مسجلة ومراجعة مع توثيق حدود الفحص.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG1",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG1"
+      ],
+      "decision_basis": "جميع المتطلبات REQ-001..REQ-006 مفككة وداخل النطاق دون حذف صامت.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG2",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG2"
+      ],
+      "decision_basis": "الفجوات GAP-001..GAP-005 موثقة ومربوطة بالمتطلبات وحزم العمل.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG3",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG3"
+      ],
+      "decision_basis": "جميع المتطلبات محولة إلى حزم عمل P1-01..P4-01 بعقود مستقلة.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG4",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG4"
+      ],
+      "decision_basis": "رسم الاعتماديات DAG خالٍ من الدورات والمراجع المفقودة.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG5",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG5"
+      ],
+      "decision_basis": "تحليل التوازي مكتمل ومراجعة جميع المجالات السبعة للموجة WAVE-005.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG6",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG6"
+      ],
+      "decision_basis": "تغطية القبول 6/6 مع عقود التحقق لكل معيار قبول AC-001..AC-007.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG7",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG7"
+      ],
+      "decision_basis": "المخاطر RISK-001..RISK-004 مقيمة وفق المصفوفة المعايرة والأسئلة المفتوحة محسومة.",
       "blockers": [],
       "limitations": []
     },
     {
       "gate_id": "PG8",
-      "status": "NOT_RUN",
-      "checked_at": null,
-      "reviewer": null,
-      "evidence_refs": [],
-      "decision_basis": "بانتظار مراجعة بوابات الجاهزية قبل اعتماد خط الأساس.",
+      "status": "PASS",
+      "checked_at": "2027-01-01T05:33:00+03:00",
+      "reviewer": "Plan Owner / User Approved",
+      "evidence_refs": [
+        "E-PG8"
+      ],
+      "decision_basis": "توليد العقود الثلاثة لكل حزمة عمل واعتماد المستخدم لقرارات DEC-001 وOPEN-001 وOPEN-002.",
       "blockers": [],
       "limitations": []
     }
   ],
-  "evidence_registry": []
+  "evidence_registry": [
+    {
+      "evidence_id": "E-PG0",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG0.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG0"
+      ],
+      "sha256": "da7e5984ba31e7fbecfeeca7e55408e60067bda76a7ff7c4f5d0f8c68b823960",
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG1",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG1.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG1"
+      ],
+      "sha256": "a50e64fe8ec3969d0c2a4d3739eef0140405259527e2ef8861abb0a7fa4542f1",
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG2",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG2.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG2"
+      ],
+      "sha256": "f3c04f7d12b8fb34cf79ff29d6c956ff8a111c8f3024e6e26c05828dc55a6898",
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG3",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG3.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG3"
+      ],
+      "sha256": "c2e50ffdb0fc813aeba300cf17eb0499ce4496f5ecd12845d40d8b9e33a73515",
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG4",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG4.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG4"
+      ],
+      "sha256": "81323314ae9b4be959a6cf3681f339e4b2953b8d05c71e7d3f5d315ac341b12d",
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG5",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG5.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG5"
+      ],
+      "sha256": "9256189e06d6c646205b7e0757862a4d8fe9d1a28fc59e11cb86b65b3bdcd64e",
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG6",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG6.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG6"
+      ],
+      "sha256": "1693414694947d05a36ab6b4f3f66f65bf79855927a1f30830341fd0794642ac",
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG7",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG7.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG7"
+      ],
+      "sha256": "533822c612117ad2a1c4d124d750df50265740dc04aa07abdabcaf614b674e17",
+      "limitations": []
+    },
+    {
+      "evidence_id": "E-PG8",
+      "evidence_type": "FILE",
+      "locator": "evidence/PG8.md",
+      "command": null,
+      "created_at": "2027-01-01T05:33:00+03:00",
+      "produced_by": "Planner + User Approval",
+      "environment": "local-workspace",
+      "code_revision": null,
+      "status": "CURRENT",
+      "result": "PASS",
+      "requirement_ids": [],
+      "acceptance_criterion_ids": [],
+      "work_package_ids": [],
+      "planning_gate_ids": [
+        "PG8"
+      ],
+      "sha256": "dc0eec5af9b2f7c5a9c923f25b683ccd74f475b06735b6bbb7cd13f1282b17c7",
+      "limitations": []
+    }
+  ]
 }

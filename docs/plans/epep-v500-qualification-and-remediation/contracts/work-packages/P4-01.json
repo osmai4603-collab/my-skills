@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "work_package_id": "P4-01",
+  "contract_revision": 1,
+  "contract_lifecycle_state": "FROZEN",
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0",
+  "phase_id": "P4",
+  "title": "المراجعة المستقلة واعتماد الإصدار النهائي Q7",
+  "work_purpose": "DELIVERY",
+  "problem": "الإصدار لا يزال في حالة DRAFT / NOT QUALIFIED لغياب المراجعة المستقلة وقرار الإصدار.",
+  "objective": "تدقيق حزمة الأدلة Q1–Q6 من جهة مستقلة وإصدار قرار التأهيل النهائي.",
+  "inputs": [
+    "أدلة P1–P3"
+  ],
+  "deliverables": [
+    "RELEASE-QUALIFICATION-REPORT.md محدث بالحالة المعتمدة",
+    "توقيع Release Approver المستقل"
+  ],
+  "scope": {
+    "included": [
+      "مراجعة تقاطع الأدلة وإصدار قرار الموافقة أو الرفض النهائي"
+    ],
+    "excluded": [
+      "إعادة تنفيذ اختبارات Q4 أو Q5"
+    ]
+  },
+  "requirement_ids": [
+    "REQ-006"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-007",
+      "statement": "توقيع مراجع مستقل مختلف عن منفذي P1–P3 وتحديث RELEASE-QUALIFICATION-REPORT.md بحيث يعكس الحالة المبررة بالأدلة فقط.",
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "verification_method": "مراجعة حوكمة وتدقيق السجلات مقابل قائمة Q1–Q7",
+      "expected_evidence": "ملف RELEASE-QUALIFICATION-REPORT.md موقع ومربوط بأدلة Q1–Q6",
+      "testability": {
+        "classification": "MANUAL_REVIEW",
+        "observable_condition": "توقيع مراجع مستقل مختلف عن منفذي P1–P3 وتحديث RELEASE-QUALIFICATION-REPORT.md بحيث يعكس الحالة المبررة بالأدلة فقط.",
+        "pass_condition": "ملف RELEASE-QUALIFICATION-REPORT.md موقع ومربوط بأدلة Q1–Q6",
+        "quantitative_target": null
+      }
+    }
+  ]
+}

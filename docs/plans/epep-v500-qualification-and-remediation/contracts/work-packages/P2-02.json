@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "work_package_id": "P2-02",
+  "contract_revision": 1,
+  "contract_lifecycle_state": "FROZEN",
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0",
+  "phase_id": "P2",
+  "title": "تنفيذ حملة تأهيل Q4 على Agent Host بأدوار مستقلة",
+  "work_purpose": "DELIVERY",
+  "problem": "لم يتم إثبات تشغيل وكلاء مستقلين (Planner, Executor, Verifier, Acceptance Owner) أو استعادة الجلسة بعد الانقطاع.",
+  "objective": "تنفيذ سيناريو Q4 فعلي على المضيف الموثق مع التحقق من الهوية، الأقفال، وسجل الأحداث والاستعادة.",
+  "inputs": [
+    "Q4-CAMPAIGN-PLAN-TEMPLATE.md",
+    "Host Capability Profile من P2-01"
+  ],
+  "deliverables": [
+    "سجلات Coordination Session وEvents وRecovery Snapshot وCompletion Decision لحملة Q4",
+    "تقرير GO/NO-GO محدث"
+  ],
+  "scope": {
+    "included": [
+      "اختبار فصل الأدوار، تعارض Resource Lease، وانقطاع الجلسة واستعادتها"
+    ],
+    "excluded": [
+      "تأهيل المشروع المرجعي Q5"
+    ]
+  },
+  "requirement_ids": [
+    "REQ-003"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-004",
+      "statement": "اكتمال جلسة Q4 بأدوار منفصلة الهوية مع اجتياز validate_coordination.py وvalidate_completion_decision.py وتوثيق استعادة آمنة لحدث UNKNOWN.",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "verification_method": "تشغيل فعلي على Agent Host والتحقق من السجلات بالأدوات الرسمية",
+      "expected_evidence": "حزمة أدلة Q4 كاملة وموقعة في مجلد 03-q4-agent-host/",
+      "testability": {
+        "classification": "AUTOMATED_TEST",
+        "observable_condition": "اكتمال جلسة Q4 بأدوار منفصلة الهوية مع اجتياز validate_coordination.py وvalidate_completion_decision.py وتوثيق استعادة آمنة لحدث UNKNOWN.",
+        "pass_condition": "حزمة أدلة Q4 كاملة وموقعة في مجلد 03-q4-agent-host/",
+        "quantitative_target": null
+      }
+    }
+  ]
+}

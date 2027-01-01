@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "verification_contract_id": "VER-P1-01",
+  "contract_revision": 1,
+  "work_package_id": "P1-01",
+  "work_package_revision": 1,
+  "verification_role": "Independent Reviewer",
+  "independence_requirements": {
+    "independent_from_executor": true,
+    "minimum_risk_level_for_mandatory_independence": "HIGH",
+    "waiver_reference": null
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-001",
+      "methods": [
+        "REVIEW"
+      ],
+      "required_evidence_types": [
+        "FILE"
+      ],
+      "pass_rule": "ملف diff يوضح النقل مع قائمة تحقق تؤكد عدم فقد أي قاعدة إلزامية"
+    }
+  ],
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0"
+}

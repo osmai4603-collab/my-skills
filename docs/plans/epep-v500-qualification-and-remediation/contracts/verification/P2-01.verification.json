@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "verification_contract_id": "VER-P2-01",
+  "contract_revision": 1,
+  "work_package_id": "P2-01",
+  "work_package_revision": 1,
+  "verification_role": "Independent Reviewer",
+  "independence_requirements": {
+    "independent_from_executor": true,
+    "minimum_risk_level_for_mandatory_independence": "HIGH",
+    "waiver_reference": null
+  },
+  "criterion_coverage": [
+    {
+      "criterion_id": "AC-003",
+      "methods": [
+        "TEST",
+        "REVIEW"
+      ],
+      "required_evidence_types": [
+        "TEST_REPORT",
+        "FILE"
+      ],
+      "pass_rule": "ملف host-profile.json معتمد ومخرج validate_coordination.py بنجاح"
+    }
+  ],
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "work_package_id": "P3-02",
+  "contract_revision": 1,
+  "contract_lifecycle_state": "FROZEN",
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0",
+  "phase_id": "P3",
+  "title": "توثيق وتدقيق أدلة الضمان الأمني Q6",
+  "work_purpose": "DELIVERY",
+  "problem": "حالة Q6 غير مقيمة ولا توجد أدلة OS write audit أو تصديق خارجي لدعم HIGH Assurance.",
+  "objective": "جمع أدلة العزل وتدقيق الكتابة والتصديق الأمني أو توثيق حدود الضمان المعتمدة.",
+  "inputs": [
+    "SECURITY-ASSURANCE-PROFILE-v5.0.0.md",
+    "ATTESTATION-AND-TRUST-PROTOCOL.md"
+  ],
+  "deliverables": [
+    "سجل Security Assurance Record مكتمل ومفحوص",
+    "إعلان صريح بمستوى الضمان المدعوم وحدوده"
+  ],
+  "scope": {
+    "included": [
+      "فحص security-assurance-record.schema.json وتوثيق أدلة العزل والتدقيق المتاحة"
+    ],
+    "excluded": [
+      "ادعاء HIGH Assurance دون OS audit وتصديق خارجي"
+    ]
+  },
+  "requirement_ids": [
+    "REQ-005"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-006",
+      "statement": "تطابق إعلان مستوى الضمان في SCOPE-AND-ASSURANCE-DECLARATION.json مع الأدلة الفعلية المتوفرة لـ OS audit والعزل والتصديق.",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "verification_method": "تدقيق أمني ومطابقة سجل السلامة مع SECURITY-ASSURANCE-PROFILE-v5.0.0.md",
+      "expected_evidence": "سجل ضمان سلامة موقع وتقرير تدقيق أمني مستقل",
+      "testability": {
+        "classification": "AUTOMATED_TEST",
+        "observable_condition": "تطابق إعلان مستوى الضمان في SCOPE-AND-ASSURANCE-DECLARATION.json مع الأدلة الفعلية المتوفرة لـ OS audit والعزل والتصديق.",
+        "pass_condition": "سجل ضمان سلامة موقع وتقرير تدقيق أمني مستقل",
+        "quantitative_target": null
+      }
+    }
+  ]
+}

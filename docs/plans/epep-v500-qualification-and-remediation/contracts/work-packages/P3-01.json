@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "work_package_id": "P3-01",
+  "contract_revision": 1,
+  "contract_lifecycle_state": "FROZEN",
+  "plan_id": "PLAN-EPEP-V500-QUALIFICATION",
+  "plan_version": "1.0.0",
+  "phase_id": "P3",
+  "title": "تأهيل دورة الحياة الكاملة على مشروع واقعي Q5",
+  "work_purpose": "DELIVERY",
+  "problem": "لم يتم اختبار الحزمة على مشروع حي متعدد الوحدات يشمل API/DB وتعديل مراجعة الخطة.",
+  "objective": "تشغيل دورة حياة كاملة على مشروع مرجعي واقعي وإثبات إبطال الأدلة عند تغير المراجعة.",
+  "inputs": [
+    "REFERENCE-PROJECT-SELECTION-CHECKLIST.md",
+    "نتائج Q4 من P2-02"
+  ],
+  "deliverables": [
+    "خطة تنفيذ وسجلات التنفيذ والتحقق وقرارات الإكمال للمشروع المرجعي Q5",
+    "دليل اختبار lifecycle_control.py impact --apply-stale"
+  ],
+  "scope": {
+    "included": [
+      "ملفات مشتركة، تغييرات API/DB، وإعادة تخطيط مراجعة WorkPackage"
+    ],
+    "excluded": [
+      "تعديلات إنتاجية على مستودعات خارجية غير مرجعية"
+    ]
+  },
+  "requirement_ids": [
+    "REQ-004"
+  ],
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AC-005",
+      "statement": "إغلاق جميع حزم العمل في المشروع المرجعي عبر Completion Decision 1.0.0 صالح مع إثبات إبطال الأدلة المتقادمة عند تعديل مراجعة الخطة.",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "verification_method": "تنفيذ end-to-end على المشروع المرجعي وفحص العقود عبر validate_contracts.py وvalidate_completion_decision.py",
+      "expected_evidence": "سجلات Q5 كاملة في 04-q5-real-project/ مع تقارير الاختبارات الفعلية للمشروع",
+      "testability": {
+        "classification": "AUTOMATED_TEST",
+        "observable_condition": "إغلاق جميع حزم العمل في المشروع المرجعي عبر Completion Decision 1.0.0 صالح مع إثبات إبطال الأدلة المتقادمة عند تعديل مراجعة الخطة.",
+        "pass_condition": "سجلات Q5 كاملة في 04-q5-real-project/ مع تقارير الاختبارات الفعلية للمشروع",
+        "quantitative_target": null
+      }
+    }
+  ]
+}
