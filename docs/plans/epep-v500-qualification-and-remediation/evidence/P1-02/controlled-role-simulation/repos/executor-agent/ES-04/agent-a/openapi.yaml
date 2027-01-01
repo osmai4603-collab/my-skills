@@ -1,0 +1,1 @@
+GET /accounts/{id} -> 200 Account

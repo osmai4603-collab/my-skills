@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-02",
+  "group": "planner-agent",
+  "description": "Split compound obligation without losing source text",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Three atomic children retain the same parent and original sentence.",
+  "repo": "repos/planner-agent/PE-02",
+  "evidence_refs": [
+    "agent-output/atomic-split.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "test_id": "ES-08",
+  "group": "executor-agent",
+  "description": "Preserve original baseline failure separately from new pass",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Two revisions and test outcomes are preserved independently.",
+  "repo": "repos/executor-agent/ES-08",
+  "evidence_refs": [
+    "agent-log/baseline-result.json",
+    "agent-log/post-change-result.json"
+  ]
+}

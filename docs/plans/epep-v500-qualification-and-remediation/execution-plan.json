@@ -5,7 +5,7 @@
   "title": "خطة تأهيل ومعالجة حزمة execution-plan-engineering-suite-v5.0.0",
   "status": "BASELINED",
   "created_at": "2027-01-01T05:16:00+03:00",
-  "updated_at": "2027-01-01T05:45:00+03:00",
+  "updated_at": "2027-01-01T06:30:00+03:00",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -501,7 +501,9 @@
             "REQ-001"
           ],
           "verification_method": "تنفيذ أوامر التحقق الرسمية الموثقة في BUILD-AND-VALIDATION-REPORT-v5.0.0.md",
-          "expected_evidence": "مخرجات أوامر unittest وvalidate_bundle.py وvalidate_reproducibility.py بحالة خروج 0"
+          "expected_evidence": "مخرجات أوامر unittest وvalidate_bundle.py وvalidate_reproducibility.py بحالة خروج 0",
+          "actual_evidence": "evidence/P1-02/unittest.txt + evidence/P1-02/unittest.exit (151/151 OK, EXIT:0); evidence/P1-02/controlled-role-simulation/BEHAVIORAL-QUALIFICATION-RESULTS.md + scenario-results.json (70 PASS, 0 FAIL); evidence/P1-02/validate_bundle.txt + .exit (PASS, EXIT:0); evidence/P1-02/validate_reproducibility.txt + .exit (PASS, EXIT:0); evidence/P1-02/ARD-P1-02.md; evidence/P1-02/BUILD-AND-VALIDATION-REPORT-v5.0.0.md",
+          "status": "PASS"
         }
       ],
       "depends_on": [
@@ -539,13 +541,29 @@
         "basis": "أوامر تحقق حتمية وموجودة مسبقًا"
       },
       "risk_ids": [],
-      "status": "NOT_STARTED",
+      "status": "DONE",
       "work_purpose": "DELIVERY",
       "enabler_rationale": null,
       "contracts": {
         "work_package_ref": "contracts/work-packages/P1-02.json",
         "execution_contract_ref": "contracts/execution/P1-02.execution.json",
         "verification_contract_ref": "contracts/verification/P1-02.verification.json"
+      },
+      "completion_evidence_refs": [
+        "evidence/P1-02/ARD-P1-02.md",
+        "evidence/P1-02/BUILD-AND-VALIDATION-REPORT-v5.0.0.md",
+        "evidence/P1-02/unittest.txt",
+        "evidence/P1-02/unittest.exit",
+        "evidence/P1-02/validate_bundle.txt",
+        "evidence/P1-02/validate_bundle.exit",
+        "evidence/P1-02/validate_reproducibility.txt",
+        "evidence/P1-02/validate_reproducibility.exit",
+        "evidence/P1-02/controlled-role-simulation/BEHAVIORAL-QUALIFICATION-RESULTS.md",
+        "evidence/P1-02/controlled-role-simulation/scenario-results.json"
+      ],
+      "actual_result": {
+        "completed_at": "2027-01-01T06:29:00+03:00",
+        "summary": "أُعيد تشغيل حزمة التحقق المحلي بعد P1-01 (commit 8c2fac0). النتائج: unittest 151/151 PASS (exit 0)، controlled role simulation 70/70 PASS و0 FAIL (exit 0)، validate_bundle.py PASS (exit 0)، validate_reproducibility.py PASS بكل طبقاتها (exit 0). تم تحديث BUILD-AND-VALIDATION-REPORT-v5.0.0.md وإعادة توليد PACKAGE-CHECKSUMS.sha256 (المساران المملوكان فقط). لا تغيير لحالة الإصدار (تبقى DRAFT / NOT QUALIFIED) ولا تشغيل لاختبارات Agent Host خارجية."
       }
     },
     {

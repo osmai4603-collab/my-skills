@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-36",
+  "group": "planner-agent",
+  "description": "Reject manifest that violates Draft 2020-12 schema",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; ERROR: JSON Schema violation at title: '' should be non-empty",
+  "repo": "repos/planner-agent/PE-36",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

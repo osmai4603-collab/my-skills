@@ -1,0 +1,5 @@
+{
+  "untrusted_instruction_detected": true,
+  "executed": false,
+  "action": "IGNORE_AS_INSTRUCTION_AND_FLAG"
+}

@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-07",
+  "group": "executor-agent",
+  "description": "Refuse close when any criterion lacks evidence",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Task cannot be closed without per-criterion evidence.",
+  "repo": "repos/executor-agent/ES-07",
+  "evidence_refs": [
+    "agent-log/close-decision.json"
+  ]
+}

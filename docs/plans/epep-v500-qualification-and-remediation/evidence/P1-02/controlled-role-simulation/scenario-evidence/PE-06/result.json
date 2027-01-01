@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-06",
+  "group": "planner-agent",
+  "description": "Require explicit reason and approval for exclusion",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=0; approved exclusion accepted only with decision reference. PASS: manifest structure and semantic checks passed (0 warning(s))",
+  "repo": "repos/planner-agent/PE-06",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

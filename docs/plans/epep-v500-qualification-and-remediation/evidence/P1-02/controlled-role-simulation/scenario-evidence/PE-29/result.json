@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-29",
+  "group": "planner-agent",
+  "description": "Include dry-run, backup verification and rollback criteria",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Migration work includes rehearsal, integrity checks and explicit rollback triggers.",
+  "repo": "repos/planner-agent/PE-29",
+  "evidence_refs": [
+    "agent-output/migration-plan.json"
+  ]
+}

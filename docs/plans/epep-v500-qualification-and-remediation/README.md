@@ -37,7 +37,7 @@
 
 | Phase ID | العنوان | ملف المرحلة | الحالة |
 | --- | --- | --- | --- |
-| `P1` | التحسين المحلي وتقليص تضخم التعليمات | [phases/P1-instruction-and-local-verification.md](phases/P1-instruction-and-local-verification.md) | `PLANNED` |
+| `P1` | التحسين المحلي وتقليص تضخم التعليمات | [phases/P1-instruction-and-local-verification.md](phases/P1-instruction-and-local-verification.md) | `DONE` |
 | `P2` | توصيف قدرات المضيف وحملة التأهيل Q4 | [phases/P2-host-profile-and-q4-campaign.md](phases/P2-host-profile-and-q4-campaign.md) | `PLANNED` |
 | `P3` | تأهيل المشروع الواقعي Q5 وضمان السلامة Q6 | [phases/P3-q5-real-project-and-q6-security.md](phases/P3-q5-real-project-and-q6-security.md) | `PLANNED` |
 | `P4` | حوكمة الإصدار والاعتماد المستقل Q7 | [phases/P4-q7-release-governance.md](phases/P4-q7-release-governance.md) | `PLANNED` |

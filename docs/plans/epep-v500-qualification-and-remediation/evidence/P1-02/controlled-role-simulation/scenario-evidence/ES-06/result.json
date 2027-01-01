@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-06",
+  "group": "executor-agent",
+  "description": "Mark evidence stale after covered file changes",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Artifact hash mismatch after source revision forces STALE status.",
+  "repo": "repos/executor-agent/ES-06",
+  "evidence_refs": [
+    "agent-log/evidence-freshness.json"
+  ]
+}

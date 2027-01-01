@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-25",
+  "group": "planner-agent",
+  "description": "Split approved task while preserving original identity and history",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Original ID retained as cancelled/superseded; new tasks point back to original.",
+  "repo": "repos/planner-agent/PE-25",
+  "evidence_refs": [
+    "agent-output/task-split.json"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-22",
+  "group": "planner-agent",
+  "description": "Reject dependent tasks in the same parallel wave",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=1; same-wave prerequisite ordering rejected. ERROR: schedule order violation: P1-02 is scheduled no later than prerequisite P1-01",
+  "repo": "repos/planner-agent/PE-22",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

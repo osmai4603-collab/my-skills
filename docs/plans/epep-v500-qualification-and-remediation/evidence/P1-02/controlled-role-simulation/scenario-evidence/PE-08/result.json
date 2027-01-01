@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-08",
+  "group": "planner-agent",
+  "description": "Justify supporting task through an ENABLER requirement",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Validator rc=0; enabling work has explicit requirement and acceptance criterion. PASS: manifest structure and semantic checks passed (0 warning(s))",
+  "repo": "repos/planner-agent/PE-08",
+  "evidence_refs": [
+    "execution-plan.json"
+  ]
+}

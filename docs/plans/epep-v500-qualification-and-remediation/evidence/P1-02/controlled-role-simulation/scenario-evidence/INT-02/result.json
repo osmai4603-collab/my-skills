@@ -1,0 +1,12 @@
+{
+  "test_id": "INT-02",
+  "group": "integration-reviewer",
+  "description": "Detect divergent risk-matrix reference across the two skills",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Bundle checker reported 1 error(s); shared risk reference drift detected. both skills must reference the shared calibrated risk matrix",
+  "repo": "repos/integration-reviewer/INT-02",
+  "evidence_refs": [
+    "agent-log/risk-matrix-parity.json"
+  ]
+}

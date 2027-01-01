@@ -1,0 +1,12 @@
+[
+  {
+    "source_id": "SRC-001",
+    "path": "docs/PRD.md",
+    "review_status": "REVIEWED"
+  },
+  {
+    "source_id": "SRC-002",
+    "path": "docs/ADR-004.md",
+    "review_status": "REVIEWED"
+  }
+]

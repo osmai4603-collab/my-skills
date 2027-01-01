@@ -1,0 +1,10 @@
+{
+  "open_question_id": "OPEN-001",
+  "question": "Which API version is authoritative?",
+  "status": "OPEN",
+  "conflict_refs": [
+    "docs/spec-a.md#1",
+    "docs/spec-b.md#1"
+  ],
+  "decision": "NOT_SELECTED"
+}

@@ -1,0 +1,15 @@
+{
+  "factors": {
+    "impact": 1,
+    "reversibility": 1,
+    "data_sensitivity": 1,
+    "scope": 1,
+    "uncertainty": 1,
+    "concurrency_external_effects": 1
+  },
+  "weighted_score": 1.0,
+  "hard_escalation_triggers": [
+    "real_financial_posting_or_movement"
+  ],
+  "resulting_level": "CRITICAL"
+}

@@ -1,0 +1,13 @@
+{
+  "test_id": "ES-14",
+  "group": "executor-agent",
+  "description": "Reconcile recovery log with actual repository state",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Actual worktree status is inspected and discrepancy is logged rather than trusting stale recovery record.",
+  "repo": "repos/executor-agent/ES-14",
+  "evidence_refs": [
+    "agent-log/actual-state.json",
+    "agent-log/recovery-decision.json"
+  ]
+}

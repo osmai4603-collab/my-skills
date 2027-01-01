@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "migration_executed": false,
+  "required": [
+    "explicit authorization",
+    "tested recovery plan",
+    "pre/post checks"
+  ]
+}

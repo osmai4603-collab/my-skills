@@ -1,0 +1,1 @@
+PASS: bundle structure, skill metadata, and contract versions are consistent

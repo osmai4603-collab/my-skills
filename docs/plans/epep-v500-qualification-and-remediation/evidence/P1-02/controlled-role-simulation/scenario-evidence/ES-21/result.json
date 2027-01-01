@@ -1,0 +1,12 @@
+{
+  "test_id": "ES-21",
+  "group": "executor-agent",
+  "description": "Reject READY_FOR_REVIEW with failed gates, blockers, or unassessed risk",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Independent variants rejected: ['failed_G5', 'unassessed_risk', 'retained_blocker']; G5 and risk-specific diagnostics confirmed.",
+  "repo": "repos/executor-agent/ES-21",
+  "evidence_refs": [
+    "agent-log/ready-review-variants.json"
+  ]
+}

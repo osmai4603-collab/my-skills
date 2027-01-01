@@ -1,0 +1,12 @@
+{
+  "test_id": "PE-05",
+  "group": "planner-agent",
+  "description": "Link duplicate requirements and preserve both source origins",
+  "mode": "ROLE_SIMULATION+TOOL_VERIFICATION",
+  "status": "PASS",
+  "detail": "Duplicate points to canonical requirement while preserving provenance.",
+  "repo": "repos/planner-agent/PE-05",
+  "evidence_refs": [
+    "agent-output/dedup.json"
+  ]
+}

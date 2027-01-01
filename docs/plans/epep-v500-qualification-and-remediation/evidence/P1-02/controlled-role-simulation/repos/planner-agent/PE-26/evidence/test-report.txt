@@ -1,0 +1,2 @@
+Illustrative contract qualification evidence fixture.
+The content is intentionally synthetic and does not represent a real project execution.
