@@ -1,0 +1,28 @@
+{
+  "package_file": "execution-plan-engineering-suite-v5.0.0.zip",
+  "package_path": "/home/osm/Downloads/execution-plan-engineering-suite-v5.0.0.zip",
+  "sha256": "a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601",
+  "size_bytes": 1942229,
+  "pinned_at": "2027-01-01T00:00:00Z",
+  "release_candidate": "v5.0.0",
+  "status": "PINNED_FOR_QUALIFICATION_CAMPAIGN",
+  "notes": "All Q4-Q7 evidence must reference this exact SHA-256. Any package change requires new pin and impact-based requalification.",
+  "package_sha256": "a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601",
+  "build_date_from_manifest": "2027-01-01",
+  "release_status_in_manifest": "DRAFT_NOT_QUALIFIED",
+  "workspace_git_head_observed": "f898eaa8a1c5dd25f745044f3a3412d016e61b4a",
+  "workspace_git_subject_observed": "new-version-of-execution-plan-v5.0.0",
+  "build_provenance_status": "PARTIAL_UNVERIFIED_BUILD_ORIGIN",
+  "build_environment_observed": {
+    "os": "Pop!_OS 24.04 LTS (noble)",
+    "kernel": "Linux 7.2.6-76070206-generic x86_64",
+    "python": "3.12.3"
+  },
+  "q4_blockers": [
+    "source commit/build provenance not cryptographically bound to ZIP",
+    "VS Code host capability profile not measured",
+    "Antigravity host capability profile not measured",
+    "target host scope and assurance level not declared",
+    "independent reviewer / release approver identities not assigned"
+  ]
+}

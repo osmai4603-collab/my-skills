@@ -1,0 +1,26 @@
+SOURCE/BUILD PROVENANCE (APR-003)
+=================================
+Status: PARTIAL - ZIP pinned by SHA-256; original build commit not cryptographically bound to ZIP.
+
+Pinned artifact (observed):
+- File: /home/osm/Downloads/execution-plan-engineering-suite-v5.0.0.zip
+- SHA-256: a86c006edad55995cbf34c1012a7ebea57878d8aec11e1e5d43c553beceef601
+- Size: 1942229 bytes
+- Manifest (inside ZIP): PACKAGE-MANIFEST.json -> package_name=execution-plan-engineering-suite, suite_version (see manifest), release_status=DRAFT_NOT_QUALIFIED, build_date=2027-01-01
+- Build report (inside ZIP): BUILD-AND-VALIDATION-REPORT-v5.0.0.md (Build date 2027-01-01; local validation PASS; Q4-Q7 NOT_ASSESSED/NOT_GRANTED)
+
+Workspace source context (observed, not a signed build attestation):
+- Workspace repo: /home/osm/my-skills
+- Git HEAD at time of pin: f898eaa8a1c5dd25f745044f3a3412d016e61b4a
+- Commit subject: "new-version-of-execution-plan-v5.0.0"
+- Note: This links the workspace state, not the ZIP build pipeline. A signed build/CI attestation is still required for strong provenance.
+
+Current environment (measurement workstation; not necessarily original ZIP build env):
+- OS: Pop!_OS 24.04 LTS (noble), Linux 7.2.6-76070206-generic x86_64
+- Python: 3.12.3
+- Date recorded: 2027-01-01
+
+REQUIRED TO CLOSE APR-003 PROVENANCE:
+- Confirm the exact source commit/tag used to build the ZIP (or rebuild from pinned commit and compare SHA-256).
+- Record builder identity + build command + dependency lock versions.
+- If rebuilt, issue a new package pin and use the rebuilt SHA-256 as the only RC.
